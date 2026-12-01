@@ -1,0 +1,706 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Günün Haberleri</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 40px auto;
+            line-height: 1.6;
+        }
+
+        .stats-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            border: 1px solid #ddd;
+            padding: 12px 20px;
+            border-radius: 8px;
+            min-width: 140px;
+            background: #f7f7f7;
+        }
+
+        .stat-card strong {
+            display: block;
+            color: #444;
+        }
+
+        .stat-card span {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .featured-list {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 16px 24px;
+            background: #fafafa;
+            margin-bottom: 35px;
+        }
+
+        .featured-list li {
+            margin-bottom: 8px;
+        }
+
+        .category-title {
+            margin-top: 40px;
+            border-bottom: 2px solid #222;
+            padding-bottom: 6px;
+        }
+
+        .news-card {
+            border: 1px solid #ddd;
+            padding: 16px;
+            margin-bottom: 16px;
+            border-radius: 8px;
+        }
+
+        .news-card h3 {
+            margin-top: 0;
+        }
+
+        .source {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 8px;
+        }
+
+        a {
+            color: #0066cc;
+        }
+        .search-box {
+    margin: 25px 0;
+    }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+            .category-filters {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+                margin: 20px 0 30px;
+            }
+
+            .category-filter-btn {
+                padding: 8px 14px;
+                border: 1px solid #ddd;
+                border-radius: 999px;
+                background: #f7f7f7;
+                cursor: pointer;
+            }
+
+            .category-filter-btn.active {
+                background: #222;
+                color: white;
+            }
+    </style>
+</head>
+<body>
+
+        <nav>
+            <a href="index.html">Güncel Haberler</a> |
+            <a href="archive.html">Arşiv</a> |
+            <a href="search.html">Arama</a>
+        </nav>
+    <h1>Günün Haberleri</h1>
+    <div class="search-box">
+    <input
+        type="text"
+        id="home-search-input"
+        placeholder="Güncel haberlerde ara..."
+    >
+</div>
+
+<div class="category-filters">
+    <button class="category-filter-btn active" data-category="all">Tümü</button>
+    <button class="category-filter-btn" data-category="ekonomi">Ekonomi</button>
+    <button class="category-filter-btn" data-category="teknoloji">Teknoloji</button>
+    <button class="category-filter-btn" data-category="dünya">Dünya</button>
+    <button class="category-filter-btn" data-category="gümrük">Gümrük</button>
+    <button class="category-filter-btn" data-category="genel">Genel</button>
+</div>
+
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <strong>toplam_haber</strong>
+            <span>28</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>dünya</strong>
+            <span>7</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>spor</strong>
+            <span>1</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>genel</strong>
+            <span>19</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>teknoloji</strong>
+            <span>1</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>generated_at</strong>
+            <span>2026-12-01 23:55</span>
+        </div>
+
+    </div>
+
+    <h2>🔥 Öne Çıkan Haberler</h2>
+    <ul class="featured-list">
+
+        <li>
+            <a href="https://www.bbc.com/turkce/articles/cm98x9lj2yxno?at_medium=RSS&at_campaign=rss" target="_blank">
+                <strong>Trump: 'Türkiye S-400'leri elden çıkarmayı kabul etti, F-35'leri vereceğiz'</strong>
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.bbc.com/turkce/articles/cmrrgk54z8llo?at_medium=RSS&at_campaign=rss" target="_blank">
+                <strong>İsrail'de muhalif partiler koalisyon kurmak için anlaştı</strong>
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.bbc.com/turkce/articles/cq4gnpr47vlzo?at_medium=RSS&at_campaign=rss" target="_blank">
+                <strong>Beşiktaş'ta 29 kişinin öldüğü gece kulübü yangını davasında olası kasttan ceza istendi</strong>
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.bbc.com/turkce/articles/c6n4k1jz791vo?at_medium=RSS&at_campaign=rss" target="_blank">
+                <strong>Jensen Huang'tan sorgu öncesi Kongre'ye açıklama: 'Gizli bilgiler verdiğimi düşünmüyorum'</strong>
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.bbc.com/turkce/articles/c6q8ld54z7nqo?at_medium=RSS&at_campaign=rss" target="_blank">
+                <strong>ABD'li milyarder yatırımcı Warren Buffett 96 yaşında hayatını kaybetti</strong>
+            </a>
+        </li>
+
+    </ul>
+
+    <h2 class="category-title">DÜNYA</h2>
+
+                <div
+                    class="news-card"
+                    data-search="
+            trump: 'türkiye s-400'leri elden çıkarmayı kabul etti, f-35'leri vereceğiz'
+            abd başkanı donald trump, türkiye'nin sahip olduğu rus savunma sistemi s-400'leri elden çıkarmayı kabul ettiği için ülkeye f-35 savaş uçaklarını satacaklarını söyledi.
+            dünya
+            bbc türkçe
+            "
+                    data-category="dünya"
+                >
+                    <h3>Trump: 'Türkiye S-400'leri elden çıkarmayı kabul etti, F-35'leri vereceğiz'</h3>
+                    <p>ABD Başkanı Donald Trump, Türkiye'nin sahip olduğu Rus savunma sistemi S-400'leri elden çıkarmayı kabul ettiği için ülkeye F-35 savaş uçaklarını satacaklarını söyledi.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/cm98x9lj2yxno?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            i̇srail'de muhalif partiler koalisyon kurmak için anlaştı
+            i̇srail'de 27 ekim'de yapılan seçimler sonrası hükümet kurma görevini üslenen muhalif lider gadi eisenkot, koalisyon için eski başbakan naftali bennett ile anlaştıklarını duyurdu.
+            dünya
+            bbc türkçe
+            "
+                    data-category="dünya"
+                >
+                    <h3>İsrail'de muhalif partiler koalisyon kurmak için anlaştı</h3>
+                    <p>İsrail'de 27 Ekim'de yapılan seçimler sonrası hükümet kurma görevini üslenen muhalif lider Gadi Eisenkot, koalisyon için eski Başbakan Naftali Bennett ile anlaştıklarını duyurdu.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/cmrrgk54z8llo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            jensen huang'tan sorgu öncesi kongre'ye açıklama: 'gizli bilgiler verdiğimi düşünmüyorum'
+            nvidia patronu jensen huang, kongre'ye yönelik yaptığı açıklamada, çin casusu olduğundan şüphelenilen ilişki yaşadığı kişiye herhangi bir gizli bilgi vermediğine inandığını iddia etti.
+            dünya
+            bbc türkçe
+            "
+                    data-category="dünya"
+                >
+                    <h3>Jensen Huang'tan sorgu öncesi Kongre'ye açıklama: 'Gizli bilgiler verdiğimi düşünmüyorum'</h3>
+                    <p>Nvidia patronu Jensen Huang, Kongre'ye yönelik yaptığı açıklamada, Çin casusu olduğundan şüphelenilen ilişki yaşadığı kişiye herhangi bir gizli bilgi vermediğine inandığını iddia etti.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/c6n4k1jz791vo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            abd'li milyarder yatırımcı warren buffett 96 yaşında hayatını kaybetti
+            abd'li milyarder iş insanı ve hayırsever warren buffett, 96 yaşında hayatını kaybetti. buffet kimilerince tüm zamanların en başarılı yatırımcısı olarak gösteriliyordu ve dünyanın en zengin insanlarından biriydi.
+            dünya
+            bbc türkçe
+            "
+                    data-category="dünya"
+                >
+                    <h3>ABD'li milyarder yatırımcı Warren Buffett 96 yaşında hayatını kaybetti</h3>
+                    <p>ABD'li milyarder iş insanı ve hayırsever Warren Buffett, 96 yaşında hayatını kaybetti. Buffet kimilerince tüm zamanların en başarılı yatırımcısı olarak gösteriliyordu ve dünyanın en zengin insanlarından biriydi.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/c6q8ld54z7nqo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            kuzey kore'nin çin'e 44 yıl sonra ilk devlet ziyareti neden önemli?
+            kuzey kore lideri kim jong un, şi cinping'in daveti üzerine çin'e ilk devlet ziyaretini gerçekleştiriyor. ziyaretin iki ülke arasındaki ilişkilere yönelik sonuçları neler olabilir?
+            dünya
+            bbc türkçe
+            "
+                    data-category="dünya"
+                >
+                    <h3>Kuzey Kore'nin Çin'e 44 yıl sonra ilk devlet ziyareti neden önemli?</h3>
+                    <p>Kuzey Kore lideri Kim Jong Un, Şi Cinping'in daveti üzerine Çin'e ilk devlet ziyaretini gerçekleştiriyor. Ziyaretin iki ülke arasındaki ilişkilere yönelik sonuçları neler olabilir?</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/ck7v2m5j4zneo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            i̇srailli işgalciler, batı şeria'da bir haftada filistinlilere yönelik 468 saldırı gerçekleştirdi
+            filistin hükümeti, işgal altındaki batı şeria'da sadece bir hafta içinde filistinlilere ve mülklerine yönelik i̇srailliler tarafından 468 saldırının belgelendiğini bildirdi.
+            dünya
+            trt haber
+            "
+                    data-category="dünya"
+                >
+                    <h3>İsrailli işgalciler, Batı Şeria'da bir haftada Filistinlilere yönelik 468 saldırı gerçekleştirdi</h3>
+                    <p>Filistin hükümeti, işgal altındaki Batı Şeria'da sadece bir hafta içinde Filistinlilere ve mülklerine yönelik İsrailliler tarafından 468 saldırının belgelendiğini bildirdi.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/dunya/israilli-isgalciler-bati-seriada-bir-haftada-filistinlilere-yonelik-468-saldiri-gerceklestirdi-965092.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            i̇srail'de muhalefet, yeni hükümetin en kısa sürede yemin etmesi için hazırlıkları ele aldığını duyurdu
+            i̇srail’de hükümeti kurmakla görevlendirilen gadi eisenkot’un başını çektiği "değişim bloğu", yeni hükümetin kurulması ve en kısa sürede yemin etmesine ilişkin hazırlıkları görüştüklerini açıkladı.
+            dünya
+            trt haber
+            "
+                    data-category="dünya"
+                >
+                    <h3>İsrail'de muhalefet, yeni hükümetin en kısa sürede yemin etmesi için hazırlıkları ele aldığını duyurdu</h3>
+                    <p>İsrail’de hükümeti kurmakla görevlendirilen Gadi Eisenkot’un başını çektiği "Değişim Bloğu", yeni hükümetin kurulması ve en kısa sürede yemin etmesine ilişkin hazırlıkları görüştüklerini açıkladı.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/dunya/israilde-muhalefet-yeni-hukumetin-en-kisa-surede-yemin-etmesi-icin-hazirliklari-ele-aldigini-duyurdu-965090.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+    <h2 class="category-title">SPOR</h2>
+
+                <div
+                    class="news-card"
+                    data-search="
+            beşiktaş'ta 29 kişinin öldüğü gece kulübü yangını davasında olası kasttan ceza istendi
+            i̇stanbul beşiktaş'ta bulunan masquerade adlı gece kulübündeki yangına dair davada savcılık mütalaasını açıkladı ve olası kasttan ceza istedi. davanın 17. duruşması 2 aralık çarşamba günü görülecek.
+            spor
+            bbc türkçe
+            "
+                    data-category="spor"
+                >
+                    <h3>Beşiktaş'ta 29 kişinin öldüğü gece kulübü yangını davasında olası kasttan ceza istendi</h3>
+                    <p>İstanbul Beşiktaş'ta bulunan Masquerade adlı gece kulübündeki yangına dair davada savcılık mütalaasını açıkladı ve olası kasttan ceza istedi. Davanın 17. duruşması 2 Aralık Çarşamba günü görülecek.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/cq4gnpr47vlzo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+    <h2 class="category-title">GENEL</h2>
+
+                <div
+                    class="news-card"
+                    data-search="
+            kayısı çekirdeği zehirlenmeye yol açar mı?
+            i̇ngiltere'de bir kişinin geçen yıl çok sayıda kayısı çekirdeği yedikten sonra hayatını kaybetmesi üzerine rapor hazırlayan hekimler, kayısı çekirdeği paketlerine uyarı eklenmesi çağrısında bulundu. peki kayısı çekirdeği zehirli mi?
+            genel
+            bbc türkçe
+            "
+                    data-category="genel"
+                >
+                    <h3>Kayısı çekirdeği zehirlenmeye yol açar mı?</h3>
+                    <p>İngiltere'de bir kişinin geçen yıl çok sayıda kayısı çekirdeği yedikten sonra hayatını kaybetmesi üzerine rapor hazırlayan hekimler, kayısı çekirdeği paketlerine uyarı eklenmesi çağrısında bulundu. Peki kayısı çekirdeği zehirli mi?</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/cwg5rm777el9o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            özgür özel, yeni parti'nin asgari ücret teklifini açıkladı: 50 bin 500 tl
+            yeni parti genel başkanı özgür özel partisinin grup toplantısında, i̇mamoğlu'nun diploması, fon soruşturması gibi güncel konulara değindi ve partisinin asgari ücret teklifini açıkladı. gelecek hafta ilk toplantısını yapması beklenen asgari ücret tespit komisyonu’nun 31 aralık’a kadar yeni asgari ücreti belirlemesi hedefleniyor.
+            genel
+            bbc türkçe
+            "
+                    data-category="genel"
+                >
+                    <h3>Özgür Özel, Yeni Parti'nin asgari ücret teklifini açıkladı: 50 bin 500 TL</h3>
+                    <p>Yeni Parti Genel Başkanı Özgür Özel partisinin grup toplantısında, İmamoğlu'nun diploması, fon soruşturması gibi güncel konulara değindi ve partisinin asgari ücret teklifini açıkladı. Gelecek hafta ilk toplantısını yapması beklenen Asgari Ücret Tespit Komisyonu’nun 31 Aralık’a kadar yeni asgari ücreti belirlemesi hedefleniyor.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/ckj0518e14mjo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            bursa'da fabrikada çıkan yangın söndürüldü
+            bursa'nın osmangazi ilçesinde bir kereste fabrikasında çıkan yangın söndürüldü.
+            genel
+            trt haber
+            "
+                    data-category="genel"
+                >
+                    <h3>Bursa'da fabrikada çıkan yangın söndürüldü</h3>
+                    <p>Bursa'nın Osmangazi ilçesinde bir kereste fabrikasında çıkan yangın söndürüldü.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/turkiye/bursada-fabrikada-cikan-yangin-sonduruldu-965099.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            dsö: gazze'de yakıt kıtlığı sağlık hizmetlerinin durmasına yol açtı
+            dünya sağlık örgütü (dsö) genel direktörü tedros adhanom ghebreyesus, gazze'de yakıt kıtlığının, hayati önem taşıyan sağlık hizmetlerinin durmasına yol açtığını belirterek, hastaneler ve sağlık tesislerinin de temel hizmetleri sürdürmekte zorlandığını vurguladı.
+            genel
+            trt haber
+            "
+                    data-category="genel"
+                >
+                    <h3>DSÖ: Gazze'de yakıt kıtlığı sağlık hizmetlerinin durmasına yol açtı</h3>
+                    <p>Dünya Sağlık Örgütü (DSÖ) Genel Direktörü Tedros Adhanom Ghebreyesus, Gazze'de yakıt kıtlığının, hayati önem taşıyan sağlık hizmetlerinin durmasına yol açtığını belirterek, hastaneler ve sağlık tesislerinin de temel hizmetleri sürdürmekte zorlandığını vurguladı.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/dunya/dso-gazzede-yakit-kitligi-saglik-hizmetlerinin-durmasina-yol-acti-965096.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            'difficult to say with a straight face': tapper reacts to fox news' statement on settlement
+            a settlement has been reached in dominion voting systems' defamation case against fox news, the judge for the case announced. the network will pay more than $787 million to dominion, a lawyer for the company said.
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>'Difficult to say with a straight face': Tapper reacts to Fox News' statement on settlement</h3>
+                    <p>A settlement has been reached in Dominion Voting Systems' defamation case against Fox News, the judge for the case announced. The network will pay more than $787 million to Dominion, a lawyer for the company said.</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            millions in the us could face massive consequences unless mccarthy can navigate out of a debt trap he set for biden
+            • desantis goes to washington, a place he once despised, looking for support to take on trump • opinion: for the gop to win, it must ditch trump • chris christie mulling 2024 white house bid • analysis: the fire next time has begun burning in tennessee
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</h3>
+                    <p>• DeSantis goes to Washington, a place he once despised, looking for support to take on Trump • Opinion: For the GOP to win, it must ditch Trump • Chris Christie mulling 2024 White House bid • Analysis: The fire next time has begun burning in Tennessee</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            newly released video shows scene of jeremy renner's snowplow accident
+            newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor jeremy renner after a near-fatal snowplow accident in january. the "avengers" actor broke more than 30 bones and suffered other severe injuries. cnn's chloe melas has more.
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>Newly released video shows scene of Jeremy Renner's snowplow accident</h3>
+                    <p>Newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor Jeremy Renner after a near-fatal snowplow accident in January. The "Avengers" actor broke more than 30 bones and suffered other severe injuries. CNN's Chloe Melas has more.</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            michael caine 93 yaşında hayatını kaybetti
+            the italian job, alfie ve batman dahil olmak üzere 100'den fazla filmde rol alan i̇ngiliz aktör michael caine 93 yaşında hayatını kaybetti.
+            genel
+            bbc türkçe
+            "
+                    data-category="genel"
+                >
+                    <h3>Michael Caine 93 yaşında hayatını kaybetti</h3>
+                    <p>The Italian Job, Alfie ve Batman dahil olmak üzere 100'den fazla filmde rol alan İngiliz aktör Michael Caine 93 yaşında hayatını kaybetti.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/c6n83exgmxmlo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            i̇stanbul'da silivri ve çatalca'da kar yağışı etkili oldu
+            silivri ve çatalca ilçelerinin yüksek kesimlerinde kar yağışı etkisini gösterdi.
+            genel
+            trt haber
+            "
+                    data-category="genel"
+                >
+                    <h3>İstanbul'da Silivri ve Çatalca'da kar yağışı etkili oldu</h3>
+                    <p>Silivri ve Çatalca ilçelerinin yüksek kesimlerinde kar yağışı etkisini gösterdi.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/turkiye/istanbulda-silivri-ve-catalcada-kar-yagisi-etkili-oldu-965098.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            bm genel kurulu, golan tepeleri'nde soykırımcı i̇srail'in işgaline karşı çıkan kararı kabul etti
+            birleşmiş milletler (bm) genel kurulu, soykırımcı i̇srail'in suriye'ye ait golan tepeleri'nin işgaline karşı çıkan karar tasarısını 7'ye karşı 138 oyla kabul etti.
+            genel
+            trt haber
+            "
+                    data-category="genel"
+                >
+                    <h3>BM Genel Kurulu, Golan Tepeleri'nde soykırımcı İsrail'in işgaline karşı çıkan kararı kabul etti</h3>
+                    <p>Birleşmiş Milletler (BM) Genel Kurulu, soykırımcı İsrail'in Suriye'ye ait Golan Tepeleri'nin işgaline karşı çıkan karar tasarısını 7'ye karşı 138 oyla kabul etti.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/dunya/bm-genel-kurulu-golan-tepelerinde-soykirimci-israilin-isgaline-karsi-cikan-karari-kabul-etti-965097.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            libya'da düşen askeri uçaktaki mürettebat hayatını kaybetti
+            libya'nın doğusunda, libya ulusal ordusu hava kuvvetlerine ait askeri bir uçağın düştüğü ve mürettebatın hayatını kaybettiği belirtildi.
+            genel
+            trt haber
+            "
+                    data-category="genel"
+                >
+                    <h3>Libya'da düşen askeri uçaktaki mürettebat hayatını kaybetti</h3>
+                    <p>Libya'nın doğusunda, Libya Ulusal Ordusu Hava Kuvvetlerine ait askeri bir uçağın düştüğü ve mürettebatın hayatını kaybettiği belirtildi.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/dunya/libyada-dusen-askeri-ucaktaki-murettebat-hayatini-kaybetti-965095.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            hakkari'nin yüksekova ilçesinde eğitime bir gün ara verildi
+            hakkari'nin yüksekova ilçesinde olumsuz hava koşulları nedeniyle eğitime bir gün ara verildi.
+            genel
+            trt haber
+            "
+                    data-category="genel"
+                >
+                    <h3>Hakkari'nin Yüksekova ilçesinde eğitime bir gün ara verildi</h3>
+                    <p>Hakkari'nin Yüksekova ilçesinde olumsuz hava koşulları nedeniyle eğitime bir gün ara verildi.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/turkiye/hakkarinin-yuksekova-ilcesinde-egitime-bir-gun-ara-verildi-965094.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            konyanın bazı ilçelerinde eğitime kar engeli
+            konya’da etkili olan kar nedeniyle 2 aralık'ta beyşehir, doğanhisar, derebucak, ilgın, cihanbeyli ve seydişehir ilçelerinde eğitime bir gün ara verildi.
+            genel
+            trt haber
+            "
+                    data-category="genel"
+                >
+                    <h3>Konyanın bazı ilçelerinde eğitime kar engeli</h3>
+                    <p>Konya’da etkili olan kar nedeniyle 2 Aralık'ta Beyşehir, Doğanhisar, Derebucak, Ilgın, Cihanbeyli ve Seydişehir ilçelerinde eğitime bir gün ara verildi.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/turkiye/konyanin-bazi-ilcelerinde-egitime-kar-engeli-965093.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            üsküdar'da yol çöktü, tek katlı ev tahliye edildi
+            i̇stanbul üsküdar’da yolda meydana gelen çökme nedeniyle yolun yanındaki bir gecekondu tedbir amaçlı tahliye edildi.
+            genel
+            trt haber
+            "
+                    data-category="genel"
+                >
+                    <h3>Üsküdar'da yol çöktü, tek katlı ev tahliye edildi</h3>
+                    <p>İstanbul Üsküdar’da yolda meydana gelen çökme nedeniyle yolun yanındaki bir gecekondu tedbir amaçlı tahliye edildi.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/turkiye/uskudarda-yol-coktu-tek-katli-ev-tahliye-edildi-965091.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            here are the 20 specific fox broadcasts and tweets dominion says were defamatory
+            • fox-dominion trial delay 'is not unusual,' judge says • fox news' defamation battle isn't stopping trump's election lies
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</h3>
+                    <p>• Fox-Dominion trial delay 'is not unusual,' judge says • Fox News' defamation battle isn't stopping Trump's election lies</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            judge in fox news-dominion defamation trial: 'the parties have resolved their case'
+            the judge just announced in court that a settlement has been reached in the historic defamation case between fox news and dominion voting systems.
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>Judge in Fox News-Dominion defamation trial: 'The parties have resolved their case'</h3>
+                    <p>The judge just announced in court that a settlement has been reached in the historic defamation case between Fox News and Dominion Voting Systems.</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            white homeowner accused of shooting a black teen who rang his doorbell turns himself in to face criminal charges
+            • 'a major part of ralph died': aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate new york, officials say
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>White homeowner accused of shooting a Black teen who rang his doorbell turns himself in to face criminal charges</h3>
+                    <p>• 'A major part of Ralph died': Aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate New York, officials say</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/2023/04/18/us/kansas-city-ralph-yarl-shooting-tuesday/index.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            jake gyllenhaal and jamie lee curtis spent the covid-19 lockdown together
+            it's sourdough bread and handstands for jake gyllenhaal and jamie lee curtis.
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>Jake Gyllenhaal and Jamie Lee Curtis spent the Covid-19 lockdown together</h3>
+                    <p>It's sourdough bread and handstands for Jake Gyllenhaal and Jamie Lee Curtis.</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/2023/04/18/entertainment/jake-gyllenhaal-jamie-lee-curtis-pandemic-living/index.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            toddler crawls through white house fence, prompts secret service response
+            a tiny intruder infiltrated white house grounds tuesday, prompting a swift response from the us secret service.
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>Toddler crawls through White House fence, prompts Secret Service response</h3>
+                    <p>A tiny intruder infiltrated White House grounds Tuesday, prompting a swift response from the US Secret Service.</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/2023/04/18/politics/white-house-toddler/index.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+    <h2 class="category-title">TEKNOLOJI</h2>
+
+                <div
+                    class="news-card"
+                    data-search="
+            oxford tarafından 2026'nın kelimesi seçilen 'slopaganda' ne demek?
+            oxford university press tarafından 2026'nın kelimesi "slopaganda" seçildi. bu, kelime, yapay zeka kullanılarak üretilen ve çevrimiçi olarak dağıtılan düşük kaliteli propagandayı tanımlıyor.
+            teknoloji
+            bbc türkçe
+            "
+                    data-category="teknoloji"
+                >
+                    <h3>Oxford tarafından 2026'nın kelimesi seçilen 'slopaganda' ne demek?</h3>
+                    <p>Oxford University Press tarafından 2026'nın kelimesi "Slopaganda" seçildi. bu, kelime, yapay zeka kullanılarak üretilen ve çevrimiçi olarak dağıtılan düşük kaliteli propagandayı tanımlıyor.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/cwkgrm2l4pl9o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+        <script>
+            const homeSearchInput = document.querySelector("#home-search-input");
+            const newsCards = document.querySelectorAll(".news-card");
+            const categoryButtons = document.querySelectorAll(".category-filter-btn");
+
+            let selectedCategory = "all";
+
+            function filterNews() {
+                const query = homeSearchInput.value.toLowerCase();
+
+                newsCards.forEach(function (card) {
+                    const text = card.dataset.search || "";
+                    const category = card.dataset.category || "genel";
+
+                    const matchesSearch = text.includes(query);
+                    const matchesCategory =
+                        selectedCategory === "all" || category === selectedCategory;
+
+                    if (matchesSearch && matchesCategory) {
+                        card.style.display = "block";
+                    } else {
+                        card.style.display = "none";
+                    }
+                });
+            }
+
+            homeSearchInput.addEventListener("input", filterNews);
+
+            categoryButtons.forEach(function (button) {
+                button.addEventListener("click", function () {
+                    categoryButtons.forEach(function (btn) {
+                        btn.classList.remove("active");
+                    });
+
+                    button.classList.add("active");
+                    selectedCategory = button.dataset.category;
+
+                    filterNews();
+                });
+            });
+        </script>
+
+    </body>
+    </html>
+    
