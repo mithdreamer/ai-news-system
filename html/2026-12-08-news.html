@@ -1,0 +1,706 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Günün Haberleri</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 40px auto;
+            line-height: 1.6;
+        }
+
+        .stats-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            border: 1px solid #ddd;
+            padding: 12px 20px;
+            border-radius: 8px;
+            min-width: 140px;
+            background: #f7f7f7;
+        }
+
+        .stat-card strong {
+            display: block;
+            color: #444;
+        }
+
+        .stat-card span {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .featured-list {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 16px 24px;
+            background: #fafafa;
+            margin-bottom: 35px;
+        }
+
+        .featured-list li {
+            margin-bottom: 8px;
+        }
+
+        .category-title {
+            margin-top: 40px;
+            border-bottom: 2px solid #222;
+            padding-bottom: 6px;
+        }
+
+        .news-card {
+            border: 1px solid #ddd;
+            padding: 16px;
+            margin-bottom: 16px;
+            border-radius: 8px;
+        }
+
+        .news-card h3 {
+            margin-top: 0;
+        }
+
+        .source {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 8px;
+        }
+
+        a {
+            color: #0066cc;
+        }
+        .search-box {
+    margin: 25px 0;
+    }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+            .category-filters {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+                margin: 20px 0 30px;
+            }
+
+            .category-filter-btn {
+                padding: 8px 14px;
+                border: 1px solid #ddd;
+                border-radius: 999px;
+                background: #f7f7f7;
+                cursor: pointer;
+            }
+
+            .category-filter-btn.active {
+                background: #222;
+                color: white;
+            }
+    </style>
+</head>
+<body>
+
+        <nav>
+            <a href="index.html">Güncel Haberler</a> |
+            <a href="archive.html">Arşiv</a> |
+            <a href="search.html">Arama</a>
+        </nav>
+    <h1>Günün Haberleri</h1>
+    <div class="search-box">
+    <input
+        type="text"
+        id="home-search-input"
+        placeholder="Güncel haberlerde ara..."
+    >
+</div>
+
+<div class="category-filters">
+    <button class="category-filter-btn active" data-category="all">Tümü</button>
+    <button class="category-filter-btn" data-category="ekonomi">Ekonomi</button>
+    <button class="category-filter-btn" data-category="teknoloji">Teknoloji</button>
+    <button class="category-filter-btn" data-category="dünya">Dünya</button>
+    <button class="category-filter-btn" data-category="gümrük">Gümrük</button>
+    <button class="category-filter-btn" data-category="genel">Genel</button>
+</div>
+
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <strong>toplam_haber</strong>
+            <span>28</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>genel</strong>
+            <span>20</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>ekonomi</strong>
+            <span>1</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>teknoloji</strong>
+            <span>5</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>spor</strong>
+            <span>2</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>generated_at</strong>
+            <span>2026-12-08 16:46</span>
+        </div>
+
+    </div>
+
+    <h2>🔥 Öne Çıkan Haberler</h2>
+    <ul class="featured-list">
+
+        <li>
+            <a href="https://www.bbc.com/turkce/articles/cqgm3pvy0ymxo?at_medium=RSS&at_campaign=rss" target="_blank">
+                <strong>Hakan Fidan, Erbil-Bağdat geriliminde Irak'ta temaslarda bulundu</strong>
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.trthaber.com/haber/dunya/ab-suriye-ile-siyasi-ve-ekonomik-baglari-derinlestirmede-kararliyiz-965864.html" target="_blank">
+                <strong>AB: Suriye ile siyasi ve ekonomik bağları derinleştirmede kararlıyız</strong>
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.bbc.com/turkce/articles/c98r78lx0mv5o?at_medium=RSS&at_campaign=rss" target="_blank">
+                <strong>Almanya'da aşırı sağcı bir parti 1945'ten sonra ilk kez eyalet yönetecek</strong>
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.bbc.com/turkce/articles/c6regpjy8e7qo?at_medium=RSS&at_campaign=rss" target="_blank">
+                <strong>BBC araştırması: Yapay zeka platformları bomba yapımı ve patlatılması tarifi verdi</strong>
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.bbc.com/turkce/articles/cklylpv41q9po?at_medium=RSS&at_campaign=rss" target="_blank">
+                <strong>Suriye'de rejim değişikliğinin ikinci yılı: Türkiye'yle ilişkiler nasıl gelişti?</strong>
+            </a>
+        </li>
+
+    </ul>
+
+    <h2 class="category-title">GENEL</h2>
+
+                <div
+                    class="news-card"
+                    data-search="
+            hakan fidan, erbil-bağdat geriliminde irak'ta temaslarda bulundu
+            dışişleri bakanı hakan fidan, irak ziyaretinin ilk gününde cumhurbaşkanı nizar ahmedi ve başbakan ali el-zeydi ile görüşmesinin ardından, ikinci gününde de irak kürdistan bölgesel yönetimi (ikby) başbakanı mesrur barzani ve kdp lideri mesud barzani ile görüştü.
+            genel
+            bbc türkçe
+            "
+                    data-category="genel"
+                >
+                    <h3>Hakan Fidan, Erbil-Bağdat geriliminde Irak'ta temaslarda bulundu</h3>
+                    <p>Dışişleri Bakanı Hakan Fidan, Irak ziyaretinin ilk gününde Cumhurbaşkanı Nizar Ahmedi ve Başbakan Ali el-Zeydi ile görüşmesinin ardından, ikinci gününde de Irak Kürdistan Bölgesel Yönetimi (IKBY) Başbakanı Mesrur Barzani ve KDP lideri Mesud Barzani ile görüştü.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/cqgm3pvy0ymxo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            almanya'da aşırı sağcı bir parti 1945'ten sonra ilk kez eyalet yönetecek
+            almanya'nın saksonya-anhalt eyaletinde milletvekilleri yeni eyalet başbakanı olarak afd'nin adayı ulrich siegmund'u seçti. afd'nin eyaletten başbakan çıkarmasıyla almanya’da 1945’ten bu yana ilk kez bir eyalette aşırı sağcı bir parti yönetime gelmiş oldu.
+            genel
+            bbc türkçe
+            "
+                    data-category="genel"
+                >
+                    <h3>Almanya'da aşırı sağcı bir parti 1945'ten sonra ilk kez eyalet yönetecek</h3>
+                    <p>Almanya'nın Saksonya-Anhalt eyaletinde milletvekilleri yeni eyalet başbakanı olarak AfD'nin adayı Ulrich Siegmund'u seçti. AfD'nin eyaletten başbakan çıkarmasıyla Almanya’da 1945’ten bu yana ilk kez bir eyalette aşırı sağcı bir parti yönetime gelmiş oldu.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/c98r78lx0mv5o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            suriye'de rejim değişikliğinin ikinci yılı: türkiye'yle ilişkiler nasıl gelişti?
+            beşar esad yönetiminin devrilmesinin ardından geçen iki yılda türkiye ile yeni suriye yönetimi arasındaki ilişkiler; güvenlik iş birliği, enerji ve yeniden imar adımları ile bölgesel dengeler ekseninde şekillendi. i̇ki ülke arasında son iki yılda 40'a yakın ikili anlaşma imzalandı, askeri alanda iş birliği arttı.
+            genel
+            bbc türkçe
+            "
+                    data-category="genel"
+                >
+                    <h3>Suriye'de rejim değişikliğinin ikinci yılı: Türkiye'yle ilişkiler nasıl gelişti?</h3>
+                    <p>Beşar Esad yönetiminin devrilmesinin ardından geçen iki yılda Türkiye ile yeni Suriye yönetimi arasındaki ilişkiler; güvenlik iş birliği, enerji ve yeniden imar adımları ile bölgesel dengeler ekseninde şekillendi. İki ülke arasında son iki yılda 40'a yakın ikili anlaşma imzalandı, askeri alanda iş birliği arttı.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/cklylpv41q9po?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            birleşik tevrat yahudiliği: netanyahu iktidarına son verebilecek ultra-ortodoks ittifak
+            birleşik tevrat yahudiliğinin elinde bulunan yedi sandalye, eisenkot'un desteğini genişletebilir, ancak bunları güvence altına almak, müttefiklerinin çoğunun karşı çıktığı askerlik hizmeti konusunda tavizler vermeyi gerektirebilir.
+            genel
+            bbc türkçe
+            "
+                    data-category="genel"
+                >
+                    <h3>Birleşik Tevrat Yahudiliği: Netanyahu iktidarına son verebilecek ultra-Ortodoks ittifak</h3>
+                    <p>Birleşik Tevrat Yahudiliğinin elinde bulunan yedi sandalye, Eisenkot'un desteğini genişletebilir, ancak bunları güvence altına almak, müttefiklerinin çoğunun karşı çıktığı askerlik hizmeti konusunda tavizler vermeyi gerektirebilir.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/cwly4p781rzzo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            özgür özel dahil dört milletvekilinin dokunulmazlığının kaldırılması talebiyle fezleke hazırlandı
+            ankara cumhuriyet başsavcılığı, yeni parti genel başkanı özgür özel dahil dört milletvekilinin yasama dokunulmazlıklarının kaldırılması istemiyle hazırlanan fezlekeleri adalet bakanlığı'na gönderdi.
+            genel
+            bbc türkçe
+            "
+                    data-category="genel"
+                >
+                    <h3>Özgür Özel dahil dört milletvekilinin dokunulmazlığının kaldırılması talebiyle fezleke hazırlandı</h3>
+                    <p>Ankara Cumhuriyet Başsavcılığı, Yeni Parti Genel Başkanı Özgür Özel dahil dört milletvekilinin yasama dokunulmazlıklarının kaldırılması istemiyle hazırlanan fezlekeleri Adalet Bakanlığı'na gönderdi.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/cwy80290m3pdo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            eski adalet bakanı bekir bozdağ hayatını kaybetti
+            eski adalet bakanı ve akp şanlıurfa milletvekili bekir bozdağ, 61 yaşında hayatını kaybetti. bozdağ, 6 ekim 2026'da sağlık sorunları gerekçesiyle tbmm başkanvekilliği görevinden istifa etmişti.
+            genel
+            bbc türkçe
+            "
+                    data-category="genel"
+                >
+                    <h3>Eski Adalet Bakanı Bekir Bozdağ hayatını kaybetti</h3>
+                    <p>Eski Adalet Bakanı ve AKP Şanlıurfa Milletvekili Bekir Bozdağ, 61 yaşında hayatını kaybetti. Bozdağ, 6 Ekim 2026'da sağlık sorunları gerekçesiyle TBMM Başkanvekilliği görevinden istifa etmişti.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/cwzd97dee843o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            i̇bb genel sekreteri dahil 32 kişi hakkında gözaltı kararı
+            i̇stanbul büyükşehir belediyesi'ne (i̇bb) yönelik soruşturmalar kapsamında yeni bir operasyon düzenlendi. kripto para platformları üzerinden yurtdışına para aktarıldığı iddiasıyla aralarında i̇bb genel sekreteri volkan demir'in de bulunduğu 32 kişi hakkında gözaltı kararı verildi.
+            genel
+            bbc türkçe
+            "
+                    data-category="genel"
+                >
+                    <h3>İBB Genel Sekreteri dahil 32 kişi hakkında gözaltı kararı</h3>
+                    <p>İstanbul Büyükşehir Belediyesi'ne (İBB) yönelik soruşturmalar kapsamında yeni bir operasyon düzenlendi. Kripto para platformları üzerinden yurtdışına para aktarıldığı iddiasıyla aralarında İBB Genel Sekreteri Volkan Demir'in de bulunduğu 32 kişi hakkında gözaltı kararı verildi.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/ckedqp1136jwo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            'difficult to say with a straight face': tapper reacts to fox news' statement on settlement
+            a settlement has been reached in dominion voting systems' defamation case against fox news, the judge for the case announced. the network will pay more than $787 million to dominion, a lawyer for the company said.
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>'Difficult to say with a straight face': Tapper reacts to Fox News' statement on settlement</h3>
+                    <p>A settlement has been reached in Dominion Voting Systems' defamation case against Fox News, the judge for the case announced. The network will pay more than $787 million to Dominion, a lawyer for the company said.</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            millions in the us could face massive consequences unless mccarthy can navigate out of a debt trap he set for biden
+            • desantis goes to washington, a place he once despised, looking for support to take on trump • opinion: for the gop to win, it must ditch trump • chris christie mulling 2024 white house bid • analysis: the fire next time has begun burning in tennessee
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</h3>
+                    <p>• DeSantis goes to Washington, a place he once despised, looking for support to take on Trump • Opinion: For the GOP to win, it must ditch Trump • Chris Christie mulling 2024 White House bid • Analysis: The fire next time has begun burning in Tennessee</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            newly released video shows scene of jeremy renner's snowplow accident
+            newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor jeremy renner after a near-fatal snowplow accident in january. the "avengers" actor broke more than 30 bones and suffered other severe injuries. cnn's chloe melas has more.
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>Newly released video shows scene of Jeremy Renner's snowplow accident</h3>
+                    <p>Newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor Jeremy Renner after a near-fatal snowplow accident in January. The "Avengers" actor broke more than 30 bones and suffered other severe injuries. CNN's Chloe Melas has more.</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            esad'ın devrilmesinin ikinci yılında umut yerini gerçeklere bıraktı: 'günde bir öğün yiyoruz'
+            beşar esad'ın devrilmesinin ikinci yıldönümünde suriye daha istikrarlı ve güvenli olabilir, ancak birçok suriyeli, hayatın eskiye kıyasla daha zor olduğunu söylüyor.
+            genel
+            bbc türkçe
+            "
+                    data-category="genel"
+                >
+                    <h3>Esad'ın devrilmesinin ikinci yılında umut yerini gerçeklere bıraktı: 'Günde bir öğün yiyoruz'</h3>
+                    <p>Beşar Esad'ın devrilmesinin ikinci yıldönümünde Suriye daha istikrarlı ve güvenli olabilir, ancak birçok Suriyeli, hayatın eskiye kıyasla daha zor olduğunu söylüyor.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/cw1432l1jpero?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            zirve tırmanışından dönen dağcı rahatsızlanarak hayatını kaybetti
+            kayseri'nin tomarza ilçesindeki külveren dağı zirvesine çıkan dağcılardan biri dönüş yolunda rahatsızlandı. arkadaşının yardım talebiyle ekiplerin gittiği bölgede, dağcının cansız bedeni bulundu.
+            genel
+            trt haber
+            "
+                    data-category="genel"
+                >
+                    <h3>Zirve tırmanışından dönen dağcı rahatsızlanarak hayatını kaybetti</h3>
+                    <p>Kayseri'nin Tomarza ilçesindeki Külveren Dağı zirvesine çıkan dağcılardan biri dönüş yolunda rahatsızlandı. Arkadaşının yardım talebiyle ekiplerin gittiği bölgede, dağcının cansız bedeni bulundu.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/turkiye/zirve-tirmanisindan-donen-dagci-rahatsizlanarak-hayatini-kaybetti-965873.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            bitlis'te otobüs devrildi: 1 ölü
+            bitlis'te yolcu otobüsünün devrilmesi sonucu ilk belirlemelere göre 1 kişi öldü, 10 kişi yaralandı.
+            genel
+            trt haber
+            "
+                    data-category="genel"
+                >
+                    <h3>Bitlis'te otobüs devrildi: 1 ölü</h3>
+                    <p>Bitlis'te yolcu otobüsünün devrilmesi sonucu ilk belirlemelere göre 1 kişi öldü, 10 kişi yaralandı.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/turkiye/bitliste-otobus-devrildi-1-olu-965870.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            katil i̇srail saldırıları altındaki gazze'de şiddetli yağışlar nedeniyle on binlerce çadır kullanılamaz hale geldi
+            soykırım i̇srail'in saldırılarını sürdürdüğü gazze şeridi'nde meydana gelen şiddetli yağışlar nedeniyle çadırların su altında kaldığı ya da kullanılamaz hale geldiği belirtildi.
+            genel
+            trt haber
+            "
+                    data-category="genel"
+                >
+                    <h3>Katil İsrail saldırıları altındaki Gazze'de şiddetli yağışlar nedeniyle on binlerce çadır kullanılamaz hale geldi</h3>
+                    <p>Soykırım İsrail'in saldırılarını sürdürdüğü Gazze Şeridi'nde meydana gelen şiddetli yağışlar nedeniyle çadırların su altında kaldığı ya da kullanılamaz hale geldiği belirtildi.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/dunya/katil-israil-saldirilari-altindaki-gazzede-siddetli-yagislar-nedeniyle-on-binlerce-cadir-kullanilamaz-hale-geldi-965867.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            ankara'da kimsesiz vatandaşlar barınma merkezlerine yerleştiriliyor
+            ankara valiliği, "kimsesizlerin kimsesi olma projesi" kapsamında sokakta kalan kimsesiz vatandaşların geçici barınma merkezlerine yerleştirilmesine başlandığını bildirdi.
+            genel
+            trt haber
+            "
+                    data-category="genel"
+                >
+                    <h3>Ankara'da kimsesiz vatandaşlar barınma merkezlerine yerleştiriliyor</h3>
+                    <p>Ankara Valiliği, "Kimsesizlerin Kimsesi Olma Projesi" kapsamında sokakta kalan kimsesiz vatandaşların geçici barınma merkezlerine yerleştirilmesine başlandığını bildirdi.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/turkiye/ankarada-kimsesiz-vatandaslar-barinma-merkezlerine-yerlestiriliyor-965866.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            here are the 20 specific fox broadcasts and tweets dominion says were defamatory
+            • fox-dominion trial delay 'is not unusual,' judge says • fox news' defamation battle isn't stopping trump's election lies
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</h3>
+                    <p>• Fox-Dominion trial delay 'is not unusual,' judge says • Fox News' defamation battle isn't stopping Trump's election lies</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            judge in fox news-dominion defamation trial: 'the parties have resolved their case'
+            the judge just announced in court that a settlement has been reached in the historic defamation case between fox news and dominion voting systems.
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>Judge in Fox News-Dominion defamation trial: 'The parties have resolved their case'</h3>
+                    <p>The judge just announced in court that a settlement has been reached in the historic defamation case between Fox News and Dominion Voting Systems.</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            white homeowner accused of shooting a black teen who rang his doorbell turns himself in to face criminal charges
+            • 'a major part of ralph died': aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate new york, officials say
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>White homeowner accused of shooting a Black teen who rang his doorbell turns himself in to face criminal charges</h3>
+                    <p>• 'A major part of Ralph died': Aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate New York, officials say</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/2023/04/18/us/kansas-city-ralph-yarl-shooting-tuesday/index.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            jake gyllenhaal and jamie lee curtis spent the covid-19 lockdown together
+            it's sourdough bread and handstands for jake gyllenhaal and jamie lee curtis.
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>Jake Gyllenhaal and Jamie Lee Curtis spent the Covid-19 lockdown together</h3>
+                    <p>It's sourdough bread and handstands for Jake Gyllenhaal and Jamie Lee Curtis.</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/2023/04/18/entertainment/jake-gyllenhaal-jamie-lee-curtis-pandemic-living/index.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            toddler crawls through white house fence, prompts secret service response
+            a tiny intruder infiltrated white house grounds tuesday, prompting a swift response from the us secret service.
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>Toddler crawls through White House fence, prompts Secret Service response</h3>
+                    <p>A tiny intruder infiltrated White House grounds Tuesday, prompting a swift response from the US Secret Service.</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/2023/04/18/politics/white-house-toddler/index.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+    <h2 class="category-title">EKONOMI</h2>
+
+                <div
+                    class="news-card"
+                    data-search="
+            ab: suriye ile siyasi ve ekonomik bağları derinleştirmede kararlıyız
+            avrupa birliği (ab) dış i̇lişkiler ve güvenlik politikası yüksek temsilcisi kaja kallas ile ab komisyonu üyeleri dubravka suica ve hadja lahbib, suriye'de 61 yıllık baas rejiminin devrilmesinin 2. yılında halkın ülke tarihinde yeni sayfa açtığını belirterek birliğin bu ülkeyle siyasi ve ekonomik bağlarını derinleştirmede kararlı olduğunu bildirdi.
+            ekonomi
+            trt haber
+            "
+                    data-category="ekonomi"
+                >
+                    <h3>AB: Suriye ile siyasi ve ekonomik bağları derinleştirmede kararlıyız</h3>
+                    <p>Avrupa Birliği (AB) Dış İlişkiler ve Güvenlik Politikası Yüksek Temsilcisi Kaja Kallas ile AB Komisyonu üyeleri Dubravka Suica ve Hadja Lahbib, Suriye'de 61 yıllık Baas rejiminin devrilmesinin 2. yılında halkın ülke tarihinde yeni sayfa açtığını belirterek Birliğin bu ülkeyle siyasi ve ekonomik bağlarını derinleştirmede kararlı olduğunu bildirdi.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/dunya/ab-suriye-ile-siyasi-ve-ekonomik-baglari-derinlestirmede-kararliyiz-965864.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+    <h2 class="category-title">TEKNOLOJI</h2>
+
+                <div
+                    class="news-card"
+                    data-search="
+            bbc araştırması: yapay zeka platformları bomba yapımı ve patlatılması tarifi verdi
+            bbc'nin yaptığı sohbet robotlarının güvenliğine ilişkin bir soruşturmada elon musk'ın grok'u ve google'ın gemini'i da dahil yapay zeka platformları, bomba yapımı tarifi verdi.tarif kontrollü bir alanda uygulandı ve tarifin gerçek bir bombaya dönüştürülebileceği görüldü.
+            teknoloji
+            bbc türkçe
+            "
+                    data-category="teknoloji"
+                >
+                    <h3>BBC araştırması: Yapay zeka platformları bomba yapımı ve patlatılması tarifi verdi</h3>
+                    <p>BBC'nin yaptığı sohbet robotlarının güvenliğine ilişkin bir soruşturmada Elon Musk'ın Grok'u ve Google'ın Gemini'i da dahil yapay zeka platformları, bomba yapımı tarifi verdi.Tarif kontrollü bir alanda uygulandı ve tarifin gerçek bir bombaya dönüştürülebileceği görüldü.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/c6regpjy8e7qo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            bakan fidan, rubio ile görüştü
+            dışişleri bakanı hakan fidan, abd dışişleri bakanı marco rubio ile telefonda görüştü.
+            teknoloji
+            trt haber
+            "
+                    data-category="teknoloji"
+                >
+                    <h3>Bakan Fidan, Rubio ile görüştü</h3>
+                    <p>Dışişleri Bakanı Hakan Fidan, ABD Dışişleri Bakanı Marco Rubio ile telefonda görüştü.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/gundem/bakan-fidan-rubio-ile-gorustu-965872.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            microsoft yöneticisinden yapay zekanın kontrolden çıktığı uyarısı
+            microsoft yönetim kurulu başkan yardımcısı ve şirket başkanı brad smith, yapay zekanın kontrolden çıktığına işaret ederek acilen kanuni önlemler alınması gerektiğini belirtti.
+            teknoloji
+            trt haber
+            "
+                    data-category="teknoloji"
+                >
+                    <h3>Microsoft yöneticisinden yapay zekanın kontrolden çıktığı uyarısı</h3>
+                    <p>Microsoft Yönetim Kurulu Başkan Yardımcısı ve Şirket Başkanı Brad Smith, yapay zekanın kontrolden çıktığına işaret ederek acilen kanuni önlemler alınması gerektiğini belirtti.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/dunya/microsoft-yoneticisinden-yapay-zekanin-kontrolden-ciktigi-uyarisi-965869.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            cumhurbaşkanı erdoğan, şara ile görüştü
+            cumhurbaşkanı erdoğan, suriye cumhurbaşkanı şara ile telefonda görüştü. erdoğan görüşmede, suriye devriminin ikinci yıl dönümünü tebrik etti.
+            teknoloji
+            trt haber
+            "
+                    data-category="teknoloji"
+                >
+                    <h3>Cumhurbaşkanı Erdoğan, Şara ile görüştü</h3>
+                    <p>Cumhurbaşkanı Erdoğan, Suriye Cumhurbaşkanı Şara ile telefonda görüştü. Erdoğan görüşmede, Suriye devriminin ikinci yıl dönümünü tebrik etti.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/gundem/cumhurbaskani-erdogan-sara-ile-gorustu-965868.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            güney kore'de siber saldırı: 5,7 milyon kullanıcının bilgileri çalındı
+            güney kore'de dijital cüzdan hizmeti kullanan 5,7 milyon kişiye ait bilgilerin siber saldırı sonucu çalındığı ortaya çıktı.
+            teknoloji
+            trt haber
+            "
+                    data-category="teknoloji"
+                >
+                    <h3>Güney Kore'de siber saldırı: 5,7 milyon kullanıcının bilgileri çalındı</h3>
+                    <p>Güney Kore'de dijital cüzdan hizmeti kullanan 5,7 milyon kişiye ait bilgilerin siber saldırı sonucu çalındığı ortaya çıktı.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/dunya/guney-korede-siber-saldiri-57-milyon-kullanicinin-bilgileri-calindi-965865.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+    <h2 class="category-title">SPOR</h2>
+
+                <div
+                    class="news-card"
+                    data-search="
+            galatasaray, atina deplasmanında aek karşısında
+            galatasaray, uefa şampiyonlar ligi'nin altıncı hafta maçında yunan temsilcisi aek ile deplasmanda oynayacak
+            spor
+            bbc türkçe
+            "
+                    data-category="spor"
+                >
+                    <h3>Galatasaray, Atina deplasmanında AEK karşısında</h3>
+                    <p>Galatasaray, UEFA Şampiyonlar Ligi'nin altıncı hafta maçında Yunan temsilcisi AEK ile deplasmanda oynayacak</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/cr62yxwp5jdyo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            tff'nin riva'daki tesislerine zorla giren 58 kişi yakalandı
+            türkiye futbol federasyonunun (tff) riva'daki hasan doğan milli takımlar kamp ve eğitim tesislerine zorla giren 58 kişi yakalandı.
+            spor
+            trt haber
+            "
+                    data-category="spor"
+                >
+                    <h3>TFF'nin Riva'daki tesislerine zorla giren 58 kişi yakalandı</h3>
+                    <p>Türkiye Futbol Federasyonunun (TFF) Riva'daki Hasan Doğan Milli Takımlar Kamp ve Eğitim Tesislerine zorla giren 58 kişi yakalandı.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/turkiye/tffnin-rivadaki-tesislerine-zorla-giren-58-kisi-yakalandi-965871.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+        <script>
+            const homeSearchInput = document.querySelector("#home-search-input");
+            const newsCards = document.querySelectorAll(".news-card");
+            const categoryButtons = document.querySelectorAll(".category-filter-btn");
+
+            let selectedCategory = "all";
+
+            function filterNews() {
+                const query = homeSearchInput.value.toLowerCase();
+
+                newsCards.forEach(function (card) {
+                    const text = card.dataset.search || "";
+                    const category = card.dataset.category || "genel";
+
+                    const matchesSearch = text.includes(query);
+                    const matchesCategory =
+                        selectedCategory === "all" || category === selectedCategory;
+
+                    if (matchesSearch && matchesCategory) {
+                        card.style.display = "block";
+                    } else {
+                        card.style.display = "none";
+                    }
+                });
+            }
+
+            homeSearchInput.addEventListener("input", filterNews);
+
+            categoryButtons.forEach(function (button) {
+                button.addEventListener("click", function () {
+                    categoryButtons.forEach(function (btn) {
+                        btn.classList.remove("active");
+                    });
+
+                    button.classList.add("active");
+                    selectedCategory = button.dataset.category;
+
+                    filterNews();
+                });
+            });
+        </script>
+
+    </body>
+    </html>
+    
