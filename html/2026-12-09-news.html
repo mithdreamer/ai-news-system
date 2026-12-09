@@ -1,0 +1,713 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Günün Haberleri</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 40px auto;
+            line-height: 1.6;
+        }
+
+        .stats-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            border: 1px solid #ddd;
+            padding: 12px 20px;
+            border-radius: 8px;
+            min-width: 140px;
+            background: #f7f7f7;
+        }
+
+        .stat-card strong {
+            display: block;
+            color: #444;
+        }
+
+        .stat-card span {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .featured-list {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 16px 24px;
+            background: #fafafa;
+            margin-bottom: 35px;
+        }
+
+        .featured-list li {
+            margin-bottom: 8px;
+        }
+
+        .category-title {
+            margin-top: 40px;
+            border-bottom: 2px solid #222;
+            padding-bottom: 6px;
+        }
+
+        .news-card {
+            border: 1px solid #ddd;
+            padding: 16px;
+            margin-bottom: 16px;
+            border-radius: 8px;
+        }
+
+        .news-card h3 {
+            margin-top: 0;
+        }
+
+        .source {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 8px;
+        }
+
+        a {
+            color: #0066cc;
+        }
+        .search-box {
+    margin: 25px 0;
+    }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+            .category-filters {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+                margin: 20px 0 30px;
+            }
+
+            .category-filter-btn {
+                padding: 8px 14px;
+                border: 1px solid #ddd;
+                border-radius: 999px;
+                background: #f7f7f7;
+                cursor: pointer;
+            }
+
+            .category-filter-btn.active {
+                background: #222;
+                color: white;
+            }
+    </style>
+</head>
+<body>
+
+        <nav>
+            <a href="index.html">Güncel Haberler</a> |
+            <a href="archive.html">Arşiv</a> |
+            <a href="search.html">Arama</a>
+        </nav>
+    <h1>Günün Haberleri</h1>
+    <div class="search-box">
+    <input
+        type="text"
+        id="home-search-input"
+        placeholder="Güncel haberlerde ara..."
+    >
+</div>
+
+<div class="category-filters">
+    <button class="category-filter-btn active" data-category="all">Tümü</button>
+    <button class="category-filter-btn" data-category="ekonomi">Ekonomi</button>
+    <button class="category-filter-btn" data-category="teknoloji">Teknoloji</button>
+    <button class="category-filter-btn" data-category="dünya">Dünya</button>
+    <button class="category-filter-btn" data-category="gümrük">Gümrük</button>
+    <button class="category-filter-btn" data-category="genel">Genel</button>
+</div>
+
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <strong>toplam_haber</strong>
+            <span>28</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>dünya</strong>
+            <span>4</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>genel</strong>
+            <span>17</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>ekonomi</strong>
+            <span>2</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>teknoloji</strong>
+            <span>4</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>spor</strong>
+            <span>1</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>generated_at</strong>
+            <span>2026-12-09 18:59</span>
+        </div>
+
+    </div>
+
+    <h2>🔥 Öne Çıkan Haberler</h2>
+    <ul class="featured-list">
+
+        <li>
+            <a href="https://www.bbc.com/turkce/articles/c98r78lx0mv5o?at_medium=RSS&at_campaign=rss" target="_blank">
+                <strong>Aşırı sağcı AfD'nin eyalet yönetimini almasından sonra Merz'e sert eleştiriler</strong>
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.bbc.com/turkce/articles/cvglrppw1jl3o?at_medium=RSS&at_campaign=rss" target="_blank">
+                <strong>Onlar TV'ye soruşturma ve erişim engeli kararı</strong>
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.trthaber.com/haber/gundem/26-yil-once-oldurulen-cagla-tugaltay-cinayetinde-7-gozalti-966009.html" target="_blank">
+                <strong>26 yıl önce öldürülen Çağla Tuğaltay cinayetinde 7 gözaltı</strong>
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.bbc.com/turkce/articles/cq62peed3x7ro?at_medium=RSS&at_campaign=rss" target="_blank">
+                <strong>CHP'de mutlak butlan kararı kesinleşti: Genel merkez ve muhaliflerin kurultay hesapları ne?</strong>
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.bbc.com/turkce/articles/cmwy0k9pjzq0o?at_medium=RSS&at_campaign=rss" target="_blank">
+                <strong>İmamoğlu'nun yeni diploması: Ece Güner ve Mustafa Osman Turan ifade verdi</strong>
+            </a>
+        </li>
+
+    </ul>
+
+    <h2 class="category-title">DÜNYA</h2>
+
+                <div
+                    class="news-card"
+                    data-search="
+            aşırı sağcı afd'nin eyalet yönetimini almasından sonra merz'e sert eleştiriler
+            almanya başbakanı friedrich merz, göçmen karşıtı almanya için alternatif (afd) partisinin, ülkenin doğusundaki saksonya-anhalt eyaletinde iktidara gelmesinden sonra parlamentoda sert eleştirilerin hedefi oldu.
+            dünya
+            bbc türkçe
+            "
+                    data-category="dünya"
+                >
+                    <h3>Aşırı sağcı AfD'nin eyalet yönetimini almasından sonra Merz'e sert eleştiriler</h3>
+                    <p>Almanya Başbakanı Friedrich Merz, göçmen karşıtı Almanya için Alternatif (AfD) partisinin, ülkenin doğusundaki Saksonya-Anhalt eyaletinde iktidara gelmesinden sonra parlamentoda sert eleştirilerin hedefi oldu.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/c98r78lx0mv5o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            onlar tv'ye soruşturma ve erişim engeli kararı
+            ankara cumhuriyet başsavcılığı onlar tv hakkında "halkı yanıltıcı bilgi alenen yapma" iddiasıyla soruşturma başlattı. başsavcılığın talebi üzerine kanalın youtube ile x hesapları için erişim engeli kararı verildi.
+            dünya
+            bbc türkçe
+            "
+                    data-category="dünya"
+                >
+                    <h3>Onlar TV'ye soruşturma ve erişim engeli kararı</h3>
+                    <p>Ankara Cumhuriyet Başsavcılığı Onlar TV hakkında "halkı yanıltıcı bilgi alenen yapma" iddiasıyla soruşturma başlattı. Başsavcılığın talebi üzerine kanalın Youtube ile X hesapları için erişim engeli kararı verildi.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/cvglrppw1jl3o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            26 yıl önce öldürülen çağla tuğaltay cinayetinde 7 gözaltı
+            adalet bakanı akın gürlek, 5 haziran 2000'de lise öğrencisi çağla tuğaltay'ın, şişli'deki evinde boğazı kesilerek öldürülmesine ilişkin yürütülen soruşturmada 2 şüphelinin daha gözaltına alındığını açıkladı.
+            dünya
+            trt haber
+            "
+                    data-category="dünya"
+                >
+                    <h3>26 yıl önce öldürülen Çağla Tuğaltay cinayetinde 7 gözaltı</h3>
+                    <p>Adalet Bakanı Akın Gürlek, 5 Haziran 2000'de lise öğrencisi Çağla Tuğaltay'ın, Şişli'deki evinde boğazı kesilerek öldürülmesine ilişkin yürütülen soruşturmada 2 şüphelinin daha gözaltına alındığını açıkladı.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/gundem/26-yil-once-oldurulen-cagla-tugaltay-cinayetinde-7-gozalti-966009.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            bm'den soykırımın önlenmesi için erken müdahale ve siyasi cesaret çağrısı
+            birleşmiş milletler (bm), soykırım riskinin halen gerçek olduğunu belirterek, uluslararası topluma erken müdahale, önleyici tedbirlere yatırım ve uluslararası hukukun korunması çağrısında bulundu.
+            dünya
+            trt haber
+            "
+                    data-category="dünya"
+                >
+                    <h3>BM'den soykırımın önlenmesi için erken müdahale ve siyasi cesaret çağrısı</h3>
+                    <p>Birleşmiş Milletler (BM), soykırım riskinin halen gerçek olduğunu belirterek, uluslararası topluma erken müdahale, önleyici tedbirlere yatırım ve uluslararası hukukun korunması çağrısında bulundu.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/dunya/bmden-soykirimin-onlenmesi-icin-erken-mudahale-ve-siyasi-cesaret-cagrisi-966003.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+    <h2 class="category-title">GENEL</h2>
+
+                <div
+                    class="news-card"
+                    data-search="
+            chp'de mutlak butlan kararı kesinleşti: genel merkez ve muhaliflerin kurultay hesapları ne?
+            yargıtay'ın, chp'nin 38. olağan kurultayı'na ilişkin mutlak butlan kararına yönelik temyiz başvurusunu usulden reddetmesiyle, istinaf mahkemesinin kararı kesinleşti. kararın ardından chp'de gözler yeniden kurultay sürecine çevrildi. ankara'dan ayşe sayın'ın haberi.
+            genel
+            bbc türkçe
+            "
+                    data-category="genel"
+                >
+                    <h3>CHP'de mutlak butlan kararı kesinleşti: Genel merkez ve muhaliflerin kurultay hesapları ne?</h3>
+                    <p>Yargıtay'ın, CHP'nin 38. Olağan Kurultayı'na ilişkin mutlak butlan kararına yönelik temyiz başvurusunu usulden reddetmesiyle, istinaf mahkemesinin kararı kesinleşti. Kararın ardından CHP'de gözler yeniden kurultay sürecine çevrildi. Ankara'dan Ayşe Sayın'ın haberi.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/cq62peed3x7ro?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            i̇mamoğlu'nun yeni diploması: ece güner ve mustafa osman turan ifade verdi
+            tutuklanmasının ardından i̇stanbul büyükşehir belediye (i̇bb) başkanlığı görevinden uzaklaştırılan ekrem i̇mamoğlu'nun, vrije universiteit brussel'den (vub - brüksel özgür üniversitesi) aldığı lisans diplomasına ilişkin soruşturmada 2 kişi ifade verdi.
+            genel
+            bbc türkçe
+            "
+                    data-category="genel"
+                >
+                    <h3>İmamoğlu'nun yeni diploması: Ece Güner ve Mustafa Osman Turan ifade verdi</h3>
+                    <p>Tutuklanmasının ardından İstanbul Büyükşehir Belediye (İBB) Başkanlığı görevinden uzaklaştırılan Ekrem İmamoğlu'nun, Vrije Universiteit Brussel'den (VUB - Brüksel Özgür Üniversitesi) aldığı lisans diplomasına ilişkin soruşturmada 2 kişi ifade verdi.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/cmwy0k9pjzq0o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            i̇mralı heyeti, özgür özel ile görüştü: 'öcalan'ın mesajlarını sözlü aktardık'
+            yeni parti genel başkanı özgür özel, dem parti i̇mralı heyeti ile yeni parti genel merkezi'nde bir araya geldi. dem parti, toplantıda yeni parti ve özgür özel'e pkk lideri öcalan'ın değerlendirmelerini "sözlü olarak aktardıklarını" açıkladı.
+            genel
+            bbc türkçe
+            "
+                    data-category="genel"
+                >
+                    <h3>İmralı Heyeti, Özgür Özel ile görüştü: 'Öcalan'ın mesajlarını sözlü aktardık'</h3>
+                    <p>Yeni Parti Genel Başkanı Özgür Özel, DEM Parti İmralı Heyeti ile Yeni Parti Genel Merkezi'nde bir araya geldi. DEM Parti, toplantıda Yeni Parti ve Özgür Özel'e PKK lideri Öcalan'ın değerlendirmelerini "sözlü olarak aktardıklarını" açıkladı.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/cq3dg2z111pzo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            azerbaycan'da muhalefet lideri ali kerimli'ye 17 yıl hapis cezası
+            azerbaycan'da ana muhalefetteki azerbaycan halk cephesi partisi'nin (axcp) lideri ali kerimli 17 yıl hapis cezasına çarptırıldı. kerimli, devlet güvenlik servisi tarafından iktidarı devirmeye teşebbüs ile suçlanmış, kasım 2025'te tutuklanmıştı.
+            genel
+            bbc türkçe
+            "
+                    data-category="genel"
+                >
+                    <h3>Azerbaycan'da muhalefet lideri Ali Kerimli'ye 17 yıl hapis cezası</h3>
+                    <p>Azerbaycan'da ana muhalefetteki Azerbaycan Halk Cephesi Partisi'nin (AXCP) lideri Ali Kerimli 17 yıl hapis cezasına çarptırıldı. Kerimli, Devlet Güvenlik Servisi tarafından iktidarı devirmeye teşebbüs ile suçlanmış, Kasım 2025'te tutuklanmıştı.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/cq8j4vkny8d4o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            fransız aday retailleau, cumhurbaşkanı seçilirse fransa'nın filistin devleti'ni tanıma kararını iptal etmeyecek
+            fransa'da merkez sağcı cumhuriyetçiler (lr) partisinin cumhurbaşkanı adayı bruno retailleau, cumhurbaşkanı seçilirse fransa'nın filistin devleti'ni tanıma kararını iptal etmeyeceğini ifade etti.
+            genel
+            trt haber
+            "
+                    data-category="genel"
+                >
+                    <h3>Fransız aday Retailleau, cumhurbaşkanı seçilirse Fransa'nın Filistin Devleti'ni tanıma kararını iptal etmeyecek</h3>
+                    <p>Fransa'da merkez sağcı Cumhuriyetçiler (LR) Partisinin cumhurbaşkanı adayı Bruno Retailleau, cumhurbaşkanı seçilirse Fransa'nın Filistin Devleti'ni tanıma kararını iptal etmeyeceğini ifade etti.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/dunya/fransiz-aday-retailleau-cumhurbaskani-secilirse-fransanin-filistin-devletini-tanima-kararini-iptal-etmeyecek-966006.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            gazze'nin han yunus kentindeki belediyeler, kent ve çevresindeki kampları afet bölgesi ilan etti
+            gazze şeridi'nin güneyindeki han yunus kentinde belediyeler, temel hizmetlerin çökmesi ve yaklaşık 900 bin yerinden edilmiş filistinlinin yaşadığı alanların geniş bölümünün yağmur sularıyla kaplanması nedeniyle kent ve çevresindeki kampları "afet bölgesi" ilan etti.
+            genel
+            trt haber
+            "
+                    data-category="genel"
+                >
+                    <h3>Gazze'nin Han Yunus kentindeki belediyeler, kent ve çevresindeki kampları afet bölgesi ilan etti</h3>
+                    <p>Gazze Şeridi'nin güneyindeki Han Yunus kentinde belediyeler, temel hizmetlerin çökmesi ve yaklaşık 900 bin yerinden edilmiş Filistinlinin yaşadığı alanların geniş bölümünün yağmur sularıyla kaplanması nedeniyle kent ve çevresindeki kampları "afet bölgesi" ilan etti.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/dunya/gazzenin-han-yunus-kentindeki-belediyeler-kent-ve-cevresindeki-kamplari-afet-bolgesi-ilan-etti-966004.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            'difficult to say with a straight face': tapper reacts to fox news' statement on settlement
+            a settlement has been reached in dominion voting systems' defamation case against fox news, the judge for the case announced. the network will pay more than $787 million to dominion, a lawyer for the company said.
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>'Difficult to say with a straight face': Tapper reacts to Fox News' statement on settlement</h3>
+                    <p>A settlement has been reached in Dominion Voting Systems' defamation case against Fox News, the judge for the case announced. The network will pay more than $787 million to Dominion, a lawyer for the company said.</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            millions in the us could face massive consequences unless mccarthy can navigate out of a debt trap he set for biden
+            • desantis goes to washington, a place he once despised, looking for support to take on trump • opinion: for the gop to win, it must ditch trump • chris christie mulling 2024 white house bid • analysis: the fire next time has begun burning in tennessee
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</h3>
+                    <p>• DeSantis goes to Washington, a place he once despised, looking for support to take on Trump • Opinion: For the GOP to win, it must ditch Trump • Chris Christie mulling 2024 White House bid • Analysis: The fire next time has begun burning in Tennessee</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            newly released video shows scene of jeremy renner's snowplow accident
+            newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor jeremy renner after a near-fatal snowplow accident in january. the "avengers" actor broke more than 30 bones and suffered other severe injuries. cnn's chloe melas has more.
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>Newly released video shows scene of Jeremy Renner's snowplow accident</h3>
+                    <p>Newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor Jeremy Renner after a near-fatal snowplow accident in January. The "Avengers" actor broke more than 30 bones and suffered other severe injuries. CNN's Chloe Melas has more.</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            i̇srail'de gadi eisenkot güven oylaması öncesi koalisyonunu genişletti
+            i̇srail'de yashar partisi lideri gadi eisenkot, parlamentoda yapılacak kritik güven oylaması öncesinde koalisyon hükümetini genişletti.
+            genel
+            bbc türkçe
+            "
+                    data-category="genel"
+                >
+                    <h3>İsrail'de Gadi Eisenkot güven oylaması öncesi koalisyonunu genişletti</h3>
+                    <p>İsrail'de Yashar Partisi lideri Gadi Eisenkot, parlamentoda yapılacak kritik güven oylaması öncesinde koalisyon hükümetini genişletti.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/cw772mjmmn1ro?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            birçok ilde eğitime kar molası
+            birçok ilde devam eden kar yağışı ve buzlanma riski nedeniyle eğitim öğretime bir gün ara verildi.
+            genel
+            trt haber
+            "
+                    data-category="genel"
+                >
+                    <h3>Birçok ilde eğitime kar molası</h3>
+                    <p>Birçok ilde devam eden kar yağışı ve buzlanma riski nedeniyle eğitim öğretime bir gün ara verildi.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/turkiye/bircok-ilde-egitime-kar-molasi-966010.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            almanya'da yaklaşık 28 bin kişi sokakta yaşıyor
+            almanya'da 2026 yılının ilk ayları itibarıyla 520 bin kişinin evsiz olduğu, bunlardan yaklaşık 28 bininin sokaklarda yaşadığı bildirildi.
+            genel
+            trt haber
+            "
+                    data-category="genel"
+                >
+                    <h3>Almanya'da yaklaşık 28 bin kişi sokakta yaşıyor</h3>
+                    <p>Almanya'da 2026 yılının ilk ayları itibarıyla 520 bin kişinin evsiz olduğu, bunlardan yaklaşık 28 bininin sokaklarda yaşadığı bildirildi.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/dunya/almanyada-yaklasik-28-bin-kisi-sokakta-yasiyor-966007.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            here are the 20 specific fox broadcasts and tweets dominion says were defamatory
+            • fox-dominion trial delay 'is not unusual,' judge says • fox news' defamation battle isn't stopping trump's election lies
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</h3>
+                    <p>• Fox-Dominion trial delay 'is not unusual,' judge says • Fox News' defamation battle isn't stopping Trump's election lies</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            judge in fox news-dominion defamation trial: 'the parties have resolved their case'
+            the judge just announced in court that a settlement has been reached in the historic defamation case between fox news and dominion voting systems.
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>Judge in Fox News-Dominion defamation trial: 'The parties have resolved their case'</h3>
+                    <p>The judge just announced in court that a settlement has been reached in the historic defamation case between Fox News and Dominion Voting Systems.</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            white homeowner accused of shooting a black teen who rang his doorbell turns himself in to face criminal charges
+            • 'a major part of ralph died': aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate new york, officials say
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>White homeowner accused of shooting a Black teen who rang his doorbell turns himself in to face criminal charges</h3>
+                    <p>• 'A major part of Ralph died': Aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate New York, officials say</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/2023/04/18/us/kansas-city-ralph-yarl-shooting-tuesday/index.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            jake gyllenhaal and jamie lee curtis spent the covid-19 lockdown together
+            it's sourdough bread and handstands for jake gyllenhaal and jamie lee curtis.
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>Jake Gyllenhaal and Jamie Lee Curtis spent the Covid-19 lockdown together</h3>
+                    <p>It's sourdough bread and handstands for Jake Gyllenhaal and Jamie Lee Curtis.</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/2023/04/18/entertainment/jake-gyllenhaal-jamie-lee-curtis-pandemic-living/index.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            toddler crawls through white house fence, prompts secret service response
+            a tiny intruder infiltrated white house grounds tuesday, prompting a swift response from the us secret service.
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>Toddler crawls through White House fence, prompts Secret Service response</h3>
+                    <p>A tiny intruder infiltrated White House grounds Tuesday, prompting a swift response from the US Secret Service.</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/2023/04/18/politics/white-house-toddler/index.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+    <h2 class="category-title">EKONOMI</h2>
+
+                <div
+                    class="news-card"
+                    data-search="
+            diana'nın ikonik 'intikam elbisesi' 5,8 milyon dolara satıldı
+            galler prensesi diana'nın ikonik "intikam elbisesi", new york'ta düzenlenen bir müzayedede 5,8 milyon dolara (yaklaşık 300 milyon tl) satıldı.
+            ekonomi
+            bbc türkçe
+            "
+                    data-category="ekonomi"
+                >
+                    <h3>Diana'nın ikonik 'intikam elbisesi' 5,8 milyon dolara satıldı</h3>
+                    <p>Galler Prensesi Diana'nın ikonik "intikam elbisesi", New York'ta düzenlenen bir müzayedede 5,8 milyon dolara (yaklaşık 300 milyon TL) satıldı.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/c9vg2zy06m18o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            prenses diana'nın ünlü intikam elbisesi 5,8 milyon dolara satıldı
+            prenses diana'nın 1994'te giydiği ve "intikam elbisesi" olarak bilinen siyah gece elbisesi, abd'de düzenlenen müzayedede 5,8 milyon dolara (4,4 milyon sterlin) alıcı buldu.
+            ekonomi
+            trt haber
+            "
+                    data-category="ekonomi"
+                >
+                    <h3>Prenses Diana'nın ünlü intikam elbisesi 5,8 milyon dolara satıldı</h3>
+                    <p>Prenses Diana'nın 1994'te giydiği ve "intikam elbisesi" olarak bilinen siyah gece elbisesi, ABD'de düzenlenen müzayedede 5,8 milyon dolara (4,4 milyon sterlin) alıcı buldu.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/dunya/prenses-diananin-unlu-intikam-elbisesi-58-milyon-dolara-satildi-966008.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+    <h2 class="category-title">TEKNOLOJI</h2>
+
+                <div
+                    class="news-card"
+                    data-search="
+            vitamin ve gıda takviyeleri gripte faydalı mı?
+            multivitaminlerden ve vitamin takviyelerinden vitamin spreylerine kadar, takviyeler her zamankinden daha popüler. ancak çoğu insanın bunlara gerçekten ihtiyacı var mı, yoksa sağlıklı bir beslenme vücudunuzun ihtiyaç duyduğu her şeyi sağlayabilir mi?
+            teknoloji
+            bbc türkçe
+            "
+                    data-category="teknoloji"
+                >
+                    <h3>Vitamin ve gıda takviyeleri gripte faydalı mı?</h3>
+                    <p>Multivitaminlerden ve vitamin takviyelerinden vitamin spreylerine kadar, takviyeler her zamankinden daha popüler. Ancak çoğu insanın bunlara gerçekten ihtiyacı var mı, yoksa sağlıklı bir beslenme vücudunuzun ihtiyaç duyduğu her şeyi sağlayabilir mi?</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/c90k625k38xvo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            bakan güler, suudi mevkidaşı ile görüştü
+            milli savunma bakanı yaşar güler, suudi arabistan savunma bakanı prens halid bin selman bin abdulaziz el suud ile bir telefon görüşmesi gerçekleştirdi.
+            teknoloji
+            trt haber
+            "
+                    data-category="teknoloji"
+                >
+                    <h3>Bakan Güler, Suudi mevkidaşı ile görüştü</h3>
+                    <p>Milli Savunma Bakanı Yaşar Güler, Suudi Arabistan Savunma Bakanı Prens Halid Bin Selman Bin Abdulaziz El Suud ile bir telefon görüşmesi gerçekleştirdi.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/gundem/bakan-guler-suudi-mevkidasi-ile-gorustu-966005.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            almanya, sürücüsüz araçların ticari kullanıma geçişini hızlandıracak yeni yol haritasını belirledi
+            almanya, otonom sürüş teknolojilerinde lider pazar olma hedefi doğrultusunda, sürücüsüz araçların ticari kullanıma geçişini hızlandıracak yeni bir yol haritası belirledi.
+            teknoloji
+            trt haber
+            "
+                    data-category="teknoloji"
+                >
+                    <h3>Almanya, sürücüsüz araçların ticari kullanıma geçişini hızlandıracak yeni yol haritasını belirledi</h3>
+                    <p>Almanya, otonom sürüş teknolojilerinde lider pazar olma hedefi doğrultusunda, sürücüsüz araçların ticari kullanıma geçişini hızlandıracak yeni bir yol haritası belirledi.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/dunya/almanya-surucusuz-araclarin-ticari-kullanima-gecisini-hizlandiracak-yeni-yol-haritasini-belirledi-966002.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            cumhurbaşkanı erdoğan'dan erol sayan'ın ailesine başsağlığı telefonu
+            cumhurbaşkanı recep tayyip erdoğan, hayatını kaybeden türk sanat müziğinin usta bestekarı erol sayan'ın eşi zeynep sayan'a başsağlığı diledi.
+            teknoloji
+            trt haber
+            "
+                    data-category="teknoloji"
+                >
+                    <h3>Cumhurbaşkanı Erdoğan'dan Erol Sayan'ın ailesine başsağlığı telefonu</h3>
+                    <p>Cumhurbaşkanı Recep Tayyip Erdoğan, hayatını kaybeden Türk sanat müziğinin usta bestekarı Erol Sayan'ın eşi Zeynep Sayan'a başsağlığı diledi.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/gundem/cumhurbaskani-erdogandan-erol-sayanin-ailesine-bassagligi-telefonu-966001.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+    <h2 class="category-title">SPOR</h2>
+
+                <div
+                    class="news-card"
+                    data-search="
+            türkiye'nin takvime döneceği yeni formula 1 sezonunda değişiklikler
+            formula 1'de 2026 sezonunun sona ermesinin ardından bbc spor, sprint yarışlarının sayısının artması ve portekiz ile i̇stanbul'un takvime dönmesi dahil, formula 1'de gelecek yıl neler beklendiğini inceledi.
+            spor
+            bbc türkçe
+            "
+                    data-category="spor"
+                >
+                    <h3>Türkiye'nin takvime döneceği yeni Formula 1 sezonunda değişiklikler</h3>
+                    <p>Formula 1'de 2026 sezonunun sona ermesinin ardından BBC Spor, sprint yarışlarının sayısının artması ve Portekiz ile İstanbul'un takvime dönmesi dahil, Formula 1'de gelecek yıl neler beklendiğini inceledi.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/c3y0x2255000o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+        <script>
+            const homeSearchInput = document.querySelector("#home-search-input");
+            const newsCards = document.querySelectorAll(".news-card");
+            const categoryButtons = document.querySelectorAll(".category-filter-btn");
+
+            let selectedCategory = "all";
+
+            function filterNews() {
+                const query = homeSearchInput.value.toLowerCase();
+
+                newsCards.forEach(function (card) {
+                    const text = card.dataset.search || "";
+                    const category = card.dataset.category || "genel";
+
+                    const matchesSearch = text.includes(query);
+                    const matchesCategory =
+                        selectedCategory === "all" || category === selectedCategory;
+
+                    if (matchesSearch && matchesCategory) {
+                        card.style.display = "block";
+                    } else {
+                        card.style.display = "none";
+                    }
+                });
+            }
+
+            homeSearchInput.addEventListener("input", filterNews);
+
+            categoryButtons.forEach(function (button) {
+                button.addEventListener("click", function () {
+                    categoryButtons.forEach(function (btn) {
+                        btn.classList.remove("active");
+                    });
+
+                    button.classList.add("active");
+                    selectedCategory = button.dataset.category;
+
+                    filterNews();
+                });
+            });
+        </script>
+
+    </body>
+    </html>
+    
