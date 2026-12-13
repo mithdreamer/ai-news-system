@@ -1,0 +1,706 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Günün Haberleri</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 40px auto;
+            line-height: 1.6;
+        }
+
+        .stats-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            border: 1px solid #ddd;
+            padding: 12px 20px;
+            border-radius: 8px;
+            min-width: 140px;
+            background: #f7f7f7;
+        }
+
+        .stat-card strong {
+            display: block;
+            color: #444;
+        }
+
+        .stat-card span {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .featured-list {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 16px 24px;
+            background: #fafafa;
+            margin-bottom: 35px;
+        }
+
+        .featured-list li {
+            margin-bottom: 8px;
+        }
+
+        .category-title {
+            margin-top: 40px;
+            border-bottom: 2px solid #222;
+            padding-bottom: 6px;
+        }
+
+        .news-card {
+            border: 1px solid #ddd;
+            padding: 16px;
+            margin-bottom: 16px;
+            border-radius: 8px;
+        }
+
+        .news-card h3 {
+            margin-top: 0;
+        }
+
+        .source {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 8px;
+        }
+
+        a {
+            color: #0066cc;
+        }
+        .search-box {
+    margin: 25px 0;
+    }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+            .category-filters {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+                margin: 20px 0 30px;
+            }
+
+            .category-filter-btn {
+                padding: 8px 14px;
+                border: 1px solid #ddd;
+                border-radius: 999px;
+                background: #f7f7f7;
+                cursor: pointer;
+            }
+
+            .category-filter-btn.active {
+                background: #222;
+                color: white;
+            }
+    </style>
+</head>
+<body>
+
+        <nav>
+            <a href="index.html">Güncel Haberler</a> |
+            <a href="archive.html">Arşiv</a> |
+            <a href="search.html">Arama</a>
+        </nav>
+    <h1>Günün Haberleri</h1>
+    <div class="search-box">
+    <input
+        type="text"
+        id="home-search-input"
+        placeholder="Güncel haberlerde ara..."
+    >
+</div>
+
+<div class="category-filters">
+    <button class="category-filter-btn active" data-category="all">Tümü</button>
+    <button class="category-filter-btn" data-category="ekonomi">Ekonomi</button>
+    <button class="category-filter-btn" data-category="teknoloji">Teknoloji</button>
+    <button class="category-filter-btn" data-category="dünya">Dünya</button>
+    <button class="category-filter-btn" data-category="gümrük">Gümrük</button>
+    <button class="category-filter-btn" data-category="genel">Genel</button>
+</div>
+
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <strong>toplam_haber</strong>
+            <span>28</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>dünya</strong>
+            <span>3</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>genel</strong>
+            <span>23</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>ekonomi</strong>
+            <span>1</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>spor</strong>
+            <span>1</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>generated_at</strong>
+            <span>2026-12-13 19:58</span>
+        </div>
+
+    </div>
+
+    <h2>🔥 Öne Çıkan Haberler</h2>
+    <ul class="featured-list">
+
+        <li>
+            <a href="https://www.bbc.com/turkce/articles/c65y15jg8n0xo?at_medium=RSS&at_campaign=rss" target="_blank">
+                <strong>Netanyahu'nun çağrısıyla binlerce gösterici Tel Aviv'de sokağa çıktı</strong>
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.bbc.com/turkce/articles/ck5y1l2qpl0vo?at_medium=RSS&at_campaign=rss" target="_blank">
+                <strong>Ucuz havayolu şirketlerinin birer birer iflası bilet fiyatlarına nasıl yansıyacak?</strong>
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.trthaber.com/haber/gundem/bakan-tekin-kardesligi-yasatacak-ortak-suuru-maarifimiz-insa-edecek-966434.html" target="_blank">
+                <strong>Bakan Tekin: Kardeşliği yaşatacak ortak şuuru maarifimiz inşa edecek</strong>
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.trthaber.com/haber/gundem/bakan-goktas-kreslerin-yayginlastirilmasi-icin-tesvik-paketini-uygulamaya-koyacagiz-966433.html" target="_blank">
+                <strong>Bakan Göktaş: Kreşlerin yaygınlaştırılması için teşvik paketini uygulamaya koyacağız</strong>
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.trthaber.com/haber/ekonomi/lisansli-depodaki-13-bin-100-tonluk-bugday-eksikligine-sorusturma-966427.html" target="_blank">
+                <strong>Lisanslı depodaki 13 bin 100 tonluk buğday eksikliğine soruşturma</strong>
+            </a>
+        </li>
+
+    </ul>
+
+    <h2 class="category-title">DÜNYA</h2>
+
+                <div
+                    class="news-card"
+                    data-search="
+            netanyahu'nun çağrısıyla binlerce gösterici tel aviv'de sokağa çıktı
+            i̇srail'in eski başbakanı binyamin netanyahu'nun protesto çağrısının ardından binlerce sağcı gösterici, yeni hükümeti protesto etmek için tel aviv'de toplandı. gösterilerde onlarca kişi gözaltına alındı
+            dünya
+            bbc türkçe
+            "
+                    data-category="dünya"
+                >
+                    <h3>Netanyahu'nun çağrısıyla binlerce gösterici Tel Aviv'de sokağa çıktı</h3>
+                    <p>İsrail'in eski Başbakanı Binyamin Netanyahu'nun protesto çağrısının ardından binlerce sağcı gösterici, yeni hükümeti protesto etmek için Tel Aviv'de toplandı. Gösterilerde onlarca kişi gözaltına alındı</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/c65y15jg8n0xo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            bakan göktaş: kreşlerin yaygınlaştırılması için teşvik paketini uygulamaya koyacağız
+            aile ve sosyal hizmetler bakanı mahinur özdemir göktaş, "2027 yılında ilk kez kamu ve özel sektörde, kreş açılmasını destekleyecek bir teşvik paketini uygulamaya koyacağız." dedi.
+            dünya
+            trt haber
+            "
+                    data-category="dünya"
+                >
+                    <h3>Bakan Göktaş: Kreşlerin yaygınlaştırılması için teşvik paketini uygulamaya koyacağız</h3>
+                    <p>Aile ve Sosyal Hizmetler Bakanı Mahinur Özdemir Göktaş, "2027 yılında ilk kez kamu ve özel sektörde, kreş açılmasını destekleyecek bir teşvik paketini uygulamaya koyacağız." dedi.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/gundem/bakan-goktas-kreslerin-yayginlastirilmasi-icin-tesvik-paketini-uygulamaya-koyacagiz-966433.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            trump, miami'yi nasıl dünya siyasetinin merkezi haline getirdi?
+            trump'ın beyaz saray'a dönüşünden bu yana güney florida, abd'nin siyasi ve diplomatik gücünün merkezlerinden biri haline geldi.
+            dünya
+            bbc türkçe
+            "
+                    data-category="dünya"
+                >
+                    <h3>Trump, Miami'yi nasıl dünya siyasetinin merkezi haline getirdi?</h3>
+                    <p>Trump'ın Beyaz Saray'a dönüşünden bu yana Güney Florida, ABD'nin siyasi ve diplomatik gücünün merkezlerinden biri haline geldi.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/c9x2ezgyp077o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+    <h2 class="category-title">GENEL</h2>
+
+                <div
+                    class="news-card"
+                    data-search="
+            ucuz havayolu şirketlerinin birer birer iflası bilet fiyatlarına nasıl yansıyacak?
+            havayolu şirketleri, ortadoğu'daki çatışmanın yakıt maliyetlerini yükselmesinin ardından hayatta kalma savaşı veriyor. uzmanlar bu maliyetin daha da yükseleceğini ve şirketlerin bilet fiyatlarını yükselteceğini söylüyor.
+            genel
+            bbc türkçe
+            "
+                    data-category="genel"
+                >
+                    <h3>Ucuz havayolu şirketlerinin birer birer iflası bilet fiyatlarına nasıl yansıyacak?</h3>
+                    <p>Havayolu şirketleri, Ortadoğu'daki çatışmanın yakıt maliyetlerini yükselmesinin ardından hayatta kalma savaşı veriyor. Uzmanlar bu maliyetin daha da yükseleceğini ve şirketlerin bilet fiyatlarını yükselteceğini söylüyor.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/ck5y1l2qpl0vo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            bakan tekin: kardeşliği yaşatacak ortak şuuru maarifimiz inşa edecek
+            milli eğitim bakanı yusuf tekin, "(milli dayanışma ve toplumsal bütünleşmenin güçlendirilmesine dair kanun) kanun kardeşliği hukukun güvencesine aldı, o kardeşliği nesiller boyu yaşatacak ortak şuuru ise maarifimiz, sınıflarda inşa edecek" dedi.
+            genel
+            trt haber
+            "
+                    data-category="genel"
+                >
+                    <h3>Bakan Tekin: Kardeşliği yaşatacak ortak şuuru maarifimiz inşa edecek</h3>
+                    <p>Milli Eğitim Bakanı Yusuf Tekin, "(Milli Dayanışma ve Toplumsal Bütünleşmenin Güçlendirilmesine Dair Kanun) Kanun kardeşliği hukukun güvencesine aldı, o kardeşliği nesiller boyu yaşatacak ortak şuuru ise maarifimiz, sınıflarda inşa edecek" dedi.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/gundem/bakan-tekin-kardesligi-yasatacak-ortak-suuru-maarifimiz-insa-edecek-966434.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            sırbistan'da mühimmat fabrikasındaki patlamalar hakkında neler biliniyor?
+            sırbistan'ın başkenti belgrad'ın dış mahallelerinden birindeki mühimmat fabrikasında meydana gelen bir dizi patlamada 13 kişi öldü, yaklaşık 1700 kişi yaralandı. patlamaların nedeni henüz belirlenemezken, ülkede üç günlük yas ilan edildi.
+            genel
+            bbc türkçe
+            "
+                    data-category="genel"
+                >
+                    <h3>Sırbistan'da mühimmat fabrikasındaki patlamalar hakkında neler biliniyor?</h3>
+                    <p>Sırbistan'ın başkenti Belgrad'ın dış mahallelerinden birindeki mühimmat fabrikasında meydana gelen bir dizi patlamada 13 kişi öldü, yaklaşık 1700 kişi yaralandı. Patlamaların nedeni henüz belirlenemezken, ülkede üç günlük yas ilan edildi.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/c8dx17ldd279o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            i̇lk insanların dev bir fili parçaladığı ve etinden beslendiği ortaya çıktı
+            i̇lk insanların 2,5 milyon yıldan uzun süre önce filleri avlayarak etleriyle beslendiği ortaya çıktı. afrika’da bulunan fil mezarlığı kalıntıları, ilk insanların nasıl beslenip hayatta kalabildiğine ışık tuttu.
+            genel
+            bbc türkçe
+            "
+                    data-category="genel"
+                >
+                    <h3>İlk insanların dev bir fili parçaladığı ve etinden beslendiği ortaya çıktı</h3>
+                    <p>İlk insanların 2,5 milyon yıldan uzun süre önce filleri avlayarak etleriyle beslendiği ortaya çıktı. Afrika’da bulunan fil mezarlığı kalıntıları, ilk insanların nasıl beslenip hayatta kalabildiğine ışık tuttu.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/c5wy4e0mdjgro?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            hindistan'da bir haftadır aranan kaplan sağ olarak yakalandı
+            hindistan'da bir yaban hayatı kurtarma merkezinden kaçan bengal kaplanı, yüzlerce görevlinin, eğitimli fillerin ve termal kameralı dronların kullanıldığı bir hafta süren operasyonun ardından sağ olarak yakalandı
+            genel
+            bbc türkçe
+            "
+                    data-category="genel"
+                >
+                    <h3>Hindistan'da bir haftadır aranan kaplan sağ olarak yakalandı</h3>
+                    <p>Hindistan'da bir yaban hayatı kurtarma merkezinden kaçan Bengal kaplanı, yüzlerce görevlinin, eğitimli fillerin ve termal kameralı dronların kullanıldığı bir hafta süren operasyonun ardından sağ olarak yakalandı</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/cvrlg6rn8ndro?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            nasıl daha fazla lif tüketebiliriz?
+            birleşik krallık'taki yetişkinlerin %90'ından fazlası, önerilen günlük 30 gram lif alımını karşılayamıyor. oysa lif, kalp hastalığı, felç, tip 2 diyabet ve bağırsak kanseri riskinin azalmasıyla ilişkilendiriliyor. bu neden önemli? en fazla lif içeren besinler neler?
+            genel
+            bbc türkçe
+            "
+                    data-category="genel"
+                >
+                    <h3>Nasıl daha fazla lif tüketebiliriz?</h3>
+                    <p>Birleşik Krallık'taki yetişkinlerin %90'ından fazlası, önerilen günlük 30 gram lif alımını karşılayamıyor. Oysa lif, kalp hastalığı, felç, tip 2 diyabet ve bağırsak kanseri riskinin azalmasıyla ilişkilendiriliyor. Bu neden önemli? En fazla lif içeren besinler neler?</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/c9vg2zv3nzg5o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            sarıyerde toprak kayması
+            i̇stanbul sarıyer’de 8 ay önce toprak kayması nedeniyle 6 binanın tahliye edildiği bölgede yeniden toprak kayması meydana geldi. düşen parçalar sebebiyle çatlamalar yaşanan asfalt yolda çökme tehlikesi oluştu.
+            genel
+            trt haber
+            "
+                    data-category="genel"
+                >
+                    <h3>Sarıyerde toprak kayması</h3>
+                    <p>İstanbul Sarıyer’de 8 ay önce toprak kayması nedeniyle 6 binanın tahliye edildiği bölgede yeniden toprak kayması meydana geldi. Düşen parçalar sebebiyle çatlamalar yaşanan asfalt yolda çökme tehlikesi oluştu.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/turkiye/sariyerde-toprak-kaymasi-966429.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            bakan gürlek: dört faili meçhul cinayet daha aydınlatıldı
+            adalet bakanı akın gürlek, muş, aydın, ordu ve i̇stanbul’da geçmiş yıllarda işlenen 4 cinayetin daha aydınlatıldığını açıkladı.
+            genel
+            trt haber
+            "
+                    data-category="genel"
+                >
+                    <h3>Bakan Gürlek: Dört faili meçhul cinayet daha aydınlatıldı</h3>
+                    <p>Adalet Bakanı Akın Gürlek, Muş, Aydın, Ordu ve İstanbul’da geçmiş yıllarda işlenen 4 cinayetin daha aydınlatıldığını açıkladı.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/gundem/bakan-gurlek-dort-faili-mechul-cinayet-daha-aydinlatildi-966428.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            'difficult to say with a straight face': tapper reacts to fox news' statement on settlement
+            a settlement has been reached in dominion voting systems' defamation case against fox news, the judge for the case announced. the network will pay more than $787 million to dominion, a lawyer for the company said.
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>'Difficult to say with a straight face': Tapper reacts to Fox News' statement on settlement</h3>
+                    <p>A settlement has been reached in Dominion Voting Systems' defamation case against Fox News, the judge for the case announced. The network will pay more than $787 million to Dominion, a lawyer for the company said.</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            millions in the us could face massive consequences unless mccarthy can navigate out of a debt trap he set for biden
+            • desantis goes to washington, a place he once despised, looking for support to take on trump • opinion: for the gop to win, it must ditch trump • chris christie mulling 2024 white house bid • analysis: the fire next time has begun burning in tennessee
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</h3>
+                    <p>• DeSantis goes to Washington, a place he once despised, looking for support to take on Trump • Opinion: For the GOP to win, it must ditch Trump • Chris Christie mulling 2024 White House bid • Analysis: The fire next time has begun burning in Tennessee</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            newly released video shows scene of jeremy renner's snowplow accident
+            newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor jeremy renner after a near-fatal snowplow accident in january. the "avengers" actor broke more than 30 bones and suffered other severe injuries. cnn's chloe melas has more.
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>Newly released video shows scene of Jeremy Renner's snowplow accident</h3>
+                    <p>Newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor Jeremy Renner after a near-fatal snowplow accident in January. The "Avengers" actor broke more than 30 bones and suffered other severe injuries. CNN's Chloe Melas has more.</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            özgür özel: manisa büyükşehir belediye başkanı besim dutlulu görevinin başında ve yeni parti'de
+            yeni̇ parti genel başkanı özgür özel, manisa büyükşehir belediye başkanı besim dutlulu'nun partisinden ayrılmayacağını ve görevine devam edeceğini açıkladı
+            genel
+            bbc türkçe
+            "
+                    data-category="genel"
+                >
+                    <h3>Özgür Özel: Manisa Büyükşehir Belediye Başkanı Besim Dutlulu görevinin başında ve Yeni Parti'de</h3>
+                    <p>YENİ Parti Genel Başkanı Özgür Özel, Manisa Büyükşehir Belediye Başkanı Besim Dutlulu'nun partisinden ayrılmayacağını ve görevine devam edeceğini açıkladı</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/cqn70p1x7jymo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            200 yıl önce hediye edilen tavşanlar avustralya'nın doğasını nasıl altüst etti?
+            glastonbury'den iki kardeş, 1859'da avustralya'ya yabani tavşanları getirerek adada "yıkıcı" değişikliklere sebep oldu.
+            genel
+            bbc türkçe
+            "
+                    data-category="genel"
+                >
+                    <h3>200 yıl önce hediye edilen tavşanlar Avustralya'nın doğasını nasıl altüst etti?</h3>
+                    <p>Glastonbury'den iki kardeş, 1859'da Avustralya'ya yabani tavşanları getirerek adada "yıkıcı" değişikliklere sebep oldu.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/cq7725ymx24vo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            kocasını öldürdü, hapse girdi, kızının kimliğine büründü, firar etti ve ortadan kayboldu
+            jessica lancini, who was serving 30 years for the murder, has been on the run since sunday.
+            genel
+            bbc türkçe
+            "
+                    data-category="genel"
+                >
+                    <h3>Kocasını öldürdü, hapse girdi, kızının kimliğine büründü, firar etti ve ortadan kayboldu</h3>
+                    <p>Jessica Lancini, who was serving 30 years for the murder, has been on the run since Sunday.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/cmdx17r4xexno?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            2 ilde eğitime ara verildi
+            samsun ve sinop'un bazı ilçelerinde kar yağışı ile buzlanma nedeniyle yarın eğitime ara verildi.
+            genel
+            trt haber
+            "
+                    data-category="genel"
+                >
+                    <h3>2 ilde eğitime ara verildi</h3>
+                    <p>Samsun ve Sinop'un bazı ilçelerinde kar yağışı ile buzlanma nedeniyle yarın eğitime ara verildi.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/turkiye/2-ilde-egitime-ara-verildi-966436.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            aston martin, i̇srail bağlantılı sponsorla anlaşmasını sonlandırdı
+            formula 1'in aston martin takımı, i̇srail bağlantılı insansız hava araçları (i̇ha) üreticisiyle sponsorluk anlaşmasını sona erdirdi.
+            genel
+            trt haber
+            "
+                    data-category="genel"
+                >
+                    <h3>Aston Martin, İsrail bağlantılı sponsorla anlaşmasını sonlandırdı</h3>
+                    <p>Formula 1'in Aston Martin takımı, İsrail bağlantılı insansız hava araçları (İHA) üreticisiyle sponsorluk anlaşmasını sona erdirdi.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/dunya/aston-martin-israil-baglantili-sponsorla-anlasmasini-sonlandirdi-966435.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            mersin'de sağanak su baskınlarına neden oldu
+            mersin'in anamur ilçesinde etkili olan sağanak nedeniyle tarım arazileri ve bazı binaların zemin katları su altında kaldı.
+            genel
+            trt haber
+            "
+                    data-category="genel"
+                >
+                    <h3>Mersin'de sağanak su baskınlarına neden oldu</h3>
+                    <p>Mersin'in Anamur ilçesinde etkili olan sağanak nedeniyle tarım arazileri ve bazı binaların zemin katları su altında kaldı.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/turkiye/mersinde-saganak-su-baskinlarina-neden-oldu-966431.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            türkiye dahil 8 ülkeden katil i̇srail'e tepki
+            türkiye ve 7 ülke, katil i̇srail'in gazze'de sivillerin hayatını kaybetmesine ve yaralanmasına neden olan son hava saldırısını en güçlü şekilde kınadı.
+            genel
+            trt haber
+            "
+                    data-category="genel"
+                >
+                    <h3>Türkiye dahil 8 ülkeden katil İsrail'e tepki</h3>
+                    <p>Türkiye ve 7 ülke, katil İsrail'in Gazze'de sivillerin hayatını kaybetmesine ve yaralanmasına neden olan son hava saldırısını en güçlü şekilde kınadı.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/gundem/turkiye-dahil-8-ulkeden-katil-israile-tepki-966430.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            here are the 20 specific fox broadcasts and tweets dominion says were defamatory
+            • fox-dominion trial delay 'is not unusual,' judge says • fox news' defamation battle isn't stopping trump's election lies
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</h3>
+                    <p>• Fox-Dominion trial delay 'is not unusual,' judge says • Fox News' defamation battle isn't stopping Trump's election lies</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            judge in fox news-dominion defamation trial: 'the parties have resolved their case'
+            the judge just announced in court that a settlement has been reached in the historic defamation case between fox news and dominion voting systems.
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>Judge in Fox News-Dominion defamation trial: 'The parties have resolved their case'</h3>
+                    <p>The judge just announced in court that a settlement has been reached in the historic defamation case between Fox News and Dominion Voting Systems.</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            white homeowner accused of shooting a black teen who rang his doorbell turns himself in to face criminal charges
+            • 'a major part of ralph died': aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate new york, officials say
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>White homeowner accused of shooting a Black teen who rang his doorbell turns himself in to face criminal charges</h3>
+                    <p>• 'A major part of Ralph died': Aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate New York, officials say</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/2023/04/18/us/kansas-city-ralph-yarl-shooting-tuesday/index.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            jake gyllenhaal and jamie lee curtis spent the covid-19 lockdown together
+            it's sourdough bread and handstands for jake gyllenhaal and jamie lee curtis.
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>Jake Gyllenhaal and Jamie Lee Curtis spent the Covid-19 lockdown together</h3>
+                    <p>It's sourdough bread and handstands for Jake Gyllenhaal and Jamie Lee Curtis.</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/2023/04/18/entertainment/jake-gyllenhaal-jamie-lee-curtis-pandemic-living/index.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            toddler crawls through white house fence, prompts secret service response
+            a tiny intruder infiltrated white house grounds tuesday, prompting a swift response from the us secret service.
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>Toddler crawls through White House fence, prompts Secret Service response</h3>
+                    <p>A tiny intruder infiltrated White House grounds Tuesday, prompting a swift response from the US Secret Service.</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/2023/04/18/politics/white-house-toddler/index.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+    <h2 class="category-title">EKONOMI</h2>
+
+                <div
+                    class="news-card"
+                    data-search="
+            lisanslı depodaki 13 bin 100 tonluk buğday eksikliğine soruşturma
+            ticaret bakanlığı, muş'un bulanık ilçesindeki lisanslı depoda tespit edilen 13 bin 100 tonluk buğday eksikliğine ilişkin, "şirket yetkilileri tutuklanmış olup, halihazırda savcılık ve ticaret bakanlığımız müfettişleri tarafından koordineli olarak yürütülen soruşturma çalışmaları devam etmektedir" açıklamasını yaptı.
+            ekonomi
+            trt haber
+            "
+                    data-category="ekonomi"
+                >
+                    <h3>Lisanslı depodaki 13 bin 100 tonluk buğday eksikliğine soruşturma</h3>
+                    <p>Ticaret Bakanlığı, Muş'un Bulanık ilçesindeki lisanslı depoda tespit edilen 13 bin 100 tonluk buğday eksikliğine ilişkin, "Şirket yetkilileri tutuklanmış olup, halihazırda savcılık ve Ticaret Bakanlığımız müfettişleri tarafından koordineli olarak yürütülen soruşturma çalışmaları devam etmektedir" açıklamasını yaptı.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/ekonomi/lisansli-depodaki-13-bin-100-tonluk-bugday-eksikligine-sorusturma-966427.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+    <h2 class="category-title">SPOR</h2>
+
+                <div
+                    class="news-card"
+                    data-search="
+            fenerbahçe trabzonspor'u 3 golle geçti
+            trendyol süper lig'in 15. haftasının büyük kapışmasında fenerbahçe1-0 geriye düştüğü maçta trabzonspor'u 3-1 mağlup etti.
+            spor
+            trt haber
+            "
+                    data-category="spor"
+                >
+                    <h3>Fenerbahçe Trabzonspor'u 3 golle geçti</h3>
+                    <p>Trendyol Süper Lig'in 15. haftasının büyük kapışmasında Fenerbahçe1-0 geriye düştüğü maçta Trabzonspor'u 3-1 mağlup etti.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/gundem/fenerbahce-trabzonsporu-3-golle-gecti-966432.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+        <script>
+            const homeSearchInput = document.querySelector("#home-search-input");
+            const newsCards = document.querySelectorAll(".news-card");
+            const categoryButtons = document.querySelectorAll(".category-filter-btn");
+
+            let selectedCategory = "all";
+
+            function filterNews() {
+                const query = homeSearchInput.value.toLowerCase();
+
+                newsCards.forEach(function (card) {
+                    const text = card.dataset.search || "";
+                    const category = card.dataset.category || "genel";
+
+                    const matchesSearch = text.includes(query);
+                    const matchesCategory =
+                        selectedCategory === "all" || category === selectedCategory;
+
+                    if (matchesSearch && matchesCategory) {
+                        card.style.display = "block";
+                    } else {
+                        card.style.display = "none";
+                    }
+                });
+            }
+
+            homeSearchInput.addEventListener("input", filterNews);
+
+            categoryButtons.forEach(function (button) {
+                button.addEventListener("click", function () {
+                    categoryButtons.forEach(function (btn) {
+                        btn.classList.remove("active");
+                    });
+
+                    button.classList.add("active");
+                    selectedCategory = button.dataset.category;
+
+                    filterNews();
+                });
+            });
+        </script>
+
+    </body>
+    </html>
+    
