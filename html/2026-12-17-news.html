@@ -1,0 +1,706 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Günün Haberleri</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 40px auto;
+            line-height: 1.6;
+        }
+
+        .stats-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            border: 1px solid #ddd;
+            padding: 12px 20px;
+            border-radius: 8px;
+            min-width: 140px;
+            background: #f7f7f7;
+        }
+
+        .stat-card strong {
+            display: block;
+            color: #444;
+        }
+
+        .stat-card span {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .featured-list {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 16px 24px;
+            background: #fafafa;
+            margin-bottom: 35px;
+        }
+
+        .featured-list li {
+            margin-bottom: 8px;
+        }
+
+        .category-title {
+            margin-top: 40px;
+            border-bottom: 2px solid #222;
+            padding-bottom: 6px;
+        }
+
+        .news-card {
+            border: 1px solid #ddd;
+            padding: 16px;
+            margin-bottom: 16px;
+            border-radius: 8px;
+        }
+
+        .news-card h3 {
+            margin-top: 0;
+        }
+
+        .source {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 8px;
+        }
+
+        a {
+            color: #0066cc;
+        }
+        .search-box {
+    margin: 25px 0;
+    }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+            .category-filters {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+                margin: 20px 0 30px;
+            }
+
+            .category-filter-btn {
+                padding: 8px 14px;
+                border: 1px solid #ddd;
+                border-radius: 999px;
+                background: #f7f7f7;
+                cursor: pointer;
+            }
+
+            .category-filter-btn.active {
+                background: #222;
+                color: white;
+            }
+    </style>
+</head>
+<body>
+
+        <nav>
+            <a href="index.html">Güncel Haberler</a> |
+            <a href="archive.html">Arşiv</a> |
+            <a href="search.html">Arama</a>
+        </nav>
+    <h1>Günün Haberleri</h1>
+    <div class="search-box">
+    <input
+        type="text"
+        id="home-search-input"
+        placeholder="Güncel haberlerde ara..."
+    >
+</div>
+
+<div class="category-filters">
+    <button class="category-filter-btn active" data-category="all">Tümü</button>
+    <button class="category-filter-btn" data-category="ekonomi">Ekonomi</button>
+    <button class="category-filter-btn" data-category="teknoloji">Teknoloji</button>
+    <button class="category-filter-btn" data-category="dünya">Dünya</button>
+    <button class="category-filter-btn" data-category="gümrük">Gümrük</button>
+    <button class="category-filter-btn" data-category="genel">Genel</button>
+</div>
+
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <strong>toplam_haber</strong>
+            <span>28</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>ekonomi</strong>
+            <span>2</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>dünya</strong>
+            <span>6</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>genel</strong>
+            <span>19</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>gümrük</strong>
+            <span>1</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>generated_at</strong>
+            <span>2026-12-17 11:42</span>
+        </div>
+
+    </div>
+
+    <h2>🔥 Öne Çıkan Haberler</h2>
+    <ul class="featured-list">
+
+        <li>
+            <a href="https://www.bbc.com/turkce/articles/ckx28qv33z8qo?at_medium=RSS&at_campaign=rss" target="_blank">
+                <strong>'Made in EU' süreci bitmedi: Türkiye lehine son dakika değişikliği olur mu?</strong>
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.bbc.com/turkce/articles/cvp86g5d64dyo?at_medium=RSS&at_campaign=rss" target="_blank">
+                <strong>Rojin Kabaiş'in avukatı: Mezarın açılması için savcılığa başvuru yapıldı</strong>
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.bbc.com/turkce/articles/ckyvdrvlj5plo?at_medium=RSS&at_campaign=rss" target="_blank">
+                <strong>Erdoğan-Trump görüşmesinden sonra F-35 süreci nasıl ilerleyecek?</strong>
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.bbc.com/turkce/articles/c65y114jl85vo?at_medium=RSS&at_campaign=rss" target="_blank">
+                <strong>AB ve Hindistan, 20 yıldır üzerinde çalışılan ticaret anlaşmasını imzaladı</strong>
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.bbc.com/turkce/articles/cv5y11rw5j9ro?at_medium=RSS&at_campaign=rss" target="_blank">
+                <strong>1972 And Dağları uçak kazasından sağ çıkanların hayat kurtaran kararları</strong>
+            </a>
+        </li>
+
+    </ul>
+
+    <h2 class="category-title">EKONOMI</h2>
+
+                <div
+                    class="news-card"
+                    data-search="
+            'made in eu' süreci bitmedi: türkiye lehine son dakika değişikliği olur mu?
+            avrupa birliği'nin (ab) sanayi politikasını belirgin şekilde değiştirecek sanayi hızlandırma yasası (iaa) ve onun odağındaki "made in eu" konusunda son viraja yaklaşılıyor. gelinen aşamada bu yasadan doğrudan etkilenecek türkiye açısından tablo oldukça olumsuz.
+            ekonomi
+            bbc türkçe
+            "
+                    data-category="ekonomi"
+                >
+                    <h3>'Made in EU' süreci bitmedi: Türkiye lehine son dakika değişikliği olur mu?</h3>
+                    <p>Avrupa Birliği'nin (AB) sanayi politikasını belirgin şekilde değiştirecek Sanayi Hızlandırma Yasası (IAA) ve onun odağındaki "Made in EU" konusunda son viraja yaklaşılıyor. Gelinen aşamada bu yasadan doğrudan etkilenecek Türkiye açısından tablo oldukça olumsuz.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/ckx28qv33z8qo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            ab ve hindistan, 20 yıldır üzerinde çalışılan ticaret anlaşmasını imzaladı
+            hindistan ve avrupa birliği, yaklaşık 20 yıldır üzerinde çalışılan ticaret anlaşmasını imzaladı. anlaşma, yaklaşık iki milyar kişilik bir pazarı kapsıyor. hindistan ve 27 üyeli ab, birlikte küresel gayrisafi yurt içi hasılanın yaklaşık dörtte birini, dünya ticaretinin ise üçte birini oluşturuyor.
+            ekonomi
+            bbc türkçe
+            "
+                    data-category="ekonomi"
+                >
+                    <h3>AB ve Hindistan, 20 yıldır üzerinde çalışılan ticaret anlaşmasını imzaladı</h3>
+                    <p>Hindistan ve Avrupa Birliği, yaklaşık 20 yıldır üzerinde çalışılan ticaret anlaşmasını imzaladı. Anlaşma, yaklaşık iki milyar kişilik bir pazarı kapsıyor. Hindistan ve 27 üyeli AB, birlikte küresel gayrisafi yurt içi hasılanın yaklaşık dörtte birini, dünya ticaretinin ise üçte birini oluşturuyor.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/c65y114jl85vo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+    <h2 class="category-title">DÜNYA</h2>
+
+                <div
+                    class="news-card"
+                    data-search="
+            rojin kabaiş'in avukatı: mezarın açılması için savcılığa başvuru yapıldı
+            van cumhuriyet başsavcılığı, van yüzüncü yıl üniversitesi öğrencisi rojin kabaiş'in ölümüyle ilgili iddianameyi tamamladı. aralarında yurt görevlileri ve güvenlik görevlilerinin de olduğu dokuz kişinin "görevi kötüye kullanmak" suçundan üç aydan bir yıla kadar hapisle cezalandırılmalarını talep etti. i̇ddianameye ilişkin konuşan rojin kabaiş'in babası nizamettin kabaiş, kızının ölüm nedeninin belirlenmesi için mezarın açılması (fethi kabir) ve diatom testi yapılması talebinde bulunduklarını, savcılığın da bu talebi kabul ettiğini açıkladı.
+            dünya
+            bbc türkçe
+            "
+                    data-category="dünya"
+                >
+                    <h3>Rojin Kabaiş'in avukatı: Mezarın açılması için savcılığa başvuru yapıldı</h3>
+                    <p>Van Cumhuriyet Başsavcılığı, Van Yüzüncü Yıl Üniversitesi öğrencisi Rojin Kabaiş'in ölümüyle ilgili iddianameyi tamamladı. Aralarında yurt görevlileri ve güvenlik görevlilerinin de olduğu dokuz kişinin "görevi kötüye kullanmak" suçundan üç aydan bir yıla kadar hapisle cezalandırılmalarını talep etti. İddianameye ilişkin konuşan Rojin Kabaiş'in babası Nizamettin Kabaiş, kızının ölüm nedeninin belirlenmesi için mezarın açılması (fethi kabir) ve diatom testi yapılması talebinde bulunduklarını, savcılığın da bu talebi kabul ettiğini açıkladı.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/cvp86g5d64dyo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            erdoğan-trump görüşmesinden sonra f-35 süreci nasıl ilerleyecek?
+            cumhurbaşkanı recep tayyip erdoğan'ın abd dönüşünde yaptığı açıklamalar, ankara-washington-moskova hattında uzun süredir devam eden diplomatik görüşmelerin geldiği aşamayı göstermesi açısından önemli oldu. peki süreç nasıl işleyecek, abd yönetiminin hangi adımları atması bekleniyor?
+            dünya
+            bbc türkçe
+            "
+                    data-category="dünya"
+                >
+                    <h3>Erdoğan-Trump görüşmesinden sonra F-35 süreci nasıl ilerleyecek?</h3>
+                    <p>Cumhurbaşkanı Recep Tayyip Erdoğan'ın ABD dönüşünde yaptığı açıklamalar, Ankara-Washington-Moskova hattında uzun süredir devam eden diplomatik görüşmelerin geldiği aşamayı göstermesi açısından önemli oldu. Peki süreç nasıl işleyecek, ABD yönetiminin hangi adımları atması bekleniyor?</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/ckyvdrvlj5plo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            1972 and dağları uçak kazasından sağ çıkanların hayat kurtaran kararları
+            ekim 1972'de uruguaylı bir rugby takımı, and dağları'nın ücra bir bölgesinde mahsur kaldı. sağ kurtulanlar yardım bulmak için yola çıkmadan önce dondurucu soğuğa ve açlık sınırındaki koşullara nasıl dayandıklarını bbc'ye anlattı.
+            dünya
+            bbc türkçe
+            "
+                    data-category="dünya"
+                >
+                    <h3>1972 And Dağları uçak kazasından sağ çıkanların hayat kurtaran kararları</h3>
+                    <p>Ekim 1972'de Uruguaylı bir rugby takımı, And Dağları'nın ücra bir bölgesinde mahsur kaldı. Sağ kurtulanlar yardım bulmak için yola çıkmadan önce dondurucu soğuğa ve açlık sınırındaki koşullara nasıl dayandıklarını BBC'ye anlattı.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/cv5y11rw5j9ro?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            bakan fidan, kuzey makedonya başbakan yardımcısı sali ile görüştü
+            dışişleri bakanı hakan fidan, kuzey makedonya başbakan yardımcısı ve avrupa i̇şleri bakanı bekim sali ile ankara'da bir araya geldi.
+            dünya
+            trt haber
+            "
+                    data-category="dünya"
+                >
+                    <h3>Bakan Fidan, Kuzey Makedonya Başbakan Yardımcısı Sali ile görüştü</h3>
+                    <p>Dışişleri Bakanı Hakan Fidan, Kuzey Makedonya Başbakan Yardımcısı ve Avrupa İşleri Bakanı Bekim Sali ile Ankara'da bir araya geldi.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/gundem/bakan-fidan-kuzey-makedonya-basbakan-yardimcisi-sali-ile-gorustu-966947.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            avrupa'nın en yoğun 10 havalimanından ikisi i̇stanbul'da
+            i̇stanbul havalimanı, 7-13 aralık döneminde günlük ortalama 1318 uçuşla avrupa'nın en yoğun havalimanı olarak kayıtlara geçti. i̇stanbul sabiha gökçen uluslararası havalimanı ise günlük 740 uçuşla avrupa'nın en yoğun 10'uncu havalimanı oldu.
+            dünya
+            trt haber
+            "
+                    data-category="dünya"
+                >
+                    <h3>Avrupa'nın en yoğun 10 havalimanından ikisi İstanbul'da</h3>
+                    <p>İstanbul Havalimanı, 7-13 Aralık döneminde günlük ortalama 1318 uçuşla Avrupa'nın en yoğun havalimanı olarak kayıtlara geçti. İstanbul Sabiha Gökçen Uluslararası Havalimanı ise günlük 740 uçuşla Avrupa'nın en yoğun 10'uncu havalimanı oldu.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/turkiye/avrupanin-en-yogun-10-havalimanindan-ikisi-istanbulda-966942.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            trump daha fazla epstein belgesi yayımlanmasını isteyen tasarıyı son dakikada veto etti
+            abd başkanı donald trump, cinsel suç hükümlüsü jeffrey epstein ile bağlantılı daha çok belgenin yönetimi tarafından kamuoyuna açıklanmasını zorunlu kılacak yasa tasarısını veto etti.
+            dünya
+            bbc türkçe
+            "
+                    data-category="dünya"
+                >
+                    <h3>Trump daha fazla Epstein belgesi yayımlanmasını isteyen tasarıyı son dakikada veto etti</h3>
+                    <p>ABD Başkanı Donald Trump, cinsel suç hükümlüsü Jeffrey Epstein ile bağlantılı daha çok belgenin yönetimi tarafından kamuoyuna açıklanmasını zorunlu kılacak yasa tasarısını veto etti.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/cm3wgg13x1vwo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+    <h2 class="category-title">GENEL</h2>
+
+                <div
+                    class="news-card"
+                    data-search="
+            erdoğan s-400'ler konusunda endonezya temasını doğruladı
+            cumhurbaşkanı recep tayyip erdoğan, g20 liderler zirvesi'nden dönüşünde uçakta s-400'ler ve bağlantılı olarak f-35'lerle ilgili açıklamalar yaptı. erdoğan, rus yapımı füzeler konusunda endonezya ile "temasları olduğunu" doğruladı.
+            genel
+            bbc türkçe
+            "
+                    data-category="genel"
+                >
+                    <h3>Erdoğan S-400'ler konusunda Endonezya temasını doğruladı</h3>
+                    <p>Cumhurbaşkanı Recep Tayyip Erdoğan, G20 Liderler Zirvesi'nden dönüşünde uçakta S-400'ler ve bağlantılı olarak F-35'lerle ilgili açıklamalar yaptı. Erdoğan, Rus yapımı füzeler konusunda Endonezya ile "temasları olduğunu" doğruladı.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/cmj6lj468plpo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            yunan muhalefeti, i̇srail bağlantılı dinleme skandalının arkasında başbakan'ın olduğunu ileri sürdü
+            yunanistan'daki ana muhalefet partisi panhelenik sosyalist hareketi (pasok) lideri nikos andrulakis, i̇srail bağlantılı dinleme skandalında, bakanlar kurulundaki önemli isimlerin dinlenmesine rağmen başbakan kiryakos miçotakis'in yargıya başvurmamasını eleştirerek skandaldan bizzat sorumlu olduğunu ileri sürdü.
+            genel
+            trt haber
+            "
+                    data-category="genel"
+                >
+                    <h3>Yunan muhalefeti, İsrail bağlantılı dinleme skandalının arkasında Başbakan'ın olduğunu ileri sürdü</h3>
+                    <p>Yunanistan'daki ana muhalefet partisi Panhelenik Sosyalist Hareketi (PASOK) lideri Nikos Andrulakis, İsrail bağlantılı dinleme skandalında, bakanlar kurulundaki önemli isimlerin dinlenmesine rağmen Başbakan Kiryakos Miçotakis'in yargıya başvurmamasını eleştirerek skandaldan bizzat sorumlu olduğunu ileri sürdü.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/dunya/yunan-muhalefeti-israil-baglantili-dinleme-skandalinin-arkasinda-basbakanin-oldugunu-ileri-surdu-966945.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            suriye'nin güneyindeki i̇srail saldırısında dört bm barış gücü askeri öldürüldü
+            birleşmiş milletler (bm) genel sekreteri antonio guterres, suriye'nin güneyindeki golan tepeleri'nde görev yapan nepal vatandaşı bm barış gücü askerlerinin, bulundukları mevziye i̇srail topçusunun ateş açması sonucu hayatını kaybettiğini açıkladı.
+            genel
+            bbc türkçe
+            "
+                    data-category="genel"
+                >
+                    <h3>Suriye'nin güneyindeki İsrail saldırısında dört BM barış gücü askeri öldürüldü</h3>
+                    <p>Birleşmiş Milletler (BM) Genel Sekreteri Antonio Guterres, Suriye'nin güneyindeki Golan Tepeleri'nde görev yapan Nepal vatandaşı BM barış gücü askerlerinin, bulundukları mevziye İsrail topçusunun ateş açması sonucu hayatını kaybettiğini açıkladı.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/ck62py2en2plo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            18 bin tonu aşkın buğday nasıl kayboldu, depolar nasıl denetleniyor?
+            muş ve van'daki lisanslı depolarda 18 bin tonu aşkın buğdayın kaybolması, türkiye'deki lisanslı depoculuk sisteminin güvenliğini ve denetimlerin yeterliliğini yeniden gündeme getirdi. bbc türkçe'ye konuşan ziraat mühendisleri odası başkanı hasan murat kapıkıran, mevcut denetimlerin usulsüzlükleri önlemede yetersiz kaldığını ve ülke genelinde kapsamlı bir denetim yapılması gerektiğini söyledi.
+            genel
+            bbc türkçe
+            "
+                    data-category="genel"
+                >
+                    <h3>18 bin tonu aşkın buğday nasıl kayboldu, depolar nasıl denetleniyor?</h3>
+                    <p>Muş ve Van'daki lisanslı depolarda 18 bin tonu aşkın buğdayın kaybolması, Türkiye'deki lisanslı depoculuk sisteminin güvenliğini ve denetimlerin yeterliliğini yeniden gündeme getirdi. BBC Türkçe'ye konuşan Ziraat Mühendisleri Odası Başkanı Hasan Murat Kapıkıran, mevcut denetimlerin usulsüzlükleri önlemede yetersiz kaldığını ve ülke genelinde kapsamlı bir denetim yapılması gerektiğini söyledi.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/c6x2e9rx101jo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            i̇srail'in gazze'de evsiz bıraktığı filistinlilerin çadır kampları sular altında kaldı
+            i̇srail saldırıları nedeniyle evlerini terk ederek çadırlara sığınmak zorunda kalan filistinlilerin gazze şeridi'ndeki kamplarının büyük bölümü, şiddetli yağışların ardından yağmur suları ve kanalizasyon taşkınları nedeniyle sular altında kaldı.
+            genel
+            trt haber
+            "
+                    data-category="genel"
+                >
+                    <h3>İsrail'in Gazze'de evsiz bıraktığı Filistinlilerin çadır kampları sular altında kaldı</h3>
+                    <p>İsrail saldırıları nedeniyle evlerini terk ederek çadırlara sığınmak zorunda kalan Filistinlilerin Gazze Şeridi'ndeki kamplarının büyük bölümü, şiddetli yağışların ardından yağmur suları ve kanalizasyon taşkınları nedeniyle sular altında kaldı.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/dunya/israilin-gazzede-evsiz-biraktigi-filistinlilerin-cadir-kamplari-sular-altinda-kaldi-966949.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            'difficult to say with a straight face': tapper reacts to fox news' statement on settlement
+            a settlement has been reached in dominion voting systems' defamation case against fox news, the judge for the case announced. the network will pay more than $787 million to dominion, a lawyer for the company said.
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>'Difficult to say with a straight face': Tapper reacts to Fox News' statement on settlement</h3>
+                    <p>A settlement has been reached in Dominion Voting Systems' defamation case against Fox News, the judge for the case announced. The network will pay more than $787 million to Dominion, a lawyer for the company said.</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            millions in the us could face massive consequences unless mccarthy can navigate out of a debt trap he set for biden
+            • desantis goes to washington, a place he once despised, looking for support to take on trump • opinion: for the gop to win, it must ditch trump • chris christie mulling 2024 white house bid • analysis: the fire next time has begun burning in tennessee
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</h3>
+                    <p>• DeSantis goes to Washington, a place he once despised, looking for support to take on Trump • Opinion: For the GOP to win, it must ditch Trump • Chris Christie mulling 2024 White House bid • Analysis: The fire next time has begun burning in Tennessee</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            newly released video shows scene of jeremy renner's snowplow accident
+            newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor jeremy renner after a near-fatal snowplow accident in january. the "avengers" actor broke more than 30 bones and suffered other severe injuries. cnn's chloe melas has more.
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>Newly released video shows scene of Jeremy Renner's snowplow accident</h3>
+                    <p>Newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor Jeremy Renner after a near-fatal snowplow accident in January. The "Avengers" actor broke more than 30 bones and suffered other severe injuries. CNN's Chloe Melas has more.</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            çift akciğer nakliyle hayata tutunan bebeğin ailesi: 'onunla vedalaşmıştık'
+            bebek julieta, doktorların dünyanın en genç akciğer donörlerinden biri olan bir bebekten alınan iki akciğerin nakledilmesiyle beş aylıkken hayata tutundu.
+            genel
+            bbc türkçe
+            "
+                    data-category="genel"
+                >
+                    <h3>Çift akciğer nakliyle hayata tutunan bebeğin ailesi: 'Onunla vedalaşmıştık'</h3>
+                    <p>Bebek Julieta, doktorların dünyanın en genç akciğer donörlerinden biri olan bir bebekten alınan iki akciğerin nakledilmesiyle beş aylıkken hayata tutundu.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/c539ggn1n2d1o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            i̇mamoğlu diploma soruşturmasında yeni gelişme
+            ekrem i̇mamoğlu'na belçika'dan verilen diplomaya ilişkin soruşturma kapsamında, belçika'daki üniversiteye ankara cumhuriyet başsavcılığı'nın hazırladığı 19 soru ulaştırıldı.
+            genel
+            trt haber
+            "
+                    data-category="genel"
+                >
+                    <h3>İmamoğlu diploma soruşturmasında yeni gelişme</h3>
+                    <p>Ekrem İmamoğlu'na Belçika'dan verilen diplomaya ilişkin soruşturma kapsamında, Belçika'daki üniversiteye Ankara Cumhuriyet Başsavcılığı'nın hazırladığı 19 soru ulaştırıldı.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/gundem/imamoglu-diploma-sorusturmasinda-yeni-gelisme-966948.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            i̇ran: hürmüz boğazı'nın doğusunda 2 petrol tankerinde patlama meydana geldi
+            i̇ran devrim muhafızları ordusu, hürmüz boğazı'nın doğusunda petrol transferi yapan 2 tankerde patlama meydana geldiğini bildirdi.
+            genel
+            trt haber
+            "
+                    data-category="genel"
+                >
+                    <h3>İran: Hürmüz Boğazı'nın doğusunda 2 petrol tankerinde patlama meydana geldi</h3>
+                    <p>İran Devrim Muhafızları Ordusu, Hürmüz Boğazı'nın doğusunda petrol transferi yapan 2 tankerde patlama meydana geldiğini bildirdi.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/dunya/iran-hurmuz-bogazinin-dogusunda-2-petrol-tankerinde-patlama-meydana-geldi-966946.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            gazze'de fırtına ve sağanak nedeniyle 18 filistinli hayatını kaybetti
+            gazze'de şiddetli yağış, fırtına ve soğuk hava nedeniyle 18 filistinli hayatını kaybetti, 160 bini aşkın çadır zarar gördü, 500 binden fazla kişi olumsuz hava koşullarından etkilendi.
+            genel
+            trt haber
+            "
+                    data-category="genel"
+                >
+                    <h3>Gazze'de fırtına ve sağanak nedeniyle 18 Filistinli hayatını kaybetti</h3>
+                    <p>Gazze'de şiddetli yağış, fırtına ve soğuk hava nedeniyle 18 Filistinli hayatını kaybetti, 160 bini aşkın çadır zarar gördü, 500 binden fazla kişi olumsuz hava koşullarından etkilendi.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/dunya/gazzede-firtina-ve-saganak-nedeniyle-18-filistinli-hayatini-kaybetti-966944.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            bu hafta 3 film sinemaseverlerle buluşacak
+            sinema salonlarında bu hafta macera, aksiyon ve dram türlerinde 3 film vizyona girecek.
+            genel
+            trt haber
+            "
+                    data-category="genel"
+                >
+                    <h3>Bu hafta 3 film sinemaseverlerle buluşacak</h3>
+                    <p>Sinema salonlarında bu hafta macera, aksiyon ve dram türlerinde 3 film vizyona girecek.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/kultur-sanat/bu-hafta-3-film-sinemaseverlerle-bulusacak-966943.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            i̇letişim başkanı duran, mevlana celaleddini rumi'yi vuslatının 753. yılında andı
+            i̇letişim başkanı burhanettin duran, mevlana celaleddin-i rumi'yi vuslatının 753. yıl dönümünde rahmetle ve hürmetle yad etti.
+            genel
+            trt haber
+            "
+                    data-category="genel"
+                >
+                    <h3>İletişim Başkanı Duran, Mevlana Celaleddini Rumi'yi vuslatının 753. yılında andı</h3>
+                    <p>İletişim Başkanı Burhanettin Duran, Mevlana Celaleddin-i Rumi'yi vuslatının 753. yıl dönümünde rahmetle ve hürmetle yad etti.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/gundem/iletisim-baskani-duran-mevlana-celaleddin-i-rumiyi-vuslatinin-753-yilinda-andi-966941.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            here are the 20 specific fox broadcasts and tweets dominion says were defamatory
+            • fox-dominion trial delay 'is not unusual,' judge says • fox news' defamation battle isn't stopping trump's election lies
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</h3>
+                    <p>• Fox-Dominion trial delay 'is not unusual,' judge says • Fox News' defamation battle isn't stopping Trump's election lies</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            judge in fox news-dominion defamation trial: 'the parties have resolved their case'
+            the judge just announced in court that a settlement has been reached in the historic defamation case between fox news and dominion voting systems.
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>Judge in Fox News-Dominion defamation trial: 'The parties have resolved their case'</h3>
+                    <p>The judge just announced in court that a settlement has been reached in the historic defamation case between Fox News and Dominion Voting Systems.</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            white homeowner accused of shooting a black teen who rang his doorbell turns himself in to face criminal charges
+            • 'a major part of ralph died': aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate new york, officials say
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>White homeowner accused of shooting a Black teen who rang his doorbell turns himself in to face criminal charges</h3>
+                    <p>• 'A major part of Ralph died': Aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate New York, officials say</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/2023/04/18/us/kansas-city-ralph-yarl-shooting-tuesday/index.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            jake gyllenhaal and jamie lee curtis spent the covid-19 lockdown together
+            it's sourdough bread and handstands for jake gyllenhaal and jamie lee curtis.
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>Jake Gyllenhaal and Jamie Lee Curtis spent the Covid-19 lockdown together</h3>
+                    <p>It's sourdough bread and handstands for Jake Gyllenhaal and Jamie Lee Curtis.</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/2023/04/18/entertainment/jake-gyllenhaal-jamie-lee-curtis-pandemic-living/index.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            toddler crawls through white house fence, prompts secret service response
+            a tiny intruder infiltrated white house grounds tuesday, prompting a swift response from the us secret service.
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>Toddler crawls through White House fence, prompts Secret Service response</h3>
+                    <p>A tiny intruder infiltrated White House grounds Tuesday, prompting a swift response from the US Secret Service.</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/2023/04/18/politics/white-house-toddler/index.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+    <h2 class="category-title">GÜMRÜK</h2>
+
+                <div
+                    class="news-card"
+                    data-search="
+            antalya havalimanı kasımda 1,5 milyondan fazla yolcu ağırladı
+            antalya havalimanı'nda kasım ayında 1 milyon 592 bin 871 yolcuya hizmet verildi.
+            gümrük
+            trt haber
+            "
+                    data-category="gümrük"
+                >
+                    <h3>Antalya Havalimanı kasımda 1,5 milyondan fazla yolcu ağırladı</h3>
+                    <p>Antalya Havalimanı'nda kasım ayında 1 milyon 592 bin 871 yolcuya hizmet verildi.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/ekonomi/antalya-havalimani-kasimda-15-milyondan-fazla-yolcu-agirladi-966950.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+        <script>
+            const homeSearchInput = document.querySelector("#home-search-input");
+            const newsCards = document.querySelectorAll(".news-card");
+            const categoryButtons = document.querySelectorAll(".category-filter-btn");
+
+            let selectedCategory = "all";
+
+            function filterNews() {
+                const query = homeSearchInput.value.toLowerCase();
+
+                newsCards.forEach(function (card) {
+                    const text = card.dataset.search || "";
+                    const category = card.dataset.category || "genel";
+
+                    const matchesSearch = text.includes(query);
+                    const matchesCategory =
+                        selectedCategory === "all" || category === selectedCategory;
+
+                    if (matchesSearch && matchesCategory) {
+                        card.style.display = "block";
+                    } else {
+                        card.style.display = "none";
+                    }
+                });
+            }
+
+            homeSearchInput.addEventListener("input", filterNews);
+
+            categoryButtons.forEach(function (button) {
+                button.addEventListener("click", function () {
+                    categoryButtons.forEach(function (btn) {
+                        btn.classList.remove("active");
+                    });
+
+                    button.classList.add("active");
+                    selectedCategory = button.dataset.category;
+
+                    filterNews();
+                });
+            });
+        </script>
+
+    </body>
+    </html>
+    
