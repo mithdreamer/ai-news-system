@@ -66,6 +66,20 @@ def render_card(item) -> str:
 
     read_label = "Haberi Oku" if item.get("lang", "tr") == "tr" else "Haberi Oku (EN)"
 
+    source_count = item.get("source_count", 1)
+    badge = ""
+    if source_count > 1:
+        badge = f'<span class="multi-source" title="Bu haberi {source_count} farklı kaynak verdi">{source_count} kaynak</span>'
+
+    related_html = ""
+    related = item.get("related") or []
+    if related:
+        links = " · ".join(
+            f'<a href="{attr(r.get("link"))}" target="_blank" rel="noopener" title="{txt(r.get("title"))}">{txt(r.get("source"))}</a>'
+            for r in related
+        )
+        related_html = f'<div class="related">Ayrıca: {links}</div>'
+
     return f"""
         <article
             class="news-card"
@@ -73,10 +87,12 @@ def render_card(item) -> str:
             data-category="{attr(item.get("category", "genel"))}"
             lang="{attr(item.get("lang", "tr"))}"
         >
+            {badge}
             <h3>{txt(item.get("title"))}</h3>
             <p>{txt(item.get("summary"))}</p>
             <div class="source">{meta}</div>
-            <a href="{attr(item.get("link"))}" target="_blank" rel="noopener">{read_label}</a>
+            {related_html}
+            <a class="read-btn" href="{attr(item.get("link"))}" target="_blank" rel="noopener">{read_label}</a>
         </article>
 """
 
@@ -99,9 +115,10 @@ def render_language_panel(lang, label, items, active) -> str:
         )
     html += "        </div>\n"
 
+    # Önce kaç kaynağın verdiği, sonra önem puanı
     top_news = sorted(
         items,
-        key=lambda x: x.get("importance_score", 0),
+        key=lambda x: (x.get("source_count", 1), x.get("importance_score", 0)),
         reverse=True
     )[:5]
 
@@ -116,6 +133,7 @@ def render_language_panel(lang, label, items, active) -> str:
                     <a href="{attr(item.get("link"))}" target="_blank" rel="noopener">
                         {txt(item.get("title"))}
                     </a>
+                    {f'<span class="multi-source">{item.get("source_count")} kaynak</span>' if item.get("source_count", 1) > 1 else ""}
                 </li>
 """
     html += """

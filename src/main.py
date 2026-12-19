@@ -5,6 +5,7 @@ from services.news_fetcher import fetch_news
 from services.news_cleaner import clean_news
 from services.news_filter import filter_news
 from services.news_categorizer import add_categories
+from services.story_clusterer import cluster_news, select_stories
 from services.statistics import generate_statistics
 from services.script_generator import generate_news_script
 from services.html_generator import generate_news_html
@@ -28,10 +29,17 @@ def main():
     logger.info("Uygulama başlatıldı")
     print("AI Haber Yayın Sistemi başlatıldı...")
 
-    news_items = fetch_news()
+    # Ortak haberleri yakalayabilmek için her kaynaktan geniş çekilir,
+    # sayfada her kaynaktan yine en fazla 10 tek kaynaklı haber kalır.
+    news_items = fetch_news(limit_per_source=30)
     cleaned_news = clean_news(news_items)
     filtered_news = filter_news(cleaned_news)
     categorized_news = add_categories(filtered_news)
+    stories = cluster_news(categorized_news)
+    categorized_news = select_stories(stories, per_source=10)
+    multi_source = sum(1 for s in categorized_news if s.get("source_count", 1) > 1)
+    print(f"{len(filtered_news)} haber -> {len(stories)} hikâye, "
+          f"{len(categorized_news)} gösterilecek ({multi_source} tanesi birden çok kaynakta)")
 
     stats = generate_statistics(categorized_news)
     script = generate_news_script(categorized_news)

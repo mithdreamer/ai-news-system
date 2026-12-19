@@ -90,11 +90,14 @@ def fetch_news(limit_per_source=10):
         print(f"{name}: {len(feed.entries)} haber, {len(fresh_entries)} güncel")
         logger.info(f"RSS tamamlandı: {name} ({len(fresh_entries)} güncel haber)")
 
-        for entry in fresh_entries[:limit_per_source]:
+        for rank, entry in enumerate(fresh_entries[:limit_per_source]):
 
             all_news.append(
                 {
                     "source": name,
+                    # Aynı yayın kuruluşunun farklı akışları (AA Güncel / AA Ekonomi)
+                    # haber gruplamada tek kaynak sayılır
+                    "outlet": source.get("outlet", name),
                     "lang": source.get("lang", "tr"),
                     "source_category": source.get("category", ""),
                     "title": entry.get("title", ""),
@@ -102,6 +105,7 @@ def fetch_news(limit_per_source=10):
                     "link": entry.get("link", ""),
                     "published": entry.get("published", ""),
                     "fetched_at": datetime.now().isoformat(),
+                    "feed_rank": rank,  # kaynağın kendi sırasındaki yeri (0 = en üstte)
                 }
             )
 
