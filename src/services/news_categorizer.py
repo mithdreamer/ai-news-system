@@ -12,6 +12,8 @@ Anahtar kelime kuralları:
 - Metin Türkçe kurallarıyla küçük harfe çevrilir ("İran" -> "iran", "IRAK" -> "ırak").
 - Kelime yalnızca kelime BAŞINDA aranır: "liman" -> "limanı" eşleşir, "havalimanı" eşleşmez;
   "çin" -> "için" eşleşmez.
+- İngilizce haberler (kaynakta "lang": "en") CATEGORY_KEYWORDS_EN ile aranır;
+  hiçbir kelime tutmazsa İngilizce haber "dünya", Türkçe haber "genel" olur.
 - "=" ile başlayan kelime tam kelime olarak aranır (kesme işaretli ek serbest):
   "=abd" -> "ABD", "ABD'nin" eşleşir, "Abdullah" eşleşmez.
 """
@@ -79,23 +81,68 @@ URL_CATEGORY_HINTS = {
     "bilim-teknoloji": "teknoloji",
     "teknoloji": "teknoloji",
     "spor": "spor",
+    "economy": "ekonomi",
+    "business": "ekonomi",
+    "sports": "spor",
+    "sport": "spor",
+    "technology": "teknoloji",
+    "science-and-technology": "teknoloji",
 }
 URL_CATEGORY_PATTERN = re.compile(
-    r"(?:trthaber\.com/haber|aa\.com\.tr/tr)/([a-z\-]+)/"
+    r"(?:trthaber\.com/haber|aa\.com\.tr/tr|dunya\.com|aljazeera\.com)/([a-z\-]+)/"
 )
 
-# İngilizce yayın yapan kaynaklar: Türkçe anahtar kelime tutmaz,
-# varsayılan olarak dünya haberi sayılır.
-SOURCE_DEFAULTS = {
-    "cnn": "dünya",
+# İngilizce haberler için ayrı anahtar kelimeler (kategori adları aynı kalır)
+CATEGORY_KEYWORDS_EN = {
+    "gümrük": [
+        "customs", "tariff", "tariffs", "=import", "=imports", "=export", "=exports",
+        "trade deal", "trade war", "trade talks", "free trade", "supply chain",
+        "shipping", "freight", "container ship", "port of", "smuggling", "border crossing",
+    ],
+    "spor": [
+        "sport", "football", "soccer", "basketball", "tennis", "cricket", "rugby",
+        "olympic", "world cup", "premier league", "champions league", "=nba", "=nfl",
+        "formula 1", "=f1", "=fifa", "=uefa", "grand slam", "=coach", "striker", "=match",
+        "tournament", "championship",
+    ],
+    "teknoloji": [
+        "technology", "tech", "artificial intelligence", "=ai", "robot", "software",
+        "smartphone", "satellite", "cyber", "internet", "social media", "space",
+        "=nasa", "rocket", "openai", "chatgpt", "google", "apple", "microsoft", "=meta",
+        "tesla", "=chip", "=chips", "chipmaker", "semiconductor", "electric vehicle", "data centre", "data center",
+        "quantum", "science", "scientists", "algorithm", "app store",
+    ],
+    "ekonomi": [
+        "economy", "economic", "inflation", "interest rate", "central bank",
+        "federal reserve", "=stock", "=stocks", "stock market", "shares", "market", "markets", "investors", "gdp",
+        "recession", "budget", "debt", "bank of", "banking", "lender", "oil price", "prices",
+        "unemployment", "jobs report", "wages", "=tax", "=taxes", "currency", "dollar",
+        "company", "profit", "revenue", "billion",
+    ],
+    "dünya": [],  # İngilizce kaynakların varsayılanı zaten "dünya"
+}
+
+CUSTOMS_TITLE_TERMS_EN = [
+    "customs", "tariff", "tariffs", "trade deal", "trade war", "=import", "=imports",
+    "=export", "=exports", "smuggling",
+]
+
+# Bir kategoride anahtar kelime tutmazsa dile göre varsayılan kategori
+DEFAULT_CATEGORY = {
+    "tr": "genel",
+    "en": "dünya",  # yabancı kaynakların genel haberi Türk okur için dünya haberidir
 }
 
 TITLE_WEIGHT = 3
 SUMMARY_WEIGHT = 1
 URL_WEIGHT = 5
-SOURCE_DEFAULT_WEIGHT = 1
+SOURCE_CATEGORY_WEIGHT = 4
 
 APOSTROPHES = "'’`´"
+
+TURKISH_CHARS = set("çğıöşüÇĞİÖŞÜ")
+TURKISH_WORDS = re.compile(r"(?<!\w)(ve|bir|bu|için|ile|da|de|olarak|olan|ilk|yeni)(?!\w)")
+ENGLISH_WORDS = re.compile(r"(?<!\w)(the|and|of|to|in|is|for|with|on|was|has|after|says)(?!\w)")
 
 
 def turkish_lower(text: str) -> str:
@@ -105,9 +152,14 @@ def turkish_lower(text: str) -> str:
     return text.replace("\u0307", "")
 
 
-def _compile_keyword(keyword: str) -> re.Pattern:
+def lower_text(text: str, lang: str = "tr") -> str:
+    # İngilizcede "AI" -> "ai" olmalı; Türkçe kural "aı" yapardı
+    return turkish_lower(text) if lang == "tr" else (text or "").lower()
+
+
+def _compile_keyword(keyword: str, lang: str = "tr") -> re.Pattern:
     whole_word = keyword.startswith("=")
-    word = turkish_lower(keyword.lstrip("="))
+    word = lower_text(keyword.lstrip("="), lang)
     pattern = r"(?<!\w)" + re.escape(word)
     if whole_word:
         pattern += r"(?:[" + APOSTROPHES + r"]\w*)?(?!\w)"
@@ -115,64 +167,90 @@ def _compile_keyword(keyword: str) -> re.Pattern:
 
 
 COMPILED_KEYWORDS = {
-    category: [_compile_keyword(k) for k in keywords]
-    for category, keywords in CATEGORY_KEYWORDS.items()
+    "tr": {c: [_compile_keyword(k) for k in kws] for c, kws in CATEGORY_KEYWORDS.items()},
+    "en": {c: [_compile_keyword(k, "en") for k in kws] for c, kws in CATEGORY_KEYWORDS_EN.items()},
+}
+
+COMPILED_CUSTOMS_TITLE_TERMS = {
+    "tr": [_compile_keyword(k) for k in CUSTOMS_TITLE_TERMS],
+    "en": [_compile_keyword(k, "en") for k in CUSTOMS_TITLE_TERMS_EN],
 }
 
 
-COMPILED_CUSTOMS_TITLE_TERMS = [_compile_keyword(k) for k in CUSTOMS_TITLE_TERMS]
+def detect_language(item) -> str:
+    """
+    Haberin dilini döndürür ("tr" / "en").
+    Kaynak ayarında "lang" varsa o kullanılır; yoksa (eski arşiv kayıtları)
+    metindeki Türkçe harf ve sık kelimelere bakılır.
+    """
+    lang = item.get("lang")
+    if lang in COMPILED_KEYWORDS:
+        return lang
+
+    text = f"{item.get('title', '')} {item.get('summary', '')}"
+    if any(ch in TURKISH_CHARS for ch in text):
+        return "tr"
+
+    lowered = text.lower()
+    if len(ENGLISH_WORDS.findall(lowered)) > len(TURKISH_WORDS.findall(lowered)):
+        return "en"
+    return "tr"
 
 
-def _keyword_hits(category: str, text: str) -> int:
-    return sum(1 for pattern in COMPILED_KEYWORDS[category] if pattern.search(text))
+def _keyword_hits(category: str, text: str, lang: str = "tr") -> int:
+    return sum(1 for pattern in COMPILED_KEYWORDS[lang][category] if pattern.search(text))
 
 
-def score_categories(item) -> dict:
-    title = turkish_lower(item.get("title", ""))
-    summary = turkish_lower(item.get("summary", ""))
+def score_categories(item, lang: str = None) -> dict:
+    lang = lang or detect_language(item)
+    title = lower_text(item.get("title", ""), lang)
+    summary = lower_text(item.get("summary", ""), lang)
 
     scores = {category: 0 for category in CATEGORY_PRIORITY}
 
     for category in CATEGORY_PRIORITY:
-        scores[category] += TITLE_WEIGHT * _keyword_hits(category, title)
-        scores[category] += SUMMARY_WEIGHT * _keyword_hits(category, summary)
+        scores[category] += TITLE_WEIGHT * _keyword_hits(category, title, lang)
+        scores[category] += SUMMARY_WEIGHT * _keyword_hits(category, summary, lang)
 
     match = URL_CATEGORY_PATTERN.search(item.get("link", "") or "")
     if match and match.group(1) in URL_CATEGORY_HINTS:
         scores[URL_CATEGORY_HINTS[match.group(1)]] += URL_WEIGHT
 
-    source = turkish_lower(item.get("source", "")).strip()
-    for source_key, category in SOURCE_DEFAULTS.items():
-        if source.startswith(source_key):
-            scores[category] += SOURCE_DEFAULT_WEIGHT
+    # Kaynak ayarında konu belirtilmişse (ör. "AA Ekonomi" -> ekonomi)
+    source_category = item.get("source_category")
+    if source_category in scores:
+        scores[source_category] += SOURCE_CATEGORY_WEIGHT
 
     return scores
 
 
 def detect_category(item) -> str:
+    lang = detect_language(item)
+
     # Gümrük/dış ticaret ekonominin özel bir alt alanı: başlıkta açıkça geçiyorsa
     # genel ekonomi kelimelerine (lira, ticaret...) puanla yenilmesin.
-    title = turkish_lower(item.get("title", ""))
-    if any(pattern.search(title) for pattern in COMPILED_CUSTOMS_TITLE_TERMS):
+    title = lower_text(item.get("title", ""), lang)
+    if any(pattern.search(title) for pattern in COMPILED_CUSTOMS_TITLE_TERMS[lang]):
         return "gümrük"
 
-    scores = score_categories(item)
+    scores = score_categories(item, lang)
     best_score = max(scores.values())
 
     if best_score <= 0:
-        return "genel"
+        return DEFAULT_CATEGORY[lang]
 
     for category in CATEGORY_PRIORITY:
         if scores[category] == best_score:
             return category
 
-    return "genel"
+    return DEFAULT_CATEGORY[lang]
 
 
 def add_categories(news_items):
     categorized_news = []
 
     for item in news_items:
+        item["lang"] = detect_language(item)
         item["category"] = detect_category(item)
         categorized_news.append(item)
 

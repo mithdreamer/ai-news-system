@@ -1,4 +1,5 @@
 import re
+from html import unescape
 
 
 def clean_html(text):
@@ -12,6 +13,16 @@ def clean_html(text):
     )
 
     return clean_text
+
+def decode_entities(text):
+    """&amp;#039; gibi iki kez kodlanmış HTML varlıklarını da çözer."""
+    for _ in range(3):
+        decoded = unescape(text)
+        if decoded == text:
+            break
+        text = decoded
+    return text
+
 
 def normalize_punctuation(text):
     if not text:
@@ -35,14 +46,16 @@ def clean_spaces(text):
 def clean_news_item(item):
     item["title"] = clean_spaces(
         normalize_punctuation(
-            item.get("title", "")
+            decode_entities(item.get("title", ""))
     )
 )
 
     item["summary"] = clean_spaces(
         normalize_punctuation(
-            clean_html(
-                item.get("summary", "")
+            decode_entities(
+                clean_html(
+                    item.get("summary", "")
+                )
             )
         )
     )

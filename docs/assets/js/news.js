@@ -38,6 +38,11 @@ function trLower(value) {
   return String(value || "").toLocaleLowerCase("tr");
 }
 
+// Python tarafındaki search_fold() ile aynı: Türkçe küçük harf, sonra ı -> i
+function searchFold(value) {
+  return trLower(value).replace(/\u0307/g, "").replace(/ı/g, "i");
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   const installBtn = document.querySelector("#install-btn");
   if (installBtn) {
@@ -65,21 +70,22 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Ana sayfa: arama + kategori filtresi
+  // Ana sayfa: dil sekmeleri + arama + kategori filtresi
+  // Her dil paneli kendi kategori düğmelerini tutar. Eski sayfalarda panel yoksa
+  // tüm sayfa tek panel sayılır.
   const homeSearchInput = document.querySelector("#home-search-input");
-  const newsCards = document.querySelectorAll(".news-card");
-  const categoryButtons = document.querySelectorAll(".category-filter-btn");
-  const sections = document.querySelectorAll(".category-section");
-  const featured = document.querySelector("#featured");
-  const noResults = document.querySelector("#no-results");
+  let panels = Array.prototype.slice.call(document.querySelectorAll(".lang-panel"));
+  if (!panels.length && document.querySelector(".news-card")) {
+    panels = [document.querySelector("main") || document.body];
+  }
+  const langTabs = document.querySelectorAll(".lang-tab");
 
-  let selectedCategory = "all";
-
-  function filterNews() {
-    const query = trLower(homeSearchInput && homeSearchInput.value).trim();
+  function filterPanel(panel) {
+    const query = searchFold(homeSearchInput && homeSearchInput.value).trim();
+    const selectedCategory = panel.dataset.selectedCategory || "all";
     let visibleCount = 0;
 
-    newsCards.forEach(function (card) {
+    panel.querySelectorAll(".news-card").forEach(function (card) {
       const text = card.dataset.search || "";
       const category = card.dataset.category || "genel";
       const visible = text.includes(query)
@@ -88,40 +94,73 @@ document.addEventListener("DOMContentLoaded", function () {
       if (visible) visibleCount += 1;
     });
 
-    sections.forEach(function (section) {
+    panel.querySelectorAll(".category-section").forEach(function (section) {
       section.hidden = !section.querySelector(".news-card:not([hidden])");
     });
 
+    const featured = panel.querySelector(".featured, #featured");
     if (featured) featured.hidden = Boolean(query) || selectedCategory !== "all";
+
+    const noResults = panel.querySelector(".no-results, #no-results");
     if (noResults) noResults.hidden = visibleCount > 0;
   }
 
-  if (homeSearchInput) {
-    homeSearchInput.addEventListener("input", filterNews);
+  function filterAll() {
+    panels.forEach(filterPanel);
   }
 
-  categoryButtons.forEach(function (button) {
-    button.addEventListener("click", function () {
-      categoryButtons.forEach(function (btn) {
-        btn.classList.remove("active");
+  panels.forEach(function (panel) {
+    const buttons = panel.querySelectorAll(".category-filter-btn");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (btn) { btn.classList.remove("active"); });
+        button.classList.add("active");
+        panel.dataset.selectedCategory = button.dataset.category;
+        filterPanel(panel);
       });
-      button.classList.add("active");
-      selectedCategory = button.dataset.category;
-      filterNews();
     });
   });
+
+  function showLanguage(lang) {
+    langTabs.forEach(function (tab) {
+      tab.setAttribute("aria-selected", tab.dataset.lang === lang ? "true" : "false");
+    });
+    panels.forEach(function (panel) {
+      if (panel.dataset.lang) panel.hidden = panel.dataset.lang !== lang;
+    });
+    try { localStorage.setItem("newsLang", lang); } catch (e) {}
+  }
+
+  langTabs.forEach(function (tab) {
+    tab.addEventListener("click", function () { showLanguage(tab.dataset.lang); });
+  });
+
+  if (langTabs.length) {
+    let savedLang = null;
+    try { savedLang = localStorage.getItem("newsLang"); } catch (e) {}
+    if (savedLang && document.querySelector('.lang-tab[data-lang="' + savedLang + '"]')) {
+      showLanguage(savedLang);
+    }
+  }
+
+  if (homeSearchInput) {
+    homeSearchInput.addEventListener("input", filterAll);
+  }
 
   // Arama sayfası: tüm arşivden arama
   const searchInput = document.querySelector("#search-input");
   const resultsContainer = document.querySelector("#search-results");
   const moreButton = document.querySelector("#search-more");
   const statusText = document.querySelector("#search-status");
+  const langFilterButtons = document.querySelectorAll(".search-lang-btn");
   const PAGE_SIZE = 30;
+  const LANG_LABELS = { tr: "Türkçe", en: "İngilizce" };
 
   if (searchInput && resultsContainer) {
     let newsData = [];
     let currentResults = [];
     let shown = 0;
+    let selectedLang = "all";
 
     function publishedTime(item) {
       const t = Date.parse(item.published || item.fetched_at || "");
@@ -139,7 +178,8 @@ document.addEventListener("DOMContentLoaded", function () {
       currentResults.slice(shown, shown + PAGE_SIZE).forEach(function (item) {
         const card = document.createElement("article");
         card.className = "news-card";
-        const meta = [item.source, item.category, formatDate(item)].filter(Boolean).map(escapeHtml).join(" · ");
+        const langLabel = item.lang === "en" ? LANG_LABELS.en : "";
+        const meta = [item.source, item.category, langLabel, formatDate(item)].filter(Boolean).map(escapeHtml).join(" · ");
         card.innerHTML =
           "<h3>" + escapeHtml(item.title) + "</h3>" +
           "<p>" + escapeHtml(item.summary) + "</p>" +
@@ -153,16 +193,17 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function runSearch() {
-      const query = trLower(searchInput.value).trim();
-      currentResults = query
-        ? newsData.filter(function (item) { return item._text.includes(query); })
-        : newsData;
+      const query = searchFold(searchInput.value).trim();
+      currentResults = newsData.filter(function (item) {
+        return (selectedLang === "all" || (item.lang || "tr") === selectedLang)
+          && (!query || item._text.includes(query));
+      });
       shown = 0;
       resultsContainer.innerHTML = "";
       if (statusText) {
         statusText.textContent = query
           ? currentResults.length + " sonuç bulundu"
-          : "Arşivde " + newsData.length + " haber · en yeniler önce";
+          : "Arşivde " + currentResults.length + " haber · en yeniler önce";
       }
       if (!currentResults.length) {
         resultsContainer.innerHTML = '<p class="empty-state">Sonuç bulunamadı.</p>';
@@ -177,7 +218,7 @@ document.addEventListener("DOMContentLoaded", function () {
       .then(function (data) {
         newsData = data
           .map(function (item) {
-            item._text = trLower([item.title, item.summary, item.category, item.source].join(" "));
+            item._text = searchFold([item.title, item.summary, item.category, item.source].join(" "));
             return item;
           })
           .sort(function (a, b) { return publishedTime(b) - publishedTime(a); });
@@ -194,5 +235,14 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     if (moreButton) moreButton.addEventListener("click", renderMore);
+
+    langFilterButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        langFilterButtons.forEach(function (btn) { btn.classList.remove("active"); });
+        button.classList.add("active");
+        selectedLang = button.dataset.lang;
+        runSearch();
+      });
+    });
   }
 });

@@ -1,9 +1,10 @@
-from datetime import datetime
+from datetime import datetime, timedelta
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 import json
 
 from services.page_shell import page_head, site_nav, site_footer, page_end
-from services.news_categorizer import detect_category
+from services.news_categorizer import detect_category, detect_language
 
 
 def generate_archive(project_root):
@@ -67,6 +68,24 @@ def generate_archive(project_root):
 
     return html
 
+STALE_AFTER = timedelta(days=7)
+
+
+def is_stale(item) -> bool:
+    """
+    Yayın tarihi, çekildiği andan 7 günden eskiyse haber bayattır
+    (ör. artık güncellenmeyen eski CNN feed'inden gelen 2023 haberleri).
+    """
+    try:
+        published = parsedate_to_datetime(item.get("published", ""))
+        fetched = datetime.fromisoformat(item.get("fetched_at", ""))
+    except (TypeError, ValueError):
+        return False
+    if published.tzinfo is not None:
+        published = published.astimezone().replace(tzinfo=None)
+    return fetched - published > STALE_AFTER
+
+
 def generate_search_index(project_root):
 
     raw_folder = project_root / "data" / "raw"
@@ -94,7 +113,11 @@ def generate_search_index(project_root):
 
                         seen_links.add(link)
 
+                        if is_stale(item):
+                            continue
+
                         # Eski günlerin haberleri de güncel kurallarla kategorilensin
+                        item["lang"] = detect_language(item)
                         item["category"] = detect_category(item)
 
                         all_news.append(item)

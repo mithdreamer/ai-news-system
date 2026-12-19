@@ -13,9 +13,6 @@ CATEGORY_LABELS = {
     "spor": "Spor",
 }
 
-STAT_SKIP_KEYS = {"toplam_haber", "generated_at"}
-
-
 def category_label(category: str) -> str:
     return CATEGORY_LABELS.get(category, category.capitalize())
 
@@ -38,9 +35,123 @@ def attr(value) -> str:
     return escape(str(value or ""), quote=True)
 
 
+LANGUAGES = [
+    ("tr", "Türkçe", ""),
+    ("en", "İngilizce", ""),
+]
+
+
+def search_fold(text: str) -> str:
+    """
+    Arama için metni sadeleştirir: Türkçe küçük harf, ardından ı -> i.
+    Tarayıcıdaki searchFold() ile aynı sonucu verir; böylece "ai", "AI",
+    "iran", "İRAN" yazımları eşleşir.
+    """
+    text = unescape(text or "").replace("İ", "i").replace("I", "ı").lower()
+    return text.replace("\u0307", "").replace("ı", "i")
+
+
+def render_card(item) -> str:
+    search_text = search_fold(" ".join([
+        item.get("title", ""),
+        item.get("summary", ""),
+        item.get("category", ""),
+        item.get("source", ""),
+    ]))
+
+    published = format_published(item.get("published", ""))
+    meta = txt(item.get("source"))
+    if published:
+        meta += f" · {published}"
+
+    read_label = "Haberi Oku" if item.get("lang", "tr") == "tr" else "Haberi Oku (EN)"
+
+    return f"""
+        <article
+            class="news-card"
+            data-search="{txt(search_text)}"
+            data-category="{attr(item.get("category", "genel"))}"
+            lang="{attr(item.get("lang", "tr"))}"
+        >
+            <h3>{txt(item.get("title"))}</h3>
+            <p>{txt(item.get("summary"))}</p>
+            <div class="source">{meta}</div>
+            <a href="{attr(item.get("link"))}" target="_blank" rel="noopener">{read_label}</a>
+        </article>
+"""
+
+
+def render_language_panel(lang, label, items, active) -> str:
+    grouped_news = {}
+    for item in items:
+        grouped_news.setdefault(item.get("category", "genel"), []).append(item)
+
+    hidden = "" if active else " hidden"
+    html = f"""
+    <section class="lang-panel" data-lang="{lang}" aria-label="{escape(label)} haberler"{hidden}>
+        <div class="category-filters" role="toolbar" aria-label="Kategori filtresi">
+            <button class="category-filter-btn active" data-category="all">Tümü <span class="count">{len(items)}</span></button>
+"""
+    for category, category_items in grouped_news.items():
+        html += (
+            f'            <button class="category-filter-btn" data-category="{attr(category)}">'
+            f'{escape(category_label(category))} <span class="count">{len(category_items)}</span></button>\n'
+        )
+    html += "        </div>\n"
+
+    top_news = sorted(
+        items,
+        key=lambda x: x.get("importance_score", 0),
+        reverse=True
+    )[:5]
+
+    html += """
+        <section class="featured">
+            <h2>🔥 Öne Çıkan Haberler</h2>
+            <ul class="featured-list">
+"""
+    for item in top_news:
+        html += f"""
+                <li>
+                    <a href="{attr(item.get("link"))}" target="_blank" rel="noopener">
+                        {txt(item.get("title"))}
+                    </a>
+                </li>
+"""
+    html += """
+            </ul>
+        </section>
+"""
+
+    for category, category_items in grouped_news.items():
+        html += f"""
+        <section class="category-section" data-category="{attr(category)}">
+            <h2 class="category-title">{escape(category_label(category))}</h2>
+"""
+        for item in category_items:
+            html += render_card(item)
+        html += """
+        </section>
+"""
+
+    html += """
+        <p class="empty-state no-results" hidden>Aramanıza uygun haber bulunamadı.</p>
+    </section>
+"""
+    return html
+
+
 def generate_news_html(news_items, stats):
     generated_at = stats.get("generated_at", "")
-    total = stats.get("toplam_haber", len(news_items))
+    total = len(news_items)
+
+    by_lang = {code: [] for code, _, _ in LANGUAGES}
+    for item in news_items:
+        by_lang.setdefault(item.get("lang", "tr"), []).append(item)
+
+    languages = [(code, label, flag) for code, label, flag in LANGUAGES if by_lang.get(code)]
+    if not languages:
+        languages = [LANGUAGES[0]]
 
     html = page_head("Günün Haberleri")
     html += site_nav("index")
@@ -51,7 +162,22 @@ def generate_news_html(news_items, stats):
         <h1>Günün Haberleri</h1>
         <p>{total} haber · Son güncelleme: {escape(str(generated_at))}</p>
     </section>
+"""
 
+    if len(languages) > 1:
+        html += """
+    <div class="lang-tabs" role="tablist" aria-label="Haber dili">
+"""
+        for index, (code, label, _) in enumerate(languages):
+            selected = "true" if index == 0 else "false"
+            html += (
+                f'        <button class="lang-tab" role="tab" data-lang="{code}" aria-selected="{selected}">'
+                f'{escape(label)} '
+                f'<span class="count">{len(by_lang[code])}</span></button>\n'
+            )
+        html += "    </div>\n"
+
+    html += """
     <div class="search-box">
         <input
             type="search"
@@ -62,106 +188,9 @@ def generate_news_html(news_items, stats):
     </div>
 """
 
-    grouped_news = {}
-    for item in news_items:
-        grouped_news.setdefault(item.get("category", "genel"), []).append(item)
+    for index, (code, label, _) in enumerate(languages):
+        html += render_language_panel(code, label, by_lang.get(code, []), active=index == 0)
 
-    html += """
-    <div class="category-filters" role="toolbar" aria-label="Kategori filtresi">
-        <button class="category-filter-btn active" data-category="all">Tümü</button>
-"""
-    for category, items in grouped_news.items():
-        html += (
-            f'        <button class="category-filter-btn" data-category="{attr(category)}">'
-            f'{escape(category_label(category))} <span class="count">{len(items)}</span></button>\n'
-        )
-    html += "    </div>\n"
-
-    html += """
-    <div class="stats-grid">
-"""
-    html += f"""
-        <div class="stat-card stat-total">
-            <strong>Toplam</strong>
-            <span>{escape(str(total))}</span>
-        </div>
-"""
-    for key, value in stats.items():
-        if key in STAT_SKIP_KEYS:
-            continue
-        html += f"""
-        <div class="stat-card">
-            <strong>{escape(category_label(key))}</strong>
-            <span>{escape(str(value))}</span>
-        </div>
-"""
-    html += """
-    </div>
-"""
-
-    top_news = sorted(
-        news_items,
-        key=lambda x: x.get("importance_score", 0),
-        reverse=True
-    )[:5]
-
-    html += """
-    <section class="featured" id="featured">
-        <h2>🔥 Öne Çıkan Haberler</h2>
-        <ul class="featured-list">
-"""
-    for item in top_news:
-        html += f"""
-            <li>
-                <a href="{attr(item.get("link"))}" target="_blank" rel="noopener">
-                    {txt(item.get("title"))}
-                </a>
-            </li>
-"""
-    html += """
-        </ul>
-    </section>
-"""
-
-    for category, items in grouped_news.items():
-        html += f"""
-    <section class="category-section" data-category="{attr(category)}">
-        <h2 class="category-title">{escape(category_label(category))}</h2>
-"""
-        for item in items:
-            search_text = " ".join([
-                item.get("title", ""),
-                item.get("summary", ""),
-                item.get("category", ""),
-                item.get("source", ""),
-            ])
-            # Türkçe küçük harf: tarayıcıdaki toLocaleLowerCase("tr") ile aynı sonuç
-            search_text = unescape(search_text).replace("İ", "i").replace("I", "ı").lower()
-
-            published = format_published(item.get("published", ""))
-            meta = txt(item.get("source"))
-            if published:
-                meta += f" · {published}"
-
-            html += f"""
-        <article
-            class="news-card"
-            data-search="{txt(search_text)}"
-            data-category="{attr(item.get("category", "genel"))}"
-        >
-            <h3>{txt(item.get("title"))}</h3>
-            <p>{txt(item.get("summary"))}</p>
-            <div class="source">{meta}</div>
-            <a href="{attr(item.get("link"))}" target="_blank" rel="noopener">Haberi Oku</a>
-        </article>
-"""
-        html += """
-    </section>
-"""
-
-    html += """
-    <p id="no-results" class="empty-state" hidden>Aramanıza uygun haber bulunamadı.</p>
-"""
     html += site_footer()
     html += "</main>\n"
     html += page_end()
