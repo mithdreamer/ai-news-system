@@ -1,0 +1,713 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Günün Haberleri</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 40px auto;
+            line-height: 1.6;
+        }
+
+        .stats-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            border: 1px solid #ddd;
+            padding: 12px 20px;
+            border-radius: 8px;
+            min-width: 140px;
+            background: #f7f7f7;
+        }
+
+        .stat-card strong {
+            display: block;
+            color: #444;
+        }
+
+        .stat-card span {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .featured-list {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 16px 24px;
+            background: #fafafa;
+            margin-bottom: 35px;
+        }
+
+        .featured-list li {
+            margin-bottom: 8px;
+        }
+
+        .category-title {
+            margin-top: 40px;
+            border-bottom: 2px solid #222;
+            padding-bottom: 6px;
+        }
+
+        .news-card {
+            border: 1px solid #ddd;
+            padding: 16px;
+            margin-bottom: 16px;
+            border-radius: 8px;
+        }
+
+        .news-card h3 {
+            margin-top: 0;
+        }
+
+        .source {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 8px;
+        }
+
+        a {
+            color: #0066cc;
+        }
+        .search-box {
+    margin: 25px 0;
+    }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+            .category-filters {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+                margin: 20px 0 30px;
+            }
+
+            .category-filter-btn {
+                padding: 8px 14px;
+                border: 1px solid #ddd;
+                border-radius: 999px;
+                background: #f7f7f7;
+                cursor: pointer;
+            }
+
+            .category-filter-btn.active {
+                background: #222;
+                color: white;
+            }
+    </style>
+</head>
+<body>
+
+        <nav>
+            <a href="index.html">Güncel Haberler</a> |
+            <a href="archive.html">Arşiv</a> |
+            <a href="search.html">Arama</a>
+        </nav>
+    <h1>Günün Haberleri</h1>
+    <div class="search-box">
+    <input
+        type="text"
+        id="home-search-input"
+        placeholder="Güncel haberlerde ara..."
+    >
+</div>
+
+<div class="category-filters">
+    <button class="category-filter-btn active" data-category="all">Tümü</button>
+    <button class="category-filter-btn" data-category="ekonomi">Ekonomi</button>
+    <button class="category-filter-btn" data-category="teknoloji">Teknoloji</button>
+    <button class="category-filter-btn" data-category="dünya">Dünya</button>
+    <button class="category-filter-btn" data-category="gümrük">Gümrük</button>
+    <button class="category-filter-btn" data-category="genel">Genel</button>
+</div>
+
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <strong>toplam_haber</strong>
+            <span>28</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>ekonomi</strong>
+            <span>5</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>teknoloji</strong>
+            <span>3</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>dünya</strong>
+            <span>4</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>genel</strong>
+            <span>15</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>spor</strong>
+            <span>1</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>generated_at</strong>
+            <span>2026-12-19 10:48</span>
+        </div>
+
+    </div>
+
+    <h2>🔥 Öne Çıkan Haberler</h2>
+    <ul class="featured-list">
+
+        <li>
+            <a href="https://www.bbc.com/turkce/articles/cqdj147x9ljwo?at_medium=RSS&at_campaign=rss" target="_blank">
+                <strong>Konut piyasasında neler oluyor, uzmanlar gelişmeleri nasıl yorumluyor?</strong>
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.bbc.com/turkce/articles/cqn700345y3ko?at_medium=RSS&at_campaign=rss" target="_blank">
+                <strong>Almanya'da Sol Parti'nin cumhurbaşkanı adayı Seda Başay-Yıldız kimdir?</strong>
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.bbc.com/turkce/articles/c9rkgke23xxmo?at_medium=RSS&at_campaign=rss" target="_blank">
+                <strong>'İnsan hayvanat bahçeleri': Eğlence ve eğitim kisvesi altında ırkçılık nasıl meşrulaştı?</strong>
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.trthaber.com/haber/dunya/abdde-hava-trafik-kontrolunde-yapay-zeka-donemi-gundemde-967154.html" target="_blank">
+                <strong>ABD'de hava trafik kontrolünde yapay zeka dönemi gündemde</strong>
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.bbc.com/turkce/articles/c6ly555252z5o?at_medium=RSS&at_campaign=rss" target="_blank">
+                <strong>ABD nüfus artışında tarihi düşüş: Göç edenlerin sayısı arttı</strong>
+            </a>
+        </li>
+
+    </ul>
+
+    <h2 class="category-title">EKONOMI</h2>
+
+                <div
+                    class="news-card"
+                    data-search="
+            konut piyasasında neler oluyor, uzmanlar gelişmeleri nasıl yorumluyor?
+            türkiye cumhuriyeti merkez bankası'nın (tcmb) açıkladığı verilere göre konut fiyat endeksi, kasımda bir önceki aya kıyasla %1,3 artış gösterirken, geçen yılın aynı dönemine göre nominal artış % 19,5 olarak kaydedildi. öte yandan enflasyondan arındırılmış reel değişim ise % 8,1 düştü.
+            ekonomi
+            bbc türkçe
+            "
+                    data-category="ekonomi"
+                >
+                    <h3>Konut piyasasında neler oluyor, uzmanlar gelişmeleri nasıl yorumluyor?</h3>
+                    <p>Türkiye Cumhuriyeti Merkez Bankası'nın (TCMB) açıkladığı verilere göre Konut Fiyat Endeksi, kasımda bir önceki aya kıyasla %1,3 artış gösterirken, geçen yılın aynı dönemine göre nominal artış % 19,5 olarak kaydedildi. Öte yandan enflasyondan arındırılmış reel değişim ise % 8,1 düştü.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/cqdj147x9ljwo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            abd nüfus artışında tarihi düşüş: göç edenlerin sayısı arttı
+            abd nüfusunun, kayıtların tutulmaya başlandığı tarihten bu yana en düşük büyüme hızını kaydettiği açıklandı. abd nüfus sayım bürosu'nun perşembe günü yayımladığı tahmine göre ülke nüfusu, temmuz 2025 ile temmuz 2026 arasında yaklaşık 507 bin kişi arttı. bu, "oldukça düşük bir artış" olarak kayıtlara geçti.
+            ekonomi
+            bbc türkçe
+            "
+                    data-category="ekonomi"
+                >
+                    <h3>ABD nüfus artışında tarihi düşüş: Göç edenlerin sayısı arttı</h3>
+                    <p>ABD nüfusunun, kayıtların tutulmaya başlandığı tarihten bu yana en düşük büyüme hızını kaydettiği açıklandı. ABD Nüfus Sayım Bürosu'nun perşembe günü yayımladığı tahmine göre ülke nüfusu, Temmuz 2025 ile Temmuz 2026 arasında yaklaşık 507 bin kişi arttı. Bu, "oldukça düşük bir artış" olarak kayıtlara geçti.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/c6ly555252z5o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            'made in eu'da anlaşmazlık sürüyor: ab ülkeleri yine uzlaşamadı
+            ab'nin sanayi politikasını belirgin şekilde değiştirecek sanayi hızlandırma yasası ve onun odağındaki "made in eu" konusunda son viraja yaklaşılıyor. gelinen aşamada bu yasadan doğrudan etkilenecek türkiye açısından tablo hala olumsuz. ap geçtiğimiz günlerde müzakere pozisyonunu belirleyip onaylarken üye devletler arasındaki anlaşmazlık sürüyor.
+            ekonomi
+            bbc türkçe
+            "
+                    data-category="ekonomi"
+                >
+                    <h3>'Made in EU'da anlaşmazlık sürüyor: AB ülkeleri yine uzlaşamadı</h3>
+                    <p>AB'nin sanayi politikasını belirgin şekilde değiştirecek Sanayi Hızlandırma Yasası ve onun odağındaki "Made in EU" konusunda son viraja yaklaşılıyor. Gelinen aşamada bu yasadan doğrudan etkilenecek Türkiye açısından tablo hala olumsuz. AP geçtiğimiz günlerde müzakere pozisyonunu belirleyip onaylarken üye devletler arasındaki anlaşmazlık sürüyor.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/ckx28qv33z8qo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            epdk, konutlarda doğal gaz serbest tüketici limitini değiştirmedi
+            enerji piyasası düzenleme kurumu (epdk), konut tüketicileri için doğal gaz piyasasında serbest tüketici olma sınırını yıllık 75 bin standart metreküp olarak korudu.
+            ekonomi
+            trt haber
+            "
+                    data-category="ekonomi"
+                >
+                    <h3>EPDK, konutlarda doğal gaz serbest tüketici limitini değiştirmedi</h3>
+                    <p>Enerji Piyasası Düzenleme Kurumu (EPDK), konut tüketicileri için doğal gaz piyasasında serbest tüketici olma sınırını yıllık 75 bin standart metreküp olarak korudu.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/ekonomi/epdk-konutlarda-dogal-gaz-serbest-tuketici-limitini-degistirmedi-967158.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            türksat 5b uzaydaki 5 yılında 150 milyon liralık ihracata katkı sağladı
+            türksat 5b üzerinden sunulan veri hizmetleriyle yurt dışına 150 milyon liranın üzerinde ihracat gerçekleştirilirken, yine aynı uydu üzerinden 500 milyon liranın üzerinde satış hacmine ulaşıldı.
+            ekonomi
+            trt haber
+            "
+                    data-category="ekonomi"
+                >
+                    <h3>Türksat 5B uzaydaki 5 yılında 150 milyon liralık ihracata katkı sağladı</h3>
+                    <p>Türksat 5B üzerinden sunulan veri hizmetleriyle yurt dışına 150 milyon liranın üzerinde ihracat gerçekleştirilirken, yine aynı uydu üzerinden 500 milyon liranın üzerinde satış hacmine ulaşıldı.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/ekonomi/turksat-5b-uzaydaki-5-yilinda-150-milyon-liralik-ihracata-katki-sagladi-967156.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+    <h2 class="category-title">TEKNOLOJI</h2>
+
+                <div
+                    class="news-card"
+                    data-search="
+            almanya'da sol parti'nin cumhurbaşkanı adayı seda başay-yıldız kimdir?
+            almanya'da aşırı sağcı teröre karşı mücadele eden türkiye kökenli avukat seda başay-yıldız cumhurbaşkanlığına aday gösterildi. yıldız, afd'nin güçlenmesinden endişe duyduğunu ama bunun onu cumhurbaşkanlığını üstlenmek için daha da motive ettiğini söyledi.
+            teknoloji
+            bbc türkçe
+            "
+                    data-category="teknoloji"
+                >
+                    <h3>Almanya'da Sol Parti'nin cumhurbaşkanı adayı Seda Başay-Yıldız kimdir?</h3>
+                    <p>Almanya'da aşırı sağcı teröre karşı mücadele eden Türkiye kökenli avukat Seda Başay-Yıldız cumhurbaşkanlığına aday gösterildi. Yıldız, AfD'nin güçlenmesinden endişe duyduğunu ama bunun onu cumhurbaşkanlığını üstlenmek için daha da motive ettiğini söyledi.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/cqn700345y3ko?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            abd'de hava trafik kontrolünde yapay zeka dönemi gündemde
+            abd federal havacılık i̇daresi yönetiminin, hava trafik kontrolörlerinin yürüttüğü bazı görevlerin yapay zekaya devredilmesi için çalışma başlattığı bildirildi. kurum içi toplantılarda yüksek irtifadaki uçakların yapay zeka tarafından yönlendirilmesi planlanırken, bu hızlı geçiş kurum içinde ve siyasette endişelere yol açtı.
+            teknoloji
+            trt haber
+            "
+                    data-category="teknoloji"
+                >
+                    <h3>ABD'de hava trafik kontrolünde yapay zeka dönemi gündemde</h3>
+                    <p>ABD Federal Havacılık İdaresi yönetiminin, hava trafik kontrolörlerinin yürüttüğü bazı görevlerin yapay zekaya devredilmesi için çalışma başlattığı bildirildi. Kurum içi toplantılarda yüksek irtifadaki uçakların yapay zeka tarafından yönlendirilmesi planlanırken, bu hızlı geçiş kurum içinde ve siyasette endişelere yol açtı.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/dunya/abdde-hava-trafik-kontrolunde-yapay-zeka-donemi-gundemde-967154.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            yapay zeka engeline takılan hastalar randevu yerine acile koşuyor
+            i̇ngiltere'nin teesside bölgesindeki aile hekimliklerinde kullanılmaya başlanan yapay zeka destekli sanal sekreter uygulaması hastaların tepkisini çekti. yerel bir meclis üyesi, sisteme derdini anlatamayan bazı hastaların aile hekimine ulaşmaktan vazgeçip doğrudan hastane acil servislerine yöneldiğini açıkladı.
+            teknoloji
+            trt haber
+            "
+                    data-category="teknoloji"
+                >
+                    <h3>Yapay zeka engeline takılan hastalar randevu yerine acile koşuyor</h3>
+                    <p>İngiltere'nin Teesside bölgesindeki aile hekimliklerinde kullanılmaya başlanan yapay zeka destekli sanal sekreter uygulaması hastaların tepkisini çekti. Yerel bir meclis üyesi, sisteme derdini anlatamayan bazı hastaların aile hekimine ulaşmaktan vazgeçip doğrudan hastane acil servislerine yöneldiğini açıkladı.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/dunya/yapay-zeka-engeline-takilan-hastalar-randevu-yerine-acile-kosuyor-967163.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+    <h2 class="category-title">DÜNYA</h2>
+
+                <div
+                    class="news-card"
+                    data-search="
+            'i̇nsan hayvanat bahçeleri': eğlence ve eğitim kisvesi altında ırkçılık nasıl meşrulaştı?
+            bir yüzyılı aşkın süre boyunca yerli halklar, afrikalılar, asyalılar ve sömürgeleştirilmiş diğer toplulukların üyeleri, avrupa ve kuzey amerika'da ücret ödeyerek gelen kalabalıklara canlı sergi nesneleri olarak gösterildi.
+            dünya
+            bbc türkçe
+            "
+                    data-category="dünya"
+                >
+                    <h3>'İnsan hayvanat bahçeleri': Eğlence ve eğitim kisvesi altında ırkçılık nasıl meşrulaştı?</h3>
+                    <p>Bir yüzyılı aşkın süre boyunca yerli halklar, Afrikalılar, Asyalılar ve sömürgeleştirilmiş diğer toplulukların üyeleri, Avrupa ve Kuzey Amerika'da ücret ödeyerek gelen kalabalıklara canlı sergi nesneleri olarak gösterildi.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/c9rkgke23xxmo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            abd'de sigorta şirketi ceo'su cinayetinin zanlısı luigi mangione'ye 35 yıl hapis cezası
+            luigi mangione, unitedhealthcare yöneticisi brian thompson'ı takip ederek öldürmekten 35 yıldan fazla hapis cezasına çarptırıldı. 28 yaşındaki mangione, abd'de artan sağlık hizmetleri maliyetlerine ilişkin tartışmaların odak noktası haline gelen 2024'teki cinayetle bağlantılı suçlamaları ağustos ayında kabul etmişti.
+            dünya
+            bbc türkçe
+            "
+                    data-category="dünya"
+                >
+                    <h3>ABD'de sigorta şirketi CEO'su cinayetinin zanlısı Luigi Mangione'ye 35 yıl hapis cezası</h3>
+                    <p>Luigi Mangione, UnitedHealthcare yöneticisi Brian Thompson'ı takip ederek öldürmekten 35 yıldan fazla hapis cezasına çarptırıldı. 28 yaşındaki Mangione, ABD'de artan sağlık hizmetleri maliyetlerine ilişkin tartışmaların odak noktası haline gelen 2024'teki cinayetle bağlantılı suçlamaları Ağustos ayında kabul etmişti.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/cknv4vzry8pmo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            ukrayna'dan kırım'ı rusya'ya bağlayan stratejik köprüye yeni saldırı
+            rusya'yı işgal ettiği kırım'a bağlayan stratejik öneme sahip kerç köprüsü'ne ukrayna'nın yeni bir saldırı düzenlediği bildirildi.
+            dünya
+            bbc türkçe
+            "
+                    data-category="dünya"
+                >
+                    <h3>Ukrayna'dan Kırım'ı Rusya'ya bağlayan stratejik köprüye yeni saldırı</h3>
+                    <p>Rusya'yı işgal ettiği Kırım'a bağlayan stratejik öneme sahip Kerç Köprüsü'ne Ukrayna'nın yeni bir saldırı düzenlediği bildirildi.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/cvwy0yp2kr0yo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            i̇ş yerinde kreş yok diye istifa eden işçiye yargıtay'dan kötü haber
+            yargıtay 9. hukuk dairesi, kreş açma yükümlülüğü bulunan işverenine önceden kreş ihtiyacını bildirmeyen işçinin, bu gerekçeyle iş sözleşmesini feshedemeyeceğine hükmetti.
+            dünya
+            trt haber
+            "
+                    data-category="dünya"
+                >
+                    <h3>İş yerinde kreş yok diye istifa eden işçiye Yargıtay'dan kötü haber</h3>
+                    <p>Yargıtay 9. Hukuk Dairesi, kreş açma yükümlülüğü bulunan işverenine önceden kreş ihtiyacını bildirmeyen işçinin, bu gerekçeyle iş sözleşmesini feshedemeyeceğine hükmetti.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/ekonomi/is-yerinde-kres-yok-diye-istifa-eden-isciye-yargitaydan-kotu-haber-967160.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+    <h2 class="category-title">GENEL</h2>
+
+                <div
+                    class="news-card"
+                    data-search="
+            hat sanatının 555 yıllık mirası dijital erişime açıldı
+            kültür ve turizm bakanı mehmet nuri ersoy, farklı kütüphane ve müzelerde muhafaza edilen, en eskisi 1471'e tarihlenen 253 murakkanın ilk kez toplu bir katalog halinde dijital erişime açıldığını bildirdi.
+            genel
+            trt haber
+            "
+                    data-category="genel"
+                >
+                    <h3>Hat sanatının 555 yıllık mirası dijital erişime açıldı</h3>
+                    <p>Kültür ve Turizm Bakanı Mehmet Nuri Ersoy, farklı kütüphane ve müzelerde muhafaza edilen, en eskisi 1471'e tarihlenen 253 murakkanın ilk kez toplu bir katalog halinde dijital erişime açıldığını bildirdi.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/kultur-sanat/hat-sanatinin-555-yillik-mirasi-dijital-erisime-acildi-967164.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            17. büyükelçiler konferansı antalya'da başlıyor
+            dışişleri bakanlığı tarafından tertiplenen büyükelçiler konferansı'nın 17'ncisi 19-23 aralık'ta antalya'da düzenlenecek. konferansta,2026'da yaşanan bölgesel ve küresel gelişmelerin yanı sıra türkiye'nin dış politika öncelikleri temelinde önümüzdeki dönemde atılacak kısa, orta ve uzun vadeli adımlar ele alınacak.
+            genel
+            trt haber
+            "
+                    data-category="genel"
+                >
+                    <h3>17. Büyükelçiler Konferansı Antalya'da başlıyor</h3>
+                    <p>Dışişleri Bakanlığı tarafından tertiplenen Büyükelçiler Konferansı'nın 17'ncisi 19-23 Aralık'ta Antalya'da düzenlenecek. Konferansta,2026'da yaşanan bölgesel ve küresel gelişmelerin yanı sıra Türkiye'nin dış politika öncelikleri temelinde önümüzdeki dönemde atılacak kısa, orta ve uzun vadeli adımlar ele alınacak.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/gundem/17-buyukelciler-konferansi-antalyada-basliyor-967157.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            20 çocuklu aileden uluslararası ödül listesine: diyarbakırlı öğretmen ferda salık'ın hikayesi
+            diyarbakır'da görev yapan tarih öğretmeni ferda salık, dünyanın farklı ülkelerinden öğretmenlerin başvurduğu küresel öğretmen ödülü'nün (global teacher prize) 50 kişilik listesine seçildi. çocukluğunda eğitimine ara vermek zorunda kalan salık, bugün özellikle kız öğrencilerin özgüven kazanmalarını ve toplumsal hayata katılmalarını amaçlayan projeler yürütüyor.
+            genel
+            bbc türkçe
+            "
+                    data-category="genel"
+                >
+                    <h3>20 çocuklu aileden uluslararası ödül listesine: Diyarbakırlı öğretmen Ferda Salık'ın hikayesi</h3>
+                    <p>Diyarbakır'da görev yapan tarih öğretmeni Ferda Salık, dünyanın farklı ülkelerinden öğretmenlerin başvurduğu Küresel Öğretmen Ödülü'nün (Global Teacher Prize) 50 kişilik listesine seçildi. Çocukluğunda eğitimine ara vermek zorunda kalan Salık, bugün özellikle kız öğrencilerin özgüven kazanmalarını ve toplumsal hayata katılmalarını amaçlayan projeler yürütüyor.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/c8r4gy229qv4o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            akp, lgbti̇+ düzenlemesini 13. yargı paketi'ne taşıyor: hangi seçenekler tartışılıyor?
+            adalet ve kalkınma partisi (akp) daha önce 11. ve 12. yargı paketlerinin hazırlık sürecinde tartışılan ancak ancak tepkiler üzerine meclis gündemine taşımadığı lgbti̇+ bireylere yönelik yasal düzenlemeleri yeniden gündemine aldı. ankara'dan ayşe sayın'ın haberi.
+            genel
+            bbc türkçe
+            "
+                    data-category="genel"
+                >
+                    <h3>AKP, LGBTİ+ düzenlemesini 13. Yargı Paketi'ne taşıyor: Hangi seçenekler tartışılıyor?</h3>
+                    <p>Adalet ve Kalkınma Partisi (AKP) daha önce 11. ve 12. Yargı paketlerinin hazırlık sürecinde tartışılan ancak ancak tepkiler üzerine Meclis gündemine taşımadığı LGBTİ+ bireylere yönelik yasal düzenlemeleri yeniden gündemine aldı. Ankara'dan Ayşe Sayın'ın haberi.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/c6x292895zkgo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            'difficult to say with a straight face': tapper reacts to fox news' statement on settlement
+            a settlement has been reached in dominion voting systems' defamation case against fox news, the judge for the case announced. the network will pay more than $787 million to dominion, a lawyer for the company said.
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>'Difficult to say with a straight face': Tapper reacts to Fox News' statement on settlement</h3>
+                    <p>A settlement has been reached in Dominion Voting Systems' defamation case against Fox News, the judge for the case announced. The network will pay more than $787 million to Dominion, a lawyer for the company said.</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            millions in the us could face massive consequences unless mccarthy can navigate out of a debt trap he set for biden
+            • desantis goes to washington, a place he once despised, looking for support to take on trump • opinion: for the gop to win, it must ditch trump • chris christie mulling 2024 white house bid • analysis: the fire next time has begun burning in tennessee
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</h3>
+                    <p>• DeSantis goes to Washington, a place he once despised, looking for support to take on Trump • Opinion: For the GOP to win, it must ditch Trump • Chris Christie mulling 2024 White House bid • Analysis: The fire next time has begun burning in Tennessee</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            newly released video shows scene of jeremy renner's snowplow accident
+            newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor jeremy renner after a near-fatal snowplow accident in january. the "avengers" actor broke more than 30 bones and suffered other severe injuries. cnn's chloe melas has more.
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>Newly released video shows scene of Jeremy Renner's snowplow accident</h3>
+                    <p>Newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor Jeremy Renner after a near-fatal snowplow accident in January. The "Avengers" actor broke more than 30 bones and suffered other severe injuries. CNN's Chloe Melas has more.</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            bbc'nin viral 'eşitlik' videosundaki kız öğrenciler bugün ne yapıyorlar?
+            polly weitzman'ın yer aldığı 1971 tarihli bir video, kendisi ve vivienne cole'un cinsiyet eşitliği hakkındaki yanıtlarının ardından viral oldu.
+            genel
+            bbc türkçe
+            "
+                    data-category="genel"
+                >
+                    <h3>BBC'nin viral 'eşitlik' videosundaki kız öğrenciler bugün ne yapıyorlar?</h3>
+                    <p>Polly Weitzman'ın yer aldığı 1971 tarihli bir video, kendisi ve Vivienne Cole'un cinsiyet eşitliği hakkındaki yanıtlarının ardından viral oldu.</p>
+                    <div class="source">Kaynak: BBC Türkçe</div>
+                    <a href="https://www.bbc.com/turkce/articles/c3zxvxlp0vrgo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            ardahan'ın göle ilçesi eksi 31,2 dereceyle türkiye'nin en soğuk yeri oldu
+            ardahan'ın göle ilçesi, gece sıfırın altında 31,2 dereceyle türkiye'nin en soğuk yeri olarak kayıtlara geçti.
+            genel
+            trt haber
+            "
+                    data-category="genel"
+                >
+                    <h3>Ardahan'ın Göle ilçesi eksi 31,2 dereceyle Türkiye'nin en soğuk yeri oldu</h3>
+                    <p>Ardahan'ın Göle ilçesi, gece sıfırın altında 31,2 dereceyle Türkiye'nin en soğuk yeri olarak kayıtlara geçti.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/turkiye/ardahanin-gole-ilcesi-eksi-312-dereceyle-turkiyenin-en-soguk-yeri-oldu-967159.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            i̇ran: hürmüz boğazında 2 petrol tankeri mayına çarparak patladı
+            i̇ran devrim muhafızları ordusu, hürmüz boğazı'nda "izinsiz güzergahı" kullanan 2 petrol tankerinin deniz mayınına çarparak patladığını duyurdu.
+            genel
+            trt haber
+            "
+                    data-category="genel"
+                >
+                    <h3>İran: Hürmüz Boğazında 2 petrol tankeri mayına çarparak patladı</h3>
+                    <p>İran Devrim Muhafızları Ordusu, Hürmüz Boğazı'nda "izinsiz güzergahı" kullanan 2 petrol tankerinin deniz mayınına çarparak patladığını duyurdu.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/dunya/iran-hurmuz-bogazinda-2-petrol-tankeri-mayina-carparak-patladi-967155.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            here are the 20 specific fox broadcasts and tweets dominion says were defamatory
+            • fox-dominion trial delay 'is not unusual,' judge says • fox news' defamation battle isn't stopping trump's election lies
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</h3>
+                    <p>• Fox-Dominion trial delay 'is not unusual,' judge says • Fox News' defamation battle isn't stopping Trump's election lies</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            judge in fox news-dominion defamation trial: 'the parties have resolved their case'
+            the judge just announced in court that a settlement has been reached in the historic defamation case between fox news and dominion voting systems.
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>Judge in Fox News-Dominion defamation trial: 'The parties have resolved their case'</h3>
+                    <p>The judge just announced in court that a settlement has been reached in the historic defamation case between Fox News and Dominion Voting Systems.</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            white homeowner accused of shooting a black teen who rang his doorbell turns himself in to face criminal charges
+            • 'a major part of ralph died': aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate new york, officials say
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>White homeowner accused of shooting a Black teen who rang his doorbell turns himself in to face criminal charges</h3>
+                    <p>• 'A major part of Ralph died': Aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate New York, officials say</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/2023/04/18/us/kansas-city-ralph-yarl-shooting-tuesday/index.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            jake gyllenhaal and jamie lee curtis spent the covid-19 lockdown together
+            it's sourdough bread and handstands for jake gyllenhaal and jamie lee curtis.
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>Jake Gyllenhaal and Jamie Lee Curtis spent the Covid-19 lockdown together</h3>
+                    <p>It's sourdough bread and handstands for Jake Gyllenhaal and Jamie Lee Curtis.</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/2023/04/18/entertainment/jake-gyllenhaal-jamie-lee-curtis-pandemic-living/index.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+                <div
+                    class="news-card"
+                    data-search="
+            toddler crawls through white house fence, prompts secret service response
+            a tiny intruder infiltrated white house grounds tuesday, prompting a swift response from the us secret service.
+            genel
+            cnn 
+            "
+                    data-category="genel"
+                >
+                    <h3>Toddler crawls through White House fence, prompts Secret Service response</h3>
+                    <p>A tiny intruder infiltrated White House grounds Tuesday, prompting a swift response from the US Secret Service.</p>
+                    <div class="source">Kaynak: CNN </div>
+                    <a href="https://www.cnn.com/2023/04/18/politics/white-house-toddler/index.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+    <h2 class="category-title">SPOR</h2>
+
+                <div
+                    class="news-card"
+                    data-search="
+            mhp'de kurultay tarihi belli oldu
+            mhp genel başkanı devlet bahçeli, partisinin 15'inci olağan büyük kongremizsi'nin 7 şubat 2027 tarihinde ankara kapalı spor salonunda gerçekleştirileceğini bildirdi.
+            spor
+            trt haber
+            "
+                    data-category="spor"
+                >
+                    <h3>MHP'de kurultay tarihi belli oldu</h3>
+                    <p>MHP Genel Başkanı Devlet Bahçeli, partisinin 15'inci Olağan Büyük Kongremizsi'nin 7 Şubat 2027 tarihinde Ankara Kapalı Spor Salonunda gerçekleştirileceğini bildirdi.</p>
+                    <div class="source">Kaynak: TRT Haber</div>
+                    <a href="https://www.trthaber.com/haber/gundem/mhpde-kurultay-tarihi-belli-oldu-967162.html" target="_blank">Haberi Oku</a>
+                </div>
+            
+        <script>
+            const homeSearchInput = document.querySelector("#home-search-input");
+            const newsCards = document.querySelectorAll(".news-card");
+            const categoryButtons = document.querySelectorAll(".category-filter-btn");
+
+            let selectedCategory = "all";
+
+            function filterNews() {
+                const query = homeSearchInput.value.toLowerCase();
+
+                newsCards.forEach(function (card) {
+                    const text = card.dataset.search || "";
+                    const category = card.dataset.category || "genel";
+
+                    const matchesSearch = text.includes(query);
+                    const matchesCategory =
+                        selectedCategory === "all" || category === selectedCategory;
+
+                    if (matchesSearch && matchesCategory) {
+                        card.style.display = "block";
+                    } else {
+                        card.style.display = "none";
+                    }
+                });
+            }
+
+            homeSearchInput.addEventListener("input", filterNews);
+
+            categoryButtons.forEach(function (button) {
+                button.addEventListener("click", function () {
+                    categoryButtons.forEach(function (btn) {
+                        btn.classList.remove("active");
+                    });
+
+                    button.classList.add("active");
+                    selectedCategory = button.dataset.category;
+
+                    filterNews();
+                });
+            });
+        </script>
+
+    </body>
+    </html>
+    
