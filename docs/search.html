@@ -1,45 +1,76 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Haber Arama</title>
-  <link rel="stylesheet" href="assets/css/news.css">
-  <script src="assets/js/news.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#2563EB">
+    <meta name="description" content="Her gün otomatik derlenen güncel haberler.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="AI Haber">
+    <title>Haber Arama — AI Haber</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icons/favicon-32.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/news.css">
+    <script src="assets/js/news.js" defer></script>
 </head>
 <body>
-  <header class="site-nav">
-    <div class="nav-inner">
-      <div class="brand">AI News</div>
-      <a href="index.html">Güncel Haberler</a>
-      <a href="archive.html">Arşiv</a>
-      <a href="search.html">Arama</a>
-    </div>
-  </header>
 
-  <main class="site-wrapper">
-    <h1>Haber Arama</h1>
+<header class="site-nav">
+    <div class="nav-inner">
+        <a class="brand" href="index.html">
+            <img src="assets/icons/icon-192.png" alt="" width="28" height="28">
+            <span>AI Haber</span>
+        </a>
+        <nav class="top-links">
+            <a href="index.html">Güncel</a>
+            <a href="archive.html">Arşiv</a>
+            <a href="search.html" aria-current="page">Arama</a>
+        </nav>
+        <button id="install-btn" class="install-btn" hidden>Uygulamayı yükle</button>
+    </div>
+</header>
+
+<nav class="tab-bar" aria-label="Ana menü">
+    <a href="index.html"><span class="tab-icon" aria-hidden="true">📰</span><span>Güncel</span></a>
+    <a href="archive.html"><span class="tab-icon" aria-hidden="true">🗂️</span><span>Arşiv</span></a>
+    <a href="search.html" aria-current="page"><span class="tab-icon" aria-hidden="true">🔎</span><span>Arama</span></a>
+</nav>
+
+<main class="site-wrapper">
+    <section class="hero">
+        <h1>Haber Arama</h1>
+        <p id="search-status">Arşivdeki tüm haberlerde arayın.</p>
+    </section>
 
     <div class="search-box">
-      <input
-        type="text"
-        id="search-input"
-        placeholder="Başlık, konu, kategori veya kaynak ara..."
-      >
+        <input
+            type="search"
+            id="search-input"
+            placeholder="Başlık, konu, kategori veya kaynak ara..."
+            aria-label="Arşivde ara"
+            autofocus
+        >
     </div>
 
     <div id="search-results"></div>
+    <button id="search-more" class="btn btn-secondary" hidden>Daha fazla göster</button>
 
     <footer class="site-footer">
-      <div class="inner">
-        <div>AI News Portal — Generated automatically</div>
-        <div>
-          <a href="rss_sources.json">RSS Sources</a> ·
-          <a href="https://github.com/korhanors">GitHub</a> · Korhan ÖRS · 2026
+        <div class="inner">
+            <div>AI Haber — otomatik derlenir</div>
+            <div><a href="https://github.com/mithdreamer/ai-news-system">GitHub</a> · Korhan ÖRS</div>
         </div>
-      </div>
     </footer>
-  </main>
+</main>
+
+<div id="ios-install-hint" class="ios-hint" hidden>
+    Ana ekrana eklemek için Paylaş <span aria-hidden="true">⎋</span> menüsünden
+    <strong>“Ana Ekrana Ekle”</strong>yi seçin.
+    <button type="button" class="ios-hint-close" aria-label="Kapat">✕</button>
+</div>
 
 </body>
 </html>

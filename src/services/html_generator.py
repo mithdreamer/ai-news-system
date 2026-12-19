@@ -1,153 +1,100 @@
+from email.utils import parsedate_to_datetime
+from html import escape, unescape
+
+from services.page_shell import page_head, site_nav, site_footer, page_end
+
+
+CATEGORY_LABELS = {
+    "genel": "Genel",
+    "dünya": "Dünya",
+    "ekonomi": "Ekonomi",
+    "teknoloji": "Teknoloji",
+    "gümrük": "Gümrük",
+    "spor": "Spor",
+}
+
+STAT_SKIP_KEYS = {"toplam_haber", "generated_at"}
+
+
+def category_label(category: str) -> str:
+    return CATEGORY_LABELS.get(category, category.capitalize())
+
+
+def format_published(value: str) -> str:
+    if not value:
+        return ""
+    try:
+        return parsedate_to_datetime(value).strftime("%d.%m.%Y %H:%M")
+    except (TypeError, ValueError):
+        return ""
+
+
+def txt(value) -> str:
+    """RSS'ten gelen metni (olası &amp; gibi varlıklarla) güvenle HTML'e yazar."""
+    return escape(unescape(str(value or "")), quote=True)
+
+
+def attr(value) -> str:
+    return escape(str(value or ""), quote=True)
+
+
 def generate_news_html(news_items, stats):
-    html = """
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-    <meta charset="UTF-8">
-    <title>Günün Haberleri</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 1000px;
-            margin: 40px auto;
-            line-height: 1.6;
-        }
+    generated_at = stats.get("generated_at", "")
+    total = stats.get("toplam_haber", len(news_items))
 
-        .stats-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 30px;
-        }
+    html = page_head("Günün Haberleri")
+    html += site_nav("index")
 
-        .stat-card {
-            border: 1px solid #ddd;
-            padding: 12px 20px;
-            border-radius: 8px;
-            min-width: 140px;
-            background: #f7f7f7;
-        }
+    html += f"""
+<main class="site-wrapper">
+    <section class="hero">
+        <h1>Günün Haberleri</h1>
+        <p>{total} haber · Son güncelleme: {escape(str(generated_at))}</p>
+    </section>
 
-        .stat-card strong {
-            display: block;
-            color: #444;
-        }
-
-        .stat-card span {
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .featured-list {
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 16px 24px;
-            background: #fafafa;
-            margin-bottom: 35px;
-        }
-
-        .featured-list li {
-            margin-bottom: 8px;
-        }
-
-        .category-title {
-            margin-top: 40px;
-            border-bottom: 2px solid #222;
-            padding-bottom: 6px;
-        }
-
-        .news-card {
-            border: 1px solid #ddd;
-            padding: 16px;
-            margin-bottom: 16px;
-            border-radius: 8px;
-        }
-
-        .news-card h3 {
-            margin-top: 0;
-        }
-
-        .source {
-            font-size: 13px;
-            color: #777;
-            margin-bottom: 8px;
-        }
-
-        a {
-            color: #0066cc;
-        }
-        .search-box {
-    margin: 25px 0;
-    }
-
-        .search-box input {
-            width: 100%;
-            padding: 12px 14px;
-            font-size: 16px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-        }
-
-            .category-filters {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-                margin: 20px 0 30px;
-            }
-
-            .category-filter-btn {
-                padding: 8px 14px;
-                border: 1px solid #ddd;
-                border-radius: 999px;
-                background: #f7f7f7;
-                cursor: pointer;
-            }
-
-            .category-filter-btn.active {
-                background: #222;
-                color: white;
-            }
-    </style>
-</head>
-<body>
-
-        <nav>
-            <a href="index.html">Güncel Haberler</a> |
-            <a href="archive.html">Arşiv</a> |
-            <a href="search.html">Arama</a>
-        </nav>
-    <h1>Günün Haberleri</h1>
     <div class="search-box">
-    <input
-        type="text"
-        id="home-search-input"
-        placeholder="Güncel haberlerde ara..."
-    >
-</div>
-
-<div class="category-filters">
-    <button class="category-filter-btn active" data-category="all">Tümü</button>
-    <button class="category-filter-btn" data-category="ekonomi">Ekonomi</button>
-    <button class="category-filter-btn" data-category="teknoloji">Teknoloji</button>
-    <button class="category-filter-btn" data-category="dünya">Dünya</button>
-    <button class="category-filter-btn" data-category="gümrük">Gümrük</button>
-    <button class="category-filter-btn" data-category="genel">Genel</button>
-</div>
-
+        <input
+            type="search"
+            id="home-search-input"
+            placeholder="Güncel haberlerde ara..."
+            aria-label="Güncel haberlerde ara"
+        >
+    </div>
 """
+
+    grouped_news = {}
+    for item in news_items:
+        grouped_news.setdefault(item.get("category", "genel"), []).append(item)
+
+    html += """
+    <div class="category-filters" role="toolbar" aria-label="Kategori filtresi">
+        <button class="category-filter-btn active" data-category="all">Tümü</button>
+"""
+    for category, items in grouped_news.items():
+        html += (
+            f'        <button class="category-filter-btn" data-category="{attr(category)}">'
+            f'{escape(category_label(category))} <span class="count">{len(items)}</span></button>\n'
+        )
+    html += "    </div>\n"
 
     html += """
     <div class="stats-grid">
 """
-
-    for key, value in stats.items():
-        html += f"""
-        <div class="stat-card">
-            <strong>{key}</strong>
-            <span>{value}</span>
+    html += f"""
+        <div class="stat-card stat-total">
+            <strong>Toplam</strong>
+            <span>{escape(str(total))}</span>
         </div>
 """
-
+    for key, value in stats.items():
+        if key in STAT_SKIP_KEYS:
+            continue
+        html += f"""
+        <div class="stat-card">
+            <strong>{escape(category_label(key))}</strong>
+            <span>{escape(str(value))}</span>
+        </div>
+"""
     html += """
     </div>
 """
@@ -159,103 +106,64 @@ def generate_news_html(news_items, stats):
     )[:5]
 
     html += """
-    <h2>🔥 Öne Çıkan Haberler</h2>
-    <ul class="featured-list">
+    <section class="featured" id="featured">
+        <h2>🔥 Öne Çıkan Haberler</h2>
+        <ul class="featured-list">
 """
-
     for item in top_news:
         html += f"""
-        <li>
-            <a href="{item.get("link", "")}" target="_blank">
-                <strong>{item.get("title", "")}</strong>
-            </a>
-        </li>
+            <li>
+                <a href="{attr(item.get("link"))}" target="_blank" rel="noopener">
+                    {txt(item.get("title"))}
+                </a>
+            </li>
 """
-
     html += """
-    </ul>
+        </ul>
+    </section>
 """
-
-    grouped_news = {}
-
-    for item in news_items:
-        category = item.get("category", "genel")
-
-        if category not in grouped_news:
-            grouped_news[category] = []
-
-        grouped_news[category].append(item)
 
     for category, items in grouped_news.items():
         html += f"""
-    <h2 class="category-title">{category.upper()}</h2>
+    <section class="category-section" data-category="{attr(category)}">
+        <h2 class="category-title">{escape(category_label(category))}</h2>
 """
-
         for item in items:
-            search_text = f"""
-            {item.get("title", "")}
-            {item.get("summary", "")}
-            {item.get("category", "")}
-            {item.get("source", "")}
-            """.lower()
+            search_text = " ".join([
+                item.get("title", ""),
+                item.get("summary", ""),
+                item.get("category", ""),
+                item.get("source", ""),
+            ])
+            # Türkçe küçük harf: tarayıcıdaki toLocaleLowerCase("tr") ile aynı sonuç
+            search_text = unescape(search_text).replace("İ", "i").replace("I", "ı").lower()
+
+            published = format_published(item.get("published", ""))
+            meta = txt(item.get("source"))
+            if published:
+                meta += f" · {published}"
 
             html += f"""
-                <div
-                    class="news-card"
-                    data-search="{search_text}"
-                    data-category="{item.get("category", "genel")}"
-                >
-                    <h3>{item.get("title", "")}</h3>
-                    <p>{item.get("summary", "")}</p>
-                    <div class="source">Kaynak: {item.get("source", "")}</div>
-                    <a href="{item.get("link", "")}" target="_blank">Haberi Oku</a>
-                </div>
-            """           
+        <article
+            class="news-card"
+            data-search="{txt(search_text)}"
+            data-category="{attr(item.get("category", "genel"))}"
+        >
+            <h3>{txt(item.get("title"))}</h3>
+            <p>{txt(item.get("summary"))}</p>
+            <div class="source">{meta}</div>
+            <a href="{attr(item.get("link"))}" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+"""
+        html += """
+    </section>
+"""
+
     html += """
-        <script>
-            const homeSearchInput = document.querySelector("#home-search-input");
-            const newsCards = document.querySelectorAll(".news-card");
-            const categoryButtons = document.querySelectorAll(".category-filter-btn");
-
-            let selectedCategory = "all";
-
-            function filterNews() {
-                const query = homeSearchInput.value.toLowerCase();
-
-                newsCards.forEach(function (card) {
-                    const text = card.dataset.search || "";
-                    const category = card.dataset.category || "genel";
-
-                    const matchesSearch = text.includes(query);
-                    const matchesCategory =
-                        selectedCategory === "all" || category === selectedCategory;
-
-                    if (matchesSearch && matchesCategory) {
-                        card.style.display = "block";
-                    } else {
-                        card.style.display = "none";
-                    }
-                });
-            }
-
-            homeSearchInput.addEventListener("input", filterNews);
-
-            categoryButtons.forEach(function (button) {
-                button.addEventListener("click", function () {
-                    categoryButtons.forEach(function (btn) {
-                        btn.classList.remove("active");
-                    });
-
-                    button.classList.add("active");
-                    selectedCategory = button.dataset.category;
-
-                    filterNews();
-                });
-            });
-        </script>
-
-    </body>
-    </html>
-    """
+    <p id="no-results" class="empty-state" hidden>Aramanıza uygun haber bulunamadı.</p>
+"""
+    html += site_footer()
+    html += "</main>\n"
+    html += page_end()
 
     return html

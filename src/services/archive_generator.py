@@ -1,5 +1,9 @@
+from datetime import datetime
 from pathlib import Path
 import json
+
+from services.page_shell import page_head, site_nav, site_footer, page_end
+from services.news_categorizer import detect_category
 
 
 def generate_archive(project_root):
@@ -21,24 +25,16 @@ def generate_archive(project_root):
 
     archive_files.sort(reverse=True)
 
-    html = """
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-    <meta charset="UTF-8">
-    <title>Haber Arşivi</title>
-</head>
-<body>
+    html = page_head("Haber Arşivi")
+    html += site_nav("archive")
+    html += """
+<main class="site-wrapper">
+    <section class="hero">
+        <h1>Haber Arşivi</h1>
+        <p>Geçmiş günlerin bültenleri</p>
+    </section>
 
-<nav>
-    <a href="index.html">Güncel Haberler</a> |
-    <a href="archive.html">Arşiv</a> |
-    <a href="search.html">Arama</a>
-</nav>
-
-<h1>Haber Arşivi</h1>
-
-<ul>
+    <ul class="archive-list">
 """
 
     for file in archive_files:
@@ -48,20 +44,26 @@ def generate_archive(project_root):
             .replace("-news", "")
         )
 
+        try:
+            label = datetime.strptime(date_name, "%Y-%m-%d").strftime("%d.%m.%Y")
+        except ValueError:
+            label = date_name
+
         html += f"""
-<li>
-    <a href="{date_name}-news.html">
-        {date_name}
-    </a>
-</li>
+        <li>
+            <a href="{date_name}-news.html">
+                <span>{label}</span>
+                <span class="chevron" aria-hidden="true">›</span>
+            </a>
+        </li>
 """
 
     html += """
-</ul>
-
-</body>
-</html>
+    </ul>
 """
+    html += site_footer()
+    html += "</main>\n"
+    html += page_end()
 
     return html
 
@@ -91,6 +93,9 @@ def generate_search_index(project_root):
                             continue
 
                         seen_links.add(link)
+
+                        # Eski günlerin haberleri de güncel kurallarla kategorilensin
+                        item["category"] = detect_category(item)
 
                         all_news.append(item)
 

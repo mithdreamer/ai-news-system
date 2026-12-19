@@ -1,108 +1,221 @@
 :root{
-    --bg: #F5F7FA;
-    --card: #FFFFFF;
-    --primary: #2563EB;
-    --primary-hover: #1D4ED8;
-    --border: #E5E7EB;
-    --text: #111827;
-    --muted: #6B7280;
-    --max-width: 1200px;
+    --bg:#F5F7FA;
+    --card:#FFFFFF;
+    --primary:#2563EB;
+    --primary-hover:#1D4ED8;
+    --primary-soft:rgba(37,99,235,0.08);
+    --border:#E5E7EB;
+    --text:#111827;
+    --muted:#6B7280;
+    --max-width:960px;
+    --tab-height:60px;
+    --safe-bottom:env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark){
+    :root{
+        --bg:#0B1120;
+        --card:#111827;
+        --primary:#3B82F6;
+        --primary-hover:#60A5FA;
+        --primary-soft:rgba(59,130,246,0.15);
+        --border:#1F2937;
+        --text:#F3F4F6;
+        --muted:#9CA3AF;
+    }
 }
 
 *{box-sizing:border-box}
-html,body{height:100%}
+html{-webkit-text-size-adjust:100%}
 body{
     margin:0;
     background:var(--bg);
     color:var(--text);
-    font-family: "Segoe UI", Arial, sans-serif;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    line-height:1.55;
     -webkit-font-smoothing:antialiased;
-    -moz-osx-font-smoothing:grayscale;
+    -webkit-tap-highlight-color:transparent;
 }
+[hidden]{display:none !important}
+a{color:var(--primary)}
 
 .site-wrapper{
     max-width:var(--max-width);
     margin:0 auto;
-    padding:32px;
+    padding:24px 32px 32px;
 }
 
-/* Navbar */
+/* Üst menü */
 .site-nav{
     position:sticky;
     top:0;
-    background:rgba(255,255,255,0.85);
-    backdrop-filter: blur(4px);
-    border-bottom:1px solid var(--border);
     z-index:50;
+    background:color-mix(in srgb, var(--card) 88%, transparent);
+    -webkit-backdrop-filter:saturate(180%) blur(10px);
+    backdrop-filter:saturate(180%) blur(10px);
+    border-bottom:1px solid var(--border);
+    padding-top:env(safe-area-inset-top, 0px);
 }
-.site-nav .nav-inner{
+.nav-inner{
     max-width:var(--max-width);
     margin:0 auto;
-    padding:12px 32px;
+    padding:10px 32px;
     display:flex;
-    gap:16px;
+    gap:8px;
     align-items:center;
 }
-.brand{font-weight:700;color:var(--text);margin-right:auto}
-.site-nav a{color:var(--muted);text-decoration:none;padding:6px 8px;border-radius:6px}
-.site-nav a:hover{color:var(--primary);background:rgba(37,99,235,0.06)}
-
-/* Hero */
-.hero{
-    background:transparent;
-    margin:28px 0 18px;
-    padding:18px 0;
+.brand{
+    display:flex;align-items:center;gap:10px;
+    font-weight:700;font-size:18px;color:var(--text);text-decoration:none;
+    margin-right:auto;
 }
-.hero h1{margin:0;font-size:30px}
-.hero p{margin:6px 0 0;color:var(--muted)}
+.brand img{border-radius:7px}
+.top-links{display:flex;gap:4px}
+.top-links a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:500}
+.top-links a:hover{color:var(--primary);background:var(--primary-soft)}
+.top-links a[aria-current="page"]{color:var(--primary);background:var(--primary-soft)}
 
-/* Search */
-.search-box{margin:18px 0}
+.install-btn,.btn{
+    border:0;border-radius:999px;padding:8px 14px;
+    background:var(--primary);color:#fff;font:inherit;font-weight:600;font-size:14px;
+    cursor:pointer;text-decoration:none;display:inline-block;
+}
+.install-btn:hover,.btn:hover{background:var(--primary-hover)}
+.btn-secondary{background:var(--card);color:var(--primary);border:1px solid var(--border);width:100%;padding:12px;margin-top:8px}
+.btn-secondary:hover{background:var(--primary-soft)}
+
+/* Alt sekme çubuğu (yalnız mobil) */
+.tab-bar{display:none}
+
+/* Başlık */
+.hero{margin:8px 0 12px}
+.hero h1{margin:0;font-size:28px;line-height:1.2}
+.hero p{margin:6px 0 0;color:var(--muted);font-size:14px}
+
+/* Arama */
+.search-box{margin:14px 0}
 .search-box input{
     width:100%;
-    padding:14px 16px;
-    font-size:16px;
+    padding:13px 18px;
+    font-size:16px; /* iOS yakınlaştırmasın diye en az 16px */
+    color:var(--text);
     border:1px solid var(--border);
     border-radius:999px;
     outline:none;
-    transition:border-color .15s,box-shadow .15s,transform .08s;
     background:var(--card);
+    -webkit-appearance:none;
+    appearance:none;
+    transition:border-color .15s,box-shadow .15s;
 }
-.search-box input:focus{box-shadow:0 6px 18px rgba(37,99,235,0.08);border-color:var(--primary)}
+.search-box input:focus{box-shadow:0 0 0 4px var(--primary-soft);border-color:var(--primary)}
 
-/* Category pills */
-.category-filters{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+/* Kategori düğmeleri */
+.category-filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
 .category-filter-btn{
-    padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-weight:600
+    padding:8px 14px;border-radius:999px;border:1px solid var(--border);
+    background:var(--card);color:var(--muted);cursor:pointer;font:inherit;font-weight:600;font-size:14px;
+    white-space:nowrap;flex-shrink:0;
 }
-.category-filter-btn:hover{background:rgba(37,99,235,0.06);color:var(--primary)}
-.category-filter-btn.active{background:var(--primary);color:white;border-color:var(--primary)}
+.category-filter-btn .count{font-weight:500;opacity:.7;margin-left:2px}
+.category-filter-btn:hover{color:var(--primary)}
+.category-filter-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
 
-/* Stats */
-.stats-grid{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 28px}
-.stat-card{background:var(--card);border-radius:12px;padding:14px 18px;border:1px solid var(--border);box-shadow:0 6px 18px rgba(16,24,40,0.04);min-width:140px}
-.stat-card strong{display:block;color:var(--muted);font-size:13px}
-.stat-card span{font-size:24px;font-weight:700;color:var(--text)}
+/* İstatistikler */
+.stats-grid{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
+.stat-card{
+    background:var(--card);border-radius:12px;padding:10px 16px;border:1px solid var(--border);
+    min-width:100px;flex:0 0 auto;
+}
+.stat-card strong{display:block;color:var(--muted);font-size:12px;font-weight:600}
+.stat-card span{font-size:22px;font-weight:700}
+.stat-total{background:var(--primary);border-color:var(--primary);color:#fff}
+.stat-total strong{color:rgba(255,255,255,.8)}
 
-/* Featured */
-.featured-list{list-style:none;padding:14px;border-radius:12px;border:1px solid var(--border);background:linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.95));}
-.featured-list li{padding:8px 0;border-bottom:1px dashed rgba(0,0,0,0.04)}
+/* Öne çıkanlar */
+.featured h2,.category-title{font-size:20px;margin:24px 0 12px}
+.featured-list{
+    list-style:none;margin:0;padding:4px 16px;border-radius:12px;
+    border:1px solid var(--border);background:var(--card);
+}
+.featured-list li{padding:12px 0;border-bottom:1px solid var(--border)}
 .featured-list li:last-child{border-bottom:0}
-.featured-list a{color:var(--text);text-decoration:none}
+.featured-list a{color:var(--text);text-decoration:none;font-weight:600}
+.featured-list a:hover{color:var(--primary)}
 
-/* News cards */
-.news-card{background:var(--card);border-radius:12px;padding:18px;border:1px solid var(--border);box-shadow:0 6px 20px rgba(16,24,40,0.04);margin-bottom:16px;transition:transform .12s,box-shadow .12s}
-.news-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(16,24,40,0.08)}
-.news-card h3{margin:0 0 8px}
-.news-card p{margin:0 0 12px;color:var(--muted)}
-.news-card .source{font-size:13px;color:var(--muted);margin-bottom:8px}
-.news-card a{display:inline-block;padding:8px 12px;background:var(--primary);color:white;border-radius:8px;text-decoration:none}
-.news-card a:hover{background:var(--primary-hover)}
+/* Haber kartları */
+.category-title{border-bottom:2px solid var(--text);padding-bottom:6px}
+.news-card{
+    background:var(--card);border-radius:12px;padding:16px 18px;border:1px solid var(--border);
+    margin-bottom:12px;
+}
+.news-card h3{margin:0 0 8px;font-size:17px;line-height:1.35}
+.news-card p{margin:0 0 10px;color:var(--muted);font-size:15px}
+.news-card .source{font-size:13px;color:var(--muted);margin-bottom:10px}
+.news-card a{
+    display:inline-block;padding:8px 14px;background:var(--primary-soft);color:var(--primary);
+    border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;
+}
+.news-card a:hover{background:var(--primary);color:#fff}
 
-/* Footer */
-.site-footer{margin-top:36px;padding:28px;border-top:1px solid var(--border);color:var(--muted);font-size:14px}
-.site-footer .inner{max-width:var(--max-width);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px}
+.empty-state{color:var(--muted);text-align:center;padding:32px 0}
 
-/* Responsive */
-@media (max-width:900px){.site-nav .nav-inner{padding:12px 18px}.site-wrapper{padding:20px}.hero h1{font-size:24px}}
-@media (max-width:600px){.stat-card{min-width:120px}}
+/* Arşiv listesi */
+.archive-list{list-style:none;margin:0;padding:0;border-radius:12px;border:1px solid var(--border);background:var(--card);overflow:hidden}
+.archive-list li + li{border-top:1px solid var(--border)}
+.archive-list a{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;color:var(--text);text-decoration:none;font-weight:500}
+.archive-list a:hover{background:var(--primary-soft)}
+.archive-list .chevron{color:var(--muted);font-size:20px}
+
+/* Alt bilgi */
+.site-footer{margin-top:36px;padding:20px 0;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+.site-footer .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.site-footer a{color:var(--muted)}
+
+/* iOS "Ana Ekrana Ekle" ipucu */
+.ios-hint{
+    position:fixed;left:12px;right:12px;
+    bottom:calc(var(--tab-height) + var(--safe-bottom) + 12px);
+    z-index:60;background:var(--text);color:var(--bg);
+    padding:12px 40px 12px 14px;border-radius:12px;font-size:14px;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+.ios-hint-close{position:absolute;top:6px;right:6px;border:0;background:transparent;color:inherit;font-size:16px;padding:6px;cursor:pointer}
+
+/* Çevrimdışı sayfa */
+.offline-page{text-align:center;padding-top:80px}
+.offline-page img{border-radius:20px}
+
+/* Mobil */
+@media (max-width:700px){
+    .nav-inner{padding:10px 16px}
+    .top-links{display:none}
+    .site-wrapper{padding:12px 16px calc(var(--tab-height) + var(--safe-bottom) + 24px)}
+    .hero h1{font-size:24px}
+
+    /* kategori düğmeleri yatay kaydırılsın */
+    .category-filters{flex-wrap:nowrap;overflow-x:auto;margin-left:-16px;margin-right:-16px;padding:0 16px 4px;scrollbar-width:none}
+    .category-filters::-webkit-scrollbar{display:none}
+
+    .stats-grid{flex-wrap:nowrap;overflow-x:auto;margin-left:-16px;margin-right:-16px;padding:0 16px 4px;scrollbar-width:none}
+    .stats-grid::-webkit-scrollbar{display:none}
+
+    .news-card{padding:14px 16px}
+    .news-card a{display:block;text-align:center;padding:10px}
+
+    .tab-bar{
+        display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;
+        height:calc(var(--tab-height) + var(--safe-bottom));
+        padding-bottom:var(--safe-bottom);
+        background:color-mix(in srgb, var(--card) 92%, transparent);
+        -webkit-backdrop-filter:saturate(180%) blur(10px);
+        backdrop-filter:saturate(180%) blur(10px);
+        border-top:1px solid var(--border);
+    }
+    .tab-bar a{
+        flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+        color:var(--muted);text-decoration:none;font-size:12px;font-weight:600;
+    }
+    .tab-bar .tab-icon{font-size:20px;line-height:1;filter:grayscale(1);opacity:.7}
+    .tab-bar a[aria-current="page"]{color:var(--primary)}
+    .tab-bar a[aria-current="page"] .tab-icon{filter:none;opacity:1}
+}
