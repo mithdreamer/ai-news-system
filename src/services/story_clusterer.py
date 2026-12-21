@@ -161,14 +161,20 @@ def cluster_news(news_items):
                 sources.append(_outlet(member))
 
         lead["source_count"] = len(sources)
-        lead["related"] = [
-            {
-                "source": member.get("source", ""),
+        # Her yayın kuruluşu bir kez listelenir (AA Güncel + AA Ekonomi = tek
+        # "Anadolu Ajansı"); temsilcinin kendi kuruluşu tekrar gösterilmez.
+        lead["related"] = []
+        shown = {_outlet(lead)}
+        for member in members[1:]:
+            outlet = _outlet(member)
+            if outlet in shown:
+                continue
+            shown.add(outlet)
+            lead["related"].append({
+                "source": outlet,
                 "title": member.get("title", ""),
                 "link": member.get("link", ""),
-            }
-            for member in members[1:]
-        ]
+            })
         lead["importance_score"] = (
             lead.get("importance_score", 0)
             + EXTRA_SOURCE_BONUS * (len(sources) - 1)

@@ -65,3 +65,36 @@ class ArchiveRebuildTests(unittest.TestCase):
             page = (Path(tmp) / "outputs" / "html" / "2026-07-10-news.html").read_text(encoding="utf-8")
             self.assertIn("10 Temmuz 2026", page)
             self.assertNotIn('data-category="gümrük"', page)
+
+
+class RelatedSourcesTests(unittest.TestCase):
+    def test_each_outlet_listed_once(self):
+        from services.story_clusterer import cluster_news
+        summary = "Borsa İstanbul'da BIST 100 endeksi günü yüzde 0,80 değer kazanarak 11.098,00 puandan tamamladı."
+        items = [
+            {"title": "Borsa günü 11.098,00 puandan kapattı", "summary": summary, "source": "TRT Haber", "lang": "tr", "link": "https://e.com/1"},
+            {"title": "Borsa günü 11.098,00 puandan tamamladı", "summary": summary, "source": "Anadolu Ajansı", "lang": "tr", "link": "https://e.com/2"},
+            {"title": "Borsa günü 11.098,00 puandan kapattı", "summary": summary, "source": "Anadolu Ajansı Ekonomi", "outlet": "Anadolu Ajansı", "lang": "tr", "link": "https://e.com/3"},
+            {"title": "Borsa günü 11.098,00 puandan kapattı", "summary": summary + " Ek.", "source": "Dünya Gazetesi", "lang": "tr", "link": "https://e.com/4"},
+        ]
+        story = cluster_news(items)[0]
+        self.assertEqual(story["source_count"], 3)
+        names = [r["source"] for r in story["related"]]
+        self.assertEqual(len(names), 2)
+        self.assertEqual(len(set(names)), 2)
+        self.assertNotIn(story.get("outlet") or story["source"], names)
+
+
+class LanguageSplitTests(unittest.TestCase):
+    def test_turkish_and_english_kept_apart(self):
+        body = generate_news_html([
+            {"title": "Türkçe haber", "summary": "a", "lang": "tr", "link": "https://e.com/tr"},
+            {"title": "English story", "summary": "b", "lang": "en", "link": "https://e.com/en"},
+            {"title": "Second English story", "summary": "c", "lang": "en", "link": "https://e.com/en2"},
+        ], {})
+        self.assertIn('class="lang-tab" data-lang="tr" aria-pressed="true"', body)
+        self.assertIn('data-lang="en" aria-pressed="false"', body)
+        en_panel = body.split('id="panel-en"')[1]
+        tr_panel = body.split('id="panel-tr"')[1].split('id="panel-en"')[0]
+        self.assertIn("hidden", en_panel.split(">")[0])
+        self.assertNotIn("English", tr_panel)
