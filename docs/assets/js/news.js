@@ -157,6 +157,11 @@ document.addEventListener("DOMContentLoaded", function () {
   const statusText = document.querySelector("#search-status");
   const langFilterButtons = document.querySelectorAll(".search-lang-btn");
   const PAGE_SIZE = 30;
+  const CATEGORIES_EN = new Map([
+    ["genel", "General"], ["dünya", "World"], ["ekonomi", "Economy"],
+    ["teknoloji", "Technology"], ["gümrük", "Customs"], ["spor", "Sports"],
+  ]);
+  const categoryLabel = (item) => item.lang === "en" ? CATEGORIES_EN.get(item.category) || item.category : item.category;
   const LANG_LABELS = { tr: "Türkçe", en: "İngilizce" };
 
   if (searchInput && resultsContainer) {
@@ -185,7 +190,7 @@ document.addEventListener("DOMContentLoaded", function () {
         let link = "#";
         try { const u = new URL(item.link); if (["http:", "https:"].includes(u.protocol)) link = u.href; } catch (e) {}
         const langLabel = item.lang === "en" ? LANG_LABELS.en : "";
-        const meta = [item.source, item.category, langLabel, formatDate(item)].filter(Boolean).map(escapeHtml).join(" · ");
+        const meta = [item.source, categoryLabel(item), langLabel, formatDate(item)].filter(Boolean).map(escapeHtml).join(" · ");
         card.innerHTML =
           "<h3>" + escapeHtml(item.title) + "</h3>" +
           "<p>" + escapeHtml(item.summary) + "</p>" +
@@ -224,7 +229,7 @@ document.addEventListener("DOMContentLoaded", function () {
       .then(function (data) {
         newsData = data
           .map(function (item) {
-            item._text = searchFold([item.title, item.summary, item.category, item.source].join(" "));
+            item._text = searchFold([item.title, item.summary, item.category, categoryLabel(item), item.source].join(" "));
             return item;
           })
           .sort(function (a, b) { return publishedTime(b) - publishedTime(a); });

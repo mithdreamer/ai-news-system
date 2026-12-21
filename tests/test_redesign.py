@@ -98,3 +98,37 @@ class LanguageSplitTests(unittest.TestCase):
         tr_panel = body.split('id="panel-tr"')[1].split('id="panel-en"')[0]
         self.assertIn("hidden", en_panel.split(">")[0])
         self.assertNotIn("English", tr_panel)
+
+
+class LineFeedTests(unittest.TestCase):
+    def test_headline_link_is_the_feed_action(self):
+        from services.html_generator import render_card
+        row = render_card({"title": "İkinci haber", "source": "Test",
+                           "link": "https://example.com/article", "source_count": 2})
+        self.assertIn('<h3><a href="https://example.com/article"', row)
+        self.assertNotIn('class="read-btn"', row)
+        self.assertIn("2 kaynak", row)
+
+    def test_english_visible_even_if_edition_only_has_turkish(self):
+        body = generate_news_html([{"title": "Manşet", "lang": "tr", "source": "Test"}], {})
+        self.assertIn('data-lang="en" aria-pressed="false"', body)
+        self.assertIn("Bu bültende İngilizce haber yok.", body)
+        self.assertIn("Bu bültende başka haber yok.", body)
+
+    def test_english_only_edition_opens_on_english(self):
+        body = generate_news_html([{"title": "Headline", "lang": "en", "source": "Test"}], {})
+        self.assertIn('data-lang="en" aria-pressed="true"', body)
+        self.assertIn("Bu bültende Türkçe haber yok.", body)
+
+    def test_english_category_copy_keeps_the_category_key(self):
+        body = generate_news_html([
+            {"title": "Lead", "lang": "en", "category": "dünya"},
+            {"title": "Tech", "lang": "en", "category": "teknoloji"},
+            {"title": "Manşet", "lang": "tr", "category": "genel"},
+            {"title": "Teknoloji", "lang": "tr", "category": "teknoloji"},
+        ], {})
+        self.assertIn("TOP STORY · World", body)
+        self.assertIn('data-category="teknoloji">Technology', body)
+        self.assertIn('data-category="teknoloji">Teknoloji', body)
+        self.assertIn('class="category-title">Technology', body)
+        self.assertIn('class="category-count">1 story', body)
