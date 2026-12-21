@@ -13,9 +13,9 @@ from pathlib import Path
 NEWSLETTER_CONFIG = Path(__file__).resolve().parents[2] / "config" / "newsletter.json"
 
 NAV_ITEMS = [
-    ("index", "index.html", "Güncel", "📰"),
-    ("archive", "archive.html", "Arşiv", "🗂️"),
-    ("search", "search.html", "Arama", "🔎"),
+    ("index", "index.html", "Güncel"),
+    ("archive", "archive.html", "Arşiv"),
+    ("search", "search.html", "Arama"),
 ]
 
 
@@ -25,13 +25,13 @@ def page_head(title: str) -> str:
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#2563EB">
-    <meta name="description" content="Her gün otomatik derlenen güncel haberler.">
+    <meta name="theme-color" content="#215541">
+    <meta name="description" content="Türkçe ve İngilizce haber bülteni. Gelişmeleri ve orijinal kaynakları tek yerde okuyun.">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="AI Haber">
-    <title>{escape(title)} — AI Haber</title>
+    <title>{escape(title)} | AI Haber</title>
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" href="assets/icons/favicon-32.png" type="image/png">
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
@@ -43,35 +43,19 @@ def page_head(title: str) -> str:
 
 
 def site_nav(active: str) -> str:
-    top_links = ""
-    tab_links = ""
-
-    for key, href, label, icon in NAV_ITEMS:
-        current = ' aria-current="page"' if key == active else ""
-        top_links += f'<a href="{href}"{current}>{label}</a>\n'
-        tab_links += (
-            f'<a href="{href}"{current}>'
-            f'<span class="tab-icon" aria-hidden="true">{icon}</span>'
-            f'<span>{label}</span></a>\n'
-        )
+    links = []
+    for key, href, label in NAV_ITEMS:
+        current = ' class="active" aria-current="page"' if key == active else ""
+        links.append(f'<a href="{href}"{current}>{label}</a>')
 
     return f"""
-<header class="site-nav">
-    <div class="nav-inner">
-        <a class="brand" href="index.html">
-            <img src="assets/icons/icon-192.png" alt="" width="28" height="28">
-            <span>AI Haber</span>
-        </a>
-        <nav class="top-links">
-            {top_links}
-        </nav>
-        <button id="install-btn" class="install-btn" hidden>Uygulamayı yükle</button>
+<a class="skip-link" href="#content">İçeriğe geç</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AI Haber</a>
+        <nav class="nav-links" aria-label="Ana menü">{"".join(links)}</nav>
     </div>
 </header>
-
-<nav class="tab-bar" aria-label="Ana menü">
-    {tab_links}
-</nav>
 """
 
 
@@ -96,14 +80,14 @@ def subscribe_box() -> str:
 
     return f"""
     <section id="bulten" class="subscribe-box">
-        <h2>📬 Günlük bülten</h2>
-        <p>Günün öne çıkan haberleri her sabah e-postana gelsin.</p>
+        <h2>Günlük bülten</h2>
+        <p>Günün öne çıkan haberleri e-postana gelsin.</p>
         <form class="subscribe-form" action="{action}" method="post" target="_blank">
-            <label class="visually-hidden" for="bd-email">E-posta adresin</label>
+            <label class="sr-only" for="bd-email">E-posta adresin</label>
             <input id="bd-email" type="email" name="email" placeholder="ornek@mail.com" autocomplete="email" required>
             <button type="submit">Abone ol</button>
         </form>
-        <p class="subscribe-note">Onay e-postasındaki linke tıklayınca abonelik başlar. Her bültenin altında tek tıkla abonelikten çıkabilirsin.</p>
+        <p class="subscribe-note">Aboneliği e-postadan onaylayabilir, istediğin zaman iptal edebilirsin.</p>
     </section>
 """
 
@@ -111,9 +95,9 @@ def subscribe_box() -> str:
 def site_footer() -> str:
     return subscribe_box() + """
     <footer class="site-footer">
-        <div class="inner">
-            <div>AI Haber — otomatik derlenir</div>
-            <div><a href="https://github.com/mithdreamer/ai-news-system">GitHub</a> · Korhan ÖRS</div>
+        <div class="footer-inner">
+            <div>AI Haber · RSS kaynaklarından otomatik derlenir</div>
+            <div class="footer-links"><button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button><a href="https://github.com/mithdreamer/ai-news-system">GitHub</a> · Korhan ÖRS</div>
         </div>
     </footer>
 

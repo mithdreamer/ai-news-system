@@ -79,6 +79,7 @@ document.addEventListener("DOMContentLoaded", function () {
     panels = [document.querySelector("main") || document.body];
   }
   const langTabs = document.querySelectorAll(".lang-tab");
+  const briefs = document.querySelectorAll("[data-brief-lang]");
 
   function filterPanel(panel) {
     const query = searchFold(homeSearchInput && homeSearchInput.value).trim();
@@ -113,8 +114,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const buttons = panel.querySelectorAll(".category-filter-btn");
     buttons.forEach(function (button) {
       button.addEventListener("click", function () {
-        buttons.forEach(function (btn) { btn.classList.remove("active"); });
+        buttons.forEach(function (btn) { btn.classList.remove("active"); btn.setAttribute("aria-pressed", "false"); });
         button.classList.add("active");
+        button.setAttribute("aria-pressed", "true");
         panel.dataset.selectedCategory = button.dataset.category;
         filterPanel(panel);
       });
@@ -123,11 +125,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function showLanguage(lang) {
     langTabs.forEach(function (tab) {
-      tab.setAttribute("aria-selected", tab.dataset.lang === lang ? "true" : "false");
+      tab.setAttribute("aria-pressed", tab.dataset.lang === lang ? "true" : "false");
     });
     panels.forEach(function (panel) {
       if (panel.dataset.lang) panel.hidden = panel.dataset.lang !== lang;
     });
+    briefs.forEach(function (brief) { brief.hidden = brief.dataset.briefLang !== lang; });
     try { localStorage.setItem("newsLang", lang); } catch (e) {}
   }
 
@@ -170,7 +173,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function formatDate(item) {
       const t = publishedTime(item);
       if (!t) return "";
-      return new Date(t).toLocaleDateString("tr-TR", { day: "2-digit", month: "2-digit", year: "numeric" });
+      return new Date(t).toLocaleDateString("tr-TR", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "Europe/Istanbul" });
     }
 
     function renderMore() {
@@ -178,13 +181,16 @@ document.addEventListener("DOMContentLoaded", function () {
       currentResults.slice(shown, shown + PAGE_SIZE).forEach(function (item) {
         const card = document.createElement("article");
         card.className = "news-card";
+        card.lang = item.lang === "en" ? "en" : "tr";
+        let link = "#";
+        try { const u = new URL(item.link); if (["http:", "https:"].includes(u.protocol)) link = u.href; } catch (e) {}
         const langLabel = item.lang === "en" ? LANG_LABELS.en : "";
         const meta = [item.source, item.category, langLabel, formatDate(item)].filter(Boolean).map(escapeHtml).join(" · ");
         card.innerHTML =
           "<h3>" + escapeHtml(item.title) + "</h3>" +
           "<p>" + escapeHtml(item.summary) + "</p>" +
           '<div class="source">' + meta + "</div>" +
-          '<a href="' + escapeHtml(item.link) + '" target="_blank" rel="noopener">Haberi Oku</a>';
+          '<a class="read-link" href="' + escapeHtml(link) + '" target="_blank" rel="noopener">Haberi Oku</a>';
         fragment.appendChild(card);
       });
       resultsContainer.appendChild(fragment);
@@ -214,7 +220,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     fetch("data/index/search-index.json")
-      .then(function (response) { return response.json(); })
+      .then(function (response) { if (!response.ok) throw new Error("index"); return response.json(); })
       .then(function (data) {
         newsData = data
           .map(function (item) {
@@ -225,7 +231,8 @@ document.addEventListener("DOMContentLoaded", function () {
         runSearch();
       })
       .catch(function () {
-        resultsContainer.innerHTML = '<p class="empty-state">Arama indeksi yüklenemedi. İnternet bağlantınızı kontrol edin.</p>';
+        if (statusText) statusText.textContent = "";
+        resultsContainer.innerHTML = '<p class="empty-state">Arama yüklenemedi. Sayfayı yenileyip tekrar deneyin.</p>';
       });
 
     let debounce;
@@ -238,8 +245,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     langFilterButtons.forEach(function (button) {
       button.addEventListener("click", function () {
-        langFilterButtons.forEach(function (btn) { btn.classList.remove("active"); });
+        langFilterButtons.forEach(function (btn) { btn.classList.remove("active"); btn.setAttribute("aria-pressed", "false"); });
         button.classList.add("active");
+        button.setAttribute("aria-pressed", "true");
         selectedLang = button.dataset.lang;
         runSearch();
       });
