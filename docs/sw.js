@@ -1,7 +1,7 @@
 // AI Haber service worker
 // Sayfalar ve veri: önce ağ (haberler her gün değişir), ağ yoksa önbellek.
 // CSS/JS/ikonlar: önce önbellek, arka planda yenile.
-const VERSION = "v4";
+const VERSION = "v5";
 const STATIC_CACHE = `ai-haber-static-${VERSION}`;
 const RUNTIME_CACHE = `ai-haber-runtime-${VERSION}`;
 
@@ -17,6 +17,7 @@ const PRECACHE = [
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
   "./data/stats/latest-statistics.json",
+  "./data/index/search-index.json",
 ];
 
 self.addEventListener("install", (event) => {

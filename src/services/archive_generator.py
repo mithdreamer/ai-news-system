@@ -4,6 +4,8 @@ from pathlib import Path
 import json
 
 from services.page_shell import page_head, site_nav, site_footer, page_end
+from services.html_generator import issue_label
+from html import escape
 from services.news_categorizer import detect_category, detect_language
 
 
@@ -29,10 +31,10 @@ def generate_archive(project_root):
     html = page_head("Haber Arşivi")
     html += site_nav("archive")
     html += """
-<main class="site-wrapper">
-    <section class="hero">
+<main id="content" class="site-wrapper" tabindex="-1">
+    <section class="hero hero-small">
         <h1>Haber Arşivi</h1>
-        <p>Geçmiş günlerin bültenleri</p>
+        <p>Geçmiş bültenler, yeniden eskiye.</p>
     </section>
 
     <ul class="archive-list">
@@ -46,14 +48,14 @@ def generate_archive(project_root):
         )
 
         try:
-            label = datetime.strptime(date_name, "%Y-%m-%d").strftime("%d.%m.%Y")
+            label = issue_label(datetime.strptime(date_name, "%Y-%m-%d"))
         except ValueError:
             label = date_name
 
         html += f"""
-        <li>
-            <a href="{date_name}-news.html">
-                <span>{label}</span>
+        <li class="archive-entry">
+            <a href="{escape(date_name, quote=True)}-news.html">
+                <span>{escape(label)}</span>
                 <span class="chevron" aria-hidden="true">›</span>
             </a>
         </li>

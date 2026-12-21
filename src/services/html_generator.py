@@ -1,4 +1,7 @@
 from email.utils import parsedate_to_datetime
+from datetime import datetime
+from urllib.parse import urlsplit
+from zoneinfo import ZoneInfo
 from html import escape, unescape
 
 from services.page_shell import page_head, site_nav, site_footer, page_end, buttondown_username
@@ -21,7 +24,10 @@ def format_published(value: str) -> str:
     if not value:
         return ""
     try:
-        return parsedate_to_datetime(value).strftime("%d.%m.%Y %H:%M")
+        date = parsedate_to_datetime(value)
+        if date.tzinfo is not None:
+            date = date.astimezone(ZoneInfo("Europe/Istanbul"))
+        return date.strftime("%d.%m.%Y %H:%M")
     except (TypeError, ValueError):
         return ""
 
@@ -33,6 +39,22 @@ def txt(value) -> str:
 
 def attr(value) -> str:
     return escape(str(value or ""), quote=True)
+
+
+def safe_link(value):
+    try:
+        url = urlsplit(str(value or "").strip())
+        if url.scheme in ("https", "http") and url.hostname:
+            return attr(value)
+    except ValueError:
+        pass
+    return "#"
+
+
+def issue_label(date):
+    months = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
+              "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık")
+    return f"{date.day} {months[date.month - 1]} {date.year}"
 
 
 LANGUAGES = [
@@ -49,6 +71,18 @@ def search_fold(text: str) -> str:
     """
     text = unescape(text or "").replace("İ", "i").replace("I", "ı").lower()
     return text.replace("\u0307", "").replace("ı", "i")
+
+
+def related_links(item) -> str:
+    """Aynı haberi veren diğer kaynakların linkleri."""
+    related = item.get("related") or []
+    if not related:
+        return ""
+    links = " · ".join(
+        f'<a href="{safe_link(r.get("link"))}" target="_blank" rel="noopener" title="{txt(r.get("title"))}">{txt(r.get("source"))}</a>'
+        for r in related
+    )
+    return f'<div class="related">Ayrıca: {links}</div>'
 
 
 def render_card(item) -> str:
@@ -69,16 +103,9 @@ def render_card(item) -> str:
     source_count = item.get("source_count", 1)
     badge = ""
     if source_count > 1:
-        badge = f'<span class="multi-source" title="Bu haberi {source_count} farklı kaynak verdi">{source_count} kaynak</span>'
+        badge = f'<span class="multi-source" title="Bu haberi {attr(source_count)} farklı kaynak verdi">{txt(source_count)} kaynak</span>'
 
-    related_html = ""
-    related = item.get("related") or []
-    if related:
-        links = " · ".join(
-            f'<a href="{attr(r.get("link"))}" target="_blank" rel="noopener" title="{txt(r.get("title"))}">{txt(r.get("source"))}</a>'
-            for r in related
-        )
-        related_html = f'<div class="related">Ayrıca: {links}</div>'
+    related_html = related_links(item)
 
     return f"""
         <article
@@ -88,133 +115,122 @@ def render_card(item) -> str:
             lang="{attr(item.get("lang", "tr"))}"
         >
             {badge}
+            <p class="category-label">{txt(category_label(item.get("category", "genel")))}</p>
             <h3>{txt(item.get("title"))}</h3>
             <p>{txt(item.get("summary"))}</p>
             <div class="source">{meta}</div>
             {related_html}
-            <a class="read-btn" href="{attr(item.get("link"))}" target="_blank" rel="noopener">{read_label}</a>
+            <a class="read-btn" href="{safe_link(item.get("link"))}" target="_blank" rel="noopener">{read_label}</a>
         </article>
 """
 
 
-def render_language_panel(lang, label, items, active) -> str:
-    grouped_news = {}
-    for item in items:
-        grouped_news.setdefault(item.get("category", "genel"), []).append(item)
+def _top_stories(items):
+    return sorted(items, key=lambda x: (x.get("source_count", 1), x.get("importance_score", 0)), reverse=True)[:5]
 
+
+def _without_lead(items):
+    """Manşet zaten en üstte tam haliyle duruyor; akışta tekrar gösterilmez."""
+    top = _top_stories(items)
+    if not top:
+        return items
+    lead = top[0]
+    return [item for item in items if item is not lead]
+
+
+def _briefing(items, lang, active):
+    top = _top_stories(items)
     hidden = "" if active else " hidden"
-    html = f"""
-    <section class="lang-panel" data-lang="{lang}" aria-label="{escape(label)} haberler"{hidden}>
-        <div class="category-filters" role="toolbar" aria-label="Kategori filtresi">
-            <button class="category-filter-btn active" data-category="all">Tümü <span class="count">{len(items)}</span></button>
-"""
-    for category, category_items in grouped_news.items():
-        html += (
-            f'            <button class="category-filter-btn" data-category="{attr(category)}">'
-            f'{escape(category_label(category))} <span class="count">{len(category_items)}</span></button>\n'
-        )
-    html += "        </div>\n"
-
-    # Önce kaç kaynağın verdiği, sonra önem puanı
-    top_news = sorted(
-        items,
-        key=lambda x: (x.get("source_count", 1), x.get("importance_score", 0)),
-        reverse=True
-    )[:5]
-
-    html += """
-        <section class="featured">
-            <h2>🔥 Öne Çıkan Haberler</h2>
-            <ul class="featured-list">
-"""
-    for item in top_news:
-        html += f"""
-                <li>
-                    <a href="{attr(item.get("link"))}" target="_blank" rel="noopener">
-                        {txt(item.get("title"))}
-                    </a>
-                    {f'<span class="multi-source">{item.get("source_count")} kaynak</span>' if item.get("source_count", 1) > 1 else ""}
-                </li>
-"""
-    html += """
-            </ul>
-        </section>
+    if not top:
+        return f'<section class="edition-stories" data-brief-lang="{lang}"{hidden}><p class="empty-state">Bu bültende haber bulunmuyor.</p></section>'
+    lead, *remaining = top
+    title = txt(lead.get("title"))
+    source = txt(lead.get("source"))
+    date = format_published(lead.get("published", ""))
+    meta = " · ".join(part for part in (source, date) if part)
+    links = "".join(
+        f'<li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">{i}</span>'
+        f'<div class="briefing-copy"><p class="source">{txt(item.get("source"))}</p>'
+        f'<h3 lang="{lang}"><a href="{safe_link(item.get("link"))}" target="_blank" rel="noopener">{txt(item.get("title"))}</a></h3>'
+        '</div></article></li>' for i, item in enumerate(remaining, 2)
+    )
+    side = f'<aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list">{links}</ol></aside>' if links else ""
+    badge = f' · {txt(lead.get("source_count"))} kaynak' if lead.get("source_count", 1) > 1 else ""
+    return f"""
+<section class="edition-stories" data-brief-lang="{lang}"{hidden} aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · {txt(category_label(lead.get("category", "genel")))}</p>
+            <h2 lang="{lang}">{title}</h2>
+            <p lang="{lang}">{txt(lead.get("summary"))}</p>
+            <div class="card-footer"><span class="source">{meta}{badge}</span>
+            <a class="read-link" href="{safe_link(lead.get("link"))}" target="_blank" rel="noopener">Haberi oku</a></div>
+            {related_links(lead)}
+        </article>
+        {side}
+    </div>
+</section>
 """
 
-    for category, category_items in grouped_news.items():
-        html += f"""
-        <section class="category-section" data-category="{attr(category)}">
-            <h2 class="category-title">{escape(category_label(category))}</h2>
+
+def render_language_panel(lang, label, items, active):
+    grouped = {}
+    for item in items:
+        grouped.setdefault(item.get("category", "genel"), []).append(item)
+    hidden = "" if active else " hidden"
+    controls = [f'<button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">{len(items)}</span></button>']
+    sections = []
+    for category, entries in grouped.items():
+        controls.append(f'<button type="button" class="category-filter-btn" aria-pressed="false" data-category="{attr(category)}">{txt(category_label(category))} <span class="count">{len(entries)}</span></button>')
+        sections.append(f'<section class="category-section"><div class="category-heading"><h3 class="category-title">{txt(category_label(category))}</h3><span class="category-count">{len(entries)} haber</span></div><div class="news-list">{"".join(map(render_card, entries))}</div></section>')
+    return f"""
+<section class="lang-panel" id="panel-{lang}" data-lang="{lang}" aria-label="{attr(label)} haberler"{hidden}>
+    <div class="category-filters" role="group" aria-label="Kategori filtresi">{"".join(controls)}</div>
+    <p class="empty-state no-results" role="status"{' hidden' if items else ''}>Sonuç bulunamadı.</p>
+    {"".join(sections)}
+</section>
 """
-        for item in category_items:
-            html += render_card(item)
-        html += """
-        </section>
-"""
-
-    html += """
-        <p class="empty-state no-results" hidden>Aramanıza uygun haber bulunamadı.</p>
-    </section>
-"""
-    return html
 
 
-def generate_news_html(news_items, stats):
-    generated_at = stats.get("generated_at", "")
-    total = len(news_items)
-
+def generate_news_html(news_items, stats, edition_date=None):
     by_lang = {code: [] for code, _, _ in LANGUAGES}
     for item in news_items:
-        by_lang.setdefault(item.get("lang", "tr"), []).append(item)
-
-    languages = [(code, label, flag) for code, label, flag in LANGUAGES if by_lang.get(code)]
-    if not languages:
-        languages = [LANGUAGES[0]]
-
-    subscribe_link = (
-        ' · <a href="#bulten">📬 Bültene abone ol</a>' if buttondown_username() else ""
-    )
-
-    html = page_head("Günün Haberleri")
-    html += site_nav("index")
-
-    html += f"""
-<main class="site-wrapper">
-    <section class="hero">
-        <h1>Günün Haberleri</h1>
-        <p>{total} haber · Son güncelleme: {escape(str(generated_at))}{subscribe_link}</p>
-    </section>
-"""
-
+        lang = item.get("lang") or "tr"
+        by_lang[lang if lang in by_lang else "tr"].append(item)
+    languages = [(code, label) for code, label, _ in LANGUAGES if by_lang[code]] or [("tr", "Türkçe")]
+    try:
+        date = datetime.strptime(str(edition_date or stats.get("generated_at", ""))[:10], "%Y-%m-%d")
+        date_html = f'<time datetime="{date:%Y-%m-%d}">{issue_label(date)}</time>'
+    except ValueError:
+        date_html = ""
+    subscribe = '<a class="edition-subscribe" href="#bulten">Bültene abone ol</a>' if buttondown_username() else ""
+    tabs = ""
     if len(languages) > 1:
-        html += """
-    <div class="lang-tabs" role="tablist" aria-label="Haber dili">
-"""
-        for index, (code, label, _) in enumerate(languages):
-            selected = "true" if index == 0 else "false"
-            html += (
-                f'        <button class="lang-tab" role="tab" data-lang="{code}" aria-selected="{selected}">'
-                f'{escape(label)} '
-                f'<span class="count">{len(by_lang[code])}</span></button>\n'
-            )
-        html += "    </div>\n"
-
-    html += """
-    <div class="search-box">
-        <input
-            type="search"
-            id="home-search-input"
-            placeholder="Güncel haberlerde ara..."
-            aria-label="Güncel haberlerde ara"
-        >
-    </div>
-"""
-
-    for index, (code, label, _) in enumerate(languages):
-        html += render_language_panel(code, label, by_lang.get(code, []), active=index == 0)
-
-    html += site_footer()
-    html += "</main>\n"
-    html += page_end()
-
-    return html
+        buttons = "".join(
+            f'<button type="button" class="lang-tab" data-lang="{code}" aria-pressed="{str(i == 0).lower()}">{txt(label)} <span class="count">{len(by_lang[code])}</span></button>'
+            for i, (code, label) in enumerate(languages)
+        )
+        tabs = f'<div class="lang-tabs" role="group" aria-label="Haber dili">{buttons}</div>'
+    title = "Günün bülteni" if edition_date else "Son bülten"
+    briefs = "".join(_briefing(by_lang[code], code, i == 0) for i, (code, _) in enumerate(languages))
+    panels = "".join(render_language_panel(code, label, _without_lead(by_lang[code]), i == 0) for i, (code, label) in enumerate(languages))
+    return page_head(title) + site_nav("index") + f"""
+<main id="content" class="site-wrapper" tabindex="-1">
+    <header class="hero">
+        <div><p class="hero-date">HABER BÜLTENİ</p><h1>{title}</h1></div>
+        <div class="edition-meta">{date_html}<span>{len(news_items)} haber</span>{subscribe}</div>
+    </header>
+    {tabs}
+    {briefs}
+    <section class="feed-tools" aria-labelledby="feed-title">
+        <h2 id="feed-title">Haber akışı</h2>
+        <div class="search-box">
+            <span class="search-icon" aria-hidden="true">Ara</span>
+            <label class="sr-only" for="home-search-input">Bu bültende ara</label>
+            <input type="search" id="home-search-input" placeholder="Bu bültende ara">
+        </div>
+        {panels}
+    </section>
+    {site_footer()}
+</main>
+""" + page_end()
