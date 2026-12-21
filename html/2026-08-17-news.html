@@ -1,699 +1,506 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Günün Haberleri</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 1000px;
-            margin: 40px auto;
-            line-height: 1.6;
-        }
-
-        .stats-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            border: 1px solid #ddd;
-            padding: 12px 20px;
-            border-radius: 8px;
-            min-width: 140px;
-            background: #f7f7f7;
-        }
-
-        .stat-card strong {
-            display: block;
-            color: #444;
-        }
-
-        .stat-card span {
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .featured-list {
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 16px 24px;
-            background: #fafafa;
-            margin-bottom: 35px;
-        }
-
-        .featured-list li {
-            margin-bottom: 8px;
-        }
-
-        .category-title {
-            margin-top: 40px;
-            border-bottom: 2px solid #222;
-            padding-bottom: 6px;
-        }
-
-        .news-card {
-            border: 1px solid #ddd;
-            padding: 16px;
-            margin-bottom: 16px;
-            border-radius: 8px;
-        }
-
-        .news-card h3 {
-            margin-top: 0;
-        }
-
-        .source {
-            font-size: 13px;
-            color: #777;
-            margin-bottom: 8px;
-        }
-
-        a {
-            color: #0066cc;
-        }
-        .search-box {
-    margin: 25px 0;
-    }
-
-        .search-box input {
-            width: 100%;
-            padding: 12px 14px;
-            font-size: 16px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-        }
-
-            .category-filters {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-                margin: 20px 0 30px;
-            }
-
-            .category-filter-btn {
-                padding: 8px 14px;
-                border: 1px solid #ddd;
-                border-radius: 999px;
-                background: #f7f7f7;
-                cursor: pointer;
-            }
-
-            .category-filter-btn.active {
-                background: #222;
-                color: white;
-            }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#215541">
+    <meta name="description" content="Türkçe ve İngilizce haber bülteni. Gelişmeleri ve orijinal kaynakları tek yerde okuyun.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="AI Haber">
+    <title>Günün bülteni | AI Haber</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icons/favicon-32.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/news.css">
+    <script src="assets/js/news.js" defer></script>
 </head>
 <body>
 
-        <nav>
-            <a href="index.html">Güncel Haberler</a> |
-            <a href="archive.html">Arşiv</a> |
-            <a href="search.html">Arama</a>
-        </nav>
-    <h1>Günün Haberleri</h1>
-    <div class="search-box">
-    <input
-        type="text"
-        id="home-search-input"
-        placeholder="Güncel haberlerde ara..."
-    >
-</div>
-
-<div class="category-filters">
-    <button class="category-filter-btn active" data-category="all">Tümü</button>
-    <button class="category-filter-btn" data-category="ekonomi">Ekonomi</button>
-    <button class="category-filter-btn" data-category="teknoloji">Teknoloji</button>
-    <button class="category-filter-btn" data-category="dünya">Dünya</button>
-    <button class="category-filter-btn" data-category="gümrük">Gümrük</button>
-    <button class="category-filter-btn" data-category="genel">Genel</button>
-</div>
-
-
-    <div class="stats-grid">
-
-        <div class="stat-card">
-            <strong>toplam_haber</strong>
-            <span>28</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>ekonomi</strong>
-            <span>1</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>dünya</strong>
-            <span>6</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>genel</strong>
-            <span>21</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>generated_at</strong>
-            <span>2026-08-17 05:37</span>
-        </div>
-
+<a class="skip-link" href="#content">İçeriğe geç</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AI Haber</a>
+        <nav class="nav-links" aria-label="Ana menü"><a href="index.html" class="active" aria-current="page">Güncel</a><a href="archive.html">Arşiv</a><a href="search.html">Arama</a></nav>
+        <button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button>
     </div>
+</header>
 
-    <h2>🔥 Öne Çıkan Haberler</h2>
-    <ul class="featured-list">
+<nav class="tab-bar" aria-label="Alt menü"><a href="index.html" class="active" aria-current="page"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Güncel</span></a><a href="archive.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M10 12.5h4"/></svg><span>Arşiv</span></a><a href="search.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span>Arama</span></a></nav>
 
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cr499d52e3xo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>ABD ve Türkiye'nin Ukrayna'ya silah transferi planı neden tartışılıyor, Moskova ne diyor?</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cdrvv7l25l6o?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Türkiye kriterleri yerine getirirse vizesiz AB hemen gelecek mi?</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cvg4d4jlvgpo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>17 Ağustos Depremi: 1999 ve sonrasında neler yaşandı, kaç kişi hayatını kaybetti?</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cgk44236z5do?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Cumhurbaşkanı Erdoğan Mısır'ın Mekke paktına katılabileceğini açıkladı</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/crrv8q7elnlo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>AKP'nin 25. kuruluş yıldönümünde Erdoğan: 'Daha nice yıllar Türkiye'ye hizmet mücadelesi içinde olacağım'</strong>
-            </a>
-        </li>
-
-    </ul>
-
-    <h2 class="category-title">EKONOMI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            abd ve türkiye'nin ukrayna'ya silah transferi planı neden tartışılıyor, moskova ne diyor?
-            rusya, ukrayna'ya yeni silahlar tedarik edilmesinin moskova ile ilişkilerine zarar verebileceğini belirterek abd ve türkiye'yi bu yönde bir adımdan kaçınmaları konusunda uyardı. abd dışişleri bakanlığı tarafından kongre'ye gönderilen 6 ağustos tarihli bildirime göre, yaklaşık 256 milyon dolar değerindeki önemli savunma ekipmanlarının ukrayna'ya transfer edilmesi planlanıyor.
-            ekonomi
-            bbc türkçe
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>ABD ve Türkiye'nin Ukrayna'ya silah transferi planı neden tartışılıyor, Moskova ne diyor?</h3>
-                    <p>Rusya, Ukrayna'ya yeni silahlar tedarik edilmesinin Moskova ile ilişkilerine zarar verebileceğini belirterek ABD ve Türkiye'yi bu yönde bir adımdan kaçınmaları konusunda uyardı. ABD Dışişleri Bakanlığı tarafından Kongre'ye gönderilen 6 Ağustos tarihli bildirime göre, yaklaşık 256 milyon dolar değerindeki önemli savunma ekipmanlarının Ukrayna'ya transfer edilmesi planlanıyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cr499d52e3xo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">DÜNYA</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            türkiye kriterleri yerine getirirse vizesiz ab hemen gelecek mi?
-            avrupa birliği'nin (ab) vize muafiyeti uyguladığı ülkeler arasında yer almak isteyen türkiye, kalan son altı kriteri karşılamak için geçtiğimiz günlerde bakanlıklar arasında çalışma başlattı.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Türkiye kriterleri yerine getirirse vizesiz AB hemen gelecek mi?</h3>
-                    <p>Avrupa Birliği'nin (AB) vize muafiyeti uyguladığı ülkeler arasında yer almak isteyen Türkiye, kalan son altı kriteri karşılamak için geçtiğimiz günlerde bakanlıklar arasında çalışma başlattı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cdrvv7l25l6o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            cumhurbaşkanı erdoğan mısır'ın mekke paktına katılabileceğini açıkladı
-            cumhurbaşkanı erdoğan, el cezire kanalında yayımlanan röportajında, mekke güvenlik paktından suriye'ye ve avrupa birliği üyeliğine türkiye'nin dış politikasına dair önemli konularda açıklamalarda bulundu.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Cumhurbaşkanı Erdoğan Mısır'ın Mekke paktına katılabileceğini açıkladı</h3>
-                    <p>Cumhurbaşkanı Erdoğan, El Cezire kanalında yayımlanan röportajında, Mekke güvenlik paktından Suriye'ye ve Avrupa Birliği üyeliğine Türkiye'nin dış politikasına dair önemli konularda açıklamalarda bulundu.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cgk44236z5do?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            akp'nin 25. kuruluş yıldönümünde erdoğan: 'daha nice yıllar türkiye'ye hizmet mücadelesi içinde olacağım'
-            adalet ve kalkınma partisi'nin 25. kuruluş yıldönümü cumhurbaşkanı ve partinin genel başkanı recep tayyip erdoğan'ın katılımıyla ankara millet bahçesi'ndeki miting ile kutlanıyor. kalabalığın toplandığı etkinlik alanında erdoğan konuşma yaptı
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>AKP'nin 25. kuruluş yıldönümünde Erdoğan: 'Daha nice yıllar Türkiye'ye hizmet mücadelesi içinde olacağım'</h3>
-                    <p>Adalet ve Kalkınma Partisi'nin 25. kuruluş yıldönümü Cumhurbaşkanı ve partinin genel başkanı Recep Tayyip Erdoğan'ın katılımıyla Ankara Millet Bahçesi'ndeki miting ile kutlanıyor. Kalabalığın toplandığı etkinlik alanında Erdoğan konuşma yaptı</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/crrv8q7elnlo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            abdullah gül anlatıyor: adalet ve kalkınma partisi nasıl kuruldu?
-            abdullah gül, adalet ve kalkınma partisi'nin önde gelen kurucularından... türkiye'de başbakanlık, başbakanlık yardımcılığı, dışişleri bakanlığı ve cumhurbaşkanlığı yaptı. gül, i̇stanbul'daki çalışma ofisinde bbc türkçe'nin partinin kuruluşuyla ilgili sorularını yanıtladı. mahmut hamsici ve osman kaytazoğlu'nun haberi
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Abdullah Gül anlatıyor: Adalet ve Kalkınma Partisi nasıl kuruldu?</h3>
-                    <p>Abdullah Gül, Adalet ve Kalkınma Partisi'nin önde gelen kurucularından... Türkiye'de başbakanlık, başbakanlık yardımcılığı, dışişleri bakanlığı ve cumhurbaşkanlığı yaptı. Gül, İstanbul'daki çalışma ofisinde BBC Türkçe'nin partinin kuruluşuyla ilgili sorularını yanıtladı. Mahmut Hamsici ve Osman Kaytazoğlu'nun haberi</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/ckgv5l43xpno?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            meta bu davayı kaybederse, instagram ve facebook sonsuza dek değişebilir
-            abd'de kaliforniya ve new york'un da aralarında bulunduğu 30 eyaletin meta'ya açtığı çocuk gizliliği davasında duruşmalar başlıyor. dava sonucunda instagram ve facebook platformlarında köklü değişiklikler yapılması isteniyor.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Meta bu davayı kaybederse, Instagram ve Facebook sonsuza dek değişebilir</h3>
-                    <p>ABD'de Kaliforniya ve New York'un da aralarında bulunduğu 30 eyaletin Meta'ya açtığı çocuk gizliliği davasında duruşmalar başlıyor. Dava sonucunda Instagram ve Facebook platformlarında köklü değişiklikler yapılması isteniyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/meta-bu-davayi-kaybederse-instagram-ve-facebook-sonsuza-dek-degisebilir-954119.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            rusya, ukrayna'nın 2026 yılındaki en büyük drone saldırısında en az yedi kişinin öldüğünü açıkladı
-            rus yetkililer, ukrayna'nın bu yıl gerçekleştirdiği en geniş kapsamlı drone saldırısında rusya genelinde en az yedi kişinin hayatını kaybettiğini bildirdi.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Rusya, Ukrayna'nın 2026 yılındaki en büyük drone saldırısında en az yedi kişinin öldüğünü açıkladı</h3>
-                    <p>Rus yetkililer, Ukrayna'nın bu yıl gerçekleştirdiği en geniş kapsamlı drone saldırısında Rusya genelinde en az yedi kişinin hayatını kaybettiğini bildirdi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/rusya-ukraynanin-2026-yilindaki-en-buyuk-drone-saldirisinda-en-az-yedi-kisinin-oldugunu-acikladi-954118.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">GENEL</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            17 ağustos depremi: 1999 ve sonrasında neler yaşandı, kaç kişi hayatını kaybetti?
-            türkiye'nin yakın tarihinin en büyük felaketi olarak gösterilen 17 ağustos depremi'nin üzerinden 25 yıl geçti. 1999 yılında 16 ağustos'u 17 ağustos'a bağlayan gece meydana gelen 7,4 büyüklüğündeki yer sarsıntısı, türkiye tarihinin en büyük ikinci depremi olarak kayıtlara geçti. merkez üssü gölcük olan deprem, marmara bölgesi'nin genelinde hissedildi. kuzey anadolu fay hattı'nın kırılmasıyla meydana gelen deprem, i̇stanbul, bolu, bursa, eskişehir, kocaeli, sakarya ve yalova'da can ve mal kaybına neden oldu.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>17 Ağustos Depremi: 1999 ve sonrasında neler yaşandı, kaç kişi hayatını kaybetti?</h3>
-                    <p>Türkiye'nin yakın tarihinin en büyük felaketi olarak gösterilen 17 Ağustos Depremi'nin üzerinden 25 yıl geçti. 1999 yılında 16 Ağustos'u 17 Ağustos'a bağlayan gece meydana gelen 7,4 büyüklüğündeki yer sarsıntısı, Türkiye tarihinin en büyük ikinci depremi olarak kayıtlara geçti. Merkez üssü Gölcük olan deprem, Marmara Bölgesi'nin genelinde hissedildi. Kuzey Anadolu Fay Hattı'nın kırılmasıyla meydana gelen deprem, İstanbul, Bolu, Bursa, Eskişehir, Kocaeli, Sakarya ve Yalova'da can ve mal kaybına neden oldu.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cvg4d4jlvgpo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            bülent arınç'ın gözünden akp'nin 25 yılı: 'sistemi düzeltin, ehliyete, liyakate, istişareye önem verin'
-            adalet ve kalkınma partisi'nin kurucularından, eski başbakan yardımcısı bülent arınç bbc türkçe'nin sorularını yanıtladı. arınç, kurucusu olduğu partiyi savunurken "kuruluş ilkelerine dönme" çağrısı yaptı.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Bülent Arınç'ın gözünden AKP'nin 25 yılı: 'Sistemi düzeltin, ehliyete, liyakate, istişareye önem verin'</h3>
-                    <p>Adalet ve Kalkınma Partisi'nin kurucularından, eski Başbakan Yardımcısı Bülent Arınç BBC Türkçe'nin sorularını yanıtladı. Arınç, kurucusu olduğu partiyi savunurken "kuruluş ilkelerine dönme" çağrısı yaptı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cre42v0vppzo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            17 ağustos'un üzerinden 27 yıl geçti: deprem kentleri yeniden ayağa kalktı
-            17 ağustos 1999'da 45 saniye süren deprem, marmara bölgesi'nde büyük yıkıma neden oldu. aradan geçen 27 yılda depremden ağır yara alan kentlerde kentsel dönüşüm, yeni yerleşim alanları ve depreme dayanıklı yapılaşma çalışmaları hayata geçirildi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>17 Ağustos'un üzerinden 27 yıl geçti: Deprem kentleri yeniden ayağa kalktı</h3>
-                    <p>17 Ağustos 1999'da 45 saniye süren deprem, Marmara Bölgesi'nde büyük yıkıma neden oldu. Aradan geçen 27 yılda depremden ağır yara alan kentlerde kentsel dönüşüm, yeni yerleşim alanları ve depreme dayanıklı yapılaşma çalışmaları hayata geçirildi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/17-agustosun-uzerinden-27-yil-gecti-deprem-kentleri-yeniden-ayaga-kalkti-954123.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            aşırı sıcaklar ve kuraklık dünyayı yakıyor: orman yangınları üç ülkenin toplam yüzölçümüne ulaştı
-            dünya genelinde rekor kıran sıcaklıklar ve şiddetli kuraklık nedeniyle çıkan orman yangınları, yıl başından bu yana i̇spanya, fransa ve almanya'nın toplam yüzölçümüne denk gelen bir alanı küle çevirdi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Aşırı sıcaklar ve kuraklık dünyayı yakıyor: Orman yangınları üç ülkenin toplam yüzölçümüne ulaştı</h3>
-                    <p>Dünya genelinde rekor kıran sıcaklıklar ve şiddetli kuraklık nedeniyle çıkan orman yangınları, yıl başından bu yana İspanya, Fransa ve Almanya'nın toplam yüzölçümüne denk gelen bir alanı küle çevirdi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/asiri-sicaklar-ve-kuraklik-dunyayi-yakiyor-orman-yanginlari-uc-ulkenin-toplam-yuzolcumune-ulasti-954122.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇talya'da bir müzeden rönesans dönemine ait dört değerli tablo çalındı
-            i̇talya kültür bakanı alessandro giuli, messina bölgesel disiplinlerarası müzesi'nden antonello da messina'ya atfedilen san gregorio poliptiği'nin üç paneli ile çocuklu meryem ve mesih konulu çift taraflı bir panelin cumartesi gecesi çalındığını doğruladı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>İtalya'da bir müzeden Rönesans dönemine ait dört değerli tablo çalındı</h3>
-                    <p>İtalya Kültür Bakanı Alessandro Giuli, Messina Bölgesel Disiplinlerarası Müzesi'nden Antonello da Messina'ya atfedilen San Gregorio Poliptiği'nin üç paneli ile Çocuklu Meryem ve Mesih konulu çift taraflı bir panelin cumartesi gecesi çalındığını doğruladı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/italyada-bir-muzeden-ronesans-donemine-ait-dort-degerli-tablo-calindi-954120.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇bb davasında ikinci celse bugün başlıyor
-            i̇stanbul 33. ağır ceza mahkemesi'nde görülen i̇stanbul büyükşehir belediyesi (i̇bb) davasına 40 günlük aranın ardından bugün devam edilecek. dava, silivri'deki marmara kapalı ceza i̇nfaz kurumu'nun karşısında bulunan yeni duruşma salonunda görülüyor.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>İBB davasında ikinci celse bugün başlıyor</h3>
-                    <p>İstanbul 33. Ağır Ceza Mahkemesi'nde görülen İstanbul Büyükşehir Belediyesi (İBB) davasına 40 günlük aranın ardından bugün devam edilecek. Dava, Silivri'deki Marmara Kapalı Ceza İnfaz Kurumu'nun karşısında bulunan yeni duruşma salonunda görülüyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c5yvvv1z4yko?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            ayşe böhürler ile akp'nin 25 yılı: 'kendimizle yüzleşen bir partiyiz, esneme kabiliyetimiz var'
-            adalet ve kalkınma partisi'nin kurucularından, hali hazırda kayseri milletvekili olan ayşe böhürler, bbc türkçe'nin sorularını yanıtladı. böhürler, seçmen kitlesindeki değişimi gördüklerini söylüyor, ak parti'nin "esneme kabiliyeti" olduğunu özellikle vurguluyor. mahmut hamsici ve osman kaytazoğlu'nun haberi
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Ayşe Böhürler ile AKP'nin 25 yılı: 'Kendimizle yüzleşen bir partiyiz, esneme kabiliyetimiz var'</h3>
-                    <p>Adalet ve Kalkınma Partisi'nin kurucularından, hali hazırda Kayseri milletvekili olan Ayşe Böhürler, BBC Türkçe'nin sorularını yanıtladı. Böhürler, seçmen kitlesindeki değişimi gördüklerini söylüyor, AK Parti'nin "esneme kabiliyeti" olduğunu özellikle vurguluyor. Mahmut Hamsici ve Osman Kaytazoğlu'nun haberi</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/crk5v8yj3e5o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            trump'tan kuzey kore'ye i̇ran savaşı jesti
-            trump, güney kore'nin i̇ran savaşına katılmaması üzerine ortak askeri tatbikatların ölçeğini küçülteceğini söyledi
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Trump'tan Kuzey Kore'ye İran savaşı jesti</h3>
-                    <p>Trump, Güney Kore'nin İran savaşına katılmaması üzerine ortak askeri tatbikatların ölçeğini küçülteceğini söyledi</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/trumptan-kuzey-koreye-iran-savasi-jesti-954117.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            bahçeli: terörsüz türkiye milletin eseri olacak
-            'terörsüz türkiye' hedefinin milletin ortak eseri olacağını vurgulayan mhp genel başkanı devlet bahçeli, kapalı kapılar ardında bir pazarlığın söz konusu olmadığını belirtti, provokasyonlara karşı dikkatli olunması çağrısında bulundu.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Bahçeli: Terörsüz Türkiye milletin eseri olacak</h3>
-                    <p>'Terörsüz Türkiye' hedefinin milletin ortak eseri olacağını vurgulayan MHP Genel Başkanı Devlet Bahçeli, kapalı kapılar ardında bir pazarlığın söz konusu olmadığını belirtti, provokasyonlara karşı dikkatli olunması çağrısında bulundu.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/bahceli-terorsuz-turkiye-milletin-eseri-olacak-954115.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            yeni haftada hava nasıl olacak?
-            yeni haftada kuzey kesimlerde yağış aralıklarla sürecek. yarından itibaren iç ve güney bölgelerde yağış azalacak. çarşamba ve perşembe marmara ve karadeniz yeni yağışlı sistemin etkisine girecek. sıcaklık hafta ortasında birkaç derece artacak.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Yeni haftada hava nasıl olacak?</h3>
-                    <p>Yeni haftada kuzey kesimlerde yağış aralıklarla sürecek. Yarından itibaren iç ve güney bölgelerde yağış azalacak. Çarşamba ve perşembe Marmara ve Karadeniz yeni yağışlı sistemin etkisine girecek. Sıcaklık hafta ortasında birkaç derece artacak.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/yeni-haftada-hava-nasil-olacak-954114.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            'difficult to say with a straight face': tapper reacts to fox news' statement on settlement
-            a settlement has been reached in dominion voting systems' defamation case against fox news, the judge for the case announced. the network will pay more than $787 million to dominion, a lawyer for the company said.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>'Difficult to say with a straight face': Tapper reacts to Fox News' statement on settlement</h3>
-                    <p>A settlement has been reached in Dominion Voting Systems' defamation case against Fox News, the judge for the case announced. The network will pay more than $787 million to Dominion, a lawyer for the company said.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            millions in the us could face massive consequences unless mccarthy can navigate out of a debt trap he set for biden
-            • desantis goes to washington, a place he once despised, looking for support to take on trump • opinion: for the gop to win, it must ditch trump • chris christie mulling 2024 white house bid • analysis: the fire next time has begun burning in tennessee
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</h3>
-                    <p>• DeSantis goes to Washington, a place he once despised, looking for support to take on Trump • Opinion: For the GOP to win, it must ditch Trump • Chris Christie mulling 2024 White House bid • Analysis: The fire next time has begun burning in Tennessee</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            newly released video shows scene of jeremy renner's snowplow accident
-            newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor jeremy renner after a near-fatal snowplow accident in january. the "avengers" actor broke more than 30 bones and suffered other severe injuries. cnn's chloe melas has more.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Newly released video shows scene of Jeremy Renner's snowplow accident</h3>
-                    <p>Newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor Jeremy Renner after a near-fatal snowplow accident in January. The "Avengers" actor broke more than 30 bones and suffered other severe injuries. CNN's Chloe Melas has more.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            mükemmel köpekbalığı fotoğrafını çekmeye çalışırken ısırılan internet fenomenleri
-            tayane dalazen, brezilya'da köpekbalığı dalışı gezisindeyken saldırıya uğradı.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Mükemmel köpekbalığı fotoğrafını çekmeye çalışırken ısırılan internet fenomenleri</h3>
-                    <p>Tayane Dalazen, Brezilya'da köpekbalığı dalışı gezisindeyken saldırıya uğradı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c9355exgv5go?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            kaybolan kedi, 10 yıl sonra evine geri döndü
-            on yıl önce kaybolan 13 yaşındaki kedi charlie evine geri döndü.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Kaybolan kedi, 10 yıl sonra evine geri döndü</h3>
-                    <p>On yıl önce kaybolan 13 yaşındaki kedi Charlie evine geri döndü.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/kaybolan-kedi-10-yil-sonra-evine-geri-dondu-954121.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            soykırımcı i̇srail ordusundan lübnan'ın güneyine hava saldırısı
-            katil i̇srail ordusu, ateşkese rağmen lübnan'ın güneyindeki huceyr vadisi'ne hava saldırısı düzenledi, hiyam beldesine otomatik silahlarla ateş açtı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Soykırımcı İsrail ordusundan Lübnan'ın güneyine hava saldırısı</h3>
-                    <p>Katil İsrail ordusu, ateşkese rağmen Lübnan'ın güneyindeki Huceyr Vadisi'ne hava saldırısı düzenledi, Hiyam beldesine otomatik silahlarla ateş açtı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/soykirimci-israil-ordusundan-lubnanin-guneyine-hava-saldirisi-954116.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            here are the 20 specific fox broadcasts and tweets dominion says were defamatory
-            • fox-dominion trial delay 'is not unusual,' judge says • fox news' defamation battle isn't stopping trump's election lies
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</h3>
-                    <p>• Fox-Dominion trial delay 'is not unusual,' judge says • Fox News' defamation battle isn't stopping Trump's election lies</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            judge in fox news-dominion defamation trial: 'the parties have resolved their case'
-            the judge just announced in court that a settlement has been reached in the historic defamation case between fox news and dominion voting systems.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Judge in Fox News-Dominion defamation trial: 'The parties have resolved their case'</h3>
-                    <p>The judge just announced in court that a settlement has been reached in the historic defamation case between Fox News and Dominion Voting Systems.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            white homeowner accused of shooting a black teen who rang his doorbell turns himself in to face criminal charges
-            • 'a major part of ralph died': aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate new york, officials say
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>White homeowner accused of shooting a Black teen who rang his doorbell turns himself in to face criminal charges</h3>
-                    <p>• 'A major part of Ralph died': Aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate New York, officials say</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/us/kansas-city-ralph-yarl-shooting-tuesday/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            jake gyllenhaal and jamie lee curtis spent the covid-19 lockdown together
-            it's sourdough bread and handstands for jake gyllenhaal and jamie lee curtis.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Jake Gyllenhaal and Jamie Lee Curtis spent the Covid-19 lockdown together</h3>
-                    <p>It's sourdough bread and handstands for Jake Gyllenhaal and Jamie Lee Curtis.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/entertainment/jake-gyllenhaal-jamie-lee-curtis-pandemic-living/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            toddler crawls through white house fence, prompts secret service response
-            a tiny intruder infiltrated white house grounds tuesday, prompting a swift response from the us secret service.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Toddler crawls through White House fence, prompts Secret Service response</h3>
-                    <p>A tiny intruder infiltrated White House grounds Tuesday, prompting a swift response from the US Secret Service.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/politics/white-house-toddler/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-        <script>
-            const homeSearchInput = document.querySelector("#home-search-input");
-            const newsCards = document.querySelectorAll(".news-card");
-            const categoryButtons = document.querySelectorAll(".category-filter-btn");
-
-            let selectedCategory = "all";
-
-            function filterNews() {
-                const query = homeSearchInput.value.toLowerCase();
-
-                newsCards.forEach(function (card) {
-                    const text = card.dataset.search || "";
-                    const category = card.dataset.category || "genel";
-
-                    const matchesSearch = text.includes(query);
-                    const matchesCategory =
-                        selectedCategory === "all" || category === selectedCategory;
-
-                    if (matchesSearch && matchesCategory) {
-                        card.style.display = "block";
-                    } else {
-                        card.style.display = "none";
-                    }
-                });
-            }
-
-            homeSearchInput.addEventListener("input", filterNews);
-
-            categoryButtons.forEach(function (button) {
-                button.addEventListener("click", function () {
-                    categoryButtons.forEach(function (btn) {
-                        btn.classList.remove("active");
-                    });
-
-                    button.classList.add("active");
-                    selectedCategory = button.dataset.category;
-
-                    filterNews();
-                });
-            });
-        </script>
-
-    </body>
-    </html>
+<main id="content" class="site-wrapper" tabindex="-1">
+    <header class="hero">
+        <div><p class="hero-date">HABER BÜLTENİ</p><h1>Günün bülteni</h1></div>
+        <div class="edition-meta"><time datetime="2026-08-17">17 Ağustos 2026</time><span>28 haber</span><a class="edition-subscribe" href="#bulten">Bültene abone ol</a></div>
+    </header>
+    <div class="lang-tabs" role="group" aria-label="Haber dili"><button type="button" class="lang-tab" data-lang="tr" aria-pressed="true">Türkçe <span class="count">20</span></button><button type="button" class="lang-tab" data-lang="en" aria-pressed="false">İngilizce <span class="count">8</span></button></div>
     
+<section class="edition-stories" data-brief-lang="tr" aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Dünya</p>
+            <h2 lang="tr">ABD ve Türkiye&#x27;nin Ukrayna&#x27;ya silah transferi planı neden tartışılıyor, Moskova ne diyor?</h2>
+            <p lang="tr">Rusya, Ukrayna&#x27;ya yeni silahlar tedarik edilmesinin Moskova ile ilişkilerine zarar verebileceğini belirterek ABD ve Türkiye&#x27;yi bu yönde bir adımdan kaçınmaları konusunda uyardı. ABD Dışişleri Bakanlığı tarafından Kongre&#x27;ye gönderilen 6 Ağustos tarihli bildirime göre, yaklaşık 256 milyon dolar değerindeki önemli savunma ekipmanlarının Ukrayna&#x27;ya transfer edilmesi planlanıyor.</p>
+            <div class="card-footer"><span class="source">BBC Türkçe · 16.08.2026 15:50</span>
+            <a class="read-link" href="https://www.bbc.com/turkce/articles/cr499d52e3xo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/cdrvv7l25l6o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Türkiye kriterleri yerine getirirse vizesiz AB hemen gelecek mi?</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/cvg4d4jlvgpo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">17 Ağustos Depremi: 1999 ve sonrasında neler yaşandı, kaç kişi hayatını kaybetti?</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/cgk44236z5do?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Cumhurbaşkanı Erdoğan Mısır&#x27;ın Mekke paktına katılabileceğini açıkladı</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/crrv8q7elnlo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">AKP&#x27;nin 25. kuruluş yıldönümünde Erdoğan: &#x27;Daha nice yıllar Türkiye&#x27;ye hizmet mücadelesi içinde olacağım&#x27;</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+<section class="edition-stories" data-brief-lang="en" hidden aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Ekonomi</p>
+            <h2 lang="en">&#x27;Difficult to say with a straight face&#x27;: Tapper reacts to Fox News&#x27; statement on settlement</h2>
+            <p lang="en">A settlement has been reached in Dominion Voting Systems&#x27; defamation case against Fox News, the judge for the case announced. The network will pay more than $787 million to Dominion, a lawyer for the company said.</p>
+            <div class="card-footer"><span class="source">CNN  · 19.04.2023 00:17</span>
+            <a class="read-link" href="https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank" rel="noopener">Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank" rel="noopener">Newly released video shows scene of Jeremy Renner&#x27;s snowplow accident</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank" rel="noopener">Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank" rel="noopener">Judge in Fox News-Dominion defamation trial: &#x27;The parties have resolved their case&#x27;</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+    <section class="feed-tools" aria-labelledby="feed-title">
+        <h2 id="feed-title">Haber akışı</h2>
+        <div class="search-box">
+            <span class="search-icon" aria-hidden="true">Ara</span>
+            <label class="sr-only" for="home-search-input">Bu bültende ara</label>
+            <input type="search" id="home-search-input" placeholder="Bu bültende ara">
+        </div>
+        
+<section class="lang-panel" id="panel-tr" data-lang="tr" aria-label="Türkçe haberler">
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">19</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">10</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="genel">Genel <span class="count">8</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="teknoloji">Teknoloji <span class="count">1</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">10 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="türkiye kriterleri yerine getirirse vizesiz ab hemen gelecek mi? avrupa birliği&#x27;nin (ab) vize muafiyeti uyguladiği ülkeler arasinda yer almak isteyen türkiye, kalan son alti kriteri karşilamak için geçtiğimiz günlerde bakanliklar arasinda çalişma başlatti. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Türkiye kriterleri yerine getirirse vizesiz AB hemen gelecek mi?</h3>
+            <p>Avrupa Birliği&#x27;nin (AB) vize muafiyeti uyguladığı ülkeler arasında yer almak isteyen Türkiye, kalan son altı kriteri karşılamak için geçtiğimiz günlerde bakanlıklar arasında çalışma başlattı.</p>
+            <div class="source">BBC Türkçe · 17.08.2026 06:10</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cdrvv7l25l6o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="cumhurbaşkani erdoğan misir&#x27;in mekke paktina katilabileceğini açikladi cumhurbaşkani erdoğan, el cezire kanalinda yayimlanan röportajinda, mekke güvenlik paktindan suriye&#x27;ye ve avrupa birliği üyeliğine türkiye&#x27;nin diş politikasina dair önemli konularda açiklamalarda bulundu. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Cumhurbaşkanı Erdoğan Mısır&#x27;ın Mekke paktına katılabileceğini açıkladı</h3>
+            <p>Cumhurbaşkanı Erdoğan, El Cezire kanalında yayımlanan röportajında, Mekke güvenlik paktından Suriye&#x27;ye ve Avrupa Birliği üyeliğine Türkiye&#x27;nin dış politikasına dair önemli konularda açıklamalarda bulundu.</p>
+            <div class="source">BBC Türkçe · 17.08.2026 00:13</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cgk44236z5do?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="abdullah gül anlatiyor: adalet ve kalkinma partisi nasil kuruldu? abdullah gül, adalet ve kalkinma partisi&#x27;nin önde gelen kurucularindan... türkiye&#x27;de başbakanlik, başbakanlik yardimciliği, dişişleri bakanliği ve cumhurbaşkanliği yapti. gül, istanbul&#x27;daki çalişma ofisinde bbc türkçe&#x27;nin partinin kuruluşuyla ilgili sorularini yanitladi. mahmut hamsici ve osman kaytazoğlu&#x27;nun haberi dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Abdullah Gül anlatıyor: Adalet ve Kalkınma Partisi nasıl kuruldu?</h3>
+            <p>Abdullah Gül, Adalet ve Kalkınma Partisi&#x27;nin önde gelen kurucularından... Türkiye&#x27;de başbakanlık, başbakanlık yardımcılığı, dışişleri bakanlığı ve cumhurbaşkanlığı yaptı. Gül, İstanbul&#x27;daki çalışma ofisinde BBC Türkçe&#x27;nin partinin kuruluşuyla ilgili sorularını yanıtladı. Mahmut Hamsici ve Osman Kaytazoğlu&#x27;nun haberi</p>
+            <div class="source">BBC Türkçe · 14.08.2026 23:21</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/ckgv5l43xpno?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="aşiri sicaklar ve kuraklik dünyayi yakiyor: orman yanginlari üç ülkenin toplam yüzölçümüne ulaşti dünya genelinde rekor kiran sicakliklar ve şiddetli kuraklik nedeniyle çikan orman yanginlari, yil başindan bu yana ispanya, fransa ve almanya&#x27;nin toplam yüzölçümüne denk gelen bir alani küle çevirdi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Aşırı sıcaklar ve kuraklık dünyayı yakıyor: Orman yangınları üç ülkenin toplam yüzölçümüne ulaştı</h3>
+            <p>Dünya genelinde rekor kıran sıcaklıklar ve şiddetli kuraklık nedeniyle çıkan orman yangınları, yıl başından bu yana İspanya, Fransa ve Almanya&#x27;nın toplam yüzölçümüne denk gelen bir alanı küle çevirdi.</p>
+            <div class="source">TRT Haber · 17.08.2026 08:30</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/asiri-sicaklar-ve-kuraklik-dunyayi-yakiyor-orman-yanginlari-uc-ulkenin-toplam-yuzolcumune-ulasti-954122.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="italya&#x27;da bir müzeden rönesans dönemine ait dört değerli tablo çalindi italya kültür bakani alessandro giuli, messina bölgesel disiplinlerarasi müzesi&#x27;nden antonello da messina&#x27;ya atfedilen san gregorio poliptiği&#x27;nin üç paneli ile çocuklu meryem ve mesih konulu çift tarafli bir panelin cumartesi gecesi çalindiğini doğruladi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>İtalya&#x27;da bir müzeden Rönesans dönemine ait dört değerli tablo çalındı</h3>
+            <p>İtalya Kültür Bakanı Alessandro Giuli, Messina Bölgesel Disiplinlerarası Müzesi&#x27;nden Antonello da Messina&#x27;ya atfedilen San Gregorio Poliptiği&#x27;nin üç paneli ile Çocuklu Meryem ve Mesih konulu çift taraflı bir panelin cumartesi gecesi çalındığını doğruladı.</p>
+            <div class="source">TRT Haber · 17.08.2026 08:25</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/italyada-bir-muzeden-ronesans-donemine-ait-dort-degerli-tablo-calindi-954120.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="meta bu davayi kaybederse, instagram ve facebook sonsuza dek değişebilir abd&#x27;de kaliforniya ve new york&#x27;un da aralarinda bulunduğu 30 eyaletin meta&#x27;ya açtiği çocuk gizliliği davasinda duruşmalar başliyor. dava sonucunda instagram ve facebook platformlarinda köklü değişiklikler yapilmasi isteniyor. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Meta bu davayı kaybederse, Instagram ve Facebook sonsuza dek değişebilir</h3>
+            <p>ABD&#x27;de Kaliforniya ve New York&#x27;un da aralarında bulunduğu 30 eyaletin Meta&#x27;ya açtığı çocuk gizliliği davasında duruşmalar başlıyor. Dava sonucunda Instagram ve Facebook platformlarında köklü değişiklikler yapılması isteniyor.</p>
+            <div class="source">TRT Haber · 17.08.2026 08:19</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/meta-bu-davayi-kaybederse-instagram-ve-facebook-sonsuza-dek-degisebilir-954119.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="rusya, ukrayna&#x27;nin 2026 yilindaki en büyük drone saldirisinda en az yedi kişinin öldüğünü açikladi rus yetkililer, ukrayna&#x27;nin bu yil gerçekleştirdiği en geniş kapsamli drone saldirisinda rusya genelinde en az yedi kişinin hayatini kaybettiğini bildirdi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Rusya, Ukrayna&#x27;nın 2026 yılındaki en büyük drone saldırısında en az yedi kişinin öldüğünü açıkladı</h3>
+            <p>Rus yetkililer, Ukrayna&#x27;nın bu yıl gerçekleştirdiği en geniş kapsamlı drone saldırısında Rusya genelinde en az yedi kişinin hayatını kaybettiğini bildirdi.</p>
+            <div class="source">TRT Haber · 17.08.2026 08:17</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/rusya-ukraynanin-2026-yilindaki-en-buyuk-drone-saldirisinda-en-az-yedi-kisinin-oldugunu-acikladi-954118.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="trump&#x27;tan kuzey kore&#x27;ye iran savaşi jesti trump, güney kore&#x27;nin iran savaşina katilmamasi üzerine ortak askeri tatbikatlarin ölçeğini küçülteceğini söyledi dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Trump&#x27;tan Kuzey Kore&#x27;ye İran savaşı jesti</h3>
+            <p>Trump, Güney Kore&#x27;nin İran savaşına katılmaması üzerine ortak askeri tatbikatların ölçeğini küçülteceğini söyledi</p>
+            <div class="source">TRT Haber · 17.08.2026 08:15</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/trumptan-kuzey-koreye-iran-savasi-jesti-954117.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="kaybolan kedi, 10 yil sonra evine geri döndü on yil önce kaybolan 13 yaşindaki kedi charlie evine geri döndü. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Kaybolan kedi, 10 yıl sonra evine geri döndü</h3>
+            <p>On yıl önce kaybolan 13 yaşındaki kedi Charlie evine geri döndü.</p>
+            <div class="source">TRT Haber · 17.08.2026 08:26</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/kaybolan-kedi-10-yil-sonra-evine-geri-dondu-954121.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="soykirimci israil ordusundan lübnan&#x27;in güneyine hava saldirisi katil israil ordusu, ateşkese rağmen lübnan&#x27;in güneyindeki huceyr vadisi&#x27;ne hava saldirisi düzenledi, hiyam beldesine otomatik silahlarla ateş açti. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Soykırımcı İsrail ordusundan Lübnan&#x27;ın güneyine hava saldırısı</h3>
+            <p>Katil İsrail ordusu, ateşkese rağmen Lübnan&#x27;ın güneyindeki Huceyr Vadisi&#x27;ne hava saldırısı düzenledi, Hiyam beldesine otomatik silahlarla ateş açtı.</p>
+            <div class="source">TRT Haber · 17.08.2026 08:10</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/soykirimci-israil-ordusundan-lubnanin-guneyine-hava-saldirisi-954116.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Genel</h3><span class="category-count">8 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="17 ağustos depremi: 1999 ve sonrasinda neler yaşandi, kaç kişi hayatini kaybetti? türkiye&#x27;nin yakin tarihinin en büyük felaketi olarak gösterilen 17 ağustos depremi&#x27;nin üzerinden 25 yil geçti. 1999 yilinda 16 ağustos&#x27;u 17 ağustos&#x27;a bağlayan gece meydana gelen 7,4 büyüklüğündeki yer sarsintisi, türkiye tarihinin en büyük ikinci depremi olarak kayitlara geçti. merkez üssü gölcük olan deprem, marmara bölgesi&#x27;nin genelinde hissedildi. kuzey anadolu fay hatti&#x27;nin kirilmasiyla meydana gelen deprem, istanbul, bolu, bursa, eskişehir, kocaeli, sakarya ve yalova&#x27;da can ve mal kaybina neden oldu. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>17 Ağustos Depremi: 1999 ve sonrasında neler yaşandı, kaç kişi hayatını kaybetti?</h3>
+            <p>Türkiye&#x27;nin yakın tarihinin en büyük felaketi olarak gösterilen 17 Ağustos Depremi&#x27;nin üzerinden 25 yıl geçti. 1999 yılında 16 Ağustos&#x27;u 17 Ağustos&#x27;a bağlayan gece meydana gelen 7,4 büyüklüğündeki yer sarsıntısı, Türkiye tarihinin en büyük ikinci depremi olarak kayıtlara geçti. Merkez üssü Gölcük olan deprem, Marmara Bölgesi&#x27;nin genelinde hissedildi. Kuzey Anadolu Fay Hattı&#x27;nın kırılmasıyla meydana gelen deprem, İstanbul, Bolu, Bursa, Eskişehir, Kocaeli, Sakarya ve Yalova&#x27;da can ve mal kaybına neden oldu.</p>
+            <div class="source">BBC Türkçe · 17.08.2026 06:08</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cvg4d4jlvgpo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="akp&#x27;nin 25. kuruluş yildönümünde erdoğan: &#x27;daha nice yillar türkiye&#x27;ye hizmet mücadelesi içinde olacağim&#x27; adalet ve kalkinma partisi&#x27;nin 25. kuruluş yildönümü cumhurbaşkani ve partinin genel başkani recep tayyip erdoğan&#x27;in katilimiyla ankara millet bahçesi&#x27;ndeki miting ile kutlaniyor. kalabaliğin toplandiği etkinlik alaninda erdoğan konuşma yapti genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>AKP&#x27;nin 25. kuruluş yıldönümünde Erdoğan: &#x27;Daha nice yıllar Türkiye&#x27;ye hizmet mücadelesi içinde olacağım&#x27;</h3>
+            <p>Adalet ve Kalkınma Partisi&#x27;nin 25. kuruluş yıldönümü Cumhurbaşkanı ve partinin genel başkanı Recep Tayyip Erdoğan&#x27;ın katılımıyla Ankara Millet Bahçesi&#x27;ndeki miting ile kutlanıyor. Kalabalığın toplandığı etkinlik alanında Erdoğan konuşma yaptı</p>
+            <div class="source">BBC Türkçe · 15.08.2026 13:25</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/crrv8q7elnlo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="bülent arinç&#x27;in gözünden akp&#x27;nin 25 yili: &#x27;sistemi düzeltin, ehliyete, liyakate, istişareye önem verin&#x27; adalet ve kalkinma partisi&#x27;nin kurucularindan, eski başbakan yardimcisi bülent arinç bbc türkçe&#x27;nin sorularini yanitladi. arinç, kurucusu olduğu partiyi savunurken &quot;kuruluş ilkelerine dönme&quot; çağrisi yapti. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Bülent Arınç&#x27;ın gözünden AKP&#x27;nin 25 yılı: &#x27;Sistemi düzeltin, ehliyete, liyakate, istişareye önem verin&#x27;</h3>
+            <p>Adalet ve Kalkınma Partisi&#x27;nin kurucularından, eski Başbakan Yardımcısı Bülent Arınç BBC Türkçe&#x27;nin sorularını yanıtladı. Arınç, kurucusu olduğu partiyi savunurken &quot;kuruluş ilkelerine dönme&quot; çağrısı yaptı.</p>
+            <div class="source">BBC Türkçe · 13.08.2026 06:03</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cre42v0vppzo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="17 ağustos&#x27;un üzerinden 27 yil geçti: deprem kentleri yeniden ayağa kalkti 17 ağustos 1999&#x27;da 45 saniye süren deprem, marmara bölgesi&#x27;nde büyük yikima neden oldu. aradan geçen 27 yilda depremden ağir yara alan kentlerde kentsel dönüşüm, yeni yerleşim alanlari ve depreme dayanikli yapilaşma çalişmalari hayata geçirildi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>17 Ağustos&#x27;un üzerinden 27 yıl geçti: Deprem kentleri yeniden ayağa kalktı</h3>
+            <p>17 Ağustos 1999&#x27;da 45 saniye süren deprem, Marmara Bölgesi&#x27;nde büyük yıkıma neden oldu. Aradan geçen 27 yılda depremden ağır yara alan kentlerde kentsel dönüşüm, yeni yerleşim alanları ve depreme dayanıklı yapılaşma çalışmaları hayata geçirildi.</p>
+            <div class="source">TRT Haber · 17.08.2026 08:32</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/17-agustosun-uzerinden-27-yil-gecti-deprem-kentleri-yeniden-ayaga-kalkti-954123.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="ibb davasinda ikinci celse bugün başliyor istanbul 33. ağir ceza mahkemesi&#x27;nde görülen istanbul büyükşehir belediyesi (ibb) davasina 40 günlük aranin ardindan bugün devam edilecek. dava, silivri&#x27;deki marmara kapali ceza infaz kurumu&#x27;nun karşisinda bulunan yeni duruşma salonunda görülüyor. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>İBB davasında ikinci celse bugün başlıyor</h3>
+            <p>İstanbul 33. Ağır Ceza Mahkemesi&#x27;nde görülen İstanbul Büyükşehir Belediyesi (İBB) davasına 40 günlük aranın ardından bugün devam edilecek. Dava, Silivri&#x27;deki Marmara Kapalı Ceza İnfaz Kurumu&#x27;nun karşısında bulunan yeni duruşma salonunda görülüyor.</p>
+            <div class="source">BBC Türkçe · 17.08.2026 07:05</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c5yvvv1z4yko?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="ayşe böhürler ile akp&#x27;nin 25 yili: &#x27;kendimizle yüzleşen bir partiyiz, esneme kabiliyetimiz var&#x27; adalet ve kalkinma partisi&#x27;nin kurucularindan, hali hazirda kayseri milletvekili olan ayşe böhürler, bbc türkçe&#x27;nin sorularini yanitladi. böhürler, seçmen kitlesindeki değişimi gördüklerini söylüyor, ak parti&#x27;nin &quot;esneme kabiliyeti&quot; olduğunu özellikle vurguluyor. mahmut hamsici ve osman kaytazoğlu&#x27;nun haberi genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Ayşe Böhürler ile AKP&#x27;nin 25 yılı: &#x27;Kendimizle yüzleşen bir partiyiz, esneme kabiliyetimiz var&#x27;</h3>
+            <p>Adalet ve Kalkınma Partisi&#x27;nin kurucularından, hali hazırda Kayseri milletvekili olan Ayşe Böhürler, BBC Türkçe&#x27;nin sorularını yanıtladı. Böhürler, seçmen kitlesindeki değişimi gördüklerini söylüyor, AK Parti&#x27;nin &quot;esneme kabiliyeti&quot; olduğunu özellikle vurguluyor. Mahmut Hamsici ve Osman Kaytazoğlu&#x27;nun haberi</p>
+            <div class="source">BBC Türkçe · 15.08.2026 13:05</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/crk5v8yj3e5o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="bahçeli: terörsüz türkiye milletin eseri olacak &#x27;terörsüz türkiye&#x27; hedefinin milletin ortak eseri olacağini vurgulayan mhp genel başkani devlet bahçeli, kapali kapilar ardinda bir pazarliğin söz konusu olmadiğini belirtti, provokasyonlara karşi dikkatli olunmasi çağrisinda bulundu. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Bahçeli: Terörsüz Türkiye milletin eseri olacak</h3>
+            <p>&#x27;Terörsüz Türkiye&#x27; hedefinin milletin ortak eseri olacağını vurgulayan MHP Genel Başkanı Devlet Bahçeli, kapalı kapılar ardında bir pazarlığın söz konusu olmadığını belirtti, provokasyonlara karşı dikkatli olunması çağrısında bulundu.</p>
+            <div class="source">TRT Haber · 17.08.2026 07:43</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/bahceli-terorsuz-turkiye-milletin-eseri-olacak-954115.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="yeni haftada hava nasil olacak? yeni haftada kuzey kesimlerde yağiş araliklarla sürecek. yarindan itibaren iç ve güney bölgelerde yağiş azalacak. çarşamba ve perşembe marmara ve karadeniz yeni yağişli sistemin etkisine girecek. sicaklik hafta ortasinda birkaç derece artacak. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Yeni haftada hava nasıl olacak?</h3>
+            <p>Yeni haftada kuzey kesimlerde yağış aralıklarla sürecek. Yarından itibaren iç ve güney bölgelerde yağış azalacak. Çarşamba ve perşembe Marmara ve Karadeniz yeni yağışlı sistemin etkisine girecek. Sıcaklık hafta ortasında birkaç derece artacak.</p>
+            <div class="source">TRT Haber · 17.08.2026 06:45</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/yeni-haftada-hava-nasil-olacak-954114.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Teknoloji</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="mükemmel köpekbaliği fotoğrafini çekmeye çalişirken isirilan internet fenomenleri tayane dalazen, brezilya&#x27;da köpekbaliği dalişi gezisindeyken saldiriya uğradi. teknoloji bbc türkçe"
+            data-category="teknoloji"
+            lang="tr"
+        >
+            
+            <p class="category-label">Teknoloji</p>
+            <h3>Mükemmel köpekbalığı fotoğrafını çekmeye çalışırken ısırılan internet fenomenleri</h3>
+            <p>Tayane Dalazen, Brezilya&#x27;da köpekbalığı dalışı gezisindeyken saldırıya uğradı.</p>
+            <div class="source">BBC Türkçe · 16.08.2026 18:50</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c9355exgv5go?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section>
+</section>
+
+<section class="lang-panel" id="panel-en" data-lang="en" aria-label="İngilizce haberler" hidden>
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">7</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">1</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">6</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="millions in the us could face massive consequences unless mccarthy can navigate out of a debt trap he set for biden • desantis goes to washington, a place he once despised, looking for support to take on trump • opinion: for the gop to win, it must ditch trump • chris christie mulling 2024 white house bid • analysis: the fire next time has begun burning in tennessee ekonomi cnn "
+            data-category="ekonomi"
+            lang="en"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</h3>
+            <p>• DeSantis goes to Washington, a place he once despised, looking for support to take on Trump • Opinion: For the GOP to win, it must ditch Trump • Chris Christie mulling 2024 White House bid • Analysis: The fire next time has begun burning in Tennessee</p>
+            <div class="source">CNN  · 18.04.2023 23:34</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">6 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="newly released video shows scene of jeremy renner&#x27;s snowplow accident newly released body camera footage shows firefighters and sheriff&#x27;s deputies rushing to help actor jeremy renner after a near-fatal snowplow accident in january. the &quot;avengers&quot; actor broke more than 30 bones and suffered other severe injuries. cnn&#x27;s chloe melas has more. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Newly released video shows scene of Jeremy Renner&#x27;s snowplow accident</h3>
+            <p>Newly released body camera footage shows firefighters and sheriff&#x27;s deputies rushing to help actor Jeremy Renner after a near-fatal snowplow accident in January. The &quot;Avengers&quot; actor broke more than 30 bones and suffered other severe injuries. CNN&#x27;s Chloe Melas has more.</p>
+            <div class="source">CNN  · 18.04.2023 17:09</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="here are the 20 specific fox broadcasts and tweets dominion says were defamatory • fox-dominion trial delay &#x27;is not unusual,&#x27; judge says • fox news&#x27; defamation battle isn&#x27;t stopping trump&#x27;s election lies dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</h3>
+            <p>• Fox-Dominion trial delay &#x27;is not unusual,&#x27; judge says • Fox News&#x27; defamation battle isn&#x27;t stopping Trump&#x27;s election lies</p>
+            <div class="source">CNN  · 17.04.2023 19:01</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="judge in fox news-dominion defamation trial: &#x27;the parties have resolved their case&#x27; the judge just announced in court that a settlement has been reached in the historic defamation case between fox news and dominion voting systems. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Judge in Fox News-Dominion defamation trial: &#x27;The parties have resolved their case&#x27;</h3>
+            <p>The judge just announced in court that a settlement has been reached in the historic defamation case between Fox News and Dominion Voting Systems.</p>
+            <div class="source">CNN  · 19.04.2023 11:28</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="white homeowner accused of shooting a black teen who rang his doorbell turns himself in to face criminal charges • &#x27;a major part of ralph died&#x27;: aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate new york, officials say dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>White homeowner accused of shooting a Black teen who rang his doorbell turns himself in to face criminal charges</h3>
+            <p>• &#x27;A major part of Ralph died&#x27;: Aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate New York, officials say</p>
+            <div class="source">CNN  · 19.04.2023 07:29</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/us/kansas-city-ralph-yarl-shooting-tuesday/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="jake gyllenhaal and jamie lee curtis spent the covid-19 lockdown together it&#x27;s sourdough bread and handstands for jake gyllenhaal and jamie lee curtis. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Jake Gyllenhaal and Jamie Lee Curtis spent the Covid-19 lockdown together</h3>
+            <p>It&#x27;s sourdough bread and handstands for Jake Gyllenhaal and Jamie Lee Curtis.</p>
+            <div class="source">CNN  · 18.04.2023 17:40</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/entertainment/jake-gyllenhaal-jamie-lee-curtis-pandemic-living/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="toddler crawls through white house fence, prompts secret service response a tiny intruder infiltrated white house grounds tuesday, prompting a swift response from the us secret service. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Toddler crawls through White House fence, prompts Secret Service response</h3>
+            <p>A tiny intruder infiltrated White House grounds Tuesday, prompting a swift response from the US Secret Service.</p>
+            <div class="source">CNN  · 18.04.2023 20:38</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/politics/white-house-toddler/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+</div></section>
+</section>
+
+    </section>
+    
+    <section id="bulten" class="subscribe-box">
+        <h2>Günlük bülten</h2>
+        <p>Günün öne çıkan haberleri e-postana gelsin.</p>
+        <form class="subscribe-form" action="https://buttondown.com/api/emails/embed-subscribe/korhan" method="post" target="_blank">
+            <label class="sr-only" for="bd-email">E-posta adresin</label>
+            <input id="bd-email" type="email" name="email" placeholder="ornek@mail.com" autocomplete="email" required>
+            <button type="submit">Abone ol</button>
+        </form>
+        <p class="subscribe-note">Aboneliği e-postadan onaylayabilir, istediğin zaman iptal edebilirsin.</p>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>AI Haber · RSS kaynaklarından otomatik derlenir</div>
+            <div class="footer-links"><a href="https://github.com/mithdreamer/ai-news-system">GitHub</a> · Korhan ÖRS</div>
+        </div>
+    </footer>
+
+<div id="ios-install-hint" class="ios-hint" hidden>
+    Ana ekrana eklemek için Paylaş <span aria-hidden="true">⎋</span> menüsünden
+    <strong>“Ana Ekrana Ekle”</strong>yi seçin.
+    <button type="button" class="ios-hint-close" aria-label="Kapat">✕</button>
+</div>
+
+</main>
+
+</body>
+</html>

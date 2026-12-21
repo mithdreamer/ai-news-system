@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#2563EB">
-    <meta name="description" content="Her gün otomatik derlenen güncel haberler.">
+    <meta name="theme-color" content="#215541">
+    <meta name="description" content="Türkçe ve İngilizce haber bülteni. Gelişmeleri ve orijinal kaynakları tek yerde okuyun.">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="AI Haber">
-    <title>Günün Haberleri — AI Haber</title>
+    <title>Günün bülteni | AI Haber</title>
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" href="assets/icons/favicon-32.png" type="image/png">
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
@@ -18,151 +18,64 @@
 </head>
 <body>
 
-<header class="site-nav">
-    <div class="nav-inner">
-        <a class="brand" href="index.html">
-            <img src="assets/icons/icon-192.png" alt="" width="28" height="28">
-            <span>AI Haber</span>
-        </a>
-        <nav class="top-links">
-            <a href="index.html" aria-current="page">Güncel</a>
-<a href="archive.html">Arşiv</a>
-<a href="search.html">Arama</a>
-
-        </nav>
-        <button id="install-btn" class="install-btn" hidden>Uygulamayı yükle</button>
+<a class="skip-link" href="#content">İçeriğe geç</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AI Haber</a>
+        <nav class="nav-links" aria-label="Ana menü"><a href="index.html" class="active" aria-current="page">Güncel</a><a href="archive.html">Arşiv</a><a href="search.html">Arama</a></nav>
+        <button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button>
     </div>
 </header>
 
-<nav class="tab-bar" aria-label="Ana menü">
-    <a href="index.html" aria-current="page"><span class="tab-icon" aria-hidden="true">📰</span><span>Güncel</span></a>
-<a href="archive.html"><span class="tab-icon" aria-hidden="true">🗂️</span><span>Arşiv</span></a>
-<a href="search.html"><span class="tab-icon" aria-hidden="true">🔎</span><span>Arama</span></a>
+<nav class="tab-bar" aria-label="Alt menü"><a href="index.html" class="active" aria-current="page"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Güncel</span></a><a href="archive.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M10 12.5h4"/></svg><span>Arşiv</span></a><a href="search.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span>Arama</span></a></nav>
 
-</nav>
-
-<main class="site-wrapper">
-    <section class="hero">
-        <h1>Günün Haberleri</h1>
-        <p>98 haber · Son güncelleme: 2026-12-19 19:19</p>
-    </section>
-
-    <div class="lang-tabs" role="tablist" aria-label="Haber dili">
-        <button class="lang-tab" role="tab" data-lang="tr" aria-selected="true">Türkçe <span class="count">68</span></button>
-        <button class="lang-tab" role="tab" data-lang="en" aria-selected="false">İngilizce <span class="count">30</span></button>
-    </div>
-
-    <div class="search-box">
-        <input
-            type="search"
-            id="home-search-input"
-            placeholder="Güncel haberlerde ara..."
-            aria-label="Güncel haberlerde ara"
-        >
-    </div>
-
-    <section class="lang-panel" data-lang="tr" aria-label="Türkçe haberler">
-        <div class="category-filters" role="toolbar" aria-label="Kategori filtresi">
-            <button class="category-filter-btn active" data-category="all">Tümü <span class="count">68</span></button>
-            <button class="category-filter-btn" data-category="spor">Spor <span class="count">3</span></button>
-            <button class="category-filter-btn" data-category="ekonomi">Ekonomi <span class="count">23</span></button>
-            <button class="category-filter-btn" data-category="dünya">Dünya <span class="count">26</span></button>
-            <button class="category-filter-btn" data-category="genel">Genel <span class="count">15</span></button>
-            <button class="category-filter-btn" data-category="teknoloji">Teknoloji <span class="count">1</span></button>
-        </div>
-
-        <section class="featured">
-            <h2>🔥 Öne Çıkan Haberler</h2>
-            <ul class="featured-list">
-
-                <li>
-                    <a href="https://www.dunya.com/spor/galatasaraya-evinde-son-dakika-soku-haberi-851580" target="_blank" rel="noopener">
-                        Galatasaray&#x27;a evinde son dakika şoku
-                    </a>
-                    <span class="multi-source">3 kaynak</span>
-                </li>
-
-                <li>
-                    <a href="https://www.dunya.com/ekonomi/tusiaddan-abye-made-in-eu-uyarisi-diger-is-birligi-alanlarina-da-olumsuz-yansiyabilir-haberi-851567" target="_blank" rel="noopener">
-                        TÜSİAD&#x27;dan AB&#x27;ye &#x27;Made in EU&#x27; uyarısı: Diğer iş birliği alanlarına da olumsuz yansıyabilir
-                    </a>
-                    <span class="multi-source">2 kaynak</span>
-                </li>
-
-                <li>
-                    <a href="https://www.bbc.com/turkce/articles/cknv4vzry8pmo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">
-                        ABD&#x27;de sigorta şirketi CEO&#x27;su cinayetinin zanlısı Luigi Mangione&#x27;ye 35 yıl hapis cezası
-                    </a>
-                    <span class="multi-source">2 kaynak</span>
-                </li>
-
-                <li>
-                    <a href="https://www.trthaber.com/haber/gundem/bakan-fidan-balkan-ulkelerinde-gorevli-buyukelcilerle-gorustu-967181.html" target="_blank" rel="noopener">
-                        Bakan Fidan Balkan ülkelerinde görevli büyükelçilerle görüştü
-                    </a>
-                    <span class="multi-source">2 kaynak</span>
-                </li>
-
-                <li>
-                    <a href="https://www.trthaber.com/haber/ekonomi/imalat-sanayisinde-yuksek-teknolojili-yeni-girisim-sayisi-10-yilda-yuzde-917-artti-967173.html" target="_blank" rel="noopener">
-                        İmalat sanayisinde yüksek teknolojili yeni girişim sayısı 10 yılda yüzde 91,7 arttı
-                    </a>
-                    <span class="multi-source">2 kaynak</span>
-                </li>
-
-            </ul>
-        </section>
-
-        <section class="category-section" data-category="spor">
-            <h2 class="category-title">Spor</h2>
-
-        <article
-            class="news-card"
-            data-search="galatasaray&#x27;a evinde son dakika şoku trendyol süper lig&#x27;in 16. haftasinda sahasinda corendon alanyaspor&#x27;u konuk eden galatasaray, uzun süre önde götürdüğü mücadelede son dakikalarda yediği golle iki puan birakti. sari-kirmizililar, sahadan 1-1&#x27;lik beraberlikle ayrildi. spor dünya gazetesi"
-            data-category="spor"
-            lang="tr"
-        >
-            <span class="multi-source" title="Bu haberi 3 farklı kaynak verdi">3 kaynak</span>
-            <h3>Galatasaray&#x27;a evinde son dakika şoku</h3>
-            <p>Trendyol Süper Lig&#x27;in 16. haftasında sahasında Corendon Alanyaspor&#x27;u konuk eden Galatasaray, uzun süre önde götürdüğü mücadelede son dakikalarda yediği golle iki puan bıraktı. Sarı-kırmızılılar, sahadan 1-1&#x27;lik beraberlikle ayrıldı.</p>
-            <div class="source">Dünya Gazetesi · 19.12.2026 21:00</div>
+<main id="content" class="site-wrapper" tabindex="-1">
+    <header class="hero">
+        <div><p class="hero-date">HABER BÜLTENİ</p><h1>Günün bülteni</h1></div>
+        <div class="edition-meta"><time datetime="2026-12-19">19 Aralık 2026</time><span>98 haber</span><a class="edition-subscribe" href="#bulten">Bültene abone ol</a></div>
+    </header>
+    <div class="lang-tabs" role="group" aria-label="Haber dili"><button type="button" class="lang-tab" data-lang="tr" aria-pressed="true">Türkçe <span class="count">68</span></button><button type="button" class="lang-tab" data-lang="en" aria-pressed="false">İngilizce <span class="count">30</span></button></div>
+    
+<section class="edition-stories" data-brief-lang="tr" aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Spor</p>
+            <h2 lang="tr">Galatasaray&#x27;a evinde son dakika şoku</h2>
+            <p lang="tr">Trendyol Süper Lig&#x27;in 16. haftasında sahasında Corendon Alanyaspor&#x27;u konuk eden Galatasaray, uzun süre önde götürdüğü mücadelede son dakikalarda yediği golle iki puan bıraktı. Sarı-kırmızılılar, sahadan 1-1&#x27;lik beraberlikle ayrıldı.</p>
+            <div class="card-footer"><span class="source">Dünya Gazetesi · 19.12.2026 21:00 · 3 kaynak</span>
+            <a class="read-link" href="https://www.dunya.com/spor/galatasaraya-evinde-son-dakika-soku-haberi-851580" target="_blank" rel="noopener">Haberi oku</a></div>
             <div class="related">Ayrıca: <a href="https://www.aa.com.tr/tr/spor/galatasaray-konuk-ettigi-corendon-alanyaspor-karsisinda-son-dakikada-2-puan-kaybetti/4164728" target="_blank" rel="noopener" title="Galatasaray, konuk ettiği Corendon Alanyaspor karşısında son dakikada 2 puan kaybetti">Anadolu Ajansı</a> · <a href="https://www.trthaber.com/haber/spor/galatasaray-son-dakikada-2-puan-kaybetti-967193.html" target="_blank" rel="noopener" title="Galatasaray son dakikada 2 puan kaybetti">TRT Haber</a></div>
-            <a class="read-btn" href="https://www.dunya.com/spor/galatasaraya-evinde-son-dakika-soku-haberi-851580" target="_blank" rel="noopener">Haberi Oku</a>
         </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">Dünya Gazetesi</p><h3 lang="tr"><a href="https://www.dunya.com/ekonomi/tusiaddan-abye-made-in-eu-uyarisi-diger-is-birligi-alanlarina-da-olumsuz-yansiyabilir-haberi-851567" target="_blank" rel="noopener">TÜSİAD&#x27;dan AB&#x27;ye &#x27;Made in EU&#x27; uyarısı: Diğer iş birliği alanlarına da olumsuz yansıyabilir</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/cknv4vzry8pmo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">ABD&#x27;de sigorta şirketi CEO&#x27;su cinayetinin zanlısı Luigi Mangione&#x27;ye 35 yıl hapis cezası</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/gundem/bakan-fidan-balkan-ulkelerinde-gorevli-buyukelcilerle-gorustu-967181.html" target="_blank" rel="noopener">Bakan Fidan Balkan ülkelerinde görevli büyükelçilerle görüştü</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/ekonomi/imalat-sanayisinde-yuksek-teknolojili-yeni-girisim-sayisi-10-yilda-yuzde-917-artti-967173.html" target="_blank" rel="noopener">İmalat sanayisinde yüksek teknolojili yeni girişim sayısı 10 yılda yüzde 91,7 arttı</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
 
-        <article
-            class="news-card"
-            data-search="a milli kadin hentbol takimi&#x27;nin dünya şampiyonasi elemeleri&#x27;ndeki rakibi isveç oldu a milli kadin hentbol takimi, 2027 dünya şampiyonasi avrupa elemeleri 3. turunda isveç ile karşi karşiya gelecek. spor anadolu ajansi"
-            data-category="spor"
-            lang="tr"
-        >
+<section class="edition-stories" data-brief-lang="en" hidden aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Dünya</p>
+            <h2 lang="en">Romania accuses Russia of attacking three cargo ships in Nato country&#x27;s waters</h2>
+            <p lang="en">Concern has been growing across Europe over Russian moves against countries backing Ukraine.</p>
+            <div class="card-footer"><span class="source">BBC News · 19.12.2026 20:22</span>
+            <a class="read-link" href="https://www.bbc.co.uk/news/articles/ck1wrwzzd1vxo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi oku</a></div>
             
-            <h3>A Milli Kadın Hentbol Takımı&#x27;nın Dünya Şampiyonası Elemeleri&#x27;ndeki rakibi İsveç oldu</h3>
-            <p>A Milli Kadın Hentbol Takımı, 2027 Dünya Şampiyonası Avrupa Elemeleri 3. turunda İsveç ile karşı karşıya gelecek.</p>
-            <div class="source">Anadolu Ajansı · 19.12.2026 19:24</div>
-            
-            <a class="read-btn" href="https://www.aa.com.tr/tr/spor/a-milli-kadin-hentbol-takiminin-dunya-sampiyonasi-elemelerindeki-rakibi-isvec-oldu/4164710" target="_blank" rel="noopener">Haberi Oku</a>
         </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">BBC News Technology</p><h3 lang="en"><a href="https://www.bbc.co.uk/news/articles/c65y110zw4xwo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">England&#x27;s esports team crowned champions of Europe</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">BBC News</p><h3 lang="en"><a href="https://www.bbc.co.uk/news/articles/cm62p2r1109wo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Ukraine says it has identified suspect in Kyiv car bomb that killed senior general</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">BBC News</p><h3 lang="en"><a href="https://www.bbc.co.uk/news/articles/cm8686eyen6vo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Anglo American copper mine in Chile ordered to suspend operations after spill</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">BBC News</p><h3 lang="en"><a href="https://www.bbc.co.uk/news/articles/cvglrr7804rro?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Ukraine strikes Russian bridge to Crimea, Russia says</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
 
-        <article
-            class="news-card"
-            data-search="a milli kadin basketbol takimi&#x27;nin ilk kaptani feriha çamlibel altinoğlu vefat etti türkiye basketbol federasyonu (tbf), a milli kadin basketbol takimi&#x27;nin ilk kaptani feriha çamlibel altinoğlu&#x27;nun vefat ettiğini duyurdu. spor anadolu ajansi"
-            data-category="spor"
-            lang="tr"
-        >
-            
-            <h3>A Milli Kadın Basketbol Takımı&#x27;nın ilk kaptanı Feriha Çamlıbel Altınoğlu vefat etti</h3>
-            <p>Türkiye Basketbol Federasyonu (TBF), A Milli Kadın Basketbol Takımı&#x27;nın ilk kaptanı Feriha Çamlıbel Altınoğlu&#x27;nun vefat ettiğini duyurdu.</p>
-            <div class="source">Anadolu Ajansı · 19.12.2026 22:03</div>
-            
-            <a class="read-btn" href="https://www.aa.com.tr/tr/spor/a-milli-kadin-basketbol-takiminin-ilk-kaptani-feriha-camlibel-altinoglu-vefat-etti/4164785" target="_blank" rel="noopener">Haberi Oku</a>
-        </article>
-
-        </section>
-
-        <section class="category-section" data-category="ekonomi">
-            <h2 class="category-title">Ekonomi</h2>
-
+    <section class="feed-tools" aria-labelledby="feed-title">
+        <h2 id="feed-title">Haber akışı</h2>
+        <div class="search-box">
+            <span class="search-icon" aria-hidden="true">Ara</span>
+            <label class="sr-only" for="home-search-input">Bu bültende ara</label>
+            <input type="search" id="home-search-input" placeholder="Bu bültende ara">
+        </div>
+        
+<section class="lang-panel" id="panel-tr" data-lang="tr" aria-label="Türkçe haberler">
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">67</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">23</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">26</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="genel">Genel <span class="count">15</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="teknoloji">Teknoloji <span class="count">1</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="spor">Spor <span class="count">2</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">23 haber</span></div><div class="news-list">
         <article
             class="news-card"
             data-search="tüsiad&#x27;dan ab&#x27;ye &#x27;made in eu&#x27; uyarisi: diğer iş birliği alanlarina da olumsuz yansiyabilir tüsiad yönetim kurulu başkani ozan diren, avrupa birliğine türkiye&#x27;yi &quot;made in eu&quot; yaklaşimina dahil etme çağrisinda bulundu. türkiye&#x27;nin düzenleme dişinda birakilmasinin 30 yillik gümrük birliği&#x27;nin sağladiği avantajlari aşindirabileceğini belirten diren, kararin enerji, göç ve güvenlik alanlarindaki işbirliğine de olumsuz yansiyabileceği uyarisinda bulundu. ekonomi dünya gazetesi"
@@ -170,6 +83,7 @@
             lang="tr"
         >
             <span class="multi-source" title="Bu haberi 2 farklı kaynak verdi">2 kaynak</span>
+            <p class="category-label">Ekonomi</p>
             <h3>TÜSİAD&#x27;dan AB&#x27;ye &#x27;Made in EU&#x27; uyarısı: Diğer iş birliği alanlarına da olumsuz yansıyabilir</h3>
             <p>TÜSİAD Yönetim Kurulu Başkanı Ozan Diren, Avrupa Birliğine Türkiye&#x27;yi &quot;Made in EU&quot; yaklaşımına dahil etme çağrısında bulundu. Türkiye&#x27;nin düzenleme dışında bırakılmasının 30 yıllık Gümrük Birliği&#x27;nin sağladığı avantajları aşındırabileceğini belirten Diren, kararın enerji, göç ve güvenlik alanlarındaki işbirliğine de olumsuz yansıyabileceği uyarısında bulundu.</p>
             <div class="source">Dünya Gazetesi · 19.12.2026 15:16</div>
@@ -184,6 +98,7 @@
             lang="tr"
         >
             <span class="multi-source" title="Bu haberi 2 farklı kaynak verdi">2 kaynak</span>
+            <p class="category-label">Ekonomi</p>
             <h3>İmalat sanayisinde yüksek teknolojili yeni girişim sayısı 10 yılda yüzde 91,7 arttı</h3>
             <p>Türkiye&#x27;de imalat sanayisi alanında faaliyet gösteren yüksek teknolojili yeni girişim sayısı 2016-2025 döneminde yüzde 91,7 artışla 277&#x27;den 531&#x27;e yükseldi.</p>
             <div class="source">TRT Haber · 19.12.2026 15:48</div>
@@ -198,6 +113,7 @@
             lang="tr"
         >
             <span class="multi-source" title="Bu haberi 2 farklı kaynak verdi">2 kaynak</span>
+            <p class="category-label">Ekonomi</p>
             <h3>Türkiye&#x27;nin çevre koruma harcamaları 5 yılda 9 katına çıktı</h3>
             <p>Türkiye&#x27;de çevre koruma harcamaları, 2021-2025 döneminde 9 katına çıkarak 66,4 milyardan 603,9 milyar liraya çıktı. Geçen yıl en yüksek harcama, 338 milyar lirayla atık yönetiminde gerçekleşti</p>
             <div class="source">TRT Haber · 19.12.2026 16:03</div>
@@ -212,6 +128,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Ekonomi</p>
             <h3>Tesla&#x27;nın aylık 99 euroluk hizmeti milyarlarca dolar kazandırabilir</h3>
             <p>Goldman Sachs, Tesla&#x27;nın sürüş destek teknolojisinin Avrupa Birliği genelinde kullanıma sunulmasının ardından elde edebileceği gelire ilişkin tahminlerini paylaştı. Aylık 99 euro olarak belirlenen abonelik ücretinin şirkete 2027 yılında 1,4 milyar dolara kadar gelir sağlayabileceği öngörülürken, 2030 yılına ilişkin senaryolar da dikkat çekti.</p>
             <div class="source">Dünya Gazetesi · 19.12.2026 21:33</div>
@@ -226,6 +143,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Ekonomi</p>
             <h3>İzmir&#x27;in iki yakası denizin altından birleşebilir! Körfez&#x27;e tüp geçitli metro projesi</h3>
             <p>Cumhurbaşkanı Recep Tayyip Erdoğan başkanlığında gerçekleştirilen İzmir Koordinasyon Toplantısı&#x27;nın ardından konuşan İzmir Büyükşehir Belediye Başkanı Cemil Tugay, Körfez&#x27;in altından geçmesi planlanan metro projesine ilişkin önemli açıklamalarda bulundu. Ulaştırma ve Altyapı Bakanı Abdulkadir Uraloğlu&#x27;nun projeye olumlu yaklaştığını belirten Tugay, kentin ulaşım, altyapı ve turizm yatırımlarına ilişkin detayları da paylaştı.</p>
             <div class="source">Dünya Gazetesi · 19.12.2026 18:13</div>
@@ -240,9 +158,10 @@
             lang="tr"
         >
             
+            <p class="category-label">Ekonomi</p>
             <h3>Konut piyasasında neler oluyor, uzmanlar gelişmeleri nasıl yorumluyor?</h3>
             <p>Türkiye Cumhuriyeti Merkez Bankası&#x27;nın (TCMB) açıkladığı verilere göre Konut Fiyat Endeksi, kasımda bir önceki aya kıyasla %1,3 artış gösterirken, geçen yılın aynı dönemine göre nominal artış % 19,5 olarak kaydedildi. Öte yandan enflasyondan arındırılmış reel değişim ise % 8,1 düştü.</p>
-            <div class="source">BBC Türkçe · 19.12.2026 08:05</div>
+            <div class="source">BBC Türkçe · 19.12.2026 11:05</div>
             
             <a class="read-btn" href="https://www.bbc.com/turkce/articles/cqdj147x9ljwo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
         </article>
@@ -254,6 +173,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Ekonomi</p>
             <h3>Kuveyt Türk çalışanlarının fikirleri Yapay Zeka Laboratuvarı ile değere dönüşüyor</h3>
             <p>Kuveyt Türk, çalışanların yapay zeka alanında yeni yetkinlikler kazanmasına ve yapay zeka teknolojilerinin bankacılık süreçlerine güvenli ve kontrollü şekilde entegre edilmesine yönelik Yapay Zeka Laboratuvarı&#x27;nı geçen ekim ayında hizmete aldı.</p>
             <div class="source">Anadolu Ajansı Ekonomi · 19.12.2026 11:18</div>
@@ -268,6 +188,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Ekonomi</p>
             <h3>Bakan Kacır: İslam Kalkınma Bankası ile yeşil sanayileşme alanında 250 milyon dolarlık finansman anlaşması imzaladık</h3>
             <p>Sanayi ve Teknoloji Bakanı Mehmet Fatih Kacır,&quot;İslam Kalkınma Bankası ile son dönemde Türkiye&#x27;de yeşil sanayileşme alanında 250 milyon dolarlık finansman anlaşması imzaladık.&quot; dedi.</p>
             <div class="source">Anadolu Ajansı Ekonomi · 19.12.2026 11:18</div>
@@ -282,6 +203,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Ekonomi</p>
             <h3>Yıkanmak üzere firmaya gönderilen halının içinden altın çıktı</h3>
             <p>Diyarbakır&#x27;da yıkanmak üzere firmaya gönderilen halının içinde 330 gram altın bulundu. Altını bulan çalışan, halının sahibi tarafından ödüllendirilirken firma sahibi de duyarlı davranışları dolayısıyla tüm çalışanlarını yemeğe götürdü.</p>
             <div class="source">TRT Haber · 19.12.2026 17:57</div>
@@ -296,6 +218,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Ekonomi</p>
             <h3>Tarım ve Orman Bakanı Yumaklı: (Lisanslı depolardaki ürün eksikliği) Şüpheliler tutuklanmıştır</h3>
             <p>Bakan Yumaklı &quot;lisanslı depolardan buğday çalınması&quot; konusunda açıklama yaptıklarını belirterek &quot;Olay, Ticaret Bakanlığımızın ve TMO&#x27;nun birlikte yaptığı denetimlerde ortaya çıkmış ve suç duyurusunda bulunulmuştur. Şüpheliler tutuklanmıştır&quot; dedi.</p>
             <div class="source">Anadolu Ajansı Ekonomi · 19.12.2026 16:10</div>
@@ -310,6 +233,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Ekonomi</p>
             <h3>Posta ağlarının küresel e-ticarette güçlendirilmesi için Astana Mutabakatı&#x27;na imza atıldı</h3>
             <p>Ulaştırma ve Altyapı Bakanlığı, posta ağlarının küresel e-ticaretteki rolünün güçlendirilmesi hedefiyle 16 kuruluşun taraf olduğu Astana Mutabakatı&#x27;nın imzalandığını bildirdi.</p>
             <div class="source">Anadolu Ajansı Ekonomi · 19.12.2026 12:23</div>
@@ -324,6 +248,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Ekonomi</p>
             <h3>Çalışanlara yönelik yan hak çözümlerinin 2027 yatırım gündemi yapay zeka olacak</h3>
             <p>Multinet Üst Yöneticisi (CEO) Ali Emre Sever, çalışanlara yönelik kişiselleştirilmiş yan hak çözümlerinde 2027 yatırım gündemini yapay zeka ve finansal teknolojilerin belirleyeceğini belirtti.</p>
             <div class="source">Anadolu Ajansı Ekonomi · 19.12.2026 11:14</div>
@@ -338,6 +263,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Ekonomi</p>
             <h3>Küresel piyasalar Noel haftasına giriyor</h3>
             <p>Küresel piyasalar bu hafta önde gelen merkez bankalarının faiz kararları, G20 toplantıları eksenindeki diplomatik temaslarla karışık seyrederken, gelecek hafta için gözler ABD&#x27;de açıklanacak kişisel tüketim harcamaları ile büyüme verilerine çevrildi.</p>
             <div class="source">Anadolu Ajansı Ekonomi · 19.12.2026 11:11</div>
@@ -352,6 +278,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Ekonomi</p>
             <h3>Sigorta sektörü 2027&#x27;de 2,2 trilyon liralık prim üretimi hedefliyor</h3>
             <p>Türkiye Sigorta Birliği (TSB) Başkanı Ahmet Yaşar, &quot;2027 yılı için 2,2 trilyon liralık prim üretimi hedefimiz var. Enflasyonun bir miktar üstünde büyüme hedefliyoruz.&quot; dedi.</p>
             <div class="source">Anadolu Ajansı Ekonomi · 19.12.2026 11:04</div>
@@ -366,6 +293,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Ekonomi</p>
             <h3>Irak&#x27;tan ABD&#x27;li petrol devlerine cazip teklif: Hedef günlük 10 milyon varil</h3>
             <p>Irak, petrol üretimini iki katından fazla artırmak için ABD&#x27;li enerji devlerini yeniden ülkeye çekmeye hazırlanıyor. ExxonMobil ve Chevron ile görüşmeler hız kazanırken, Bağdat yönetimi elde edilecek gelirle Hürmüz Boğazı&#x27;na alternatif boru hatlarının finansmanına da katkı sağlamayı planlıyor.</p>
             <div class="source">Dünya Gazetesi · 19.12.2026 20:51</div>
@@ -380,6 +308,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Ekonomi</p>
             <h3>8 ayda 15 trafik cezası aldı: Ödeme yapınca boyu kadar makbuzla karşılaştı</h3>
             <p>Samsun&#x27;da motosikletli kurye olarak çalışan Şenol Bilgin, 8 ay içerisinde yaptığı trafik ihlalleri nedeniyle 15 kez ceza yedi. Borçlarını kapatmak için vergi dairesinin yolunu tutan Bilgin, ödeme sonrası kendisine verilen makbuzu görünce şaşkınlığını gizleyemedi.</p>
             <div class="source">Dünya Gazetesi · 19.12.2026 18:37</div>
@@ -394,6 +323,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Ekonomi</p>
             <h3>Şarkılar yeni yatırım aracına dönüştü: Finans devlerinden müzik teliflerine milyar dolarlık yatırım</h3>
             <p>Küresel finans devleri, müzik eserlerinin gelecekte sağlayacağı telif gelirlerine yatırım yapıyor. BlackRock, Carlyle, KKR ve Temasek gibi yatırım kuruluşlarının ilgi gösterdiği müzik katalogları, yüz milyonlarca dolarlık anlaşmalara konu oluyor. Küresel kayıtlı müzik sektörünün yıllık geliri ise 31,7 milyar dolara ulaştı.</p>
             <div class="source">Dünya Gazetesi · 19.12.2026 16:25</div>
@@ -408,6 +338,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Ekonomi</p>
             <h3>EPDK, konutlarda doğal gazda serbest tüketici limitinde değişikliğe gitmedi</h3>
             <p>Enerji Piyasası Düzenleme Kurumu (EPDK), konut tüketicileri için doğal gaz piyasasında serbest tüketici olma sınırını yıllık 75 bin standart metreküp olarak korudu.</p>
             <div class="source">Anadolu Ajansı Ekonomi · 19.12.2026 10:08</div>
@@ -422,6 +353,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Ekonomi</p>
             <h3>Türkiye&#x27;nin üretim gücünün küresel marka değerine dönüşmesinde &quot;Made in Türkiye&quot; etkisi</h3>
             <p>Uzmanlar &quot;Made in Türkiye&quot; etiketinin küresel ölçekte daha güçlü bir marka kimliği kazanması için üretim kabiliyetlerinin tüketici algısına ve marka itibarına da yansıtılması gerektiğini vurguluyor.</p>
             <div class="source">Anadolu Ajansı Ekonomi · 19.12.2026 11:15</div>
@@ -436,6 +368,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Ekonomi</p>
             <h3>Enerji verimliliğinde 2027&#x27;de dijitalleşme ve atık ısı yatırımları öne çıkacak</h3>
             <p>Enerji Verimliliği Derneği Başkanı Ahmet Erdem, 2027&#x27;de enerji verimliliği alanında dijitalleşme, atık ısı geri kazanımı ve yüksek verimli teknolojilere yönelik yatırımların öne çıkacağını bildirdi.</p>
             <div class="source">Anadolu Ajansı Ekonomi · 19.12.2026 11:21</div>
@@ -450,6 +383,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Ekonomi</p>
             <h3>Maduro operasyonundan 400 bin dolar kazanan ABD askeri suçlu bulundu</h3>
             <p>Maduro&#x27;nun kaçırıldığı operasyona ilişkin gizli bilgileri kullanarak 400 bin dolar kazanç elde etmekle suçlanan ABD askeri dolandırıcılıktan mahkûm edildi.</p>
             <div class="source">DW Türkçe</div>
@@ -464,6 +398,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Ekonomi</p>
             <h3>500 bin TL&#x27;nin aylık getirisi ne kadar? İşte banka banka aralık ayı mevduat faizleri</h3>
             <p>Aralık ayının sonuna yaklaşılırken birikimlerini mevduatta değerlendirmek isteyen vatandaşlar bankaların sunduğu faiz oranlarını araştırıyor. Bazı bankalarda yıllık faiz oranları yüzde 45&#x27;e kadar çıkarken, hesap türüne göre elde edilen kazanç da değişiyor. Peki, 500 bin TL&#x27;yi bankaya yatıran bir kişi 32 günün sonunda ne kadar kazanıyor? İşte banka banka mevduat faizleri ve aylık getirileri...</p>
             <div class="source">Dünya Gazetesi · 19.12.2026 19:08</div>
@@ -478,18 +413,14 @@
             lang="tr"
         >
             
+            <p class="category-label">Ekonomi</p>
             <h3>170 yıllık perakende devi iflasın eşiğinde! Yüzlerce çalışanın geleceği belirsiz</h3>
             <p>Fransa&#x27;nın köklü alışveriş merkezlerinden biri olan BHV, 170 yıllık geçmişinin ardından kapanma tehlikesiyle karşı karşıya kaldı. Nakit sıkıntısı yaşayan şirketi kurtarmaya yönelik son girişim de kira anlaşmazlığı nedeniyle sonuçsuz kaldı. Yaklaşık 650 çalışanı bulunan şirketin geleceği 11 Ocak&#x27;ta belli olacak.</p>
             <div class="source">Dünya Gazetesi · 19.12.2026 17:54</div>
             
             <a class="read-btn" href="https://www.dunya.com/ekonomi/170-yillik-perakende-devi-iflasin-esiginde-yuzlerce-calisanin-gelecegi-belirsiz-haberi-851574" target="_blank" rel="noopener">Haberi Oku</a>
         </article>
-
-        </section>
-
-        <section class="category-section" data-category="dünya">
-            <h2 class="category-title">Dünya</h2>
-
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">26 haber</span></div><div class="news-list">
         <article
             class="news-card"
             data-search="abd&#x27;de sigorta şirketi ceo&#x27;su cinayetinin zanlisi luigi mangione&#x27;ye 35 yil hapis cezasi luigi mangione, unitedhealthcare yöneticisi brian thompson&#x27;i takip ederek öldürmekten 35 yildan fazla hapis cezasina çarptirildi. 28 yaşindaki mangione, abd&#x27;de artan sağlik hizmetleri maliyetlerine ilişkin tartişmalarin odak noktasi haline gelen 2024&#x27;teki cinayetle bağlantili suçlamalari ağustos ayinda kabul etmişti. dünya bbc türkçe"
@@ -497,9 +428,10 @@
             lang="tr"
         >
             <span class="multi-source" title="Bu haberi 2 farklı kaynak verdi">2 kaynak</span>
+            <p class="category-label">Dünya</p>
             <h3>ABD&#x27;de sigorta şirketi CEO&#x27;su cinayetinin zanlısı Luigi Mangione&#x27;ye 35 yıl hapis cezası</h3>
             <p>Luigi Mangione, UnitedHealthcare yöneticisi Brian Thompson&#x27;ı takip ederek öldürmekten 35 yıldan fazla hapis cezasına çarptırıldı. 28 yaşındaki Mangione, ABD&#x27;de artan sağlık hizmetleri maliyetlerine ilişkin tartışmaların odak noktası haline gelen 2024&#x27;teki cinayetle bağlantılı suçlamaları Ağustos ayında kabul etmişti.</p>
-            <div class="source">BBC Türkçe · 18.12.2026 23:20</div>
+            <div class="source">BBC Türkçe · 19.12.2026 02:20</div>
             <div class="related">Ayrıca: <a href="https://www.dw.com/tr/abd-sigorta-şirketi-ceo-sunu-öldüren-mangione-ye-35-yıl-hapis/a-80265903?maca=tur-rss-tur-all-1495-rdf" target="_blank" rel="noopener" title="ABD: Sigorta şirketi CEO&#x27;sunu öldüren Mangione&#x27;ye 35 yıl hapis">DW Türkçe</a></div>
             <a class="read-btn" href="https://www.bbc.com/turkce/articles/cknv4vzry8pmo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
         </article>
@@ -511,6 +443,7 @@
             lang="tr"
         >
             <span class="multi-source" title="Bu haberi 2 farklı kaynak verdi">2 kaynak</span>
+            <p class="category-label">Dünya</p>
             <h3>Bakan Fidan Balkan ülkelerinde görevli büyükelçilerle görüştü</h3>
             <p>Dışişleri Bakanı Hakan Fidan, Antalya&#x27;da düzenlenen 17. Büyükelçiler Konferansı kapsamında Balkan ülkelerinde görev yapan büyükelçilerle bir araya geldi.</p>
             <div class="source">TRT Haber · 19.12.2026 18:19</div>
@@ -525,6 +458,7 @@
             lang="tr"
         >
             <span class="multi-source" title="Bu haberi 2 farklı kaynak verdi">2 kaynak</span>
+            <p class="category-label">Dünya</p>
             <h3>Hürmüz Boğazı&#x27;nda iki petrol tankerinde daha patlama</h3>
             <p>İran Devrim Muhafızları Ordusu, Hürmüz Boğazı&#x27;nın doğusunda petrol transferi gerçekleştiren iki tankerde daha patlama yaşandığını duyurdu. Böylece bugün bölgede patlama meydana gelen tanker sayısı 4&#x27;e çıktı.</p>
             <div class="source">Dünya Gazetesi · 19.12.2026 22:03</div>
@@ -539,9 +473,10 @@
             lang="tr"
         >
             
+            <p class="category-label">Dünya</p>
             <h3>Almanya&#x27;da Sol Parti&#x27;nin cumhurbaşkanı adayı Seda Başay-Yıldız kimdir?</h3>
             <p>Almanya&#x27;da aşırı sağcı teröre karşı mücadele eden Türkiye kökenli avukat Seda Başay-Yıldız cumhurbaşkanlığına aday gösterildi. Yıldız, AfD&#x27;nin güçlenmesinden endişe duyduğunu ama bunun onu cumhurbaşkanlığını üstlenmek için daha da motive ettiğini söyledi.</p>
-            <div class="source">BBC Türkçe · 19.12.2026 08:32</div>
+            <div class="source">BBC Türkçe · 19.12.2026 11:32</div>
             
             <a class="read-btn" href="https://www.bbc.com/turkce/articles/cqn700345y3ko?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
         </article>
@@ -553,9 +488,10 @@
             lang="tr"
         >
             
+            <p class="category-label">Dünya</p>
             <h3>&#x27;İnsan hayvanat bahçeleri&#x27;: Eğlence ve eğitim kisvesi altında ırkçılık nasıl meşrulaştı?</h3>
             <p>Bir yüzyılı aşkın süre boyunca yerli halklar, Afrikalılar, Asyalılar ve sömürgeleştirilmiş diğer toplulukların üyeleri, Avrupa ve Kuzey Amerika&#x27;da ücret ödeyerek gelen kalabalıklara canlı sergi nesneleri olarak gösterildi.</p>
-            <div class="source">BBC Türkçe · 19.12.2026 00:03</div>
+            <div class="source">BBC Türkçe · 19.12.2026 03:03</div>
             
             <a class="read-btn" href="https://www.bbc.com/turkce/articles/c9rkgke23xxmo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
         </article>
@@ -567,6 +503,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Dünya</p>
             <h3>Almanya&#x27;nın eski Başbakanı Schröder&#x27;e Rusya yaptırımı gelir mi?</h3>
             <p>Eski Almanya Başbakanı Gerhard Schröder, Rus perakende zinciri Hyperglobus&#x27;un denetim kurulunda. AB&#x27;nin Rusya&#x27;ya yönelik yeni yaptırım paketi bu tür görevleri yasaklıyor. Kararı uygulamak şimdi Alman hükümetine düşüyor.</p>
             <div class="source">DW Türkçe</div>
@@ -581,9 +518,10 @@
             lang="tr"
         >
             
+            <p class="category-label">Dünya</p>
             <h3>Karadeniz&#x27;de üç gemiye İHA saldırısı: Romanya Rusya&#x27;yı suçladı, Türk kaptan kayıp</h3>
             <p>Romanya Devlet Başkanı Nicușor Danr, Romanya açıklarında üç kargo gemisine düzenlenen insansız hava aracı saldırılarından Rusya&#x27;yı sorumlu tuttu. Gemilerden birinin kaptanının Türk olduğu ve halen kayıp olduğu bildirildi.</p>
-            <div class="source">BBC Türkçe · 19.12.2026 16:18</div>
+            <div class="source">BBC Türkçe · 19.12.2026 19:18</div>
             
             <a class="read-btn" href="https://www.bbc.com/turkce/articles/cr9303j7velvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
         </article>
@@ -595,6 +533,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Dünya</p>
             <h3>NATO yetkilisi, üye ülkelerdeki şirketlerin savaş ihtimaline hazırlıklı olması gerektiğini belirtti</h3>
             <p>NATO&#x27;nun inovasyon, hibrit tehditler ve siber güvenlikten sorumlu üst düzey yetkilisi James Appathurai, ittifak üyesi ülkelerdeki şirketlerin olası bir savaşa karşı hazırlıklı olması gerektiğini söyledi.</p>
             <div class="source">Anadolu Ajansı · 19.12.2026 22:02</div>
@@ -609,6 +548,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Dünya</p>
             <h3>Moskova&#x27;da restoranda çıkan yangında 9 kişi yaralandı</h3>
             <p>Rusya&#x27;nın başkenti Moskova&#x27;da bir restoranda çıkan yangında 9 kişi yaralandı.</p>
             <div class="source">Anadolu Ajansı · 19.12.2026 20:25</div>
@@ -623,6 +563,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Dünya</p>
             <h3>Macron fon gelirlerini açıkladı: Fransa Cumhurbaşkanı ne kazandı?</h3>
             <p>Fransa Cumhurbaşkanı Emmanuel Macron, görevdeki son döneminde yaklaşık 1 milyon euro gelir beyan etti. Cumhurbaşkanı 2,3 milyon euroya bir ev satın aldı.</p>
             <div class="source">DW Türkçe</div>
@@ -637,6 +578,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Dünya</p>
             <h3>Trump, Fed üyesinin peşini bırakmıyor: Görevden alma için rapor bekleniyor</h3>
             <p>ABD Başkanı Donald Trump, Fed Yönetim Kurulu Üyesi Lisa Cook’u görevden almak istediğini bir kez daha açıkladı. Beyaz Saray bünyesinde yürütülen incelemede sona yaklaşılırken, hazırlanan raporun kısa süre içerisinde Trump’a sunulacağı bildirildi.</p>
             <div class="source">Dünya Gazetesi · 19.12.2026 20:06</div>
@@ -651,6 +593,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Dünya</p>
             <h3>Anthropic&#x27;in matematikçisi Levent Alpöge özür diledi</h3>
             <p>Yapay zeka şirketi Anthropic bünyesinde görev yapan matematikçi Levent Alpöge, yayımladığı matematiksel ispatların anlaşılmaz olması ve sosyal medya paylaşımları nedeniyle bilim dünyasından özür diledi. Riemann Hipotezi&#x27;ni çözdüğü bildirilen Alpöge, yaşanan sorunlardan hem kendisini hem de Anthropic&#x27;in yapay zeka modeli Claude&#x27;u sorumlu tuttu.</p>
             <div class="source">Dünya Gazetesi · 19.12.2026 17:08</div>
@@ -665,9 +608,10 @@
             lang="tr"
         >
             
+            <p class="category-label">Dünya</p>
             <h3>&#x27;Made in EU&#x27;da anlaşmazlık sürüyor: AB ülkeleri yine uzlaşamadı</h3>
             <p>AB&#x27;nin sanayi politikasını belirgin şekilde değiştirecek Sanayi Hızlandırma Yasası ve onun odağındaki &quot;Made in EU&quot; konusunda son viraja yaklaşılıyor. Gelinen aşamada bu yasadan doğrudan etkilenecek Türkiye açısından tablo hala olumsuz. AP geçtiğimiz günlerde müzakere pozisyonunu belirleyip onaylarken üye devletler arasındaki anlaşmazlık sürüyor.</p>
-            <div class="source">BBC Türkçe · 18.12.2026 15:14</div>
+            <div class="source">BBC Türkçe · 18.12.2026 18:14</div>
             
             <a class="read-btn" href="https://www.bbc.com/turkce/articles/ckx28qv33z8qo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
         </article>
@@ -679,6 +623,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Dünya</p>
             <h3>Netanyahu&#x27;ya Araplara karşı sokağı terörize ediyor suçlaması</h3>
             <p>Filistin asıllı milletvekili Ahmed Tıybi, eski Başbakan Netanyahu&#x27;yu sokağı Araplara karşı terörize etmekle suçladı.</p>
             <div class="source">TRT Haber · 19.12.2026 21:11</div>
@@ -693,6 +638,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Dünya</p>
             <h3>Japonya, Ukrayna&#x27;ya 3,5 milyar dolarlık destek sağlayacak</h3>
             <p>Ukrayna Devlet Başkanı Volodimir Zelenski, Japonya&#x27;nın, Dünya Bankası mekanizmaları aracılığıyla ülkesine 3,5 milyar dolarlık ek mali destek sağlama kararı aldığını bildirdi.</p>
             <div class="source">TRT Haber · 19.12.2026 19:33</div>
@@ -707,6 +653,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Dünya</p>
             <h3>Dune 3&#x27;ün Çin galası iptal edildi: Gerekçe kostüm mü?</h3>
             <p>Dune serisinin üçüncü filminin Çin&#x27;deki gala gösterimleri iptal edildi. Kararın ardında, başrol oyuncusu Timothee Chalamet&#x27;nin Dalay Lama&#x27;dan esinlenerek tasarlanan kostümü olduğu öne sürüldü.</p>
             <div class="source">DW Türkçe</div>
@@ -721,6 +668,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Dünya</p>
             <h3>&quot;Trump Yolu&quot; Türkiye&#x27;nin bölgedeki gücünü artırır mı?</h3>
             <p>Trump Yolu&#x27;nun Orta Asya&#x27;ya uzanması, Türkiye ve ABD&#x27;nin bölgedeki nüfuzunu güçlendirebilir. Yeni ticaret koridoru, Rusya ve İran&#x27;ın stratejik önemini ise azaltabilir.</p>
             <div class="source">DW Türkçe</div>
@@ -735,6 +683,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Dünya</p>
             <h3>Berlin&#x27;de sekiz ülkeden İran ihtilafına diplomatik çözüm çağrısı</h3>
             <p>Almanya ev sahipliğinde yapılan ve Türkiye&#x27;den Dışişleri Bakanı Hakan Fidan&#x27;ın katıldığı R4+E4 ülkeleri toplantısında, İran ile ihtilafa diplomatik çözüm çağrısı yapıldı.</p>
             <div class="source">DW Türkçe</div>
@@ -749,6 +698,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Dünya</p>
             <h3>Alman istihbaratında yeni dönem: &quot;Yüzyılın reformu&quot; onaylandı</h3>
             <p>Almanya&#x27;da dış istihbarat BND ve iç istihbarat BfV&#x27;nin yetkilerini genişleten ve &quot;yüzyılın reformu&quot; olarak nitelendirilen yasa değişiklikleri, Federal Meclis&#x27;in ardından Eyaletler Meclisi&#x27;nde de onaylandı.</p>
             <div class="source">DW Türkçe</div>
@@ -763,9 +713,10 @@
             lang="tr"
         >
             
+            <p class="category-label">Dünya</p>
             <h3>Epstein belgeleri: Trump&#x27;ın vetosu aşıldı ancak yeni dosyalar açıklanabilecek mi?</h3>
             <p>Trump yönetimi, yeni Epstein yasasına karşı uzun soluklu bir hukuki sürece hazırlanıyor. Hukukçular bunun yeni belgelerin yayınlanmasını geciktirebileceğini söylüyor.</p>
-            <div class="source">BBC Türkçe · 19.12.2026 14:45</div>
+            <div class="source">BBC Türkçe · 19.12.2026 17:45</div>
             
             <a class="read-btn" href="https://www.bbc.com/turkce/articles/c893r31e4x0zo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
         </article>
@@ -777,6 +728,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Dünya</p>
             <h3>Haydut İsrail bir haftada 230&#x27;dan fazla Filistinliyi gözaltına aldı</h3>
             <p>Haydut İsrail ordusu, işgal altındaki Batı Şeria&#x27;da yürüttüğü geniş çaplı baskınlarda bir haftada 230&#x27;dan fazla Filistinliyi gözaltına aldığını ve 1000&#x27;den fazla kişiyi sorguladığını duyurdu.</p>
             <div class="source">TRT Haber · 19.12.2026 21:37</div>
@@ -791,6 +743,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Dünya</p>
             <h3>İtalya&#x27;da göçmen botu kayalıklara çarptı: 19 kişi hayatını kaybetti</h3>
             <p>İtalya&#x27;nın güneyindeki Lampedusa Adası açıklarında düzensiz göçmenleri taşıyan botun dün kayalıklara çarpmasıyla yaşanan kazada 19 kişi hayatını kaybetti.</p>
             <div class="source">TRT Haber · 19.12.2026 18:25</div>
@@ -805,6 +758,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Dünya</p>
             <h3>ABD’de Noel öncesi etkili olması beklenen büyük fırtına ulaşımı aksatabilir</h3>
             <p>ABD’de Noel tatili öncesinde geniş bir bölgeyi etkisi altına alması beklenen büyük fırtınanın, ülke genelinde kara ve hava ulaşımında ciddi aksamalara yol açabileceği bildirildi.</p>
             <div class="source">Anadolu Ajansı · 19.12.2026 21:59</div>
@@ -819,6 +773,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Dünya</p>
             <h3>Fransa&#x27;da polis göstericilere biber gazıyla müdahale etti</h3>
             <p>Fransa&#x27;da sendikalar ve Sarı Yelekliler&#x27;in çağrısıyla düzenlenen gösterilerde polis, başkent Paris başta olmak üzere farklı kentlerde göstericilere biber gazıyla müdahale etti.</p>
             <div class="source">Anadolu Ajansı · 19.12.2026 20:44</div>
@@ -833,6 +788,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Dünya</p>
             <h3>Almanya&#x27;da hemzemin geçitte hızlı trenin çarptığı araçtaki 2 kişi öldü</h3>
             <p>Almanya&#x27;nın Brandenburg eyaletinde hemzemin geçitte hızlı trenin çarptığı araçtaki 2 kişinin hayatını kaybettiği bildirildi.</p>
             <div class="source">Anadolu Ajansı · 19.12.2026 20:07</div>
@@ -847,18 +803,14 @@
             lang="tr"
         >
             
+            <p class="category-label">Dünya</p>
             <h3>Berlin&#x27;de Filistin&#x27;e destek gösterisi düzenlendi</h3>
             <p>Almanya&#x27;nın başkenti Berlin&#x27;de Filistin’e destek gösterisi yapıldı.</p>
             <div class="source">Anadolu Ajansı · 19.12.2026 19:54</div>
             
             <a class="read-btn" href="https://www.aa.com.tr/tr/dunya/berlinde-filistine-destek-gosterisi-duzenlendi/4164727" target="_blank" rel="noopener">Haberi Oku</a>
         </article>
-
-        </section>
-
-        <section class="category-section" data-category="genel">
-            <h2 class="category-title">Genel</h2>
-
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Genel</h3><span class="category-count">15 haber</span></div><div class="news-list">
         <article
             class="news-card"
             data-search="aym&#x27;nin ikinci tayfun kahraman karari da yerel mahkemeden döndü istanbul 13. ağir ceza mahkemesi, anayasa mahkemesi&#x27;nin gezi davasinda tayfun kahraman&#x27;in yeniden yargilanmasina yönelik kararini uygulamadi, infazin durdurulmasi talebini reddetti. genel dw türkçe"
@@ -866,6 +818,7 @@
             lang="tr"
         >
             <span class="multi-source" title="Bu haberi 2 farklı kaynak verdi">2 kaynak</span>
+            <p class="category-label">Genel</p>
             <h3>AYM&#x27;nin ikinci Tayfun Kahraman kararı da yerel mahkemeden döndü</h3>
             <p>İstanbul 13. Ağır Ceza Mahkemesi, Anayasa Mahkemesi&#x27;nin Gezi davasında Tayfun Kahraman&#x27;ın yeniden yargılanmasına yönelik kararını uygulamadı, infazın durdurulması talebini reddetti.</p>
             <div class="source">DW Türkçe</div>
@@ -880,9 +833,10 @@
             lang="tr"
         >
             
+            <p class="category-label">Genel</p>
             <h3>AKP, LGBTİ+ düzenlemesini 13. Yargı Paketi&#x27;ne taşıyor: Hangi seçenekler tartışılıyor?</h3>
             <p>Adalet ve Kalkınma Partisi (AKP) daha önce 11. ve 12. Yargı paketlerinin hazırlık sürecinde tartışılan ancak ancak tepkiler üzerine Meclis gündemine taşımadığı LGBTİ+ bireylere yönelik yasal düzenlemeleri yeniden gündemine aldı. Ankara&#x27;dan Ayşe Sayın&#x27;ın haberi.</p>
-            <div class="source">BBC Türkçe · 19.12.2026 08:06</div>
+            <div class="source">BBC Türkçe · 19.12.2026 11:06</div>
             
             <a class="read-btn" href="https://www.bbc.com/turkce/articles/c6x292895zkgo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
         </article>
@@ -894,9 +848,10 @@
             lang="tr"
         >
             
+            <p class="category-label">Genel</p>
             <h3>20 çocuklu aileden uluslararası ödül listesine: Diyarbakırlı öğretmen Ferda Salık&#x27;ın hikayesi</h3>
             <p>Diyarbakır&#x27;da görev yapan tarih öğretmeni Ferda Salık, dünyanın farklı ülkelerinden öğretmenlerin başvurduğu Küresel Öğretmen Ödülü&#x27;nün (Global Teacher Prize) 50 kişilik listesine seçildi. Çocukluğunda eğitimine ara vermek zorunda kalan Salık, bugün özellikle kız öğrencilerin özgüven kazanmalarını ve toplumsal hayata katılmalarını amaçlayan projeler yürütüyor.</p>
-            <div class="source">BBC Türkçe · 19.12.2026 08:08</div>
+            <div class="source">BBC Türkçe · 19.12.2026 11:08</div>
             
             <a class="read-btn" href="https://www.bbc.com/turkce/articles/c8r4gy229qv4o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
         </article>
@@ -908,9 +863,10 @@
             lang="tr"
         >
             
+            <p class="category-label">Genel</p>
             <h3>Milli Savunma Bakanı Güler: &#x27;S-400&#x27;leri elimizden çıkarmak istiyoruz&#x27;</h3>
             <p>Milli Savunma Bakanı Yaşar Güler, Türkiye&#x27;nin S-400 hava savunma sistemlerini &quot;elden çıkarmak istediğini&quot; söyledi.</p>
-            <div class="source">BBC Türkçe · 17.12.2026 11:12</div>
+            <div class="source">BBC Türkçe · 17.12.2026 14:12</div>
             
             <a class="read-btn" href="https://www.bbc.com/turkce/articles/cmj6lj468plpo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
         </article>
@@ -922,6 +878,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Genel</p>
             <h3>Vanda bir depoda yangın</h3>
             <p>Van’ın İpekyolu ilçesinde inşaat malzemelerinin olduğu bir depoda çıkan yangına müdahale ediliyor.</p>
             <div class="source">TRT Haber · 19.12.2026 21:24</div>
@@ -936,6 +893,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Genel</p>
             <h3>Ambulans helikopter 12 yaşındaki çocuk için havalandı</h3>
             <p>Tokat&#x27;ta tedavi gören çocuk, ambulans helikopterle Ankara&#x27;daki hastaneye sevk edildi.</p>
             <div class="source">TRT Haber · 19.12.2026 18:23</div>
@@ -950,6 +908,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Genel</p>
             <h3>&quot;4. Aile Çalıştayı&quot; sonuç bildirgesi açıklandı</h3>
             <p>İstanbul Aile Vakfı tarafından Büyük Aile Platformu ve Marmara Üniversitesi işbirliğiyle düzenlenen &quot;4. Aile Çalıştayı&quot;nın sonuç bildirgesi açıklandı.</p>
             <div class="source">Anadolu Ajansı · 19.12.2026 19:58</div>
@@ -964,6 +923,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Genel</p>
             <h3>Özgür Özel: Devlet Bey keşke ani bir çıkış yapsa</h3>
             <p>Yeni Parti Genel Başkanı Özgür Özel, yeni bir cumhurbaşkanı adayı belirlemek zorunda kalmaları hâlinde nasıl bir yol izleyeceklerini DW Türkçe&#x27;ye anlattı.</p>
             <div class="source">DW Türkçe</div>
@@ -978,6 +938,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Genel</p>
             <h3>Haydarpaşa&#x27;ya tren döndü, peki gar geri dönecek mi?</h3>
             <p>İstanbul&#x27;daki tarihi Haydarpaşa Garı&#x27;na 13 yıl sonra tren geldi. Ancak Haydarpaşa Dayanışması, tren seferlerinin iki hatla sınırlandırıldığını ve kültür sanat projesiyle garın demiryolu işlevini kaybettiğini savunuyor.</p>
             <div class="source">DW Türkçe</div>
@@ -992,6 +953,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Genel</p>
             <h3>2027&#x27;de ziyaret edilecek en iyi 100 gastronomi şehri belli oldu: Türkiye&#x27;den 4 kent listede, biri ilk 3&#x27;te</h3>
             <p>Dünyaca ünlü gastronomi rehberi TasteAtlas, 2027 yılında lezzet tutkunlarının ziyaret edebileceği dünyanın en iyi 100 gastronomi şehrini sıraladı. Türkiye&#x27;den dört kentin yer aldığı listede bir Türk şehri, İtalya&#x27;nın dünyaca ünlü gastronomi merkezleri Roma ve Napoli&#x27;yi geride bıraktı. Rehber, şehirlerde mutlaka denenmesi gereken lezzetleri de sıraladı.</p>
             <div class="source">Dünya Gazetesi · 19.12.2026 17:18</div>
@@ -1006,9 +968,10 @@
             lang="tr"
         >
             
+            <p class="category-label">Genel</p>
             <h3>Kayıp Malezya uçağının esrarı enkaz bulunursa çözülebilecek mi?</h3>
             <p>Malaysia Havayolları&#x27;na ait uçak 2014&#x27;te kayboldu ve hala en büyük havacılık gizemlerinden biri. Pekti, enkaz bulunsa bile ne olduğuna dair bir şey öğrenebilir miyiz?</p>
-            <div class="source">BBC Türkçe · 19.12.2026 11:39</div>
+            <div class="source">BBC Türkçe · 19.12.2026 14:39</div>
             
             <a class="read-btn" href="https://www.bbc.com/turkce/articles/cqp8302d5vl8o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
         </article>
@@ -1020,6 +983,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Genel</p>
             <h3>İstanbul&#x27;da polis uygulamalarında 33 kişi gözaltına alındı</h3>
             <p>İstanbul Eyüpsultan&#x27;da çeşitli suçlardan aranan 31 kişi ile uyuşturucu suçlarına karıştığı belirlenen 2 şüpheli gözaltına alındı.</p>
             <div class="source">TRT Haber · 19.12.2026 20:31</div>
@@ -1034,6 +998,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Genel</p>
             <h3>Sahte evrak düzenlediği belirlenen 2 polis görevden uzaklaştırıldı</h3>
             <p>İstanbul Valiliği, devam eden bir boşanma davasına ilişkin mahkemeye sahte evrak sunduğu tespit edilen 2 polis memurunun görevden uzaklaştırıldığını duyurdu.</p>
             <div class="source">TRT Haber · 19.12.2026 20:09</div>
@@ -1048,6 +1013,7 @@
             lang="tr"
         >
             
+            <p class="category-label">Genel</p>
             <h3>Hakkari&#x27;de 43 kilogram uyuşturucu ele geçirildi</h3>
             <p>Hakkari&#x27;nin Yüksekova ilçesinde 41 kilo 964 gram sentetik uyuşturucu ve 1 kilo 756 gram skunk ele geçirildi.</p>
             <div class="source">TRT Haber · 19.12.2026 19:23</div>
@@ -1062,18 +1028,14 @@
             lang="tr"
         >
             
+            <p class="category-label">Genel</p>
             <h3>Litvanya&#x27;da kaçak sigara balonları uçağa çarptı</h3>
             <p>Litvanya&#x27;da, Belarus&#x27;tan kaçak sigara taşıyan balonların bir yolcu uçağına çarptığı bildirildi. Ryanair, uçaklarında bir hasar izi bulunmadığını açıkladı.</p>
             <div class="source">DW Türkçe</div>
             
             <a class="read-btn" href="https://www.dw.com/tr/litvanya-da-kaçak-sigara-balonları-uçağa-çarptı/a-80266583?maca=tur-rss-tur-all-1495-rdf" target="_blank" rel="noopener">Haberi Oku</a>
         </article>
-
-        </section>
-
-        <section class="category-section" data-category="teknoloji">
-            <h2 class="category-title">Teknoloji</h2>
-
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Teknoloji</h3><span class="category-count">1 haber</span></div><div class="news-list">
         <article
             class="news-card"
             data-search="openai araştirmacilari, yapay zeka ajanlarinin aldiği kararlari anlamakta zorlaniyor abd merkezli teknoloji şirketi openai, kendi araştirmacilarinin çalişmalarinda kullandiklari yapay zeka ajanlarinin aldiği kararlari anlamakta zorlandiğini ortaya koyan bir şirket içi araştirmasini yayimladi. teknoloji anadolu ajansi"
@@ -1081,343 +1043,50 @@
             lang="tr"
         >
             
+            <p class="category-label">Teknoloji</p>
             <h3>OpenAI araştırmacıları, yapay zeka ajanlarının aldığı kararları anlamakta zorlanıyor</h3>
             <p>ABD merkezli teknoloji şirketi OpenAI, kendi araştırmacılarının çalışmalarında kullandıkları yapay zeka ajanlarının aldığı kararları anlamakta zorlandığını ortaya koyan bir şirket içi araştırmasını yayımladı.</p>
             <div class="source">Anadolu Ajansı · 19.12.2026 19:48</div>
             
             <a class="read-btn" href="https://www.aa.com.tr/tr/bilim-teknoloji/openai-arastirmacilari-yapay-zeka-ajanlarinin-aldigi-kararlari-anlamakta-zorlaniyor/4164723" target="_blank" rel="noopener">Haberi Oku</a>
         </article>
-
-        </section>
-
-        <p class="empty-state no-results" hidden>Aramanıza uygun haber bulunamadı.</p>
-    </section>
-
-    <section class="lang-panel" data-lang="en" aria-label="İngilizce haberler" hidden>
-        <div class="category-filters" role="toolbar" aria-label="Kategori filtresi">
-            <button class="category-filter-btn active" data-category="all">Tümü <span class="count">30</span></button>
-            <button class="category-filter-btn" data-category="dünya">Dünya <span class="count">19</span></button>
-            <button class="category-filter-btn" data-category="teknoloji">Teknoloji <span class="count">9</span></button>
-            <button class="category-filter-btn" data-category="gümrük">Gümrük <span class="count">1</span></button>
-            <button class="category-filter-btn" data-category="spor">Spor <span class="count">1</span></button>
-        </div>
-
-        <section class="featured">
-            <h2>🔥 Öne Çıkan Haberler</h2>
-            <ul class="featured-list">
-
-                <li>
-                    <a href="https://www.bbc.co.uk/news/articles/ck1wrwzzd1vxo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">
-                        Romania accuses Russia of attacking three cargo ships in Nato country&#x27;s waters
-                    </a>
-                    
-                </li>
-
-                <li>
-                    <a href="https://www.bbc.co.uk/news/articles/c65y110zw4xwo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">
-                        England&#x27;s esports team crowned champions of Europe
-                    </a>
-                    
-                </li>
-
-                <li>
-                    <a href="https://www.bbc.co.uk/news/articles/cm62p2r1109wo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">
-                        Ukraine says it has identified suspect in Kyiv car bomb that killed senior general
-                    </a>
-                    
-                </li>
-
-                <li>
-                    <a href="https://www.bbc.co.uk/news/articles/cm8686eyen6vo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">
-                        Anglo American copper mine in Chile ordered to suspend operations after spill
-                    </a>
-                    
-                </li>
-
-                <li>
-                    <a href="https://www.bbc.co.uk/news/articles/cvglrr7804rro?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">
-                        Ukraine strikes Russian bridge to Crimea, Russia says
-                    </a>
-                    
-                </li>
-
-            </ul>
-        </section>
-
-        <section class="category-section" data-category="dünya">
-            <h2 class="category-title">Dünya</h2>
-
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Spor</h3><span class="category-count">2 haber</span></div><div class="news-list">
         <article
             class="news-card"
-            data-search="romania accuses russia of attacking three cargo ships in nato country&#x27;s waters concern has been growing across europe over russian moves against countries backing ukraine. dünya bbc news"
-            data-category="dünya"
-            lang="en"
+            data-search="a milli kadin hentbol takimi&#x27;nin dünya şampiyonasi elemeleri&#x27;ndeki rakibi isveç oldu a milli kadin hentbol takimi, 2027 dünya şampiyonasi avrupa elemeleri 3. turunda isveç ile karşi karşiya gelecek. spor anadolu ajansi"
+            data-category="spor"
+            lang="tr"
         >
             
-            <h3>Romania accuses Russia of attacking three cargo ships in Nato country&#x27;s waters</h3>
-            <p>Concern has been growing across Europe over Russian moves against countries backing Ukraine.</p>
-            <div class="source">BBC News · 19.12.2026 17:22</div>
+            <p class="category-label">Spor</p>
+            <h3>A Milli Kadın Hentbol Takımı&#x27;nın Dünya Şampiyonası Elemeleri&#x27;ndeki rakibi İsveç oldu</h3>
+            <p>A Milli Kadın Hentbol Takımı, 2027 Dünya Şampiyonası Avrupa Elemeleri 3. turunda İsveç ile karşı karşıya gelecek.</p>
+            <div class="source">Anadolu Ajansı · 19.12.2026 19:24</div>
             
-            <a class="read-btn" href="https://www.bbc.co.uk/news/articles/ck1wrwzzd1vxo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+            <a class="read-btn" href="https://www.aa.com.tr/tr/spor/a-milli-kadin-hentbol-takiminin-dunya-sampiyonasi-elemelerindeki-rakibi-isvec-oldu/4164710" target="_blank" rel="noopener">Haberi Oku</a>
         </article>
 
         <article
             class="news-card"
-            data-search="ukraine says it has identified suspect in kyiv car bomb that killed senior general ukrainian officials have not released the name of the man they want to charge in absentia with terrorism offences. dünya bbc news"
-            data-category="dünya"
-            lang="en"
+            data-search="a milli kadin basketbol takimi&#x27;nin ilk kaptani feriha çamlibel altinoğlu vefat etti türkiye basketbol federasyonu (tbf), a milli kadin basketbol takimi&#x27;nin ilk kaptani feriha çamlibel altinoğlu&#x27;nun vefat ettiğini duyurdu. spor anadolu ajansi"
+            data-category="spor"
+            lang="tr"
         >
             
-            <h3>Ukraine says it has identified suspect in Kyiv car bomb that killed senior general</h3>
-            <p>Ukrainian officials have not released the name of the man they want to charge in absentia with terrorism offences.</p>
-            <div class="source">BBC News · 19.12.2026 15:59</div>
+            <p class="category-label">Spor</p>
+            <h3>A Milli Kadın Basketbol Takımı&#x27;nın ilk kaptanı Feriha Çamlıbel Altınoğlu vefat etti</h3>
+            <p>Türkiye Basketbol Federasyonu (TBF), A Milli Kadın Basketbol Takımı&#x27;nın ilk kaptanı Feriha Çamlıbel Altınoğlu&#x27;nun vefat ettiğini duyurdu.</p>
+            <div class="source">Anadolu Ajansı · 19.12.2026 22:03</div>
             
-            <a class="read-btn" href="https://www.bbc.co.uk/news/articles/cm62p2r1109wo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+            <a class="read-btn" href="https://www.aa.com.tr/tr/spor/a-milli-kadin-basketbol-takiminin-ilk-kaptani-feriha-camlibel-altinoglu-vefat-etti/4164785" target="_blank" rel="noopener">Haberi Oku</a>
         </article>
+</div></section>
+</section>
 
-        <article
-            class="news-card"
-            data-search="anglo american copper mine in chile ordered to suspend operations after spill chile&#x27;s environmental watchdog has ordered the mine, east of the capital, to halt work for 10 days. dünya bbc news"
-            data-category="dünya"
-            lang="en"
-        >
-            
-            <h3>Anglo American copper mine in Chile ordered to suspend operations after spill</h3>
-            <p>Chile&#x27;s environmental watchdog has ordered the mine, east of the capital, to halt work for 10 days.</p>
-            <div class="source">BBC News · 19.12.2026 19:07</div>
-            
-            <a class="read-btn" href="https://www.bbc.co.uk/news/articles/cm8686eyen6vo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
-        </article>
-
-        <article
-            class="news-card"
-            data-search="ukraine strikes russian bridge to crimea, russia says train services were temporarily suspended, russia&#x27;s transport ministry said, but the extent of the damage is unclear. dünya bbc news"
-            data-category="dünya"
-            lang="en"
-        >
-            
-            <h3>Ukraine strikes Russian bridge to Crimea, Russia says</h3>
-            <p>Train services were temporarily suspended, Russia&#x27;s transport ministry said, but the extent of the damage is unclear.</p>
-            <div class="source">BBC News · 19.12.2026 05:13</div>
-            
-            <a class="read-btn" href="https://www.bbc.co.uk/news/articles/cvglrr7804rro?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
-        </article>
-
-        <article
-            class="news-card"
-            data-search="sydney to host william&#x27;s environmental earthshot prize in 2027 the prince of wales says the region &quot;is on the frontline of so many of the challenges our planet faces&quot;. dünya bbc news"
-            data-category="dünya"
-            lang="en"
-        >
-            
-            <h3>Sydney to host William&#x27;s environmental Earthshot Prize in 2027</h3>
-            <p>The Prince of Wales says the region &quot;is on the frontline of so many of the challenges our planet faces&quot;.</p>
-            <div class="source">BBC News · 19.12.2026 13:01</div>
-            
-            <a class="read-btn" href="https://www.bbc.co.uk/news/articles/c9m2j2kre53po?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
-        </article>
-
-        <article
-            class="news-card"
-            data-search="us says thousands of somali refugees could be deported the state department claims somali refugees present a &quot;persistent terrorist threat&quot; to the us. dünya bbc news"
-            data-category="dünya"
-            lang="en"
-        >
-            
-            <h3>US says thousands of Somali refugees could be deported</h3>
-            <p>The State Department claims Somali refugees present a &quot;persistent terrorist threat&quot; to the US.</p>
-            <div class="source">BBC News · 19.12.2026 07:27</div>
-            
-            <a class="read-btn" href="https://www.bbc.co.uk/news/articles/c60qjqldx1kxo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
-        </article>
-
-        <article
-            class="news-card"
-            data-search="fiji extends state of disaster as el niño fuels severe drought water supplies are also under threat, with more than 65% of the country&#x27;s monitored sources at critical levels. dünya bbc news"
-            data-category="dünya"
-            lang="en"
-        >
-            
-            <h3>Fiji extends state of disaster as El Niño fuels severe drought</h3>
-            <p>Water supplies are also under threat, with more than 65% of the country&#x27;s monitored sources at critical levels.</p>
-            <div class="source">BBC News · 19.12.2026 04:47</div>
-            
-            <a class="read-btn" href="https://www.bbc.co.uk/news/articles/cknv4v5pg1leo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
-        </article>
-
-        <article
-            class="news-card"
-            data-search="dune distributor apologises for costume designer&#x27;s comments after china premiere cancelled cinemas in several chinese cities have also pulled advance screenings. dünya bbc news"
-            data-category="dünya"
-            lang="en"
-        >
-            
-            <h3>Dune distributor apologises for costume designer&#x27;s comments after China premiere cancelled</h3>
-            <p>Cinemas in several Chinese cities have also pulled advance screenings.</p>
-            <div class="source">BBC News · 19.12.2026 12:37</div>
-            
-            <a class="read-btn" href="https://www.bbc.co.uk/news/articles/c6y80857zv9no?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
-        </article>
-
-        <article
-            class="news-card"
-            data-search="luigi mangione sentenced to more than 35 years in prison for killing healthcare ceo before the sentence, brian thompson&#x27;s family offered tearful testimony and mangione gave a detailed apology in the targeted killing. dünya bbc news"
-            data-category="dünya"
-            lang="en"
-        >
-            
-            <h3>Luigi Mangione sentenced to more than 35 years in prison for killing healthcare CEO</h3>
-            <p>Before the sentence, Brian Thompson&#x27;s family offered tearful testimony and Mangione gave a detailed apology in the targeted killing.</p>
-            <div class="source">BBC News · 18.12.2026 23:54</div>
-            
-            <a class="read-btn" href="https://www.bbc.co.uk/news/articles/ck1l00re22gyo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
-        </article>
-
-        <article
-            class="news-card"
-            data-search="chinese chef liang jie cai, who was killed in subway attack, remembered at nyc memorial &quot;we are standing here, not because of hatred but because of love,&quot; his cousin told the crowd, which included immigrants and people who&#x27;d never met &quot;jacky&quot;. dünya bbc news"
-            data-category="dünya"
-            lang="en"
-        >
-            
-            <h3>Chinese chef Liang Jie Cai, who was killed in subway attack, remembered at NYC memorial</h3>
-            <p>&quot;We are standing here, not because of hatred but because of love,&quot; his cousin told the crowd, which included immigrants and people who&#x27;d never met &quot;Jacky&quot;.</p>
-            <div class="source">BBC News · 18.12.2026 19:55</div>
-            
-            <a class="read-btn" href="https://www.bbc.co.uk/news/articles/c6greryl1xlvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
-        </article>
-
-        <article
-            class="news-card"
-            data-search="china scraps ‘dune’ premiere amid dalai lama-inspired costume controversy tickets remain on sale for the film’s nationwide release despite the cancellation of advance screenings. dünya al jazeera"
-            data-category="dünya"
-            lang="en"
-        >
-            
-            <h3>China scraps ‘Dune’ premiere amid Dalai Lama-inspired costume controversy</h3>
-            <p>Tickets remain on sale for the film’s nationwide release despite the cancellation of advance screenings.</p>
-            <div class="source">Al Jazeera · 19.12.2026 18:04</div>
-            
-            <a class="read-btn" href="https://www.aljazeera.com/news/2026/12/19/china-scraps-dune-premiere-amid-dalai-lama-inspired-costume-controversy?traffic_source=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
-        </article>
-
-        <article
-            class="news-card"
-            data-search="as the us slashes food aid, charities in its capital struggle to keep up across the us, millions of people per month receive aid from the largest food assistance programme in the country. dünya al jazeera"
-            data-category="dünya"
-            lang="en"
-        >
-            
-            <h3>As the US slashes food aid, charities in its capital struggle to keep up</h3>
-            <p>Across the US, millions of people per month receive aid from the largest food assistance programme in the country.</p>
-            <div class="source">Al Jazeera · 19.12.2026 17:52</div>
-            
-            <a class="read-btn" href="https://www.aljazeera.com/news/2026/12/19/as-the-us-slashes-food-aid-charities-in-its-capital-struggle-to-keep-up?traffic_source=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
-        </article>
-
-        <article
-            class="news-card"
-            data-search="gas station explosion injures several and destroys cars in nigeria an explosion and fire started in nipco gas station in lagos on saturday, injuring three people and damaging vehicles. dünya al jazeera"
-            data-category="dünya"
-            lang="en"
-        >
-            
-            <h3>Gas station explosion injures several and destroys cars in Nigeria</h3>
-            <p>An explosion and fire started in NIPCO gas station in Lagos on Saturday, injuring three people and damaging vehicles.</p>
-            <div class="source">Al Jazeera · 19.12.2026 17:22</div>
-            
-            <a class="read-btn" href="https://www.aljazeera.com/video/newsfeed/2026/12/19/gas-station-explosion-injures-several-and-destroys-cars-in-nigeria?traffic_source=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
-        </article>
-
-        <article
-            class="news-card"
-            data-search="gaza family mourns mother and daughter killed in israeli strike a 15-year-old palestinian girl and her mother were killed in an israeli strike on their home in gaza. dünya al jazeera"
-            data-category="dünya"
-            lang="en"
-        >
-            
-            <h3>Gaza family mourns mother and daughter killed in Israeli strike</h3>
-            <p>A 15-year-old Palestinian girl and her mother were killed in an Israeli strike on their home in Gaza.</p>
-            <div class="source">Al Jazeera · 19.12.2026 17:20</div>
-            
-            <a class="read-btn" href="https://www.aljazeera.com/video/newsfeed/2026/12/19/gaza-family-mourns-mother-and-daughter-killed-in-israeli-strike?traffic_source=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
-        </article>
-
-        <article
-            class="news-card"
-            data-search="saudi-led strikes hit sanaa as houthis target saudi power stations saudi-led airstrikes hit sites in yemen’s capital, sanaa, including gas facilities, according to houthi media. dünya al jazeera"
-            data-category="dünya"
-            lang="en"
-        >
-            
-            <h3>Saudi-led strikes hit Sanaa as Houthis target Saudi power stations</h3>
-            <p>Saudi-led airstrikes hit sites in Yemen’s capital, Sanaa, including gas facilities, according to Houthi media.</p>
-            <div class="source">Al Jazeera · 19.12.2026 17:19</div>
-            
-            <a class="read-btn" href="https://www.aljazeera.com/video/newsfeed/2026/12/19/saudi-led-strikes-hit-sanaa-as-houthis-target-saudi-power-stations?traffic_source=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
-        </article>
-
-        <article
-            class="news-card"
-            data-search="‘palestinian prisoners’ protest israel’s death penalty law outside embassy protesters gathered at israel’s london embassy to protest israel&#x27;s amended death penalty law. dünya al jazeera"
-            data-category="dünya"
-            lang="en"
-        >
-            
-            <h3>‘Palestinian prisoners’ protest Israel’s death penalty law outside embassy</h3>
-            <p>Protesters gathered at Israel’s London embassy to protest Israel&#x27;s amended death penalty law.</p>
-            <div class="source">Al Jazeera · 19.12.2026 16:46</div>
-            
-            <a class="read-btn" href="https://www.aljazeera.com/video/newsfeed/2026/12/19/palestinian-prisoners-protest-israels-death-penalty-law-outside-embassy?traffic_source=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
-        </article>
-
-        <article
-            class="news-card"
-            data-search="two killed by israeli strike on southern lebanon as un peacekeepers to exit the attack comes as un peacekeepers prepare to leave southern lebanon, where israel continues to occupy territory. dünya al jazeera"
-            data-category="dünya"
-            lang="en"
-        >
-            
-            <h3>Two killed by Israeli strike on southern Lebanon as UN peacekeepers to exit</h3>
-            <p>The attack comes as UN peacekeepers prepare to leave southern Lebanon, where Israel continues to occupy territory.</p>
-            <div class="source">Al Jazeera · 19.12.2026 15:45</div>
-            
-            <a class="read-btn" href="https://www.aljazeera.com/news/2026/12/19/two-killed-by-israeli-strike-on-southern-lebanon-as-un-peacekeepers-to-exit?traffic_source=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
-        </article>
-
-        <article
-            class="news-card"
-            data-search="jerusalem daily: israel tightens grip on occupied west bank israeli forces launch a large-scale operation across the occupied west bank, raiding towns and arresting palestinians. dünya al jazeera"
-            data-category="dünya"
-            lang="en"
-        >
-            
-            <h3>Jerusalem Daily: Israel tightens grip on occupied West Bank</h3>
-            <p>Israeli forces launch a large-scale operation across the occupied West Bank, raiding towns and arresting Palestinians.</p>
-            <div class="source">Al Jazeera · 19.12.2026 15:11</div>
-            
-            <a class="read-btn" href="https://www.aljazeera.com/video/newsfeed/2026/12/19/jerusalem-daily-israel-tightens-grip-on-occupied-west-bank?traffic_source=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
-        </article>
-
-        <article
-            class="news-card"
-            data-search="us soldier convicted over nicolas maduro polymarket bets, acquitted on others gannon van dyke faces up to 20 years in prison for wire fraud, sentencing set for june 25 by federal judge. dünya al jazeera"
-            data-category="dünya"
-            lang="en"
-        >
-            
-            <h3>US soldier convicted over Nicolas Maduro Polymarket bets, acquitted on others</h3>
-            <p>Gannon Van Dyke faces up to 20 years in prison for wire fraud, sentencing set for June 25 by federal judge.</p>
-            <div class="source">Al Jazeera · 19.12.2026 15:11</div>
-            
-            <a class="read-btn" href="https://www.aljazeera.com/news/2026/12/19/us-soldier-convicted-over-nicolas-maduro-polymarket-bets-acquitted-on-others?traffic_source=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
-        </article>
-
-        </section>
-
-        <section class="category-section" data-category="teknoloji">
-            <h2 class="category-title">Teknoloji</h2>
-
+<section class="lang-panel" id="panel-en" data-lang="en" aria-label="İngilizce haberler" hidden>
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">29</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="teknoloji">Teknoloji <span class="count">9</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">18</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="gümrük">Gümrük <span class="count">1</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="spor">Spor <span class="count">1</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Teknoloji</h3><span class="category-count">9 haber</span></div><div class="news-list">
         <article
             class="news-card"
             data-search="england&#x27;s esports team crowned champions of europe it is the first individual title in six years for donovan &quot;tekkz&quot; hunt, one of the biggest names in gaming. teknoloji bbc news technology"
@@ -1425,9 +1094,10 @@
             lang="en"
         >
             
+            <p class="category-label">Teknoloji</p>
             <h3>England&#x27;s esports team crowned champions of Europe</h3>
             <p>It is the first individual title in six years for Donovan &quot;Tekkz&quot; Hunt, one of the biggest names in gaming.</p>
-            <div class="source">BBC News Technology · 17.12.2026 13:05</div>
+            <div class="source">BBC News Technology · 17.12.2026 16:05</div>
             
             <a class="read-btn" href="https://www.bbc.co.uk/news/articles/c65y110zw4xwo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
         </article>
@@ -1439,9 +1109,10 @@
             lang="en"
         >
             
+            <p class="category-label">Teknoloji</p>
             <h3>007 will return - James Bond game sequel revealed to be in the works</h3>
             <p>The studio&#x27;s boss Hakan Abrak said the game will be a continuation of First Light in &quot;many ways&quot;.</p>
-            <div class="source">BBC News Technology · 18.12.2026 18:08</div>
+            <div class="source">BBC News Technology · 18.12.2026 21:08</div>
             
             <a class="read-btn" href="https://www.bbc.co.uk/news/articles/cxlyllyzmj93o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
         </article>
@@ -1453,9 +1124,10 @@
             lang="en"
         >
             
+            <p class="category-label">Teknoloji</p>
             <h3>We have never seen this many cyber-attacks. This is why they&#x27;re happening</h3>
             <p>There has been an explosion in hacking in the last two months, hitting services and big brands alike.</p>
-            <div class="source">BBC News Technology · 18.12.2026 16:25</div>
+            <div class="source">BBC News Technology · 18.12.2026 19:25</div>
             
             <a class="read-btn" href="https://www.bbc.co.uk/news/articles/cm879zv1v791o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
         </article>
@@ -1467,9 +1139,10 @@
             lang="en"
         >
             
+            <p class="category-label">Teknoloji</p>
             <h3>Meta loses legal challenge against Ofcom&#x27;s Online Safety Act fines</h3>
             <p>Meta claims the regulator&#x27;s ability to fine companies based on global revenue is &quot;disproportionate&quot;.</p>
-            <div class="source">BBC News Technology · 18.12.2026 15:20</div>
+            <div class="source">BBC News Technology · 18.12.2026 18:20</div>
             
             <a class="read-btn" href="https://www.bbc.co.uk/news/articles/cm4gnnnyq5pzo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
         </article>
@@ -1481,9 +1154,10 @@
             lang="en"
         >
             
+            <p class="category-label">Teknoloji</p>
             <h3>Anthropic unveils hundreds of potential biological AI discoveries</h3>
             <p>The tech giant is offering scientists up to $100m in grants to investigate its findings.</p>
-            <div class="source">BBC News Technology · 18.12.2026 07:06</div>
+            <div class="source">BBC News Technology · 18.12.2026 10:06</div>
             
             <a class="read-btn" href="https://www.bbc.co.uk/news/articles/cq8e00j065nro?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
         </article>
@@ -1495,9 +1169,10 @@
             lang="en"
         >
             
+            <p class="category-label">Teknoloji</p>
             <h3>Crypto thefts soar past $9bn to new high, researchers say</h3>
             <p>A large part was linked to an unprecedented $6.3bn heist on the Binance exchange.</p>
-            <div class="source">BBC News Technology · 18.12.2026 02:13</div>
+            <div class="source">BBC News Technology · 18.12.2026 05:13</div>
             
             <a class="read-btn" href="https://www.bbc.co.uk/news/articles/cr15ee24ll50o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
         </article>
@@ -1509,9 +1184,10 @@
             lang="en"
         >
             
+            <p class="category-label">Teknoloji</p>
             <h3>Amazon versus Walmart - the race for faster delivery</h3>
             <p>The two retail giants are investing billions of dollars in speeding up delivery. Who will win?</p>
-            <div class="source">BBC News Technology · 18.12.2026 00:02</div>
+            <div class="source">BBC News Technology · 18.12.2026 03:02</div>
             
             <a class="read-btn" href="https://www.bbc.co.uk/news/articles/cqd01ryg2jy1o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
         </article>
@@ -1523,9 +1199,10 @@
             lang="en"
         >
             
+            <p class="category-label">Teknoloji</p>
             <h3>TikTok fined €1.9bn and told to stop &#x27;addictive features&#x27;</h3>
             <p>The social media platform said it strongly disagreed with the decision and would be appealing.</p>
-            <div class="source">BBC News Technology · 17.12.2026 14:03</div>
+            <div class="source">BBC News Technology · 17.12.2026 17:03</div>
             
             <a class="read-btn" href="https://www.bbc.co.uk/news/articles/cqe8770kw60go?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
         </article>
@@ -1537,18 +1214,284 @@
             lang="en"
         >
             
+            <p class="category-label">Teknoloji</p>
             <h3>A company has been hacked and my data has been stolen - what should I do?</h3>
             <p>As more firms fall victim to data breaches, here&#x27;s what you can do to protect yourself.</p>
-            <div class="source">BBC News Technology · 17.12.2026 10:07</div>
+            <div class="source">BBC News Technology · 17.12.2026 13:07</div>
             
             <a class="read-btn" href="https://www.bbc.co.uk/news/articles/cmwy599l73edo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
         </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">18 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="ukraine says it has identified suspect in kyiv car bomb that killed senior general ukrainian officials have not released the name of the man they want to charge in absentia with terrorism offences. dünya bbc news"
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Ukraine says it has identified suspect in Kyiv car bomb that killed senior general</h3>
+            <p>Ukrainian officials have not released the name of the man they want to charge in absentia with terrorism offences.</p>
+            <div class="source">BBC News · 19.12.2026 18:59</div>
+            
+            <a class="read-btn" href="https://www.bbc.co.uk/news/articles/cm62p2r1109wo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
 
-        </section>
+        <article
+            class="news-card"
+            data-search="anglo american copper mine in chile ordered to suspend operations after spill chile&#x27;s environmental watchdog has ordered the mine, east of the capital, to halt work for 10 days. dünya bbc news"
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Anglo American copper mine in Chile ordered to suspend operations after spill</h3>
+            <p>Chile&#x27;s environmental watchdog has ordered the mine, east of the capital, to halt work for 10 days.</p>
+            <div class="source">BBC News · 19.12.2026 22:07</div>
+            
+            <a class="read-btn" href="https://www.bbc.co.uk/news/articles/cm8686eyen6vo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
 
-        <section class="category-section" data-category="gümrük">
-            <h2 class="category-title">Gümrük</h2>
+        <article
+            class="news-card"
+            data-search="ukraine strikes russian bridge to crimea, russia says train services were temporarily suspended, russia&#x27;s transport ministry said, but the extent of the damage is unclear. dünya bbc news"
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Ukraine strikes Russian bridge to Crimea, Russia says</h3>
+            <p>Train services were temporarily suspended, Russia&#x27;s transport ministry said, but the extent of the damage is unclear.</p>
+            <div class="source">BBC News · 19.12.2026 08:13</div>
+            
+            <a class="read-btn" href="https://www.bbc.co.uk/news/articles/cvglrr7804rro?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
 
+        <article
+            class="news-card"
+            data-search="sydney to host william&#x27;s environmental earthshot prize in 2027 the prince of wales says the region &quot;is on the frontline of so many of the challenges our planet faces&quot;. dünya bbc news"
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Sydney to host William&#x27;s environmental Earthshot Prize in 2027</h3>
+            <p>The Prince of Wales says the region &quot;is on the frontline of so many of the challenges our planet faces&quot;.</p>
+            <div class="source">BBC News · 19.12.2026 16:01</div>
+            
+            <a class="read-btn" href="https://www.bbc.co.uk/news/articles/c9m2j2kre53po?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="us says thousands of somali refugees could be deported the state department claims somali refugees present a &quot;persistent terrorist threat&quot; to the us. dünya bbc news"
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>US says thousands of Somali refugees could be deported</h3>
+            <p>The State Department claims Somali refugees present a &quot;persistent terrorist threat&quot; to the US.</p>
+            <div class="source">BBC News · 19.12.2026 10:27</div>
+            
+            <a class="read-btn" href="https://www.bbc.co.uk/news/articles/c60qjqldx1kxo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="fiji extends state of disaster as el niño fuels severe drought water supplies are also under threat, with more than 65% of the country&#x27;s monitored sources at critical levels. dünya bbc news"
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Fiji extends state of disaster as El Niño fuels severe drought</h3>
+            <p>Water supplies are also under threat, with more than 65% of the country&#x27;s monitored sources at critical levels.</p>
+            <div class="source">BBC News · 19.12.2026 07:47</div>
+            
+            <a class="read-btn" href="https://www.bbc.co.uk/news/articles/cknv4v5pg1leo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="dune distributor apologises for costume designer&#x27;s comments after china premiere cancelled cinemas in several chinese cities have also pulled advance screenings. dünya bbc news"
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Dune distributor apologises for costume designer&#x27;s comments after China premiere cancelled</h3>
+            <p>Cinemas in several Chinese cities have also pulled advance screenings.</p>
+            <div class="source">BBC News · 19.12.2026 15:37</div>
+            
+            <a class="read-btn" href="https://www.bbc.co.uk/news/articles/c6y80857zv9no?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="luigi mangione sentenced to more than 35 years in prison for killing healthcare ceo before the sentence, brian thompson&#x27;s family offered tearful testimony and mangione gave a detailed apology in the targeted killing. dünya bbc news"
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Luigi Mangione sentenced to more than 35 years in prison for killing healthcare CEO</h3>
+            <p>Before the sentence, Brian Thompson&#x27;s family offered tearful testimony and Mangione gave a detailed apology in the targeted killing.</p>
+            <div class="source">BBC News · 19.12.2026 02:54</div>
+            
+            <a class="read-btn" href="https://www.bbc.co.uk/news/articles/ck1l00re22gyo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="chinese chef liang jie cai, who was killed in subway attack, remembered at nyc memorial &quot;we are standing here, not because of hatred but because of love,&quot; his cousin told the crowd, which included immigrants and people who&#x27;d never met &quot;jacky&quot;. dünya bbc news"
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Chinese chef Liang Jie Cai, who was killed in subway attack, remembered at NYC memorial</h3>
+            <p>&quot;We are standing here, not because of hatred but because of love,&quot; his cousin told the crowd, which included immigrants and people who&#x27;d never met &quot;Jacky&quot;.</p>
+            <div class="source">BBC News · 18.12.2026 22:55</div>
+            
+            <a class="read-btn" href="https://www.bbc.co.uk/news/articles/c6greryl1xlvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="china scraps ‘dune’ premiere amid dalai lama-inspired costume controversy tickets remain on sale for the film’s nationwide release despite the cancellation of advance screenings. dünya al jazeera"
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>China scraps ‘Dune’ premiere amid Dalai Lama-inspired costume controversy</h3>
+            <p>Tickets remain on sale for the film’s nationwide release despite the cancellation of advance screenings.</p>
+            <div class="source">Al Jazeera · 19.12.2026 21:04</div>
+            
+            <a class="read-btn" href="https://www.aljazeera.com/news/2026/12/19/china-scraps-dune-premiere-amid-dalai-lama-inspired-costume-controversy?traffic_source=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="as the us slashes food aid, charities in its capital struggle to keep up across the us, millions of people per month receive aid from the largest food assistance programme in the country. dünya al jazeera"
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>As the US slashes food aid, charities in its capital struggle to keep up</h3>
+            <p>Across the US, millions of people per month receive aid from the largest food assistance programme in the country.</p>
+            <div class="source">Al Jazeera · 19.12.2026 20:52</div>
+            
+            <a class="read-btn" href="https://www.aljazeera.com/news/2026/12/19/as-the-us-slashes-food-aid-charities-in-its-capital-struggle-to-keep-up?traffic_source=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="gas station explosion injures several and destroys cars in nigeria an explosion and fire started in nipco gas station in lagos on saturday, injuring three people and damaging vehicles. dünya al jazeera"
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Gas station explosion injures several and destroys cars in Nigeria</h3>
+            <p>An explosion and fire started in NIPCO gas station in Lagos on Saturday, injuring three people and damaging vehicles.</p>
+            <div class="source">Al Jazeera · 19.12.2026 20:22</div>
+            
+            <a class="read-btn" href="https://www.aljazeera.com/video/newsfeed/2026/12/19/gas-station-explosion-injures-several-and-destroys-cars-in-nigeria?traffic_source=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="gaza family mourns mother and daughter killed in israeli strike a 15-year-old palestinian girl and her mother were killed in an israeli strike on their home in gaza. dünya al jazeera"
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Gaza family mourns mother and daughter killed in Israeli strike</h3>
+            <p>A 15-year-old Palestinian girl and her mother were killed in an Israeli strike on their home in Gaza.</p>
+            <div class="source">Al Jazeera · 19.12.2026 20:20</div>
+            
+            <a class="read-btn" href="https://www.aljazeera.com/video/newsfeed/2026/12/19/gaza-family-mourns-mother-and-daughter-killed-in-israeli-strike?traffic_source=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="saudi-led strikes hit sanaa as houthis target saudi power stations saudi-led airstrikes hit sites in yemen’s capital, sanaa, including gas facilities, according to houthi media. dünya al jazeera"
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Saudi-led strikes hit Sanaa as Houthis target Saudi power stations</h3>
+            <p>Saudi-led airstrikes hit sites in Yemen’s capital, Sanaa, including gas facilities, according to Houthi media.</p>
+            <div class="source">Al Jazeera · 19.12.2026 20:19</div>
+            
+            <a class="read-btn" href="https://www.aljazeera.com/video/newsfeed/2026/12/19/saudi-led-strikes-hit-sanaa-as-houthis-target-saudi-power-stations?traffic_source=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="‘palestinian prisoners’ protest israel’s death penalty law outside embassy protesters gathered at israel’s london embassy to protest israel&#x27;s amended death penalty law. dünya al jazeera"
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>‘Palestinian prisoners’ protest Israel’s death penalty law outside embassy</h3>
+            <p>Protesters gathered at Israel’s London embassy to protest Israel&#x27;s amended death penalty law.</p>
+            <div class="source">Al Jazeera · 19.12.2026 19:46</div>
+            
+            <a class="read-btn" href="https://www.aljazeera.com/video/newsfeed/2026/12/19/palestinian-prisoners-protest-israels-death-penalty-law-outside-embassy?traffic_source=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="two killed by israeli strike on southern lebanon as un peacekeepers to exit the attack comes as un peacekeepers prepare to leave southern lebanon, where israel continues to occupy territory. dünya al jazeera"
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Two killed by Israeli strike on southern Lebanon as UN peacekeepers to exit</h3>
+            <p>The attack comes as UN peacekeepers prepare to leave southern Lebanon, where Israel continues to occupy territory.</p>
+            <div class="source">Al Jazeera · 19.12.2026 18:45</div>
+            
+            <a class="read-btn" href="https://www.aljazeera.com/news/2026/12/19/two-killed-by-israeli-strike-on-southern-lebanon-as-un-peacekeepers-to-exit?traffic_source=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="jerusalem daily: israel tightens grip on occupied west bank israeli forces launch a large-scale operation across the occupied west bank, raiding towns and arresting palestinians. dünya al jazeera"
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Jerusalem Daily: Israel tightens grip on occupied West Bank</h3>
+            <p>Israeli forces launch a large-scale operation across the occupied West Bank, raiding towns and arresting Palestinians.</p>
+            <div class="source">Al Jazeera · 19.12.2026 18:11</div>
+            
+            <a class="read-btn" href="https://www.aljazeera.com/video/newsfeed/2026/12/19/jerusalem-daily-israel-tightens-grip-on-occupied-west-bank?traffic_source=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="us soldier convicted over nicolas maduro polymarket bets, acquitted on others gannon van dyke faces up to 20 years in prison for wire fraud, sentencing set for june 25 by federal judge. dünya al jazeera"
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>US soldier convicted over Nicolas Maduro Polymarket bets, acquitted on others</h3>
+            <p>Gannon Van Dyke faces up to 20 years in prison for wire fraud, sentencing set for June 25 by federal judge.</p>
+            <div class="source">Al Jazeera · 19.12.2026 18:11</div>
+            
+            <a class="read-btn" href="https://www.aljazeera.com/news/2026/12/19/us-soldier-convicted-over-nicolas-maduro-polymarket-bets-acquitted-on-others?traffic_source=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Gümrük</h3><span class="category-count">1 haber</span></div><div class="news-list">
         <article
             class="news-card"
             data-search="lutnick faces calls to quit as he rejects blame for nvidia chip smuggling in fiery hearing the us commerce secretary said senators were citing &quot;fake news&quot; while one republican told him: &quot;you&#x27;re hurting your country.&quot; gümrük bbc news technology"
@@ -1556,18 +1499,14 @@
             lang="en"
         >
             
+            <p class="category-label">Gümrük</p>
             <h3>Lutnick faces calls to quit as he rejects blame for Nvidia chip smuggling in fiery hearing</h3>
             <p>The US commerce secretary said senators were citing &quot;fake news&quot; while one Republican told him: &quot;You&#x27;re hurting your country.&quot;</p>
-            <div class="source">BBC News Technology · 17.12.2026 23:22</div>
+            <div class="source">BBC News Technology · 18.12.2026 02:22</div>
             
             <a class="read-btn" href="https://www.bbc.co.uk/news/articles/c5dj11rl8jz9o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
         </article>
-
-        </section>
-
-        <section class="category-section" data-category="spor">
-            <h2 class="category-title">Spor</h2>
-
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Spor</h3><span class="category-count">1 haber</span></div><div class="news-list">
         <article
             class="news-card"
             data-search="liverpool vs tottenham hotspur live: premier league follow updates from the premier league clash, including the build-up, analysis and live text commentary of the game. spor al jazeera"
@@ -1575,22 +1514,33 @@
             lang="en"
         >
             
+            <p class="category-label">Spor</p>
             <h3>Liverpool vs Tottenham Hotspur LIVE: Premier League</h3>
             <p>Follow updates from the Premier League clash, including the build-up, analysis and live text commentary of the game.</p>
-            <div class="source">Al Jazeera · 19.12.2026 14:30</div>
+            <div class="source">Al Jazeera · 19.12.2026 17:30</div>
             
             <a class="read-btn" href="https://www.aljazeera.com/sports/liveblog/2026/12/19/liverpool-vs-tottenham-hotspur-live-premier-league?traffic_source=rss" target="_blank" rel="noopener">Haberi Oku (EN)</a>
         </article>
+</div></section>
+</section>
 
-        </section>
-
-        <p class="empty-state no-results" hidden>Aramanıza uygun haber bulunamadı.</p>
+    </section>
+    
+    <section id="bulten" class="subscribe-box">
+        <h2>Günlük bülten</h2>
+        <p>Günün öne çıkan haberleri e-postana gelsin.</p>
+        <form class="subscribe-form" action="https://buttondown.com/api/emails/embed-subscribe/korhan" method="post" target="_blank">
+            <label class="sr-only" for="bd-email">E-posta adresin</label>
+            <input id="bd-email" type="email" name="email" placeholder="ornek@mail.com" autocomplete="email" required>
+            <button type="submit">Abone ol</button>
+        </form>
+        <p class="subscribe-note">Aboneliği e-postadan onaylayabilir, istediğin zaman iptal edebilirsin.</p>
     </section>
 
     <footer class="site-footer">
-        <div class="inner">
-            <div>AI Haber — otomatik derlenir</div>
-            <div><a href="https://github.com/mithdreamer/ai-news-system">GitHub</a> · Korhan ÖRS</div>
+        <div class="footer-inner">
+            <div>AI Haber · RSS kaynaklarından otomatik derlenir</div>
+            <div class="footer-links"><a href="https://github.com/mithdreamer/ai-news-system">GitHub</a> · Korhan ÖRS</div>
         </div>
     </footer>
 
@@ -1599,6 +1549,7 @@
     <strong>“Ana Ekrana Ekle”</strong>yi seçin.
     <button type="button" class="ios-hint-close" aria-label="Kapat">✕</button>
 </div>
+
 </main>
 
 </body>

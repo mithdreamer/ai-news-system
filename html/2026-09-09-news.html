@@ -1,699 +1,506 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Günün Haberleri</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 1000px;
-            margin: 40px auto;
-            line-height: 1.6;
-        }
-
-        .stats-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            border: 1px solid #ddd;
-            padding: 12px 20px;
-            border-radius: 8px;
-            min-width: 140px;
-            background: #f7f7f7;
-        }
-
-        .stat-card strong {
-            display: block;
-            color: #444;
-        }
-
-        .stat-card span {
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .featured-list {
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 16px 24px;
-            background: #fafafa;
-            margin-bottom: 35px;
-        }
-
-        .featured-list li {
-            margin-bottom: 8px;
-        }
-
-        .category-title {
-            margin-top: 40px;
-            border-bottom: 2px solid #222;
-            padding-bottom: 6px;
-        }
-
-        .news-card {
-            border: 1px solid #ddd;
-            padding: 16px;
-            margin-bottom: 16px;
-            border-radius: 8px;
-        }
-
-        .news-card h3 {
-            margin-top: 0;
-        }
-
-        .source {
-            font-size: 13px;
-            color: #777;
-            margin-bottom: 8px;
-        }
-
-        a {
-            color: #0066cc;
-        }
-        .search-box {
-    margin: 25px 0;
-    }
-
-        .search-box input {
-            width: 100%;
-            padding: 12px 14px;
-            font-size: 16px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-        }
-
-            .category-filters {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-                margin: 20px 0 30px;
-            }
-
-            .category-filter-btn {
-                padding: 8px 14px;
-                border: 1px solid #ddd;
-                border-radius: 999px;
-                background: #f7f7f7;
-                cursor: pointer;
-            }
-
-            .category-filter-btn.active {
-                background: #222;
-                color: white;
-            }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#215541">
+    <meta name="description" content="Türkçe ve İngilizce haber bülteni. Gelişmeleri ve orijinal kaynakları tek yerde okuyun.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="AI Haber">
+    <title>Günün bülteni | AI Haber</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icons/favicon-32.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/news.css">
+    <script src="assets/js/news.js" defer></script>
 </head>
 <body>
 
-        <nav>
-            <a href="index.html">Güncel Haberler</a> |
-            <a href="archive.html">Arşiv</a> |
-            <a href="search.html">Arama</a>
-        </nav>
-    <h1>Günün Haberleri</h1>
-    <div class="search-box">
-    <input
-        type="text"
-        id="home-search-input"
-        placeholder="Güncel haberlerde ara..."
-    >
-</div>
-
-<div class="category-filters">
-    <button class="category-filter-btn active" data-category="all">Tümü</button>
-    <button class="category-filter-btn" data-category="ekonomi">Ekonomi</button>
-    <button class="category-filter-btn" data-category="teknoloji">Teknoloji</button>
-    <button class="category-filter-btn" data-category="dünya">Dünya</button>
-    <button class="category-filter-btn" data-category="gümrük">Gümrük</button>
-    <button class="category-filter-btn" data-category="genel">Genel</button>
-</div>
-
-
-    <div class="stats-grid">
-
-        <div class="stat-card">
-            <strong>toplam_haber</strong>
-            <span>28</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>ekonomi</strong>
-            <span>5</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>dünya</strong>
-            <span>5</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>genel</strong>
-            <span>18</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>generated_at</strong>
-            <span>2026-09-09 09:49</span>
-        </div>
-
+<a class="skip-link" href="#content">İçeriğe geç</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AI Haber</a>
+        <nav class="nav-links" aria-label="Ana menü"><a href="index.html" class="active" aria-current="page">Güncel</a><a href="archive.html">Arşiv</a><a href="search.html">Arama</a></nav>
+        <button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button>
     </div>
+</header>
 
-    <h2>🔥 Öne Çıkan Haberler</h2>
-    <ul class="featured-list">
+<nav class="tab-bar" aria-label="Alt menü"><a href="index.html" class="active" aria-current="page"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Güncel</span></a><a href="archive.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M10 12.5h4"/></svg><span>Arşiv</span></a><a href="search.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span>Arama</span></a></nav>
 
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cy9z8q1w0e5o?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Yunanistan İtalya'dan yüz milyonlarca euroluk savaş gemileri alıyor</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/crl6z2z69kyo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>ABD İran petrol tankerlerine saldırdı, Tahran Ürdün'deki Amerikan üssünü hedef aldı</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cj9xw104kevo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Dünyanın en yüksek maaşlı ülke liderine 1 milyon dolarlık zam</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/c5y7k59r7dzo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Mao Zedong'un ölümünün 50. yılı: Z kuşağı 'Öğretmen'e neden bu kadar ilgi duyuyor?</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/egitim/ozyes-sonuclari-aciklandi-956340.html" target="_blank">
-                <strong>ÖZYES sonuçları açıklandı</strong>
-            </a>
-        </li>
-
-    </ul>
-
-    <h2 class="category-title">EKONOMI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            yunanistan i̇talya'dan yüz milyonlarca euroluk savaş gemileri alıyor
-            yunanistan, i̇talya'dan savaş gemileri almak için sözleşme imzaladı. yunanistan savunma bakanı bu yeni gemilerin "yunan donanması'nın temel gücü" olacağını söyledi.
-            ekonomi
-            bbc türkçe
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Yunanistan İtalya'dan yüz milyonlarca euroluk savaş gemileri alıyor</h3>
-                    <p>Yunanistan, İtalya'dan savaş gemileri almak için sözleşme imzaladı. Yunanistan Savunma Bakanı bu yeni gemilerin "Yunan Donanması'nın temel gücü" olacağını söyledi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cy9z8q1w0e5o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            abd i̇ran petrol tankerlerine saldırdı, tahran ürdün'deki amerikan üssünü hedef aldı
-            abd ve i̇ran arasında karşılıklı saldırıların tırmanmasının ardından petrol fiyatları varil başına 100 dolara yaklaştı.
-            ekonomi
-            bbc türkçe
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>ABD İran petrol tankerlerine saldırdı, Tahran Ürdün'deki Amerikan üssünü hedef aldı</h3>
-                    <p>ABD ve İran arasında karşılıklı saldırıların tırmanmasının ardından petrol fiyatları varil başına 100 dolara yaklaştı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/crl6z2z69kyo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            dünyanın en yüksek maaşlı ülke liderine 1 milyon dolarlık zam
-            singapur hükümeti, dünyanın en yüksek maaş alan siyasi lideri olan başbakanlarının maaşına yıllık brüt 1 milyon doların üstünde zam yapılacağını açıkladı.
-            ekonomi
-            bbc türkçe
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Dünyanın en yüksek maaşlı ülke liderine 1 milyon dolarlık zam</h3>
-                    <p>Singapur hükümeti, dünyanın en yüksek maaş alan siyasi lideri olan başbakanlarının maaşına yıllık brüt 1 milyon doların üstünde zam yapılacağını açıkladı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cj9xw104kevo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇srail, i̇ngiltere'nin doğu kudüs'teki konsolosluğunu kapatacağını açıkladı
-            i̇ngiltere, işgal altındaki batı şeria'da bulunan i̇srail yerleşimlerinde üretilen mallara yönelik bir ticaret ambargosu açıkladı. kararın ardından i̇srail i̇ngiltere'nin doğu kudüs'teki konsolosluğunu kapatacağını duyurdu.
-            ekonomi
-            bbc türkçe
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>İsrail, İngiltere'nin Doğu Kudüs'teki konsolosluğunu kapatacağını açıkladı</h3>
-                    <p>İngiltere, işgal altındaki Batı Şeria'da bulunan İsrail yerleşimlerinde üretilen mallara yönelik bir ticaret ambargosu açıkladı. Kararın ardından İsrail İngiltere'nin Doğu Kudüs'teki konsolosluğunu kapatacağını duyurdu.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c62m8pygnd9o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            instagram'da sahte telif hakkı iddialarıyla fidye talebi
-            instagram içerik üreticileri, sahte telif hakkı iddiaları nedeniyle hesaplarının askıya alınması veya kapatılması sonucu binlerce dolar kaybettiklerini söylüyor.
-            ekonomi
-            bbc türkçe
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Instagram'da sahte telif hakkı iddialarıyla fidye talebi</h3>
-                    <p>Instagram içerik üreticileri, sahte telif hakkı iddiaları nedeniyle hesaplarının askıya alınması veya kapatılması sonucu binlerce dolar kaybettiklerini söylüyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c78348j5edlo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">DÜNYA</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            mao zedong'un ölümünün 50. yılı: z kuşağı 'öğretmen'e neden bu kadar ilgi duyuyor?
-            50 yıl önce hayatını kaybeden komünist liderin videoları internette milyonlarca kez izleniyor, kitapları günümüz sorunlarını açıklamakta rehber olarak kullanılıyor. çinli gençler mao'yu nasıl bir lider olarak tanıyor?
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Mao Zedong'un ölümünün 50. yılı: Z kuşağı 'Öğretmen'e neden bu kadar ilgi duyuyor?</h3>
-                    <p>50 yıl önce hayatını kaybeden komünist liderin videoları internette milyonlarca kez izleniyor, kitapları günümüz sorunlarını açıklamakta rehber olarak kullanılıyor. Çinli gençler Mao'yu nasıl bir lider olarak tanıyor?</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c5y7k59r7dzo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            özyes sonuçları açıklandı
-            ölçme, seçme ve yerleştirme merkezi (ösym) başkanlığı, 2026-yks kapsamında spor bilimleri i̇çin özel yetenek sınavı (özyes) sonuçlarını açıkladı.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>ÖZYES sonuçları açıklandı</h3>
-                    <p>Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM) Başkanlığı, 2026-YKS kapsamında Spor Bilimleri İçin Özel Yetenek Sınavı (ÖZYES) sonuçlarını açıkladı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/egitim/ozyes-sonuclari-aciklandi-956340.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            türkiye, cop31'de sağlık sistemleri için işbirliğini güçlendirmeyi hedefliyor
-            türkiye, birleşmiş milletler i̇klim değişikliği çerçeve sözleşmesi'nin (unfccc) 31. taraflar konferansı'nda (cop31), iklim değişikliğinin sağlık üzerindeki etkileriyle mücadele ve sağlık sistemlerinin iklim risklerine karşı dayanıklılığının artırılmasına yönelik küresel işbirliğini güçlendirmeyi hedefliyor.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Türkiye, COP31'de sağlık sistemleri için işbirliğini güçlendirmeyi hedefliyor</h3>
-                    <p>Türkiye, Birleşmiş Milletler İklim Değişikliği Çerçeve Sözleşmesi'nin (UNFCCC) 31. Taraflar Konferansı'nda (COP31), iklim değişikliğinin sağlık üzerindeki etkileriyle mücadele ve sağlık sistemlerinin iklim risklerine karşı dayanıklılığının artırılmasına yönelik küresel işbirliğini güçlendirmeyi hedefliyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/saglik/turkiye-cop31de-saglik-sistemleri-icin-isbirligini-guclendirmeyi-hedefliyor-956336.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            kuzey kore ile rusya'yı birbirine bağlayan ilk kara yolu köprüsü açıldı
-            kuzey kore ile rusya arasında, ikili işbirliğinin genişletilmesi hedefiyle, sınırdaki tumen nehri'nde iki ülkeyi birbirine bağlayan ilk kara yolu köprüsünün açılışı yapıldı.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Kuzey Kore ile Rusya'yı birbirine bağlayan ilk kara yolu köprüsü açıldı</h3>
-                    <p>Kuzey Kore ile Rusya arasında, ikili işbirliğinin genişletilmesi hedefiyle, sınırdaki Tumen Nehri'nde iki ülkeyi birbirine bağlayan ilk kara yolu köprüsünün açılışı yapıldı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/kuzey-kore-ile-rusyayi-birbirine-baglayan-ilk-kara-yolu-koprusu-acildi-956337.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            nepal'deki sel felaketinde hayatını kaybedenlerin sayısı 1367'ye çıktı
-            nepal'in çin sınırına yakın rasuwa bölgesi ve çevresinde meydana gelen selde hayatını kaybedenlerin sayısının 1367'ye yükseldiği bildirildi.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Nepal'deki sel felaketinde hayatını kaybedenlerin sayısı 1367'ye çıktı</h3>
-                    <p>Nepal'in Çin sınırına yakın Rasuwa bölgesi ve çevresinde meydana gelen selde hayatını kaybedenlerin sayısının 1367'ye yükseldiği bildirildi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/nepaldeki-sel-felaketinde-hayatini-kaybedenlerin-sayisi-1367ye-cikti-956335.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">GENEL</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            seçim yasasında değişiklik tartışması: akp ve mhp'de hangi seçenekler konuşuluyor?
-            i̇ktidar cephesinde seçim ve siyasi partiler yasalarında değişiklik tartışması yeniden alevlendi. akp ve mhp farklı başlıklara odaklanmışa benziyor. i̇ttifak sistemi ve küçük partilerin seçimlerdeki konumuna ilişkin olası düzenlemeler yeni yasama döneminde gündeme gelebilir.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Seçim yasasında değişiklik tartışması: AKP ve MHP'de hangi seçenekler konuşuluyor?</h3>
-                    <p>İktidar cephesinde seçim ve siyasi partiler yasalarında değişiklik tartışması yeniden alevlendi. AKP ve MHP farklı başlıklara odaklanmışa benziyor. İttifak sistemi ve küçük partilerin seçimlerdeki konumuna ilişkin olası düzenlemeler yeni yasama döneminde gündeme gelebilir.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cwyz148n5kdo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            suudi arabistan'dan husi saldırılarına misilleme yemini
-            suudi arabistan, yemen'deki i̇ran destekli husilerin ülkedeki enerji tesisleri ve sivil altyapılara onlarca i̇ha ve füzeyle düzenlediği saldırılarda 73 kişinin yaralandığını açıkladı. suudi öncülüğündeki koalisyon, saldırılara karşılık verileceğini açıkladı.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Suudi Arabistan'dan Husi saldırılarına misilleme yemini</h3>
-                    <p>Suudi Arabistan, Yemen'deki İran destekli Husilerin ülkedeki enerji tesisleri ve sivil altyapılara onlarca İHA ve füzeyle düzenlediği saldırılarda 73 kişinin yaralandığını açıkladı. Suudi öncülüğündeki koalisyon, saldırılara karşılık verileceğini açıkladı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cly748xzle0o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            pisa'da çevre bilimi başarısı: türkiye 68 ülkeyi geride bıraktı
-            türkiye, uluslararası öğrenci değerlendirme programı (pisa) 2025 sonuçlarına göre, fen bilimleri alt ölçeği olarak ilk kez değerlendirilen "çevre bilimi" alanında 494 ortalama puanla 85 ülkenin ortalaması olan 447 ve oecd ortalaması olan 480 puanın üzerinde performans gösterdi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>PISA'da çevre bilimi başarısı: Türkiye 68 ülkeyi geride bıraktı</h3>
-                    <p>Türkiye, Uluslararası Öğrenci Değerlendirme Programı (PISA) 2025 sonuçlarına göre, fen bilimleri alt ölçeği olarak ilk kez değerlendirilen "çevre bilimi" alanında 494 ortalama puanla 85 ülkenin ortalaması olan 447 ve OECD ortalaması olan 480 puanın üzerinde performans gösterdi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/cevre/pisada-cevre-bilimi-basarisi-turkiye-68-ulkeyi-geride-birakti-956344.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            batı karadeniz'de petrol aranacak
-            enerji ve tabii kaynaklar bakanı alparslan bayraktar, "batı karadeniz'de yakın zamanda petrol hedefli sondaja başlayacağız" müjdesini paylaştı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Batı Karadeniz'de petrol aranacak</h3>
-                    <p>Enerji ve Tabii Kaynaklar Bakanı Alparslan Bayraktar, "Batı Karadeniz'de yakın zamanda petrol hedefli sondaja başlayacağız" müjdesini paylaştı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/bati-karadenizde-petrol-aranacak-956341.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            türkiye'deki devlet okulları pisa 2025'e damga vurdu
-            uluslararası öğrenci değerlendirme programı (pisa) 2025 sonuçlarına göre türkiye'de resmi okullar, fen bilimleri, okuma becerileri ve matematik alanlarının tamamında özel okulları geride bıraktı, iki okul türü arasındaki başarı farkı resmi okullar lehine artış gösterdi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Türkiye'deki devlet okulları PISA 2025'e damga vurdu</h3>
-                    <p>Uluslararası Öğrenci Değerlendirme Programı (PISA) 2025 sonuçlarına göre Türkiye'de resmi okullar, fen bilimleri, okuma becerileri ve matematik alanlarının tamamında özel okulları geride bıraktı, iki okul türü arasındaki başarı farkı resmi okullar lehine artış gösterdi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/egitim/turkiyedeki-devlet-okullari-pisa-2025e-damga-vurdu-956339.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            yaşlı nüfus 9,6 milyona ulaştı: uzun dönemli bakım sigortası gündemde
-            türkiye'de yaşlı nüfus, 5 yılda yüzde 20,5 artarak 9 milyon 583 bin 59 kişiye ulaştı. yaşlı nüfusta görülen artış oranları ve gelişmelerin sosyal güvenlik dengesine etkilerini dikkate alınarak "uzun dönemli bakım sigortası" başta olmak üzere çeşitli uygulamalar sisteme uyarlanacak.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Yaşlı nüfus 9,6 milyona ulaştı: Uzun dönemli bakım sigortası gündemde</h3>
-                    <p>Türkiye'de yaşlı nüfus, 5 yılda yüzde 20,5 artarak 9 milyon 583 bin 59 kişiye ulaştı. Yaşlı nüfusta görülen artış oranları ve gelişmelerin sosyal güvenlik dengesine etkilerini dikkate alınarak "uzun dönemli bakım sigortası" başta olmak üzere çeşitli uygulamalar sisteme uyarlanacak.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/yasli-nufus-96-milyona-ulasti-uzun-donemli-bakim-sigortasi-gundemde-956338.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            bakan gürlek: sanal şöhret suçun gizlenmesine perde olamayacak
-            adalet bakanı akın gürlek, "tavrımız nettir: sosyal medyada oluşturulan sanal şöhret, suçun ve suç gelirlerinin gizlenmesine perde olamayacaktır." dedi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Bakan Gürlek: Sanal şöhret suçun gizlenmesine perde olamayacak</h3>
-                    <p>Adalet Bakanı Akın Gürlek, "Tavrımız nettir: Sosyal medyada oluşturulan sanal şöhret, suçun ve suç gelirlerinin gizlenmesine perde olamayacaktır." dedi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/bakan-gurlek-sanal-sohret-sucun-gizlenmesine-perde-olamayacak-956333.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            'difficult to say with a straight face': tapper reacts to fox news' statement on settlement
-            a settlement has been reached in dominion voting systems' defamation case against fox news, the judge for the case announced. the network will pay more than $787 million to dominion, a lawyer for the company said.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>'Difficult to say with a straight face': Tapper reacts to Fox News' statement on settlement</h3>
-                    <p>A settlement has been reached in Dominion Voting Systems' defamation case against Fox News, the judge for the case announced. The network will pay more than $787 million to Dominion, a lawyer for the company said.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            millions in the us could face massive consequences unless mccarthy can navigate out of a debt trap he set for biden
-            • desantis goes to washington, a place he once despised, looking for support to take on trump • opinion: for the gop to win, it must ditch trump • chris christie mulling 2024 white house bid • analysis: the fire next time has begun burning in tennessee
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</h3>
-                    <p>• DeSantis goes to Washington, a place he once despised, looking for support to take on Trump • Opinion: For the GOP to win, it must ditch Trump • Chris Christie mulling 2024 White House bid • Analysis: The fire next time has begun burning in Tennessee</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            newly released video shows scene of jeremy renner's snowplow accident
-            newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor jeremy renner after a near-fatal snowplow accident in january. the "avengers" actor broke more than 30 bones and suffered other severe injuries. cnn's chloe melas has more.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Newly released video shows scene of Jeremy Renner's snowplow accident</h3>
-                    <p>Newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor Jeremy Renner after a near-fatal snowplow accident in January. The "Avengers" actor broke more than 30 bones and suffered other severe injuries. CNN's Chloe Melas has more.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            çok sıcak içecekler yemek borusuna zarar verebilir ve kanser riskini artırabilir
-            uzmanlar, çok sıcak sıvıların mideye doğru inerken hücre zarlarına zarar verebileceğini söylüyor.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Çok sıcak içecekler yemek borusuna zarar verebilir ve kanser riskini artırabilir</h3>
-                    <p>Uzmanlar, çok sıcak sıvıların mideye doğru inerken hücre zarlarına zarar verebileceğini söylüyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cg5901eqd39o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            ayşe tokyaz cinayeti davasında karar duruşması
-            üniversite öğrencisi ayşe tokyaz'ın cinayetiyle ilgili davanın karar duruşması bugün i̇stanbul küçükçekmece'de görülecek. dördüncü duruşmada savcı mütalaasını sunmuştu.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Ayşe Tokyaz cinayeti davasında karar duruşması</h3>
-                    <p>Üniversite öğrencisi Ayşe Tokyaz'ın cinayetiyle ilgili davanın karar duruşması bugün İstanbul Küçükçekmece'de görülecek. Dördüncü duruşmada savcı mütalaasını sunmuştu.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c4gyx7qqw59o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            nato, anka iiiü paylaştı
-            nato, tusaş’ın geliştirdiği anka iii’ü sosyal medya hesabından paylaştı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>NATO, ANKA IIIü paylaştı</h3>
-                    <p>NATO, TUSAŞ’ın geliştirdiği ANKA III’ü sosyal medya hesabından paylaştı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/nato-anka-iiiu-paylasti-956342.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            here are the 20 specific fox broadcasts and tweets dominion says were defamatory
-            • fox-dominion trial delay 'is not unusual,' judge says • fox news' defamation battle isn't stopping trump's election lies
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</h3>
-                    <p>• Fox-Dominion trial delay 'is not unusual,' judge says • Fox News' defamation battle isn't stopping Trump's election lies</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            judge in fox news-dominion defamation trial: 'the parties have resolved their case'
-            the judge just announced in court that a settlement has been reached in the historic defamation case between fox news and dominion voting systems.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Judge in Fox News-Dominion defamation trial: 'The parties have resolved their case'</h3>
-                    <p>The judge just announced in court that a settlement has been reached in the historic defamation case between Fox News and Dominion Voting Systems.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            white homeowner accused of shooting a black teen who rang his doorbell turns himself in to face criminal charges
-            • 'a major part of ralph died': aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate new york, officials say
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>White homeowner accused of shooting a Black teen who rang his doorbell turns himself in to face criminal charges</h3>
-                    <p>• 'A major part of Ralph died': Aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate New York, officials say</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/us/kansas-city-ralph-yarl-shooting-tuesday/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            jake gyllenhaal and jamie lee curtis spent the covid-19 lockdown together
-            it's sourdough bread and handstands for jake gyllenhaal and jamie lee curtis.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Jake Gyllenhaal and Jamie Lee Curtis spent the Covid-19 lockdown together</h3>
-                    <p>It's sourdough bread and handstands for Jake Gyllenhaal and Jamie Lee Curtis.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/entertainment/jake-gyllenhaal-jamie-lee-curtis-pandemic-living/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            toddler crawls through white house fence, prompts secret service response
-            a tiny intruder infiltrated white house grounds tuesday, prompting a swift response from the us secret service.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Toddler crawls through White House fence, prompts Secret Service response</h3>
-                    <p>A tiny intruder infiltrated White House grounds Tuesday, prompting a swift response from the US Secret Service.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/politics/white-house-toddler/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-        <script>
-            const homeSearchInput = document.querySelector("#home-search-input");
-            const newsCards = document.querySelectorAll(".news-card");
-            const categoryButtons = document.querySelectorAll(".category-filter-btn");
-
-            let selectedCategory = "all";
-
-            function filterNews() {
-                const query = homeSearchInput.value.toLowerCase();
-
-                newsCards.forEach(function (card) {
-                    const text = card.dataset.search || "";
-                    const category = card.dataset.category || "genel";
-
-                    const matchesSearch = text.includes(query);
-                    const matchesCategory =
-                        selectedCategory === "all" || category === selectedCategory;
-
-                    if (matchesSearch && matchesCategory) {
-                        card.style.display = "block";
-                    } else {
-                        card.style.display = "none";
-                    }
-                });
-            }
-
-            homeSearchInput.addEventListener("input", filterNews);
-
-            categoryButtons.forEach(function (button) {
-                button.addEventListener("click", function () {
-                    categoryButtons.forEach(function (btn) {
-                        btn.classList.remove("active");
-                    });
-
-                    button.classList.add("active");
-                    selectedCategory = button.dataset.category;
-
-                    filterNews();
-                });
-            });
-        </script>
-
-    </body>
-    </html>
+<main id="content" class="site-wrapper" tabindex="-1">
+    <header class="hero">
+        <div><p class="hero-date">HABER BÜLTENİ</p><h1>Günün bülteni</h1></div>
+        <div class="edition-meta"><time datetime="2026-09-09">9 Eylül 2026</time><span>28 haber</span><a class="edition-subscribe" href="#bulten">Bültene abone ol</a></div>
+    </header>
+    <div class="lang-tabs" role="group" aria-label="Haber dili"><button type="button" class="lang-tab" data-lang="tr" aria-pressed="true">Türkçe <span class="count">20</span></button><button type="button" class="lang-tab" data-lang="en" aria-pressed="false">İngilizce <span class="count">8</span></button></div>
     
+<section class="edition-stories" data-brief-lang="tr" aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Dünya</p>
+            <h2 lang="tr">Yunanistan İtalya&#x27;dan yüz milyonlarca euroluk savaş gemileri alıyor</h2>
+            <p lang="tr">Yunanistan, İtalya&#x27;dan savaş gemileri almak için sözleşme imzaladı. Yunanistan Savunma Bakanı bu yeni gemilerin &quot;Yunan Donanması&#x27;nın temel gücü&quot; olacağını söyledi.</p>
+            <div class="card-footer"><span class="source">BBC Türkçe · 08.09.2026 21:10</span>
+            <a class="read-link" href="https://www.bbc.com/turkce/articles/cy9z8q1w0e5o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/crl6z2z69kyo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">ABD İran petrol tankerlerine saldırdı, Tahran Ürdün&#x27;deki Amerikan üssünü hedef aldı</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/cj9xw104kevo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Dünyanın en yüksek maaşlı ülke liderine 1 milyon dolarlık zam</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/c5y7k59r7dzo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Mao Zedong&#x27;un ölümünün 50. yılı: Z kuşağı &#x27;Öğretmen&#x27;e neden bu kadar ilgi duyuyor?</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/egitim/ozyes-sonuclari-aciklandi-956340.html" target="_blank" rel="noopener">ÖZYES sonuçları açıklandı</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+<section class="edition-stories" data-brief-lang="en" hidden aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Ekonomi</p>
+            <h2 lang="en">&#x27;Difficult to say with a straight face&#x27;: Tapper reacts to Fox News&#x27; statement on settlement</h2>
+            <p lang="en">A settlement has been reached in Dominion Voting Systems&#x27; defamation case against Fox News, the judge for the case announced. The network will pay more than $787 million to Dominion, a lawyer for the company said.</p>
+            <div class="card-footer"><span class="source">CNN  · 19.04.2023 00:17</span>
+            <a class="read-link" href="https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank" rel="noopener">Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank" rel="noopener">Newly released video shows scene of Jeremy Renner&#x27;s snowplow accident</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank" rel="noopener">Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank" rel="noopener">Judge in Fox News-Dominion defamation trial: &#x27;The parties have resolved their case&#x27;</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+    <section class="feed-tools" aria-labelledby="feed-title">
+        <h2 id="feed-title">Haber akışı</h2>
+        <div class="search-box">
+            <span class="search-icon" aria-hidden="true">Ara</span>
+            <label class="sr-only" for="home-search-input">Bu bültende ara</label>
+            <input type="search" id="home-search-input" placeholder="Bu bültende ara">
+        </div>
+        
+<section class="lang-panel" id="panel-tr" data-lang="tr" aria-label="Türkçe haberler">
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">19</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">7</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">4</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="teknoloji">Teknoloji <span class="count">4</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="spor">Spor <span class="count">1</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="genel">Genel <span class="count">3</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">7 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="abd iran petrol tankerlerine saldirdi, tahran ürdün&#x27;deki amerikan üssünü hedef aldi abd ve iran arasinda karşilikli saldirilarin tirmanmasinin ardindan petrol fiyatlari varil başina 100 dolara yaklaşti. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>ABD İran petrol tankerlerine saldırdı, Tahran Ürdün&#x27;deki Amerikan üssünü hedef aldı</h3>
+            <p>ABD ve İran arasında karşılıklı saldırıların tırmanmasının ardından petrol fiyatları varil başına 100 dolara yaklaştı.</p>
+            <div class="source">BBC Türkçe · 09.09.2026 11:42</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/crl6z2z69kyo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="türkiye, cop31&#x27;de sağlik sistemleri için işbirliğini güçlendirmeyi hedefliyor türkiye, birleşmiş milletler iklim değişikliği çerçeve sözleşmesi&#x27;nin (unfccc) 31. taraflar konferansi&#x27;nda (cop31), iklim değişikliğinin sağlik üzerindeki etkileriyle mücadele ve sağlik sistemlerinin iklim risklerine karşi dayanikliliğinin artirilmasina yönelik küresel işbirliğini güçlendirmeyi hedefliyor. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Türkiye, COP31&#x27;de sağlık sistemleri için işbirliğini güçlendirmeyi hedefliyor</h3>
+            <p>Türkiye, Birleşmiş Milletler İklim Değişikliği Çerçeve Sözleşmesi&#x27;nin (UNFCCC) 31. Taraflar Konferansı&#x27;nda (COP31), iklim değişikliğinin sağlık üzerindeki etkileriyle mücadele ve sağlık sistemlerinin iklim risklerine karşı dayanıklılığının artırılmasına yönelik küresel işbirliğini güçlendirmeyi hedefliyor.</p>
+            <div class="source">TRT Haber · 09.09.2026 11:54</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/saglik/turkiye-cop31de-saglik-sistemleri-icin-isbirligini-guclendirmeyi-hedefliyor-956336.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="israil, ingiltere&#x27;nin doğu kudüs&#x27;teki konsolosluğunu kapatacağini açikladi ingiltere, işgal altindaki bati şeria&#x27;da bulunan israil yerleşimlerinde üretilen mallara yönelik bir ticaret ambargosu açikladi. kararin ardindan israil ingiltere&#x27;nin doğu kudüs&#x27;teki konsolosluğunu kapatacağini duyurdu. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>İsrail, İngiltere&#x27;nin Doğu Kudüs&#x27;teki konsolosluğunu kapatacağını açıkladı</h3>
+            <p>İngiltere, işgal altındaki Batı Şeria&#x27;da bulunan İsrail yerleşimlerinde üretilen mallara yönelik bir ticaret ambargosu açıkladı. Kararın ardından İsrail İngiltere&#x27;nin Doğu Kudüs&#x27;teki konsolosluğunu kapatacağını duyurdu.</p>
+            <div class="source">BBC Türkçe · 09.09.2026 05:19</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c62m8pygnd9o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="suudi arabistan&#x27;dan husi saldirilarina misilleme yemini suudi arabistan, yemen&#x27;deki iran destekli husilerin ülkedeki enerji tesisleri ve sivil altyapilara onlarca iha ve füzeyle düzenlediği saldirilarda 73 kişinin yaralandiğini açikladi. suudi öncülüğündeki koalisyon, saldirilara karşilik verileceğini açikladi. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Suudi Arabistan&#x27;dan Husi saldırılarına misilleme yemini</h3>
+            <p>Suudi Arabistan, Yemen&#x27;deki İran destekli Husilerin ülkedeki enerji tesisleri ve sivil altyapılara onlarca İHA ve füzeyle düzenlediği saldırılarda 73 kişinin yaralandığını açıkladı. Suudi öncülüğündeki koalisyon, saldırılara karşılık verileceğini açıkladı.</p>
+            <div class="source">BBC Türkçe · 09.09.2026 12:37</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cly748xzle0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="kuzey kore ile rusya&#x27;yi birbirine bağlayan ilk kara yolu köprüsü açildi kuzey kore ile rusya arasinda, ikili işbirliğinin genişletilmesi hedefiyle, sinirdaki tumen nehri&#x27;nde iki ülkeyi birbirine bağlayan ilk kara yolu köprüsünün açilişi yapildi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Kuzey Kore ile Rusya&#x27;yı birbirine bağlayan ilk kara yolu köprüsü açıldı</h3>
+            <p>Kuzey Kore ile Rusya arasında, ikili işbirliğinin genişletilmesi hedefiyle, sınırdaki Tumen Nehri&#x27;nde iki ülkeyi birbirine bağlayan ilk kara yolu köprüsünün açılışı yapıldı.</p>
+            <div class="source">TRT Haber · 09.09.2026 12:03</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/kuzey-kore-ile-rusyayi-birbirine-baglayan-ilk-kara-yolu-koprusu-acildi-956337.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="nepal&#x27;deki sel felaketinde hayatini kaybedenlerin sayisi 1367&#x27;ye çikti nepal&#x27;in çin sinirina yakin rasuwa bölgesi ve çevresinde meydana gelen selde hayatini kaybedenlerin sayisinin 1367&#x27;ye yükseldiği bildirildi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Nepal&#x27;deki sel felaketinde hayatını kaybedenlerin sayısı 1367&#x27;ye çıktı</h3>
+            <p>Nepal&#x27;in Çin sınırına yakın Rasuwa bölgesi ve çevresinde meydana gelen selde hayatını kaybedenlerin sayısının 1367&#x27;ye yükseldiği bildirildi.</p>
+            <div class="source">TRT Haber · 09.09.2026 11:44</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/nepaldeki-sel-felaketinde-hayatini-kaybedenlerin-sayisi-1367ye-cikti-956335.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="nato, anka iiiü paylaşti nato, tusaş’in geliştirdiği anka iii’ü sosyal medya hesabindan paylaşti. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>NATO, ANKA IIIü paylaştı</h3>
+            <p>NATO, TUSAŞ’ın geliştirdiği ANKA III’ü sosyal medya hesabından paylaştı.</p>
+            <div class="source">TRT Haber · 09.09.2026 12:23</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/nato-anka-iiiu-paylasti-956342.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">4 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="dünyanin en yüksek maaşli ülke liderine 1 milyon dolarlik zam singapur hükümeti, dünyanin en yüksek maaş alan siyasi lideri olan başbakanlarinin maaşina yillik brüt 1 milyon dolarin üstünde zam yapilacağini açikladi. ekonomi bbc türkçe"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Dünyanın en yüksek maaşlı ülke liderine 1 milyon dolarlık zam</h3>
+            <p>Singapur hükümeti, dünyanın en yüksek maaş alan siyasi lideri olan başbakanlarının maaşına yıllık brüt 1 milyon doların üstünde zam yapılacağını açıkladı.</p>
+            <div class="source">BBC Türkçe · 09.09.2026 05:51</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cj9xw104kevo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="instagram&#x27;da sahte telif hakki iddialariyla fidye talebi instagram içerik üreticileri, sahte telif hakki iddialari nedeniyle hesaplarinin askiya alinmasi veya kapatilmasi sonucu binlerce dolar kaybettiklerini söylüyor. ekonomi bbc türkçe"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Instagram&#x27;da sahte telif hakkı iddialarıyla fidye talebi</h3>
+            <p>Instagram içerik üreticileri, sahte telif hakkı iddiaları nedeniyle hesaplarının askıya alınması veya kapatılması sonucu binlerce dolar kaybettiklerini söylüyor.</p>
+            <div class="source">BBC Türkçe · 09.09.2026 04:35</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c78348j5edlo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="bati karadeniz&#x27;de petrol aranacak enerji ve tabii kaynaklar bakani alparslan bayraktar, &quot;bati karadeniz&#x27;de yakin zamanda petrol hedefli sondaja başlayacağiz&quot; müjdesini paylaşti. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Batı Karadeniz&#x27;de petrol aranacak</h3>
+            <p>Enerji ve Tabii Kaynaklar Bakanı Alparslan Bayraktar, &quot;Batı Karadeniz&#x27;de yakın zamanda petrol hedefli sondaja başlayacağız&quot; müjdesini paylaştı.</p>
+            <div class="source">TRT Haber · 09.09.2026 12:21</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/bati-karadenizde-petrol-aranacak-956341.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="yaşli nüfus 9,6 milyona ulaşti: uzun dönemli bakim sigortasi gündemde türkiye&#x27;de yaşli nüfus, 5 yilda yüzde 20,5 artarak 9 milyon 583 bin 59 kişiye ulaşti. yaşli nüfusta görülen artiş oranlari ve gelişmelerin sosyal güvenlik dengesine etkilerini dikkate alinarak &quot;uzun dönemli bakim sigortasi&quot; başta olmak üzere çeşitli uygulamalar sisteme uyarlanacak. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Yaşlı nüfus 9,6 milyona ulaştı: Uzun dönemli bakım sigortası gündemde</h3>
+            <p>Türkiye&#x27;de yaşlı nüfus, 5 yılda yüzde 20,5 artarak 9 milyon 583 bin 59 kişiye ulaştı. Yaşlı nüfusta görülen artış oranları ve gelişmelerin sosyal güvenlik dengesine etkilerini dikkate alınarak &quot;uzun dönemli bakım sigortası&quot; başta olmak üzere çeşitli uygulamalar sisteme uyarlanacak.</p>
+            <div class="source">TRT Haber · 09.09.2026 11:45</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/yasli-nufus-96-milyona-ulasti-uzun-donemli-bakim-sigortasi-gundemde-956338.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Teknoloji</h3><span class="category-count">4 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="mao zedong&#x27;un ölümünün 50. yili: z kuşaği &#x27;öğretmen&#x27;e neden bu kadar ilgi duyuyor? 50 yil önce hayatini kaybeden komünist liderin videolari internette milyonlarca kez izleniyor, kitaplari günümüz sorunlarini açiklamakta rehber olarak kullaniliyor. çinli gençler mao&#x27;yu nasil bir lider olarak taniyor? teknoloji bbc türkçe"
+            data-category="teknoloji"
+            lang="tr"
+        >
+            
+            <p class="category-label">Teknoloji</p>
+            <h3>Mao Zedong&#x27;un ölümünün 50. yılı: Z kuşağı &#x27;Öğretmen&#x27;e neden bu kadar ilgi duyuyor?</h3>
+            <p>50 yıl önce hayatını kaybeden komünist liderin videoları internette milyonlarca kez izleniyor, kitapları günümüz sorunlarını açıklamakta rehber olarak kullanılıyor. Çinli gençler Mao&#x27;yu nasıl bir lider olarak tanıyor?</p>
+            <div class="source">BBC Türkçe · 09.09.2026 03:53</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c5y7k59r7dzo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="pisa&#x27;da çevre bilimi başarisi: türkiye 68 ülkeyi geride birakti türkiye, uluslararasi öğrenci değerlendirme programi (pisa) 2025 sonuçlarina göre, fen bilimleri alt ölçeği olarak ilk kez değerlendirilen &quot;çevre bilimi&quot; alaninda 494 ortalama puanla 85 ülkenin ortalamasi olan 447 ve oecd ortalamasi olan 480 puanin üzerinde performans gösterdi. teknoloji trt haber"
+            data-category="teknoloji"
+            lang="tr"
+        >
+            
+            <p class="category-label">Teknoloji</p>
+            <h3>PISA&#x27;da çevre bilimi başarısı: Türkiye 68 ülkeyi geride bıraktı</h3>
+            <p>Türkiye, Uluslararası Öğrenci Değerlendirme Programı (PISA) 2025 sonuçlarına göre, fen bilimleri alt ölçeği olarak ilk kez değerlendirilen &quot;çevre bilimi&quot; alanında 494 ortalama puanla 85 ülkenin ortalaması olan 447 ve OECD ortalaması olan 480 puanın üzerinde performans gösterdi.</p>
+            <div class="source">TRT Haber · 09.09.2026 12:34</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/cevre/pisada-cevre-bilimi-basarisi-turkiye-68-ulkeyi-geride-birakti-956344.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="türkiye&#x27;deki devlet okullari pisa 2025&#x27;e damga vurdu uluslararasi öğrenci değerlendirme programi (pisa) 2025 sonuçlarina göre türkiye&#x27;de resmi okullar, fen bilimleri, okuma becerileri ve matematik alanlarinin tamaminda özel okullari geride birakti, iki okul türü arasindaki başari farki resmi okullar lehine artiş gösterdi. teknoloji trt haber"
+            data-category="teknoloji"
+            lang="tr"
+        >
+            
+            <p class="category-label">Teknoloji</p>
+            <h3>Türkiye&#x27;deki devlet okulları PISA 2025&#x27;e damga vurdu</h3>
+            <p>Uluslararası Öğrenci Değerlendirme Programı (PISA) 2025 sonuçlarına göre Türkiye&#x27;de resmi okullar, fen bilimleri, okuma becerileri ve matematik alanlarının tamamında özel okulları geride bıraktı, iki okul türü arasındaki başarı farkı resmi okullar lehine artış gösterdi.</p>
+            <div class="source">TRT Haber · 09.09.2026 12:11</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/egitim/turkiyedeki-devlet-okullari-pisa-2025e-damga-vurdu-956339.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="bakan gürlek: sanal şöhret suçun gizlenmesine perde olamayacak adalet bakani akin gürlek, &quot;tavrimiz nettir: sosyal medyada oluşturulan sanal şöhret, suçun ve suç gelirlerinin gizlenmesine perde olamayacaktir.&quot; dedi. teknoloji trt haber"
+            data-category="teknoloji"
+            lang="tr"
+        >
+            
+            <p class="category-label">Teknoloji</p>
+            <h3>Bakan Gürlek: Sanal şöhret suçun gizlenmesine perde olamayacak</h3>
+            <p>Adalet Bakanı Akın Gürlek, &quot;Tavrımız nettir: Sosyal medyada oluşturulan sanal şöhret, suçun ve suç gelirlerinin gizlenmesine perde olamayacaktır.&quot; dedi.</p>
+            <div class="source">TRT Haber · 09.09.2026 11:44</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/bakan-gurlek-sanal-sohret-sucun-gizlenmesine-perde-olamayacak-956333.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Spor</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="özyes sonuçlari açiklandi ölçme, seçme ve yerleştirme merkezi (ösym) başkanliği, 2026-yks kapsaminda spor bilimleri için özel yetenek sinavi (özyes) sonuçlarini açikladi. spor trt haber"
+            data-category="spor"
+            lang="tr"
+        >
+            
+            <p class="category-label">Spor</p>
+            <h3>ÖZYES sonuçları açıklandı</h3>
+            <p>Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM) Başkanlığı, 2026-YKS kapsamında Spor Bilimleri İçin Özel Yetenek Sınavı (ÖZYES) sonuçlarını açıkladı.</p>
+            <div class="source">TRT Haber · 09.09.2026 12:17</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/egitim/ozyes-sonuclari-aciklandi-956340.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Genel</h3><span class="category-count">3 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="seçim yasasinda değişiklik tartişmasi: akp ve mhp&#x27;de hangi seçenekler konuşuluyor? iktidar cephesinde seçim ve siyasi partiler yasalarinda değişiklik tartişmasi yeniden alevlendi. akp ve mhp farkli başliklara odaklanmişa benziyor. ittifak sistemi ve küçük partilerin seçimlerdeki konumuna ilişkin olasi düzenlemeler yeni yasama döneminde gündeme gelebilir. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Seçim yasasında değişiklik tartışması: AKP ve MHP&#x27;de hangi seçenekler konuşuluyor?</h3>
+            <p>İktidar cephesinde seçim ve siyasi partiler yasalarında değişiklik tartışması yeniden alevlendi. AKP ve MHP farklı başlıklara odaklanmışa benziyor. İttifak sistemi ve küçük partilerin seçimlerdeki konumuna ilişkin olası düzenlemeler yeni yasama döneminde gündeme gelebilir.</p>
+            <div class="source">BBC Türkçe · 09.09.2026 05:32</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cwyz148n5kdo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="çok sicak içecekler yemek borusuna zarar verebilir ve kanser riskini artirabilir uzmanlar, çok sicak sivilarin mideye doğru inerken hücre zarlarina zarar verebileceğini söylüyor. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Çok sıcak içecekler yemek borusuna zarar verebilir ve kanser riskini artırabilir</h3>
+            <p>Uzmanlar, çok sıcak sıvıların mideye doğru inerken hücre zarlarına zarar verebileceğini söylüyor.</p>
+            <div class="source">BBC Türkçe · 09.09.2026 11:02</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cg5901eqd39o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="ayşe tokyaz cinayeti davasinda karar duruşmasi üniversite öğrencisi ayşe tokyaz&#x27;in cinayetiyle ilgili davanin karar duruşmasi bugün istanbul küçükçekmece&#x27;de görülecek. dördüncü duruşmada savci mütalaasini sunmuştu. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Ayşe Tokyaz cinayeti davasında karar duruşması</h3>
+            <p>Üniversite öğrencisi Ayşe Tokyaz&#x27;ın cinayetiyle ilgili davanın karar duruşması bugün İstanbul Küçükçekmece&#x27;de görülecek. Dördüncü duruşmada savcı mütalaasını sunmuştu.</p>
+            <div class="source">BBC Türkçe · 09.09.2026 11:53</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c4gyx7qqw59o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section>
+</section>
+
+<section class="lang-panel" id="panel-en" data-lang="en" aria-label="İngilizce haberler" hidden>
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">7</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">1</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">6</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="millions in the us could face massive consequences unless mccarthy can navigate out of a debt trap he set for biden • desantis goes to washington, a place he once despised, looking for support to take on trump • opinion: for the gop to win, it must ditch trump • chris christie mulling 2024 white house bid • analysis: the fire next time has begun burning in tennessee ekonomi cnn "
+            data-category="ekonomi"
+            lang="en"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</h3>
+            <p>• DeSantis goes to Washington, a place he once despised, looking for support to take on Trump • Opinion: For the GOP to win, it must ditch Trump • Chris Christie mulling 2024 White House bid • Analysis: The fire next time has begun burning in Tennessee</p>
+            <div class="source">CNN  · 18.04.2023 23:34</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">6 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="newly released video shows scene of jeremy renner&#x27;s snowplow accident newly released body camera footage shows firefighters and sheriff&#x27;s deputies rushing to help actor jeremy renner after a near-fatal snowplow accident in january. the &quot;avengers&quot; actor broke more than 30 bones and suffered other severe injuries. cnn&#x27;s chloe melas has more. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Newly released video shows scene of Jeremy Renner&#x27;s snowplow accident</h3>
+            <p>Newly released body camera footage shows firefighters and sheriff&#x27;s deputies rushing to help actor Jeremy Renner after a near-fatal snowplow accident in January. The &quot;Avengers&quot; actor broke more than 30 bones and suffered other severe injuries. CNN&#x27;s Chloe Melas has more.</p>
+            <div class="source">CNN  · 18.04.2023 17:09</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="here are the 20 specific fox broadcasts and tweets dominion says were defamatory • fox-dominion trial delay &#x27;is not unusual,&#x27; judge says • fox news&#x27; defamation battle isn&#x27;t stopping trump&#x27;s election lies dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</h3>
+            <p>• Fox-Dominion trial delay &#x27;is not unusual,&#x27; judge says • Fox News&#x27; defamation battle isn&#x27;t stopping Trump&#x27;s election lies</p>
+            <div class="source">CNN  · 17.04.2023 19:01</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="judge in fox news-dominion defamation trial: &#x27;the parties have resolved their case&#x27; the judge just announced in court that a settlement has been reached in the historic defamation case between fox news and dominion voting systems. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Judge in Fox News-Dominion defamation trial: &#x27;The parties have resolved their case&#x27;</h3>
+            <p>The judge just announced in court that a settlement has been reached in the historic defamation case between Fox News and Dominion Voting Systems.</p>
+            <div class="source">CNN  · 19.04.2023 11:28</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="white homeowner accused of shooting a black teen who rang his doorbell turns himself in to face criminal charges • &#x27;a major part of ralph died&#x27;: aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate new york, officials say dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>White homeowner accused of shooting a Black teen who rang his doorbell turns himself in to face criminal charges</h3>
+            <p>• &#x27;A major part of Ralph died&#x27;: Aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate New York, officials say</p>
+            <div class="source">CNN  · 19.04.2023 07:29</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/us/kansas-city-ralph-yarl-shooting-tuesday/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="jake gyllenhaal and jamie lee curtis spent the covid-19 lockdown together it&#x27;s sourdough bread and handstands for jake gyllenhaal and jamie lee curtis. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Jake Gyllenhaal and Jamie Lee Curtis spent the Covid-19 lockdown together</h3>
+            <p>It&#x27;s sourdough bread and handstands for Jake Gyllenhaal and Jamie Lee Curtis.</p>
+            <div class="source">CNN  · 18.04.2023 17:40</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/entertainment/jake-gyllenhaal-jamie-lee-curtis-pandemic-living/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="toddler crawls through white house fence, prompts secret service response a tiny intruder infiltrated white house grounds tuesday, prompting a swift response from the us secret service. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Toddler crawls through White House fence, prompts Secret Service response</h3>
+            <p>A tiny intruder infiltrated White House grounds Tuesday, prompting a swift response from the US Secret Service.</p>
+            <div class="source">CNN  · 18.04.2023 20:38</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/politics/white-house-toddler/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+</div></section>
+</section>
+
+    </section>
+    
+    <section id="bulten" class="subscribe-box">
+        <h2>Günlük bülten</h2>
+        <p>Günün öne çıkan haberleri e-postana gelsin.</p>
+        <form class="subscribe-form" action="https://buttondown.com/api/emails/embed-subscribe/korhan" method="post" target="_blank">
+            <label class="sr-only" for="bd-email">E-posta adresin</label>
+            <input id="bd-email" type="email" name="email" placeholder="ornek@mail.com" autocomplete="email" required>
+            <button type="submit">Abone ol</button>
+        </form>
+        <p class="subscribe-note">Aboneliği e-postadan onaylayabilir, istediğin zaman iptal edebilirsin.</p>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>AI Haber · RSS kaynaklarından otomatik derlenir</div>
+            <div class="footer-links"><a href="https://github.com/mithdreamer/ai-news-system">GitHub</a> · Korhan ÖRS</div>
+        </div>
+    </footer>
+
+<div id="ios-install-hint" class="ios-hint" hidden>
+    Ana ekrana eklemek için Paylaş <span aria-hidden="true">⎋</span> menüsünden
+    <strong>“Ana Ekrana Ekle”</strong>yi seçin.
+    <button type="button" class="ios-hint-close" aria-label="Kapat">✕</button>
+</div>
+
+</main>
+
+</body>
+</html>

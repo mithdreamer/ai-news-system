@@ -1,699 +1,506 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Günün Haberleri</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 1000px;
-            margin: 40px auto;
-            line-height: 1.6;
-        }
-
-        .stats-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            border: 1px solid #ddd;
-            padding: 12px 20px;
-            border-radius: 8px;
-            min-width: 140px;
-            background: #f7f7f7;
-        }
-
-        .stat-card strong {
-            display: block;
-            color: #444;
-        }
-
-        .stat-card span {
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .featured-list {
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 16px 24px;
-            background: #fafafa;
-            margin-bottom: 35px;
-        }
-
-        .featured-list li {
-            margin-bottom: 8px;
-        }
-
-        .category-title {
-            margin-top: 40px;
-            border-bottom: 2px solid #222;
-            padding-bottom: 6px;
-        }
-
-        .news-card {
-            border: 1px solid #ddd;
-            padding: 16px;
-            margin-bottom: 16px;
-            border-radius: 8px;
-        }
-
-        .news-card h3 {
-            margin-top: 0;
-        }
-
-        .source {
-            font-size: 13px;
-            color: #777;
-            margin-bottom: 8px;
-        }
-
-        a {
-            color: #0066cc;
-        }
-        .search-box {
-    margin: 25px 0;
-    }
-
-        .search-box input {
-            width: 100%;
-            padding: 12px 14px;
-            font-size: 16px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-        }
-
-            .category-filters {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-                margin: 20px 0 30px;
-            }
-
-            .category-filter-btn {
-                padding: 8px 14px;
-                border: 1px solid #ddd;
-                border-radius: 999px;
-                background: #f7f7f7;
-                cursor: pointer;
-            }
-
-            .category-filter-btn.active {
-                background: #222;
-                color: white;
-            }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#215541">
+    <meta name="description" content="Türkçe ve İngilizce haber bülteni. Gelişmeleri ve orijinal kaynakları tek yerde okuyun.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="AI Haber">
+    <title>Günün bülteni | AI Haber</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icons/favicon-32.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/news.css">
+    <script src="assets/js/news.js" defer></script>
 </head>
 <body>
 
-        <nav>
-            <a href="index.html">Güncel Haberler</a> |
-            <a href="archive.html">Arşiv</a> |
-            <a href="search.html">Arama</a>
-        </nav>
-    <h1>Günün Haberleri</h1>
-    <div class="search-box">
-    <input
-        type="text"
-        id="home-search-input"
-        placeholder="Güncel haberlerde ara..."
-    >
-</div>
-
-<div class="category-filters">
-    <button class="category-filter-btn active" data-category="all">Tümü</button>
-    <button class="category-filter-btn" data-category="ekonomi">Ekonomi</button>
-    <button class="category-filter-btn" data-category="teknoloji">Teknoloji</button>
-    <button class="category-filter-btn" data-category="dünya">Dünya</button>
-    <button class="category-filter-btn" data-category="gümrük">Gümrük</button>
-    <button class="category-filter-btn" data-category="genel">Genel</button>
-</div>
-
-
-    <div class="stats-grid">
-
-        <div class="stat-card">
-            <strong>toplam_haber</strong>
-            <span>28</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>dünya</strong>
-            <span>13</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>ekonomi</strong>
-            <span>3</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>genel</strong>
-            <span>12</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>generated_at</strong>
-            <span>2026-11-16 13:41</span>
-        </div>
-
+<a class="skip-link" href="#content">İçeriğe geç</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AI Haber</a>
+        <nav class="nav-links" aria-label="Ana menü"><a href="index.html" class="active" aria-current="page">Güncel</a><a href="archive.html">Arşiv</a><a href="search.html">Arama</a></nav>
+        <button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button>
     </div>
+</header>
 
-    <h2>🔥 Öne Çıkan Haberler</h2>
-    <ul class="featured-list">
+<nav class="tab-bar" aria-label="Alt menü"><a href="index.html" class="active" aria-current="page"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Güncel</span></a><a href="archive.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M10 12.5h4"/></svg><span>Arşiv</span></a><a href="search.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span>Arama</span></a></nav>
 
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cjdx1y7p47ydo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Trump, Şi ve Putin'den tarihi zirve: Dünya için nasıl sonuçlar çıkabilir?</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/ckr5g6207ezro?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>İsrail'de Netanyahu'ya 'sahte seçim hırsızlığı ihbarı' suçlaması: 'Bu bir darbe girişimiydi'</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/gundem/bakan-fidan-brukselde-yunan-mevkidasi-gerapetritis-ile-gorustu-963436.html" target="_blank">
-                <strong>Bakan Fidan, Brüksel'de Yunan mevkidaşı Gerapetritis ile görüştü</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/gundem/bakan-kacir-cop31in-bir-uygulama-copu-olmasini-onemsiyoruz-963432.html" target="_blank">
-                <strong>Bakan Kacır: COP31'in bir uygulama COP'u olmasını önemsiyoruz</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/dunya/finlandiya-cumhurbaskani-stubbdan-turkiyenin-avrupa-guvenligindeki-rolune-vurgu-963431.html" target="_blank">
-                <strong>Finlandiya Cumhurbaşkanı Stubbdan Türkiyenin Avrupa güvenliğindeki rolüne vurgu</strong>
-            </a>
-        </li>
-
-    </ul>
-
-    <h2 class="category-title">DÜNYA</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            trump, şi ve putin'den tarihi zirve: dünya için nasıl sonuçlar çıkabilir?
-            abd, çin ve rusya liderlerinin tarihte ilk kez düzenlenecek üçlü toplantısına yönelik hazırlıklar avrupa'nın dikkatini çekiyor. bazıları bu durumla i̇kinci dünya savaşı sonrasında dünyanın nüfuz alanlarına bölünmesi arasında paralellikler kuruyor.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Trump, Şi ve Putin'den tarihi zirve: Dünya için nasıl sonuçlar çıkabilir?</h3>
-                    <p>ABD, Çin ve Rusya liderlerinin tarihte ilk kez düzenlenecek üçlü toplantısına yönelik hazırlıklar Avrupa'nın dikkatini çekiyor. Bazıları bu durumla İkinci Dünya Savaşı sonrasında dünyanın nüfuz alanlarına bölünmesi arasında paralellikler kuruyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cjdx1y7p47ydo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇srail'de netanyahu'ya 'sahte seçim hırsızlığı ihbarı' suçlaması: 'bu bir darbe girişimiydi'
-            i̇srail başbakanı binyamin netanyahu'nun ofisinin, geçen ayki genel seçimlerden önce i̇srailli arapların oy verdiği bir partinin üyelerini, seçim yolsuzluğu iddiasına dayanak yapmak için tutuklatmaya çalıştığı iddia edildi. i̇ki i̇srailli muhalif lider olayı "darbe girişimi" olarak tanımladı.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>İsrail'de Netanyahu'ya 'sahte seçim hırsızlığı ihbarı' suçlaması: 'Bu bir darbe girişimiydi'</h3>
-                    <p>İsrail Başbakanı Binyamin Netanyahu'nun ofisinin, geçen ayki genel seçimlerden önce İsrailli Arapların oy verdiği bir partinin üyelerini, seçim yolsuzluğu iddiasına dayanak yapmak için tutuklatmaya çalıştığı iddia edildi. İki İsrailli muhalif lider olayı "darbe girişimi" olarak tanımladı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/ckr5g6207ezro?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            bakan fidan, brüksel'de yunan mevkidaşı gerapetritis ile görüştü
-            dışişleri bakanı hakan fidan, avrupa birliği dış i̇lişkiler konseyi kapsamında brüksel'de düzenlenen bölgelerarası güvenlik ve bağlantısallık konulu i̇kinci bakanlar toplantısı marjında yunanistan dışişleri bakanı giorgos gerapetritis ile bir araya geldi.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Bakan Fidan, Brüksel'de Yunan mevkidaşı Gerapetritis ile görüştü</h3>
-                    <p>Dışişleri Bakanı Hakan Fidan, Avrupa Birliği Dış İlişkiler Konseyi kapsamında Brüksel'de düzenlenen Bölgelerarası Güvenlik ve Bağlantısallık Konulu İkinci Bakanlar Toplantısı marjında Yunanistan Dışişleri Bakanı Giorgos Gerapetritis ile bir araya geldi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/bakan-fidan-brukselde-yunan-mevkidasi-gerapetritis-ile-gorustu-963436.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            finlandiya cumhurbaşkanı stubbdan türkiyenin avrupa güvenliğindeki rolüne vurgu
-            finlandiya cumhurbaşkanı alexander stubb, türkiye’nin avrupa güvenliğinin önemli bir aktörü ve vazgeçilmez bir nato müttefiki olduğunu vurgulayarak, ortak çıkarların bulunduğu alanlarda işbirliğinin derinleştirilmesi gerektiğini söyledi.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Finlandiya Cumhurbaşkanı Stubbdan Türkiyenin Avrupa güvenliğindeki rolüne vurgu</h3>
-                    <p>Finlandiya Cumhurbaşkanı Alexander Stubb, Türkiye’nin Avrupa güvenliğinin önemli bir aktörü ve vazgeçilmez bir NATO müttefiki olduğunu vurgulayarak, ortak çıkarların bulunduğu alanlarda işbirliğinin derinleştirilmesi gerektiğini söyledi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/finlandiya-cumhurbaskani-stubbdan-turkiyenin-avrupa-guvenligindeki-rolune-vurgu-963431.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            ab, rusya'ya yönelik yaptırım listesini genişletti
-            avrupa birliği (ab), rusya'nın ukrayna ile savaşını finanse etmesine katkı sağladıkları gerekçesiyle 12 kişi ve 101 kuruluşa yaptırım uygulama kararı aldı.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>AB, Rusya'ya yönelik yaptırım listesini genişletti</h3>
-                    <p>Avrupa Birliği (AB), Rusya'nın Ukrayna ile savaşını finanse etmesine katkı sağladıkları gerekçesiyle 12 kişi ve 101 kuruluşa yaptırım uygulama kararı aldı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/ab-rusyaya-yonelik-yaptirim-listesini-genisletti-963429.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            yeni parti'nin ilk kurultayı: 160 kişiye çıkarılan parti meclisi'nde kimler var?
-            yeni parti'nin "türkiye yenileniyor" sloganıyla ankara spor salonu'nda gerçekleştirdiği 1. olağan kurultayı'nın ikinci gününde parti meclisi (pm) ve 15 üyeli yüksek disiplin kurulu (ydk) üyelikleri için seçim yapıldı.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Yeni Parti'nin ilk kurultayı: 160 kişiye çıkarılan Parti Meclisi'nde kimler var?</h3>
-                    <p>Yeni Parti'nin "Türkiye Yenileniyor" sloganıyla Ankara Spor Salonu'nda gerçekleştirdiği 1. Olağan Kurultayı'nın ikinci gününde Parti Meclisi (PM) ve 15 üyeli Yüksek Disiplin Kurulu (YDK) üyelikleri için seçim yapıldı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cwlylvd3374po?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇ngiltere'de russell brand davasının ardından cinsel rıza yaşı tartışması
-            i̇ngiltere'de komedyen ve aktör russell brand'ın tecavüz ve cinsel saldırı suçlarından 10 yıldan fazla hapis cezasına çarptırılmasının ardından, cinsel rıza yaşı tartışmaları başladı. bir kampanya grubu 16 ve 17 yaşındakiler için kademeli rıza yaşı uygulaması için yasa değişikliği talep ediyor.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>İngiltere'de Russell Brand davasının ardından cinsel rıza yaşı tartışması</h3>
-                    <p>İngiltere'de komedyen ve aktör Russell Brand'ın tecavüz ve cinsel saldırı suçlarından 10 yıldan fazla hapis cezasına çarptırılmasının ardından, cinsel rıza yaşı tartışmaları başladı. Bir kampanya grubu 16 ve 17 yaşındakiler için kademeli rıza yaşı uygulaması için yasa değişikliği talep ediyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cvp8678kx3gzo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            bakan fidan, brüksel'de maltalı mevkidaşı fearne ile görüştü
-            dışişleri bakanı hakan fidan, brüksel'de malta dışişleri ve avrupa i̇şleri bakanı chris fearne ile bir araya geldi.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Bakan Fidan, Brüksel'de Maltalı mevkidaşı Fearne ile görüştü</h3>
-                    <p>Dışişleri Bakanı Hakan Fidan, Brüksel'de Malta Dışişleri ve Avrupa İşleri Bakanı Chris Fearne ile bir araya geldi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/bakan-fidan-brukselde-maltali-mevkidasi-fearne-ile-gorustu-963435.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            rusya'nın mega zenginleri, putin sonrası dönemi hayal etmeye başladı
-            bazı rus işadamları, iş dünyasının iktidarın nimetlerinden yararlandığı 1990'lardaki oligarşi sistemine geri dönmek istiyor.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Rusya'nın mega zenginleri, Putin sonrası dönemi hayal etmeye başladı</h3>
-                    <p>Bazı Rus işadamları, iş dünyasının iktidarın nimetlerinden yararlandığı 1990'lardaki oligarşi sistemine geri dönmek istiyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/ckr5gmy19j61o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            beş ab ülkesi, göçmenler için ruanda'da sınırdışı merkezi kuruyor
-            beş ab ülkesi, almanya, hollanda, avusturya, yunanistan ve danimarka'nın, afrika ülkesi ruanda'da bir mülteci sınırdışı merkezi açacaklarını duyuracakları belirtildi.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Beş AB ülkesi, göçmenler için Ruanda'da sınırdışı merkezi kuruyor</h3>
-                    <p>Beş AB ülkesi, Almanya, Hollanda, Avusturya, Yunanistan ve Danimarka'nın, Afrika ülkesi Ruanda'da bir mülteci sınırdışı merkezi açacaklarını duyuracakları belirtildi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cve87n0233k4o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            meteoroloji 13 ili sarı kodla uyardı
-            meteoroloji genel müdürlüğü, yarın beklenen kuvvetli yağış nedeniyle 13 il için sarı kodlu uyarıda bulundu.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Meteoroloji 13 ili sarı kodla uyardı</h3>
-                    <p>Meteoroloji Genel Müdürlüğü, yarın beklenen kuvvetli yağış nedeniyle 13 il için sarı kodlu uyarıda bulundu.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/meteoroloji-13-ili-sari-kodla-uyardi-963433.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            rusya: ukrayna'da geçici ateşkes yerine yıllarca sürecek barış istiyoruz
-            kremlin sözcüsü dmitriy peskov, ukrayna'da geçici ateşkes yerine yıllarca sürecek barış istediklerini belirterek, "müzakere süreci ise bizi bu barışa götürmesi gereken bir süreçtir." dedi.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Rusya: Ukrayna'da geçici ateşkes yerine yıllarca sürecek barış istiyoruz</h3>
-                    <p>Kremlin Sözcüsü Dmitriy Peskov, Ukrayna'da geçici ateşkes yerine yıllarca sürecek barış istediklerini belirterek, "Müzakere süreci ise bizi bu barışa götürmesi gereken bir süreçtir." dedi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/rusya-ukraynada-gecici-ateskes-yerine-yillarca-surecek-baris-istiyoruz-963427.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            abd'nin üçüncü uçak gemisi de ortadoğu'ya ulaştı
-            abd ordusuna ait theodore roosevelt uçak gemisi ortadoğu'ya ulaştı. gemi, bölgede daha önce faaliyet gösteren uss george h.w. bush ve uss george washington'a katıldı.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>ABD'nin üçüncü uçak gemisi de Ortadoğu'ya ulaştı</h3>
-                    <p>ABD ordusuna ait Theodore Roosevelt uçak gemisi Ortadoğu'ya ulaştı. Gemi, bölgede daha önce faaliyet gösteren USS George H.W. Bush ve USS George Washington'a katıldı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cm4gnznnnxvxo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">EKONOMI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            bakan kacır: cop31'in bir uygulama cop'u olmasını önemsiyoruz
-            sanayi ve teknoloji bakanı mehmet fatih kacır, "bizler cop31'in bir uygulama cop'u olmasını önemsiyoruz. yani sadece hedeflerin ve programların değil, doğrudan uygulama adımlarının da hayata geçmesine vesile olan bir platform olmasını ümit ediyoruz" dedi.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Bakan Kacır: COP31'in bir uygulama COP'u olmasını önemsiyoruz</h3>
-                    <p>Sanayi ve Teknoloji Bakanı Mehmet Fatih Kacır, "Bizler COP31'in bir uygulama COP'u olmasını önemsiyoruz. Yani sadece hedeflerin ve programların değil, doğrudan uygulama adımlarının da hayata geçmesine vesile olan bir platform olmasını ümit ediyoruz" dedi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/bakan-kacir-cop31in-bir-uygulama-copu-olmasini-onemsiyoruz-963432.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            rekabet kurulu'ndan siemens'e soruşturma
-            rekabet kurulu, siemens aktiengesellschaft, siemens beteiligungen europa gmbh ve siemens industry software yazılım hizmetleri aş'den oluşan ekonomik bütünlük, siemens'in distribütörü boğaziçi yazılım aş ile bu şirketin 7 bayisi hakkında soruşturma açılmasını kararlaştırdı.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Rekabet Kurulu'ndan Siemens'e soruşturma</h3>
-                    <p>Rekabet Kurulu, Siemens Aktiengesellschaft, Siemens Beteiligungen Europa GmbH ve Siemens Industry Software Yazılım Hizmetleri AŞ'den oluşan ekonomik bütünlük, Siemens'in distribütörü Boğaziçi Yazılım AŞ ile bu şirketin 7 bayisi hakkında soruşturma açılmasını kararlaştırdı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/rekabet-kurulundan-siemense-sorusturma-963428.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            80 yaşında ölen 'patronların patronu' uyuşturucu baronu gallardo'nun sıradışı hayatı
-            'patronların patronu' olarak bilinen miguel angel felix gallardo, kolombiya kartelleriyle ortaklık kurarak, and dağları'ndaki üretimi meksika sınırından abd'ye taşıdı.
-            ekonomi
-            bbc türkçe
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>80 yaşında ölen 'patronların patronu' uyuşturucu baronu Gallardo'nun sıradışı hayatı</h3>
-                    <p>'Patronların Patronu' olarak bilinen Miguel Angel Felix Gallardo, Kolombiya kartelleriyle ortaklık kurarak, And Dağları'ndaki üretimi Meksika sınırından ABD'ye taşıdı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cqj9m00mz8vvo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">GENEL</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            babacan'dan fon krizi yorumu: 'tarihin en büyük dolandırıcılık vakası'
-            deva partisi genel başkanı ali babacan, en az dört yıldır sürdüğünü belirttiği fon dolandırıcılığının siyasi ve bürokratik destek olmadan gerçekleşmesinin mümkün olmadığını savundu. babacan, dolandırıcılığa konu paraların büyük bölümünün yurt dışına çıkarılmış, olayın elebaşlarının da türkiye'den kaçmış olabileceğini söyledi.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Babacan'dan fon krizi yorumu: 'Tarihin en büyük dolandırıcılık vakası'</h3>
-                    <p>DEVA Partisi Genel Başkanı Ali Babacan, en az dört yıldır sürdüğünü belirttiği fon dolandırıcılığının siyasi ve bürokratik destek olmadan gerçekleşmesinin mümkün olmadığını savundu. Babacan, dolandırıcılığa konu paraların büyük bölümünün yurt dışına çıkarılmış, olayın elebaşlarının da Türkiye'den kaçmış olabileceğini söyledi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cme87n2yjr86o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            'difficult to say with a straight face': tapper reacts to fox news' statement on settlement
-            a settlement has been reached in dominion voting systems' defamation case against fox news, the judge for the case announced. the network will pay more than $787 million to dominion, a lawyer for the company said.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>'Difficult to say with a straight face': Tapper reacts to Fox News' statement on settlement</h3>
-                    <p>A settlement has been reached in Dominion Voting Systems' defamation case against Fox News, the judge for the case announced. The network will pay more than $787 million to Dominion, a lawyer for the company said.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            millions in the us could face massive consequences unless mccarthy can navigate out of a debt trap he set for biden
-            • desantis goes to washington, a place he once despised, looking for support to take on trump • opinion: for the gop to win, it must ditch trump • chris christie mulling 2024 white house bid • analysis: the fire next time has begun burning in tennessee
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</h3>
-                    <p>• DeSantis goes to Washington, a place he once despised, looking for support to take on Trump • Opinion: For the GOP to win, it must ditch Trump • Chris Christie mulling 2024 White House bid • Analysis: The fire next time has begun burning in Tennessee</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            newly released video shows scene of jeremy renner's snowplow accident
-            newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor jeremy renner after a near-fatal snowplow accident in january. the "avengers" actor broke more than 30 bones and suffered other severe injuries. cnn's chloe melas has more.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Newly released video shows scene of Jeremy Renner's snowplow accident</h3>
-                    <p>Newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor Jeremy Renner after a near-fatal snowplow accident in January. The "Avengers" actor broke more than 30 bones and suffered other severe injuries. CNN's Chloe Melas has more.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            bugün vücut sıcaklığımız neden atalarımızdan daha düşük?
-            150 yıl önce, ortalama insan vücut ısısının günümüzdekinden daha yüksek olduğu görülüyor. bilim insanları bunun tam olarak nedenini hâlâ araştırıyor.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Bugün vücut sıcaklığımız neden atalarımızdan daha düşük?</h3>
-                    <p>150 yıl önce, ortalama insan vücut ısısının günümüzdekinden daha yüksek olduğu görülüyor. Bilim insanları bunun tam olarak nedenini hâlâ araştırıyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c6wyvv1vvjv5o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            bolu dağı'nda zorunlu kış lastiği denetimi yapıldı
-            d-100 kara yolunun bolu dağı geçişinde şehirler arası yük ve yolcu taşıyan ticari araçlara yönelik zorunlu kış lastiği uygulaması kapsamında denetim gerçekleştirildi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Bolu Dağı'nda zorunlu kış lastiği denetimi yapıldı</h3>
-                    <p>D-100 kara yolunun Bolu Dağı geçişinde şehirler arası yük ve yolcu taşıyan ticari araçlara yönelik zorunlu kış lastiği uygulaması kapsamında denetim gerçekleştirildi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/bolu-daginda-zorunlu-kis-lastigi-denetimi-yapildi-963434.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇talya'da bazı okullara yeniden bomba ve zehirleme tehdidi içeren epostalar gönderildi
-            i̇talya'da geçen hafta binlerce okula gönderilen ve asılsız olduğu belirlenen bomba ihbarı e-postalarının ardından bugün de bazı okullara benzer tehdit içerikli e-postalar gönderildi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>İtalya'da bazı okullara yeniden bomba ve zehirleme tehdidi içeren epostalar gönderildi</h3>
-                    <p>İtalya'da geçen hafta binlerce okula gönderilen ve asılsız olduğu belirlenen bomba ihbarı e-postalarının ardından bugün de bazı okullara benzer tehdit içerikli e-postalar gönderildi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/italyada-bazi-okullara-yeniden-bomba-ve-zehirleme-tehdidi-iceren-e-postalar-gonderildi-963430.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            here are the 20 specific fox broadcasts and tweets dominion says were defamatory
-            • fox-dominion trial delay 'is not unusual,' judge says • fox news' defamation battle isn't stopping trump's election lies
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</h3>
-                    <p>• Fox-Dominion trial delay 'is not unusual,' judge says • Fox News' defamation battle isn't stopping Trump's election lies</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            judge in fox news-dominion defamation trial: 'the parties have resolved their case'
-            the judge just announced in court that a settlement has been reached in the historic defamation case between fox news and dominion voting systems.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Judge in Fox News-Dominion defamation trial: 'The parties have resolved their case'</h3>
-                    <p>The judge just announced in court that a settlement has been reached in the historic defamation case between Fox News and Dominion Voting Systems.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            white homeowner accused of shooting a black teen who rang his doorbell turns himself in to face criminal charges
-            • 'a major part of ralph died': aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate new york, officials say
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>White homeowner accused of shooting a Black teen who rang his doorbell turns himself in to face criminal charges</h3>
-                    <p>• 'A major part of Ralph died': Aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate New York, officials say</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/us/kansas-city-ralph-yarl-shooting-tuesday/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            jake gyllenhaal and jamie lee curtis spent the covid-19 lockdown together
-            it's sourdough bread and handstands for jake gyllenhaal and jamie lee curtis.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Jake Gyllenhaal and Jamie Lee Curtis spent the Covid-19 lockdown together</h3>
-                    <p>It's sourdough bread and handstands for Jake Gyllenhaal and Jamie Lee Curtis.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/entertainment/jake-gyllenhaal-jamie-lee-curtis-pandemic-living/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            toddler crawls through white house fence, prompts secret service response
-            a tiny intruder infiltrated white house grounds tuesday, prompting a swift response from the us secret service.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Toddler crawls through White House fence, prompts Secret Service response</h3>
-                    <p>A tiny intruder infiltrated White House grounds Tuesday, prompting a swift response from the US Secret Service.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/politics/white-house-toddler/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-        <script>
-            const homeSearchInput = document.querySelector("#home-search-input");
-            const newsCards = document.querySelectorAll(".news-card");
-            const categoryButtons = document.querySelectorAll(".category-filter-btn");
-
-            let selectedCategory = "all";
-
-            function filterNews() {
-                const query = homeSearchInput.value.toLowerCase();
-
-                newsCards.forEach(function (card) {
-                    const text = card.dataset.search || "";
-                    const category = card.dataset.category || "genel";
-
-                    const matchesSearch = text.includes(query);
-                    const matchesCategory =
-                        selectedCategory === "all" || category === selectedCategory;
-
-                    if (matchesSearch && matchesCategory) {
-                        card.style.display = "block";
-                    } else {
-                        card.style.display = "none";
-                    }
-                });
-            }
-
-            homeSearchInput.addEventListener("input", filterNews);
-
-            categoryButtons.forEach(function (button) {
-                button.addEventListener("click", function () {
-                    categoryButtons.forEach(function (btn) {
-                        btn.classList.remove("active");
-                    });
-
-                    button.classList.add("active");
-                    selectedCategory = button.dataset.category;
-
-                    filterNews();
-                });
-            });
-        </script>
-
-    </body>
-    </html>
+<main id="content" class="site-wrapper" tabindex="-1">
+    <header class="hero">
+        <div><p class="hero-date">HABER BÜLTENİ</p><h1>Günün bülteni</h1></div>
+        <div class="edition-meta"><time datetime="2026-11-16">16 Kasım 2026</time><span>28 haber</span><a class="edition-subscribe" href="#bulten">Bültene abone ol</a></div>
+    </header>
+    <div class="lang-tabs" role="group" aria-label="Haber dili"><button type="button" class="lang-tab" data-lang="tr" aria-pressed="true">Türkçe <span class="count">20</span></button><button type="button" class="lang-tab" data-lang="en" aria-pressed="false">İngilizce <span class="count">8</span></button></div>
     
+<section class="edition-stories" data-brief-lang="tr" aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Dünya</p>
+            <h2 lang="tr">Trump, Şi ve Putin&#x27;den tarihi zirve: Dünya için nasıl sonuçlar çıkabilir?</h2>
+            <p lang="tr">ABD, Çin ve Rusya liderlerinin tarihte ilk kez düzenlenecek üçlü toplantısına yönelik hazırlıklar Avrupa&#x27;nın dikkatini çekiyor. Bazıları bu durumla İkinci Dünya Savaşı sonrasında dünyanın nüfuz alanlarına bölünmesi arasında paralellikler kuruyor.</p>
+            <div class="card-footer"><span class="source">BBC Türkçe · 15.11.2026 21:23</span>
+            <a class="read-link" href="https://www.bbc.com/turkce/articles/cjdx1y7p47ydo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/ckr5g6207ezro?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">İsrail&#x27;de Netanyahu&#x27;ya &#x27;sahte seçim hırsızlığı ihbarı&#x27; suçlaması: &#x27;Bu bir darbe girişimiydi&#x27;</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/gundem/bakan-fidan-brukselde-yunan-mevkidasi-gerapetritis-ile-gorustu-963436.html" target="_blank" rel="noopener">Bakan Fidan, Brüksel&#x27;de Yunan mevkidaşı Gerapetritis ile görüştü</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/gundem/bakan-kacir-cop31in-bir-uygulama-copu-olmasini-onemsiyoruz-963432.html" target="_blank" rel="noopener">Bakan Kacır: COP31&#x27;in bir uygulama COP&#x27;u olmasını önemsiyoruz</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/dunya/finlandiya-cumhurbaskani-stubbdan-turkiyenin-avrupa-guvenligindeki-rolune-vurgu-963431.html" target="_blank" rel="noopener">Finlandiya Cumhurbaşkanı Stubbdan Türkiyenin Avrupa güvenliğindeki rolüne vurgu</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+<section class="edition-stories" data-brief-lang="en" hidden aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Ekonomi</p>
+            <h2 lang="en">&#x27;Difficult to say with a straight face&#x27;: Tapper reacts to Fox News&#x27; statement on settlement</h2>
+            <p lang="en">A settlement has been reached in Dominion Voting Systems&#x27; defamation case against Fox News, the judge for the case announced. The network will pay more than $787 million to Dominion, a lawyer for the company said.</p>
+            <div class="card-footer"><span class="source">CNN  · 19.04.2023 00:17</span>
+            <a class="read-link" href="https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank" rel="noopener">Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank" rel="noopener">Newly released video shows scene of Jeremy Renner&#x27;s snowplow accident</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank" rel="noopener">Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank" rel="noopener">Judge in Fox News-Dominion defamation trial: &#x27;The parties have resolved their case&#x27;</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+    <section class="feed-tools" aria-labelledby="feed-title">
+        <h2 id="feed-title">Haber akışı</h2>
+        <div class="search-box">
+            <span class="search-icon" aria-hidden="true">Ara</span>
+            <label class="sr-only" for="home-search-input">Bu bültende ara</label>
+            <input type="search" id="home-search-input" placeholder="Bu bültende ara">
+        </div>
+        
+<section class="lang-panel" id="panel-tr" data-lang="tr" aria-label="Türkçe haberler">
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">19</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">12</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="teknoloji">Teknoloji <span class="count">2</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">1</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="genel">Genel <span class="count">3</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="spor">Spor <span class="count">1</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">12 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="israil&#x27;de netanyahu&#x27;ya &#x27;sahte seçim hirsizliği ihbari&#x27; suçlamasi: &#x27;bu bir darbe girişimiydi&#x27; israil başbakani binyamin netanyahu&#x27;nun ofisinin, geçen ayki genel seçimlerden önce israilli araplarin oy verdiği bir partinin üyelerini, seçim yolsuzluğu iddiasina dayanak yapmak için tutuklatmaya çaliştiği iddia edildi. iki israilli muhalif lider olayi &quot;darbe girişimi&quot; olarak tanimladi. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>İsrail&#x27;de Netanyahu&#x27;ya &#x27;sahte seçim hırsızlığı ihbarı&#x27; suçlaması: &#x27;Bu bir darbe girişimiydi&#x27;</h3>
+            <p>İsrail Başbakanı Binyamin Netanyahu&#x27;nun ofisinin, geçen ayki genel seçimlerden önce İsrailli Arapların oy verdiği bir partinin üyelerini, seçim yolsuzluğu iddiasına dayanak yapmak için tutuklatmaya çalıştığı iddia edildi. İki İsrailli muhalif lider olayı &quot;darbe girişimi&quot; olarak tanımladı.</p>
+            <div class="source">BBC Türkçe · 16.11.2026 14:36</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/ckr5g6207ezro?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="bakan fidan, brüksel&#x27;de yunan mevkidaşi gerapetritis ile görüştü dişişleri bakani hakan fidan, avrupa birliği diş ilişkiler konseyi kapsaminda brüksel&#x27;de düzenlenen bölgelerarasi güvenlik ve bağlantisallik konulu ikinci bakanlar toplantisi marjinda yunanistan dişişleri bakani giorgos gerapetritis ile bir araya geldi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Bakan Fidan, Brüksel&#x27;de Yunan mevkidaşı Gerapetritis ile görüştü</h3>
+            <p>Dışişleri Bakanı Hakan Fidan, Avrupa Birliği Dış İlişkiler Konseyi kapsamında Brüksel&#x27;de düzenlenen Bölgelerarası Güvenlik ve Bağlantısallık Konulu İkinci Bakanlar Toplantısı marjında Yunanistan Dışişleri Bakanı Giorgos Gerapetritis ile bir araya geldi.</p>
+            <div class="source">TRT Haber · 16.11.2026 16:31</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/bakan-fidan-brukselde-yunan-mevkidasi-gerapetritis-ile-gorustu-963436.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="finlandiya cumhurbaşkani stubbdan türkiyenin avrupa güvenliğindeki rolüne vurgu finlandiya cumhurbaşkani alexander stubb, türkiye’nin avrupa güvenliğinin önemli bir aktörü ve vazgeçilmez bir nato müttefiki olduğunu vurgulayarak, ortak çikarlarin bulunduğu alanlarda işbirliğinin derinleştirilmesi gerektiğini söyledi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Finlandiya Cumhurbaşkanı Stubbdan Türkiyenin Avrupa güvenliğindeki rolüne vurgu</h3>
+            <p>Finlandiya Cumhurbaşkanı Alexander Stubb, Türkiye’nin Avrupa güvenliğinin önemli bir aktörü ve vazgeçilmez bir NATO müttefiki olduğunu vurgulayarak, ortak çıkarların bulunduğu alanlarda işbirliğinin derinleştirilmesi gerektiğini söyledi.</p>
+            <div class="source">TRT Haber · 16.11.2026 15:42</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/finlandiya-cumhurbaskani-stubbdan-turkiyenin-avrupa-guvenligindeki-rolune-vurgu-963431.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="ab, rusya&#x27;ya yönelik yaptirim listesini genişletti avrupa birliği (ab), rusya&#x27;nin ukrayna ile savaşini finanse etmesine katki sağladiklari gerekçesiyle 12 kişi ve 101 kuruluşa yaptirim uygulama karari aldi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>AB, Rusya&#x27;ya yönelik yaptırım listesini genişletti</h3>
+            <p>Avrupa Birliği (AB), Rusya&#x27;nın Ukrayna ile savaşını finanse etmesine katkı sağladıkları gerekçesiyle 12 kişi ve 101 kuruluşa yaptırım uygulama kararı aldı.</p>
+            <div class="source">TRT Haber · 16.11.2026 15:04</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/ab-rusyaya-yonelik-yaptirim-listesini-genisletti-963429.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="ingiltere&#x27;de russell brand davasinin ardindan cinsel riza yaşi tartişmasi ingiltere&#x27;de komedyen ve aktör russell brand&#x27;in tecavüz ve cinsel saldiri suçlarindan 10 yildan fazla hapis cezasina çarptirilmasinin ardindan, cinsel riza yaşi tartişmalari başladi. bir kampanya grubu 16 ve 17 yaşindakiler için kademeli riza yaşi uygulamasi için yasa değişikliği talep ediyor. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>İngiltere&#x27;de Russell Brand davasının ardından cinsel rıza yaşı tartışması</h3>
+            <p>İngiltere&#x27;de komedyen ve aktör Russell Brand&#x27;ın tecavüz ve cinsel saldırı suçlarından 10 yıldan fazla hapis cezasına çarptırılmasının ardından, cinsel rıza yaşı tartışmaları başladı. Bir kampanya grubu 16 ve 17 yaşındakiler için kademeli rıza yaşı uygulaması için yasa değişikliği talep ediyor.</p>
+            <div class="source">BBC Türkçe · 16.11.2026 03:06</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cvp8678kx3gzo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="bakan fidan, brüksel&#x27;de maltali mevkidaşi fearne ile görüştü dişişleri bakani hakan fidan, brüksel&#x27;de malta dişişleri ve avrupa işleri bakani chris fearne ile bir araya geldi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Bakan Fidan, Brüksel&#x27;de Maltalı mevkidaşı Fearne ile görüştü</h3>
+            <p>Dışişleri Bakanı Hakan Fidan, Brüksel&#x27;de Malta Dışişleri ve Avrupa İşleri Bakanı Chris Fearne ile bir araya geldi.</p>
+            <div class="source">TRT Haber · 16.11.2026 16:27</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/bakan-fidan-brukselde-maltali-mevkidasi-fearne-ile-gorustu-963435.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="rusya&#x27;nin mega zenginleri, putin sonrasi dönemi hayal etmeye başladi bazi rus işadamlari, iş dünyasinin iktidarin nimetlerinden yararlandiği 1990&#x27;lardaki oligarşi sistemine geri dönmek istiyor. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Rusya&#x27;nın mega zenginleri, Putin sonrası dönemi hayal etmeye başladı</h3>
+            <p>Bazı Rus işadamları, iş dünyasının iktidarın nimetlerinden yararlandığı 1990&#x27;lardaki oligarşi sistemine geri dönmek istiyor.</p>
+            <div class="source">BBC Türkçe · 16.11.2026 09:17</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/ckr5gmy19j61o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="beş ab ülkesi, göçmenler için ruanda&#x27;da sinirdişi merkezi kuruyor beş ab ülkesi, almanya, hollanda, avusturya, yunanistan ve danimarka&#x27;nin, afrika ülkesi ruanda&#x27;da bir mülteci sinirdişi merkezi açacaklarini duyuracaklari belirtildi. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Beş AB ülkesi, göçmenler için Ruanda&#x27;da sınırdışı merkezi kuruyor</h3>
+            <p>Beş AB ülkesi, Almanya, Hollanda, Avusturya, Yunanistan ve Danimarka&#x27;nın, Afrika ülkesi Ruanda&#x27;da bir mülteci sınırdışı merkezi açacaklarını duyuracakları belirtildi.</p>
+            <div class="source">BBC Türkçe · 16.11.2026 16:35</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cve87n0233k4o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="rusya: ukrayna&#x27;da geçici ateşkes yerine yillarca sürecek bariş istiyoruz kremlin sözcüsü dmitriy peskov, ukrayna&#x27;da geçici ateşkes yerine yillarca sürecek bariş istediklerini belirterek, &quot;müzakere süreci ise bizi bu barişa götürmesi gereken bir süreçtir.&quot; dedi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Rusya: Ukrayna&#x27;da geçici ateşkes yerine yıllarca sürecek barış istiyoruz</h3>
+            <p>Kremlin Sözcüsü Dmitriy Peskov, Ukrayna&#x27;da geçici ateşkes yerine yıllarca sürecek barış istediklerini belirterek, &quot;Müzakere süreci ise bizi bu barışa götürmesi gereken bir süreçtir.&quot; dedi.</p>
+            <div class="source">TRT Haber · 16.11.2026 14:43</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/rusya-ukraynada-gecici-ateskes-yerine-yillarca-surecek-baris-istiyoruz-963427.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="abd&#x27;nin üçüncü uçak gemisi de ortadoğu&#x27;ya ulaşti abd ordusuna ait theodore roosevelt uçak gemisi ortadoğu&#x27;ya ulaşti. gemi, bölgede daha önce faaliyet gösteren uss george h.w. bush ve uss george washington&#x27;a katildi. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>ABD&#x27;nin üçüncü uçak gemisi de Ortadoğu&#x27;ya ulaştı</h3>
+            <p>ABD ordusuna ait Theodore Roosevelt uçak gemisi Ortadoğu&#x27;ya ulaştı. Gemi, bölgede daha önce faaliyet gösteren USS George H.W. Bush ve USS George Washington&#x27;a katıldı.</p>
+            <div class="source">BBC Türkçe · 16.11.2026 13:43</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cm4gnznnnxvxo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="80 yaşinda ölen &#x27;patronlarin patronu&#x27; uyuşturucu baronu gallardo&#x27;nun siradişi hayati &#x27;patronlarin patronu&#x27; olarak bilinen miguel angel felix gallardo, kolombiya kartelleriyle ortaklik kurarak, and dağlari&#x27;ndaki üretimi meksika sinirindan abd&#x27;ye taşidi. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>80 yaşında ölen &#x27;patronların patronu&#x27; uyuşturucu baronu Gallardo&#x27;nun sıradışı hayatı</h3>
+            <p>&#x27;Patronların Patronu&#x27; olarak bilinen Miguel Angel Felix Gallardo, Kolombiya kartelleriyle ortaklık kurarak, And Dağları&#x27;ndaki üretimi Meksika sınırından ABD&#x27;ye taşıdı.</p>
+            <div class="source">BBC Türkçe · 16.11.2026 14:05</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cqj9m00mz8vvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="italya&#x27;da bazi okullara yeniden bomba ve zehirleme tehdidi içeren epostalar gönderildi italya&#x27;da geçen hafta binlerce okula gönderilen ve asilsiz olduğu belirlenen bomba ihbari e-postalarinin ardindan bugün de bazi okullara benzer tehdit içerikli e-postalar gönderildi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>İtalya&#x27;da bazı okullara yeniden bomba ve zehirleme tehdidi içeren epostalar gönderildi</h3>
+            <p>İtalya&#x27;da geçen hafta binlerce okula gönderilen ve asılsız olduğu belirlenen bomba ihbarı e-postalarının ardından bugün de bazı okullara benzer tehdit içerikli e-postalar gönderildi.</p>
+            <div class="source">TRT Haber · 16.11.2026 15:41</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/italyada-bazi-okullara-yeniden-bomba-ve-zehirleme-tehdidi-iceren-e-postalar-gonderildi-963430.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Teknoloji</h3><span class="category-count">2 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="bakan kacir: cop31&#x27;in bir uygulama cop&#x27;u olmasini önemsiyoruz sanayi ve teknoloji bakani mehmet fatih kacir, &quot;bizler cop31&#x27;in bir uygulama cop&#x27;u olmasini önemsiyoruz. yani sadece hedeflerin ve programlarin değil, doğrudan uygulama adimlarinin da hayata geçmesine vesile olan bir platform olmasini ümit ediyoruz&quot; dedi. teknoloji trt haber"
+            data-category="teknoloji"
+            lang="tr"
+        >
+            
+            <p class="category-label">Teknoloji</p>
+            <h3>Bakan Kacır: COP31&#x27;in bir uygulama COP&#x27;u olmasını önemsiyoruz</h3>
+            <p>Sanayi ve Teknoloji Bakanı Mehmet Fatih Kacır, &quot;Bizler COP31&#x27;in bir uygulama COP&#x27;u olmasını önemsiyoruz. Yani sadece hedeflerin ve programların değil, doğrudan uygulama adımlarının da hayata geçmesine vesile olan bir platform olmasını ümit ediyoruz&quot; dedi.</p>
+            <div class="source">TRT Haber · 16.11.2026 15:39</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/bakan-kacir-cop31in-bir-uygulama-copu-olmasini-onemsiyoruz-963432.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="bugün vücut sicakliğimiz neden atalarimizdan daha düşük? 150 yil önce, ortalama insan vücut isisinin günümüzdekinden daha yüksek olduğu görülüyor. bilim insanlari bunun tam olarak nedenini hâlâ araştiriyor. teknoloji bbc türkçe"
+            data-category="teknoloji"
+            lang="tr"
+        >
+            
+            <p class="category-label">Teknoloji</p>
+            <h3>Bugün vücut sıcaklığımız neden atalarımızdan daha düşük?</h3>
+            <p>150 yıl önce, ortalama insan vücut ısısının günümüzdekinden daha yüksek olduğu görülüyor. Bilim insanları bunun tam olarak nedenini hâlâ araştırıyor.</p>
+            <div class="source">BBC Türkçe · 16.11.2026 09:22</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c6wyvv1vvjv5o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="rekabet kurulu&#x27;ndan siemens&#x27;e soruşturma rekabet kurulu, siemens aktiengesellschaft, siemens beteiligungen europa gmbh ve siemens industry software yazilim hizmetleri aş&#x27;den oluşan ekonomik bütünlük, siemens&#x27;in distribütörü boğaziçi yazilim aş ile bu şirketin 7 bayisi hakkinda soruşturma açilmasini kararlaştirdi. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Rekabet Kurulu&#x27;ndan Siemens&#x27;e soruşturma</h3>
+            <p>Rekabet Kurulu, Siemens Aktiengesellschaft, Siemens Beteiligungen Europa GmbH ve Siemens Industry Software Yazılım Hizmetleri AŞ&#x27;den oluşan ekonomik bütünlük, Siemens&#x27;in distribütörü Boğaziçi Yazılım AŞ ile bu şirketin 7 bayisi hakkında soruşturma açılmasını kararlaştırdı.</p>
+            <div class="source">TRT Haber · 16.11.2026 14:59</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/rekabet-kurulundan-siemense-sorusturma-963428.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Genel</h3><span class="category-count">3 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="babacan&#x27;dan fon krizi yorumu: &#x27;tarihin en büyük dolandiricilik vakasi&#x27; deva partisi genel başkani ali babacan, en az dört yildir sürdüğünü belirttiği fon dolandiriciliğinin siyasi ve bürokratik destek olmadan gerçekleşmesinin mümkün olmadiğini savundu. babacan, dolandiriciliğa konu paralarin büyük bölümünün yurt dişina çikarilmiş, olayin elebaşlarinin da türkiye&#x27;den kaçmiş olabileceğini söyledi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Babacan&#x27;dan fon krizi yorumu: &#x27;Tarihin en büyük dolandırıcılık vakası&#x27;</h3>
+            <p>DEVA Partisi Genel Başkanı Ali Babacan, en az dört yıldır sürdüğünü belirttiği fon dolandırıcılığının siyasi ve bürokratik destek olmadan gerçekleşmesinin mümkün olmadığını savundu. Babacan, dolandırıcılığa konu paraların büyük bölümünün yurt dışına çıkarılmış, olayın elebaşlarının da Türkiye&#x27;den kaçmış olabileceğini söyledi.</p>
+            <div class="source">BBC Türkçe · 16.11.2026 15:04</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cme87n2yjr86o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="meteoroloji 13 ili sari kodla uyardi meteoroloji genel müdürlüğü, yarin beklenen kuvvetli yağiş nedeniyle 13 il için sari kodlu uyarida bulundu. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Meteoroloji 13 ili sarı kodla uyardı</h3>
+            <p>Meteoroloji Genel Müdürlüğü, yarın beklenen kuvvetli yağış nedeniyle 13 il için sarı kodlu uyarıda bulundu.</p>
+            <div class="source">TRT Haber · 16.11.2026 15:54</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/meteoroloji-13-ili-sari-kodla-uyardi-963433.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="bolu daği&#x27;nda zorunlu kiş lastiği denetimi yapildi d-100 kara yolunun bolu daği geçişinde şehirler arasi yük ve yolcu taşiyan ticari araçlara yönelik zorunlu kiş lastiği uygulamasi kapsaminda denetim gerçekleştirildi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Bolu Dağı&#x27;nda zorunlu kış lastiği denetimi yapıldı</h3>
+            <p>D-100 kara yolunun Bolu Dağı geçişinde şehirler arası yük ve yolcu taşıyan ticari araçlara yönelik zorunlu kış lastiği uygulaması kapsamında denetim gerçekleştirildi.</p>
+            <div class="source">TRT Haber · 16.11.2026 16:08</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/bolu-daginda-zorunlu-kis-lastigi-denetimi-yapildi-963434.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Spor</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="yeni parti&#x27;nin ilk kurultayi: 160 kişiye çikarilan parti meclisi&#x27;nde kimler var? yeni parti&#x27;nin &quot;türkiye yenileniyor&quot; sloganiyla ankara spor salonu&#x27;nda gerçekleştirdiği 1. olağan kurultayi&#x27;nin ikinci gününde parti meclisi (pm) ve 15 üyeli yüksek disiplin kurulu (ydk) üyelikleri için seçim yapildi. spor bbc türkçe"
+            data-category="spor"
+            lang="tr"
+        >
+            
+            <p class="category-label">Spor</p>
+            <h3>Yeni Parti&#x27;nin ilk kurultayı: 160 kişiye çıkarılan Parti Meclisi&#x27;nde kimler var?</h3>
+            <p>Yeni Parti&#x27;nin &quot;Türkiye Yenileniyor&quot; sloganıyla Ankara Spor Salonu&#x27;nda gerçekleştirdiği 1. Olağan Kurultayı&#x27;nın ikinci gününde Parti Meclisi (PM) ve 15 üyeli Yüksek Disiplin Kurulu (YDK) üyelikleri için seçim yapıldı.</p>
+            <div class="source">BBC Türkçe · 15.11.2026 18:54</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cwlylvd3374po?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section>
+</section>
+
+<section class="lang-panel" id="panel-en" data-lang="en" aria-label="İngilizce haberler" hidden>
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">7</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">1</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">6</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="millions in the us could face massive consequences unless mccarthy can navigate out of a debt trap he set for biden • desantis goes to washington, a place he once despised, looking for support to take on trump • opinion: for the gop to win, it must ditch trump • chris christie mulling 2024 white house bid • analysis: the fire next time has begun burning in tennessee ekonomi cnn "
+            data-category="ekonomi"
+            lang="en"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</h3>
+            <p>• DeSantis goes to Washington, a place he once despised, looking for support to take on Trump • Opinion: For the GOP to win, it must ditch Trump • Chris Christie mulling 2024 White House bid • Analysis: The fire next time has begun burning in Tennessee</p>
+            <div class="source">CNN  · 18.04.2023 23:34</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">6 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="newly released video shows scene of jeremy renner&#x27;s snowplow accident newly released body camera footage shows firefighters and sheriff&#x27;s deputies rushing to help actor jeremy renner after a near-fatal snowplow accident in january. the &quot;avengers&quot; actor broke more than 30 bones and suffered other severe injuries. cnn&#x27;s chloe melas has more. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Newly released video shows scene of Jeremy Renner&#x27;s snowplow accident</h3>
+            <p>Newly released body camera footage shows firefighters and sheriff&#x27;s deputies rushing to help actor Jeremy Renner after a near-fatal snowplow accident in January. The &quot;Avengers&quot; actor broke more than 30 bones and suffered other severe injuries. CNN&#x27;s Chloe Melas has more.</p>
+            <div class="source">CNN  · 18.04.2023 17:09</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="here are the 20 specific fox broadcasts and tweets dominion says were defamatory • fox-dominion trial delay &#x27;is not unusual,&#x27; judge says • fox news&#x27; defamation battle isn&#x27;t stopping trump&#x27;s election lies dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</h3>
+            <p>• Fox-Dominion trial delay &#x27;is not unusual,&#x27; judge says • Fox News&#x27; defamation battle isn&#x27;t stopping Trump&#x27;s election lies</p>
+            <div class="source">CNN  · 17.04.2023 19:01</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="judge in fox news-dominion defamation trial: &#x27;the parties have resolved their case&#x27; the judge just announced in court that a settlement has been reached in the historic defamation case between fox news and dominion voting systems. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Judge in Fox News-Dominion defamation trial: &#x27;The parties have resolved their case&#x27;</h3>
+            <p>The judge just announced in court that a settlement has been reached in the historic defamation case between Fox News and Dominion Voting Systems.</p>
+            <div class="source">CNN  · 19.04.2023 11:28</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="white homeowner accused of shooting a black teen who rang his doorbell turns himself in to face criminal charges • &#x27;a major part of ralph died&#x27;: aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate new york, officials say dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>White homeowner accused of shooting a Black teen who rang his doorbell turns himself in to face criminal charges</h3>
+            <p>• &#x27;A major part of Ralph died&#x27;: Aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate New York, officials say</p>
+            <div class="source">CNN  · 19.04.2023 07:29</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/us/kansas-city-ralph-yarl-shooting-tuesday/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="jake gyllenhaal and jamie lee curtis spent the covid-19 lockdown together it&#x27;s sourdough bread and handstands for jake gyllenhaal and jamie lee curtis. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Jake Gyllenhaal and Jamie Lee Curtis spent the Covid-19 lockdown together</h3>
+            <p>It&#x27;s sourdough bread and handstands for Jake Gyllenhaal and Jamie Lee Curtis.</p>
+            <div class="source">CNN  · 18.04.2023 17:40</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/entertainment/jake-gyllenhaal-jamie-lee-curtis-pandemic-living/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="toddler crawls through white house fence, prompts secret service response a tiny intruder infiltrated white house grounds tuesday, prompting a swift response from the us secret service. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Toddler crawls through White House fence, prompts Secret Service response</h3>
+            <p>A tiny intruder infiltrated White House grounds Tuesday, prompting a swift response from the US Secret Service.</p>
+            <div class="source">CNN  · 18.04.2023 20:38</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/politics/white-house-toddler/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+</div></section>
+</section>
+
+    </section>
+    
+    <section id="bulten" class="subscribe-box">
+        <h2>Günlük bülten</h2>
+        <p>Günün öne çıkan haberleri e-postana gelsin.</p>
+        <form class="subscribe-form" action="https://buttondown.com/api/emails/embed-subscribe/korhan" method="post" target="_blank">
+            <label class="sr-only" for="bd-email">E-posta adresin</label>
+            <input id="bd-email" type="email" name="email" placeholder="ornek@mail.com" autocomplete="email" required>
+            <button type="submit">Abone ol</button>
+        </form>
+        <p class="subscribe-note">Aboneliği e-postadan onaylayabilir, istediğin zaman iptal edebilirsin.</p>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>AI Haber · RSS kaynaklarından otomatik derlenir</div>
+            <div class="footer-links"><a href="https://github.com/mithdreamer/ai-news-system">GitHub</a> · Korhan ÖRS</div>
+        </div>
+    </footer>
+
+<div id="ios-install-hint" class="ios-hint" hidden>
+    Ana ekrana eklemek için Paylaş <span aria-hidden="true">⎋</span> menüsünden
+    <strong>“Ana Ekrana Ekle”</strong>yi seçin.
+    <button type="button" class="ios-hint-close" aria-label="Kapat">✕</button>
+</div>
+
+</main>
+
+</body>
+</html>

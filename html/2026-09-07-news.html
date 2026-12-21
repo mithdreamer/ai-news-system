@@ -1,706 +1,506 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Günün Haberleri</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 1000px;
-            margin: 40px auto;
-            line-height: 1.6;
-        }
-
-        .stats-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            border: 1px solid #ddd;
-            padding: 12px 20px;
-            border-radius: 8px;
-            min-width: 140px;
-            background: #f7f7f7;
-        }
-
-        .stat-card strong {
-            display: block;
-            color: #444;
-        }
-
-        .stat-card span {
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .featured-list {
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 16px 24px;
-            background: #fafafa;
-            margin-bottom: 35px;
-        }
-
-        .featured-list li {
-            margin-bottom: 8px;
-        }
-
-        .category-title {
-            margin-top: 40px;
-            border-bottom: 2px solid #222;
-            padding-bottom: 6px;
-        }
-
-        .news-card {
-            border: 1px solid #ddd;
-            padding: 16px;
-            margin-bottom: 16px;
-            border-radius: 8px;
-        }
-
-        .news-card h3 {
-            margin-top: 0;
-        }
-
-        .source {
-            font-size: 13px;
-            color: #777;
-            margin-bottom: 8px;
-        }
-
-        a {
-            color: #0066cc;
-        }
-        .search-box {
-    margin: 25px 0;
-    }
-
-        .search-box input {
-            width: 100%;
-            padding: 12px 14px;
-            font-size: 16px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-        }
-
-            .category-filters {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-                margin: 20px 0 30px;
-            }
-
-            .category-filter-btn {
-                padding: 8px 14px;
-                border: 1px solid #ddd;
-                border-radius: 999px;
-                background: #f7f7f7;
-                cursor: pointer;
-            }
-
-            .category-filter-btn.active {
-                background: #222;
-                color: white;
-            }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#215541">
+    <meta name="description" content="Türkçe ve İngilizce haber bülteni. Gelişmeleri ve orijinal kaynakları tek yerde okuyun.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="AI Haber">
+    <title>Günün bülteni | AI Haber</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icons/favicon-32.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/news.css">
+    <script src="assets/js/news.js" defer></script>
 </head>
 <body>
 
-        <nav>
-            <a href="index.html">Güncel Haberler</a> |
-            <a href="archive.html">Arşiv</a> |
-            <a href="search.html">Arama</a>
-        </nav>
-    <h1>Günün Haberleri</h1>
-    <div class="search-box">
-    <input
-        type="text"
-        id="home-search-input"
-        placeholder="Güncel haberlerde ara..."
-    >
-</div>
-
-<div class="category-filters">
-    <button class="category-filter-btn active" data-category="all">Tümü</button>
-    <button class="category-filter-btn" data-category="ekonomi">Ekonomi</button>
-    <button class="category-filter-btn" data-category="teknoloji">Teknoloji</button>
-    <button class="category-filter-btn" data-category="dünya">Dünya</button>
-    <button class="category-filter-btn" data-category="gümrük">Gümrük</button>
-    <button class="category-filter-btn" data-category="genel">Genel</button>
-</div>
-
-
-    <div class="stats-grid">
-
-        <div class="stat-card">
-            <strong>toplam_haber</strong>
-            <span>28</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>ekonomi</strong>
-            <span>3</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>dünya</strong>
-            <span>7</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>genel</strong>
-            <span>17</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>gümrük</strong>
-            <span>1</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>generated_at</strong>
-            <span>2026-09-07 10:21</span>
-        </div>
-
+<a class="skip-link" href="#content">İçeriğe geç</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AI Haber</a>
+        <nav class="nav-links" aria-label="Ana menü"><a href="index.html" class="active" aria-current="page">Güncel</a><a href="archive.html">Arşiv</a><a href="search.html">Arama</a></nav>
+        <button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button>
     </div>
+</header>
 
-    <h2>🔥 Öne Çıkan Haberler</h2>
-    <ul class="featured-list">
+<nav class="tab-bar" aria-label="Alt menü"><a href="index.html" class="active" aria-current="page"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Güncel</span></a><a href="archive.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M10 12.5h4"/></svg><span>Arşiv</span></a><a href="search.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span>Arama</span></a></nav>
 
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/c4gl2qqlnvpo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>OVP'de büyüme, enflasyon, kur ve cari açık hedefleri: Program Türkiye ekonomisine ne vadediyor?</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/c804k5e3yylo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Saksonya-Anhalt seçimleri: Aşırı sağcı AfD için büyük zafer, Merz'in CDU'su için ağır hezimet</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/c14dkek2l51o?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Trump'ın temsilcileriyle görüşen Zelenskiy: 'Savaşın kışın da süreceğini tahmin ediyorum'</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/dunya/rusya-almanlar-yine-savas-istiyor-956122.html" target="_blank">
-                <strong>Rusya: Almanlar yine savaş istiyor</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/gundem/ahbap-dernegine-5-dalga-operasyon-956116.html" target="_blank">
-                <strong>Ahbap Derneği'ne 5. dalga operasyon</strong>
-            </a>
-        </li>
-
-    </ul>
-
-    <h2 class="category-title">EKONOMI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            ovp'de büyüme, enflasyon, kur ve cari açık hedefleri: program türkiye ekonomisine ne vadediyor?
-            yeni orta vadeli program’da (ovp) enflasyon, cari açık ve kur hedefleri belirgin biçimde yukarı revize edilirken, büyüme hedefi neredeyse aynı kaldı. koç üniversitesi öğretim üyesi prof. dr. selva demiralp'a göre ovp, hükümetin “büyümeye dokunmayan acı reçete” yaklaşımını gösteriyor.
-            ekonomi
-            bbc türkçe
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>OVP'de büyüme, enflasyon, kur ve cari açık hedefleri: Program Türkiye ekonomisine ne vadediyor?</h3>
-                    <p>Yeni Orta Vadeli Program’da (OVP) enflasyon, cari açık ve kur hedefleri belirgin biçimde yukarı revize edilirken, büyüme hedefi neredeyse aynı kaldı. Koç Üniversitesi Öğretim Üyesi Prof. Dr. Selva Demiralp'a göre OVP, hükümetin “büyümeye dokunmayan acı reçete” yaklaşımını gösteriyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c4gl2qqlnvpo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            yeni ovp'de troy ve dijital türk lirası için yeni adımlar
-            yeni orta vadeli program (ovp) döneminde, sermaye piyasalarındaki sistemik risklerin tespiti ve erken uyarı amacıyla yatırımcı risk merkezi kurulacak, yerli ve milli kart şeması troy'un kullanım yaygınlığını artıracak çalışmalar yürütülecek.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Yeni OVP'de TROY ve dijital Türk lirası için yeni adımlar</h3>
-                    <p>Yeni Orta Vadeli Program (OVP) döneminde, sermaye piyasalarındaki sistemik risklerin tespiti ve erken uyarı amacıyla Yatırımcı Risk Merkezi kurulacak, yerli ve milli kart şeması TROY'un kullanım yaygınlığını artıracak çalışmalar yürütülecek.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/yeni-ovpde-troy-ve-dijital-turk-lirasi-icin-yeni-adimlar-956119.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            yeni ovp ile dezenflasyon sürecinin devamı hedefleniyor
-            yeni orta vadeli program (ovp) döneminde, dezenflasyon sürecinin devamıyla enflasyondaki ataletin kırılması ve tek haneli seviyelerin yeniden görülmesi amaçlanıyor.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Yeni OVP ile dezenflasyon sürecinin devamı hedefleniyor</h3>
-                    <p>Yeni Orta Vadeli Program (OVP) döneminde, dezenflasyon sürecinin devamıyla enflasyondaki ataletin kırılması ve tek haneli seviyelerin yeniden görülmesi amaçlanıyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/yeni-ovp-ile-dezenflasyon-surecinin-devami-hedefleniyor-956118.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">DÜNYA</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            saksonya-anhalt seçimleri: aşırı sağcı afd için büyük zafer, merz'in cdu'su için ağır hezimet
-            almanya'nın saksonya-anhalt eyaletindeki parlamento seçimlerinde, aşırı sağcı almanya için alternatif (afd) partisi, oyların %44'ünü alarak birinci parti çıktı.saksonya-anhalt seçim sonucu, başbakan friedrich merz liderliğindeki cdu için ağır bir yenilgi.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Saksonya-Anhalt seçimleri: Aşırı sağcı AfD için büyük zafer, Merz'in CDU'su için ağır hezimet</h3>
-                    <p>Almanya'nın Saksonya-Anhalt eyaletindeki parlamento seçimlerinde, aşırı sağcı Almanya için Alternatif (AfD) partisi, oyların %44'ünü alarak birinci parti çıktı.Saksonya-Anhalt seçim sonucu, Başbakan Friedrich Merz liderliğindeki CDU için ağır bir yenilgi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c804k5e3yylo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            trump'ın temsilcileriyle görüşen zelenskiy: 'savaşın kışın da süreceğini tahmin ediyorum'
-            ukrayna devlet başkanı volodimir zelenski, rusya'nın işgalinden bu yana ukrayna'ya ilk ziyaretlerini gerçekleştiren donald trump'ın üst düzey temsilcileriyle görüştü. temsilciler görüşmeden umutlu ayrıldıklarını söylerken, zelenskiy savaşın kış aylarında da devam etmesini beklediğini belirtti.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Trump'ın temsilcileriyle görüşen Zelenskiy: 'Savaşın kışın da süreceğini tahmin ediyorum'</h3>
-                    <p>Ukrayna Devlet Başkanı Volodimir Zelenski, Rusya'nın işgalinden bu yana Ukrayna'ya ilk ziyaretlerini gerçekleştiren Donald Trump'ın üst düzey temsilcileriyle görüştü. Temsilciler görüşmeden umutlu ayrıldıklarını söylerken, Zelenskiy savaşın kış aylarında da devam etmesini beklediğini belirtti.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c14dkek2l51o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            rusya: almanlar yine savaş istiyor
-            rusya dışişleri bakanı sergey lavrov, almanya’nın rusya'ya yönelik aldığı kararları "gerçek bir savaşın başlangıcı" olarak nitelendirerek, "onlar (almanlar), yine savaş istiyor." dedi.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Rusya: Almanlar yine savaş istiyor</h3>
-                    <p>Rusya Dışişleri Bakanı Sergey Lavrov, Almanya’nın Rusya'ya yönelik aldığı kararları "gerçek bir savaşın başlangıcı" olarak nitelendirerek, "Onlar (Almanlar), yine savaş istiyor." dedi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/rusya-almanlar-yine-savas-istiyor-956122.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            avrupa şampiyonluğu'nu türkiye'ye kaptıran i̇talya'da hüsran: 'çok acı verici'
-            türkiye a milli kadın voleybol takımının dün akşam oynanan avrupa şampiyonası finalinde i̇talya'yı alt etmesi bu ülkede hayal kırıklığı yarattı. i̇talya bu maçı alsaydı, sovyetler birliği'nden sonra olimpiyatlar, dünya ve avrupa şampiyonluklarının üçünü de elde eden ilk ülke olacaktı.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Avrupa Şampiyonluğu'nu Türkiye'ye kaptıran İtalya'da hüsran: 'Çok acı verici'</h3>
-                    <p>Türkiye A Milli Kadın Voleybol takımının dün akşam oynanan Avrupa Şampiyonası finalinde İtalya'yı alt etmesi bu ülkede hayal kırıklığı yarattı. İtalya bu maçı alsaydı, Sovyetler Birliği'nden sonra Olimpiyatlar, Dünya ve Avrupa şampiyonluklarının üçünü de elde eden ilk ülke olacaktı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cdx055gk80no?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            eski mi̇t yetkilisi kaşif kozinoğlu'nun ölümü: 11 kişi için gözaltı kararı
-            silivri cezaevi'nde 2011'de hayatını kaybeden eski mi̇t görevlisi kaşif kozinoğlu'nun ölümüyle ilgili soruşturmada 11 cezaevi görevlisi hakkında gözaltı kararı verildi.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Eski MİT yetkilisi Kaşif Kozinoğlu'nun ölümü: 11 kişi için gözaltı kararı</h3>
-                    <p>Silivri Cezaevi'nde 2011'de hayatını kaybeden eski MİT görevlisi Kaşif Kozinoğlu'nun ölümüyle ilgili soruşturmada 11 cezaevi görevlisi hakkında gözaltı kararı verildi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cwyzxq2g545o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            yeni james bond: hayranların merak ettiği 7 soru
-            daniel craig'in halefinin kim olacağına dair bir açıklamanın yakın zamanda yapılabileceğine dair spekülasyonlar artıyor. sinema dünyasının bu seçkin karakteri için düşünülen isimler kimler?
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Yeni James Bond: Hayranların merak ettiği 7 soru</h3>
-                    <p>Daniel Craig'in halefinin kim olacağına dair bir açıklamanın yakın zamanda yapılabileceğine dair spekülasyonlar artıyor. Sinema dünyasının bu seçkin karakteri için düşünülen isimler kimler?</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cy4zymr2rjmo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            zelenski: rusya'nın çeşitli bölgelerindeki petrol rafinerilerini ve i̇ha tesislerini vurduk
-            ukrayna devlet başkanı volodimir zelenski, rusya'nın çeşitli bölgelerindeki petrol rafinerileri ve insansız hava aracı tesislerini (i̇ha) vurduklarını bildirdi.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Zelenski: Rusya'nın çeşitli bölgelerindeki petrol rafinerilerini ve İHA tesislerini vurduk</h3>
-                    <p>Ukrayna Devlet Başkanı Volodimir Zelenski, Rusya'nın çeşitli bölgelerindeki petrol rafinerileri ve insansız hava aracı tesislerini (İHA) vurduklarını bildirdi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/zelenski-rusyanin-cesitli-bolgelerindeki-petrol-rafinerilerini-ve-iha-tesislerini-vurduk-956126.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">GENEL</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            ahbap derneği'ne 5. dalga operasyon
-            adalet bakanı akın gürlek, ahbap derneği üzerinden toplanan deprem bağışlarının akıbetine ilişkin yürütülen soruşturma kapsamında 20 ilde 53 şüphelinin yakalanmasına yönelik eş zamanlı operasyon düzenlendiğini açıkladı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Ahbap Derneği'ne 5. dalga operasyon</h3>
-                    <p>Adalet Bakanı Akın Gürlek, Ahbap Derneği üzerinden toplanan deprem bağışlarının akıbetine ilişkin yürütülen soruşturma kapsamında 20 ilde 53 şüphelinin yakalanmasına yönelik eş zamanlı operasyon düzenlendiğini açıkladı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/ahbap-dernegine-5-dalga-operasyon-956116.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            ahbap soruşturmasında 5. dalga operasyon, 53 kişiye gözaltı kararı
-            adalet bakanı akın gürlek, ahbap derneği üzerinden toplanan bağışların akıbetiyle ilgili soruşturmada i̇stanbul merkezli 20 ilde 53 şüphelinin yakalanmasına yönelik 5'inci dalga operasyon başlatıldığını açıkladı.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Ahbap soruşturmasında 5. dalga operasyon, 53 kişiye gözaltı kararı</h3>
-                    <p>Adalet Bakanı Akın Gürlek, Ahbap Derneği üzerinden toplanan bağışların akıbetiyle ilgili soruşturmada İstanbul merkezli 20 ilde 53 şüphelinin yakalanmasına yönelik 5'inci dalga operasyon başlatıldığını açıkladı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c934g0n55p9o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇srailin soykırımcı bakanından filistin yönetimi'ne topyekün saldırı tehdidi
-            i̇srail'in soykırım destekçisi savunma bakanı yisrael katz, işgal altındaki batı şeria'da filistin topraklarını gasbeden bir i̇srailliye yönelik bıçaklı saldırıyla ilgili, "7 ekim benzeri bir saldırı gerçekleşmesi halinde", orduya filistin yönetimi'ne karşı topyekün saldırıya hazırlanması talimatı verildiğini belirtti.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>İsrailin soykırımcı bakanından Filistin Yönetimi'ne topyekün saldırı tehdidi</h3>
-                    <p>İsrail'in soykırım destekçisi Savunma Bakanı Yisrael Katz, işgal altındaki Batı Şeria'da Filistin topraklarını gasbeden bir İsrailliye yönelik bıçaklı saldırıyla ilgili, "7 Ekim benzeri bir saldırı gerçekleşmesi halinde", orduya Filistin Yönetimi'ne karşı topyekün saldırıya hazırlanması talimatı verildiğini belirtti.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/israilin-soykirimci-bakanindan-filistin-yonetimine-topyekun-saldiri-tehdidi-956128.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            hava savunmasını i̇sraile bırakan atinaya yunan halkı tepkili
-            yunanistan'ın i̇srail'den satın aldığı 'aşil kalkanı' hava savunma sistemi, ülkede krize yol açtı. sistemin kontrolünün kimde olacağı tartışılıyor. sistemin i̇srailli sorumlusu, kaynak kodunun yunanistan'a verilmeyeceğini söyledi. yunan basını,"aşil kalkanı'nın anahtarı i̇srail'in elinde olacak" manşetleri attı. muhalefetten de hükümete tepki geldi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Hava savunmasını İsraile bırakan Atinaya Yunan halkı tepkili</h3>
-                    <p>Yunanistan'ın İsrail'den satın aldığı 'Aşil Kalkanı' hava savunma sistemi, ülkede krize yol açtı. Sistemin kontrolünün kimde olacağı tartışılıyor. Sistemin İsrailli sorumlusu, kaynak kodunun Yunanistan'a verilmeyeceğini söyledi. Yunan basını,"Aşil Kalkanı'nın anahtarı İsrail'in elinde olacak" manşetleri attı. Muhalefetten de hükümete tepki geldi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/hava-savunmasini-israile-birakan-atinaya-yunan-halki-tepkili-956127.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇bb'ye yeni operasyon: satın alma dairesi başkanı dahil 6 kişi tutuklandı
-            i̇stanbul büyükşehir belediyesi'ne (i̇bb) yönelik 'bazı ihalelere fesat karıştırıldığı ve kamu zararına neden olunduğu' iddiasıyla geçen hafta düzenlenen operasyonda gözaltına alınan 12 kişiden 6'sı tutuklandı.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>İBB'ye yeni operasyon: Satın Alma Dairesi Başkanı dahil 6 kişi tutuklandı</h3>
-                    <p>İstanbul Büyükşehir Belediyesi'ne (İBB) yönelik 'bazı ihalelere fesat karıştırıldığı ve kamu zararına neden olunduğu' iddiasıyla geçen hafta düzenlenen operasyonda gözaltına alınan 12 kişiden 6'sı tutuklandı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cx2z08zq02yo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            bm i̇nsan hakları konseyinde gazze vurgusu
-            birleşmiş milletler (bm) i̇nsan hakları yüksek komiseri volker türk, ekim 2025'te varılan ve üzerinden neredeyse bir yıl geçen ateşkese rağmen i̇srail'in bu süreçte her gün gerçekleştirdiği saldırılarla 1300'den fazla filistinliyi öldürdüğünü bildirdi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>BM İnsan Hakları Konseyinde Gazze vurgusu</h3>
-                    <p>Birleşmiş Milletler (BM) İnsan Hakları Yüksek Komiseri Volker Türk, Ekim 2025'te varılan ve üzerinden neredeyse bir yıl geçen ateşkese rağmen İsrail'in bu süreçte her gün gerçekleştirdiği saldırılarla 1300'den fazla Filistinliyi öldürdüğünü bildirdi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/bm-insan-haklari-konseyinde-gazze-vurgusu-956125.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            okula dönüşte ailelere öneriler
-            sağlık bakanlığı, yaz tatilinin ardından çocuklar ve gençlerin okula dönüş sürecine uyum sağlamalarını kolaylaştırmak amacıyla ailelere yönelik önerilerde bulundu.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Okula dönüşte ailelere öneriler</h3>
-                    <p>Sağlık Bakanlığı, yaz tatilinin ardından çocuklar ve gençlerin okula dönüş sürecine uyum sağlamalarını kolaylaştırmak amacıyla ailelere yönelik önerilerde bulundu.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/egitim/okula-donuste-ailelere-oneriler-956124.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            'difficult to say with a straight face': tapper reacts to fox news' statement on settlement
-            a settlement has been reached in dominion voting systems' defamation case against fox news, the judge for the case announced. the network will pay more than $787 million to dominion, a lawyer for the company said.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>'Difficult to say with a straight face': Tapper reacts to Fox News' statement on settlement</h3>
-                    <p>A settlement has been reached in Dominion Voting Systems' defamation case against Fox News, the judge for the case announced. The network will pay more than $787 million to Dominion, a lawyer for the company said.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            millions in the us could face massive consequences unless mccarthy can navigate out of a debt trap he set for biden
-            • desantis goes to washington, a place he once despised, looking for support to take on trump • opinion: for the gop to win, it must ditch trump • chris christie mulling 2024 white house bid • analysis: the fire next time has begun burning in tennessee
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</h3>
-                    <p>• DeSantis goes to Washington, a place he once despised, looking for support to take on Trump • Opinion: For the GOP to win, it must ditch Trump • Chris Christie mulling 2024 White House bid • Analysis: The fire next time has begun burning in Tennessee</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            newly released video shows scene of jeremy renner's snowplow accident
-            newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor jeremy renner after a near-fatal snowplow accident in january. the "avengers" actor broke more than 30 bones and suffered other severe injuries. cnn's chloe melas has more.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Newly released video shows scene of Jeremy Renner's snowplow accident</h3>
-                    <p>Newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor Jeremy Renner after a near-fatal snowplow accident in January. The "Avengers" actor broke more than 30 bones and suffered other severe injuries. CNN's Chloe Melas has more.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            tarihte kaydedilen en yüksek sesi çıkaran volkanik patlama
-            endonezya'da bu hafta bir yanardağ patladı, ancak aynı bölgede 1883'te meydana gelen bir başka patlama çok daha yıkıcı olmuştu.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Tarihte kaydedilen en yüksek sesi çıkaran volkanik patlama</h3>
-                    <p>Endonezya'da bu hafta bir yanardağ patladı, ancak aynı bölgede 1883'te meydana gelen bir başka patlama çok daha yıkıcı olmuştu.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/crl6j7jj9wjo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            milli i̇stihbarat akademisi'nde oryantasyon ve bilimsel hazırlık programı başladı
-            milli i̇stihbarat akademisi 2026-2027 eğitim öğretim yılı oryantasyon ve bilimsel hazırlık programı başladı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Milli İstihbarat Akademisi'nde oryantasyon ve bilimsel hazırlık programı başladı</h3>
-                    <p>Milli İstihbarat Akademisi 2026-2027 eğitim öğretim yılı oryantasyon ve bilimsel hazırlık programı başladı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/milli-istihbarat-akademisinde-oryantasyon-ve-bilimsel-hazirlik-programi-basladi-956123.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            here are the 20 specific fox broadcasts and tweets dominion says were defamatory
-            • fox-dominion trial delay 'is not unusual,' judge says • fox news' defamation battle isn't stopping trump's election lies
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</h3>
-                    <p>• Fox-Dominion trial delay 'is not unusual,' judge says • Fox News' defamation battle isn't stopping Trump's election lies</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            judge in fox news-dominion defamation trial: 'the parties have resolved their case'
-            the judge just announced in court that a settlement has been reached in the historic defamation case between fox news and dominion voting systems.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Judge in Fox News-Dominion defamation trial: 'The parties have resolved their case'</h3>
-                    <p>The judge just announced in court that a settlement has been reached in the historic defamation case between Fox News and Dominion Voting Systems.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            white homeowner accused of shooting a black teen who rang his doorbell turns himself in to face criminal charges
-            • 'a major part of ralph died': aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate new york, officials say
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>White homeowner accused of shooting a Black teen who rang his doorbell turns himself in to face criminal charges</h3>
-                    <p>• 'A major part of Ralph died': Aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate New York, officials say</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/us/kansas-city-ralph-yarl-shooting-tuesday/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            jake gyllenhaal and jamie lee curtis spent the covid-19 lockdown together
-            it's sourdough bread and handstands for jake gyllenhaal and jamie lee curtis.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Jake Gyllenhaal and Jamie Lee Curtis spent the Covid-19 lockdown together</h3>
-                    <p>It's sourdough bread and handstands for Jake Gyllenhaal and Jamie Lee Curtis.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/entertainment/jake-gyllenhaal-jamie-lee-curtis-pandemic-living/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            toddler crawls through white house fence, prompts secret service response
-            a tiny intruder infiltrated white house grounds tuesday, prompting a swift response from the us secret service.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Toddler crawls through White House fence, prompts Secret Service response</h3>
-                    <p>A tiny intruder infiltrated White House grounds Tuesday, prompting a swift response from the US Secret Service.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/politics/white-house-toddler/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">GÜMRÜK</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            girne açıklarında batan feribotta can kaybı 14'e çıktı
-            31 ağustos pazar günü girne limanından ayrıldıktan sonra alabora olan feribottaki iki kişinin daha cenazesine ulaşıldı ve resmi ölü sayısı 14'e yükseldi.
-            gümrük
-            bbc türkçe
-            "
-                    data-category="gümrük"
-                >
-                    <h3>Girne açıklarında batan feribotta can kaybı 14'e çıktı</h3>
-                    <p>31 Ağustos Pazar günü Girne limanından ayrıldıktan sonra alabora olan feribottaki iki kişinin daha cenazesine ulaşıldı ve resmi ölü sayısı 14'e yükseldi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/clye4w3ll51o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-        <script>
-            const homeSearchInput = document.querySelector("#home-search-input");
-            const newsCards = document.querySelectorAll(".news-card");
-            const categoryButtons = document.querySelectorAll(".category-filter-btn");
-
-            let selectedCategory = "all";
-
-            function filterNews() {
-                const query = homeSearchInput.value.toLowerCase();
-
-                newsCards.forEach(function (card) {
-                    const text = card.dataset.search || "";
-                    const category = card.dataset.category || "genel";
-
-                    const matchesSearch = text.includes(query);
-                    const matchesCategory =
-                        selectedCategory === "all" || category === selectedCategory;
-
-                    if (matchesSearch && matchesCategory) {
-                        card.style.display = "block";
-                    } else {
-                        card.style.display = "none";
-                    }
-                });
-            }
-
-            homeSearchInput.addEventListener("input", filterNews);
-
-            categoryButtons.forEach(function (button) {
-                button.addEventListener("click", function () {
-                    categoryButtons.forEach(function (btn) {
-                        btn.classList.remove("active");
-                    });
-
-                    button.classList.add("active");
-                    selectedCategory = button.dataset.category;
-
-                    filterNews();
-                });
-            });
-        </script>
-
-    </body>
-    </html>
+<main id="content" class="site-wrapper" tabindex="-1">
+    <header class="hero">
+        <div><p class="hero-date">HABER BÜLTENİ</p><h1>Günün bülteni</h1></div>
+        <div class="edition-meta"><time datetime="2026-09-07">7 Eylül 2026</time><span>28 haber</span><a class="edition-subscribe" href="#bulten">Bültene abone ol</a></div>
+    </header>
+    <div class="lang-tabs" role="group" aria-label="Haber dili"><button type="button" class="lang-tab" data-lang="tr" aria-pressed="true">Türkçe <span class="count">20</span></button><button type="button" class="lang-tab" data-lang="en" aria-pressed="false">İngilizce <span class="count">8</span></button></div>
     
+<section class="edition-stories" data-brief-lang="tr" aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Ekonomi</p>
+            <h2 lang="tr">OVP&#x27;de büyüme, enflasyon, kur ve cari açık hedefleri: Program Türkiye ekonomisine ne vadediyor?</h2>
+            <p lang="tr">Yeni Orta Vadeli Program’da (OVP) enflasyon, cari açık ve kur hedefleri belirgin biçimde yukarı revize edilirken, büyüme hedefi neredeyse aynı kaldı. Koç Üniversitesi Öğretim Üyesi Prof. Dr. Selva Demiralp&#x27;a göre OVP, hükümetin “büyümeye dokunmayan acı reçete” yaklaşımını gösteriyor.</p>
+            <div class="card-footer"><span class="source">BBC Türkçe · 07.09.2026 08:41</span>
+            <a class="read-link" href="https://www.bbc.com/turkce/articles/c4gl2qqlnvpo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/c804k5e3yylo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Saksonya-Anhalt seçimleri: Aşırı sağcı AfD için büyük zafer, Merz&#x27;in CDU&#x27;su için ağır hezimet</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/c14dkek2l51o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Trump&#x27;ın temsilcileriyle görüşen Zelenskiy: &#x27;Savaşın kışın da süreceğini tahmin ediyorum&#x27;</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/dunya/rusya-almanlar-yine-savas-istiyor-956122.html" target="_blank" rel="noopener">Rusya: Almanlar yine savaş istiyor</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/gundem/ahbap-dernegine-5-dalga-operasyon-956116.html" target="_blank" rel="noopener">Ahbap Derneği&#x27;ne 5. dalga operasyon</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+<section class="edition-stories" data-brief-lang="en" hidden aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Ekonomi</p>
+            <h2 lang="en">&#x27;Difficult to say with a straight face&#x27;: Tapper reacts to Fox News&#x27; statement on settlement</h2>
+            <p lang="en">A settlement has been reached in Dominion Voting Systems&#x27; defamation case against Fox News, the judge for the case announced. The network will pay more than $787 million to Dominion, a lawyer for the company said.</p>
+            <div class="card-footer"><span class="source">CNN  · 19.04.2023 00:17</span>
+            <a class="read-link" href="https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank" rel="noopener">Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank" rel="noopener">Newly released video shows scene of Jeremy Renner&#x27;s snowplow accident</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank" rel="noopener">Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank" rel="noopener">Judge in Fox News-Dominion defamation trial: &#x27;The parties have resolved their case&#x27;</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+    <section class="feed-tools" aria-labelledby="feed-title">
+        <h2 id="feed-title">Haber akışı</h2>
+        <div class="search-box">
+            <span class="search-icon" aria-hidden="true">Ara</span>
+            <label class="sr-only" for="home-search-input">Bu bültende ara</label>
+            <input type="search" id="home-search-input" placeholder="Bu bültende ara">
+        </div>
+        
+<section class="lang-panel" id="panel-tr" data-lang="tr" aria-label="Türkçe haberler">
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">19</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">7</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="genel">Genel <span class="count">8</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="spor">Spor <span class="count">1</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">2</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="teknoloji">Teknoloji <span class="count">1</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">7 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="saksonya-anhalt seçimleri: aşiri sağci afd için büyük zafer, merz&#x27;in cdu&#x27;su için ağir hezimet almanya&#x27;nin saksonya-anhalt eyaletindeki parlamento seçimlerinde, aşiri sağci almanya için alternatif (afd) partisi, oylarin %44&#x27;ünü alarak birinci parti çikti.saksonya-anhalt seçim sonucu, başbakan friedrich merz liderliğindeki cdu için ağir bir yenilgi. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Saksonya-Anhalt seçimleri: Aşırı sağcı AfD için büyük zafer, Merz&#x27;in CDU&#x27;su için ağır hezimet</h3>
+            <p>Almanya&#x27;nın Saksonya-Anhalt eyaletindeki parlamento seçimlerinde, aşırı sağcı Almanya için Alternatif (AfD) partisi, oyların %44&#x27;ünü alarak birinci parti çıktı.Saksonya-Anhalt seçim sonucu, Başbakan Friedrich Merz liderliğindeki CDU için ağır bir yenilgi.</p>
+            <div class="source">BBC Türkçe · 07.09.2026 01:39</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c804k5e3yylo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="trump&#x27;in temsilcileriyle görüşen zelenskiy: &#x27;savaşin kişin da süreceğini tahmin ediyorum&#x27; ukrayna devlet başkani volodimir zelenski, rusya&#x27;nin işgalinden bu yana ukrayna&#x27;ya ilk ziyaretlerini gerçekleştiren donald trump&#x27;in üst düzey temsilcileriyle görüştü. temsilciler görüşmeden umutlu ayrildiklarini söylerken, zelenskiy savaşin kiş aylarinda da devam etmesini beklediğini belirtti. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Trump&#x27;ın temsilcileriyle görüşen Zelenskiy: &#x27;Savaşın kışın da süreceğini tahmin ediyorum&#x27;</h3>
+            <p>Ukrayna Devlet Başkanı Volodimir Zelenski, Rusya&#x27;nın işgalinden bu yana Ukrayna&#x27;ya ilk ziyaretlerini gerçekleştiren Donald Trump&#x27;ın üst düzey temsilcileriyle görüştü. Temsilciler görüşmeden umutlu ayrıldıklarını söylerken, Zelenskiy savaşın kış aylarında da devam etmesini beklediğini belirtti.</p>
+            <div class="source">BBC Türkçe · 07.09.2026 03:06</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c14dkek2l51o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="rusya: almanlar yine savaş istiyor rusya dişişleri bakani sergey lavrov, almanya’nin rusya&#x27;ya yönelik aldiği kararlari &quot;gerçek bir savaşin başlangici&quot; olarak nitelendirerek, &quot;onlar (almanlar), yine savaş istiyor.&quot; dedi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Rusya: Almanlar yine savaş istiyor</h3>
+            <p>Rusya Dışişleri Bakanı Sergey Lavrov, Almanya’nın Rusya&#x27;ya yönelik aldığı kararları &quot;gerçek bir savaşın başlangıcı&quot; olarak nitelendirerek, &quot;Onlar (Almanlar), yine savaş istiyor.&quot; dedi.</p>
+            <div class="source">TRT Haber · 07.09.2026 12:39</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/rusya-almanlar-yine-savas-istiyor-956122.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="israilin soykirimci bakanindan filistin yönetimi&#x27;ne topyekün saldiri tehdidi israil&#x27;in soykirim destekçisi savunma bakani yisrael katz, işgal altindaki bati şeria&#x27;da filistin topraklarini gasbeden bir israilliye yönelik biçakli saldiriyla ilgili, &quot;7 ekim benzeri bir saldiri gerçekleşmesi halinde&quot;, orduya filistin yönetimi&#x27;ne karşi topyekün saldiriya hazirlanmasi talimati verildiğini belirtti. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>İsrailin soykırımcı bakanından Filistin Yönetimi&#x27;ne topyekün saldırı tehdidi</h3>
+            <p>İsrail&#x27;in soykırım destekçisi Savunma Bakanı Yisrael Katz, işgal altındaki Batı Şeria&#x27;da Filistin topraklarını gasbeden bir İsrailliye yönelik bıçaklı saldırıyla ilgili, &quot;7 Ekim benzeri bir saldırı gerçekleşmesi halinde&quot;, orduya Filistin Yönetimi&#x27;ne karşı topyekün saldırıya hazırlanması talimatı verildiğini belirtti.</p>
+            <div class="source">TRT Haber · 07.09.2026 13:16</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/israilin-soykirimci-bakanindan-filistin-yonetimine-topyekun-saldiri-tehdidi-956128.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="hava savunmasini israile birakan atinaya yunan halki tepkili yunanistan&#x27;in israil&#x27;den satin aldiği &#x27;aşil kalkani&#x27; hava savunma sistemi, ülkede krize yol açti. sistemin kontrolünün kimde olacaği tartişiliyor. sistemin israilli sorumlusu, kaynak kodunun yunanistan&#x27;a verilmeyeceğini söyledi. yunan basini,&quot;aşil kalkani&#x27;nin anahtari israil&#x27;in elinde olacak&quot; manşetleri atti. muhalefetten de hükümete tepki geldi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Hava savunmasını İsraile bırakan Atinaya Yunan halkı tepkili</h3>
+            <p>Yunanistan&#x27;ın İsrail&#x27;den satın aldığı &#x27;Aşil Kalkanı&#x27; hava savunma sistemi, ülkede krize yol açtı. Sistemin kontrolünün kimde olacağı tartışılıyor. Sistemin İsrailli sorumlusu, kaynak kodunun Yunanistan&#x27;a verilmeyeceğini söyledi. Yunan basını,&quot;Aşil Kalkanı&#x27;nın anahtarı İsrail&#x27;in elinde olacak&quot; manşetleri attı. Muhalefetten de hükümete tepki geldi.</p>
+            <div class="source">TRT Haber · 07.09.2026 13:13</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/hava-savunmasini-israile-birakan-atinaya-yunan-halki-tepkili-956127.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="zelenski: rusya&#x27;nin çeşitli bölgelerindeki petrol rafinerilerini ve iha tesislerini vurduk ukrayna devlet başkani volodimir zelenski, rusya&#x27;nin çeşitli bölgelerindeki petrol rafinerileri ve insansiz hava araci tesislerini (iha) vurduklarini bildirdi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Zelenski: Rusya&#x27;nın çeşitli bölgelerindeki petrol rafinerilerini ve İHA tesislerini vurduk</h3>
+            <p>Ukrayna Devlet Başkanı Volodimir Zelenski, Rusya&#x27;nın çeşitli bölgelerindeki petrol rafinerileri ve insansız hava aracı tesislerini (İHA) vurduklarını bildirdi.</p>
+            <div class="source">TRT Haber · 07.09.2026 13:07</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/zelenski-rusyanin-cesitli-bolgelerindeki-petrol-rafinerilerini-ve-iha-tesislerini-vurduk-956126.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="bm insan haklari konseyinde gazze vurgusu birleşmiş milletler (bm) insan haklari yüksek komiseri volker türk, ekim 2025&#x27;te varilan ve üzerinden neredeyse bir yil geçen ateşkese rağmen israil&#x27;in bu süreçte her gün gerçekleştirdiği saldirilarla 1300&#x27;den fazla filistinliyi öldürdüğünü bildirdi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>BM İnsan Hakları Konseyinde Gazze vurgusu</h3>
+            <p>Birleşmiş Milletler (BM) İnsan Hakları Yüksek Komiseri Volker Türk, Ekim 2025&#x27;te varılan ve üzerinden neredeyse bir yıl geçen ateşkese rağmen İsrail&#x27;in bu süreçte her gün gerçekleştirdiği saldırılarla 1300&#x27;den fazla Filistinliyi öldürdüğünü bildirdi.</p>
+            <div class="source">TRT Haber · 07.09.2026 12:47</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/bm-insan-haklari-konseyinde-gazze-vurgusu-956125.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Genel</h3><span class="category-count">8 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="ahbap derneği&#x27;ne 5. dalga operasyon adalet bakani akin gürlek, ahbap derneği üzerinden toplanan deprem bağişlarinin akibetine ilişkin yürütülen soruşturma kapsaminda 20 ilde 53 şüphelinin yakalanmasina yönelik eş zamanli operasyon düzenlendiğini açikladi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Ahbap Derneği&#x27;ne 5. dalga operasyon</h3>
+            <p>Adalet Bakanı Akın Gürlek, Ahbap Derneği üzerinden toplanan deprem bağışlarının akıbetine ilişkin yürütülen soruşturma kapsamında 20 ilde 53 şüphelinin yakalanmasına yönelik eş zamanlı operasyon düzenlendiğini açıkladı.</p>
+            <div class="source">TRT Haber · 07.09.2026 11:29</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/ahbap-dernegine-5-dalga-operasyon-956116.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="ahbap soruşturmasinda 5. dalga operasyon, 53 kişiye gözalti karari adalet bakani akin gürlek, ahbap derneği üzerinden toplanan bağişlarin akibetiyle ilgili soruşturmada istanbul merkezli 20 ilde 53 şüphelinin yakalanmasina yönelik 5&#x27;inci dalga operasyon başlatildiğini açikladi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Ahbap soruşturmasında 5. dalga operasyon, 53 kişiye gözaltı kararı</h3>
+            <p>Adalet Bakanı Akın Gürlek, Ahbap Derneği üzerinden toplanan bağışların akıbetiyle ilgili soruşturmada İstanbul merkezli 20 ilde 53 şüphelinin yakalanmasına yönelik 5&#x27;inci dalga operasyon başlatıldığını açıkladı.</p>
+            <div class="source">BBC Türkçe · 07.09.2026 12:38</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c934g0n55p9o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="eski mit yetkilisi kaşif kozinoğlu&#x27;nun ölümü: 11 kişi için gözalti karari silivri cezaevi&#x27;nde 2011&#x27;de hayatini kaybeden eski mit görevlisi kaşif kozinoğlu&#x27;nun ölümüyle ilgili soruşturmada 11 cezaevi görevlisi hakkinda gözalti karari verildi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Eski MİT yetkilisi Kaşif Kozinoğlu&#x27;nun ölümü: 11 kişi için gözaltı kararı</h3>
+            <p>Silivri Cezaevi&#x27;nde 2011&#x27;de hayatını kaybeden eski MİT görevlisi Kaşif Kozinoğlu&#x27;nun ölümüyle ilgili soruşturmada 11 cezaevi görevlisi hakkında gözaltı kararı verildi.</p>
+            <div class="source">BBC Türkçe · 07.09.2026 09:31</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cwyzxq2g545o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="yeni james bond: hayranlarin merak ettiği 7 soru daniel craig&#x27;in halefinin kim olacağina dair bir açiklamanin yakin zamanda yapilabileceğine dair spekülasyonlar artiyor. sinema dünyasinin bu seçkin karakteri için düşünülen isimler kimler? genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Yeni James Bond: Hayranların merak ettiği 7 soru</h3>
+            <p>Daniel Craig&#x27;in halefinin kim olacağına dair bir açıklamanın yakın zamanda yapılabileceğine dair spekülasyonlar artıyor. Sinema dünyasının bu seçkin karakteri için düşünülen isimler kimler?</p>
+            <div class="source">BBC Türkçe · 07.09.2026 06:10</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cy4zymr2rjmo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="ibb&#x27;ye yeni operasyon: satin alma dairesi başkani dahil 6 kişi tutuklandi istanbul büyükşehir belediyesi&#x27;ne (ibb) yönelik &#x27;bazi ihalelere fesat kariştirildiği ve kamu zararina neden olunduğu&#x27; iddiasiyla geçen hafta düzenlenen operasyonda gözaltina alinan 12 kişiden 6&#x27;si tutuklandi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>İBB&#x27;ye yeni operasyon: Satın Alma Dairesi Başkanı dahil 6 kişi tutuklandı</h3>
+            <p>İstanbul Büyükşehir Belediyesi&#x27;ne (İBB) yönelik &#x27;bazı ihalelere fesat karıştırıldığı ve kamu zararına neden olunduğu&#x27; iddiasıyla geçen hafta düzenlenen operasyonda gözaltına alınan 12 kişiden 6&#x27;sı tutuklandı.</p>
+            <div class="source">BBC Türkçe · 07.09.2026 02:36</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cx2z08zq02yo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="okula dönüşte ailelere öneriler sağlik bakanliği, yaz tatilinin ardindan çocuklar ve gençlerin okula dönüş sürecine uyum sağlamalarini kolaylaştirmak amaciyla ailelere yönelik önerilerde bulundu. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Okula dönüşte ailelere öneriler</h3>
+            <p>Sağlık Bakanlığı, yaz tatilinin ardından çocuklar ve gençlerin okula dönüş sürecine uyum sağlamalarını kolaylaştırmak amacıyla ailelere yönelik önerilerde bulundu.</p>
+            <div class="source">TRT Haber · 07.09.2026 12:50</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/egitim/okula-donuste-ailelere-oneriler-956124.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="girne açiklarinda batan feribotta can kaybi 14&#x27;e çikti 31 ağustos pazar günü girne limanindan ayrildiktan sonra alabora olan feribottaki iki kişinin daha cenazesine ulaşildi ve resmi ölü sayisi 14&#x27;e yükseldi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Girne açıklarında batan feribotta can kaybı 14&#x27;e çıktı</h3>
+            <p>31 Ağustos Pazar günü Girne limanından ayrıldıktan sonra alabora olan feribottaki iki kişinin daha cenazesine ulaşıldı ve resmi ölü sayısı 14&#x27;e yükseldi.</p>
+            <div class="source">BBC Türkçe · 07.09.2026 09:47</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/clye4w3ll51o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="tarihte kaydedilen en yüksek sesi çikaran volkanik patlama endonezya&#x27;da bu hafta bir yanardağ patladi, ancak ayni bölgede 1883&#x27;te meydana gelen bir başka patlama çok daha yikici olmuştu. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Tarihte kaydedilen en yüksek sesi çıkaran volkanik patlama</h3>
+            <p>Endonezya&#x27;da bu hafta bir yanardağ patladı, ancak aynı bölgede 1883&#x27;te meydana gelen bir başka patlama çok daha yıkıcı olmuştu.</p>
+            <div class="source">BBC Türkçe · 07.09.2026 03:50</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/crl6j7jj9wjo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Spor</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="avrupa şampiyonluğu&#x27;nu türkiye&#x27;ye kaptiran italya&#x27;da hüsran: &#x27;çok aci verici&#x27; türkiye a milli kadin voleybol takiminin dün akşam oynanan avrupa şampiyonasi finalinde italya&#x27;yi alt etmesi bu ülkede hayal kirikliği yaratti. italya bu maçi alsaydi, sovyetler birliği&#x27;nden sonra olimpiyatlar, dünya ve avrupa şampiyonluklarinin üçünü de elde eden ilk ülke olacakti. spor bbc türkçe"
+            data-category="spor"
+            lang="tr"
+        >
+            
+            <p class="category-label">Spor</p>
+            <h3>Avrupa Şampiyonluğu&#x27;nu Türkiye&#x27;ye kaptıran İtalya&#x27;da hüsran: &#x27;Çok acı verici&#x27;</h3>
+            <p>Türkiye A Milli Kadın Voleybol takımının dün akşam oynanan Avrupa Şampiyonası finalinde İtalya&#x27;yı alt etmesi bu ülkede hayal kırıklığı yarattı. İtalya bu maçı alsaydı, Sovyetler Birliği&#x27;nden sonra Olimpiyatlar, Dünya ve Avrupa şampiyonluklarının üçünü de elde eden ilk ülke olacaktı.</p>
+            <div class="source">BBC Türkçe · 07.09.2026 12:06</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cdx055gk80no?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">2 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="yeni ovp&#x27;de troy ve dijital türk lirasi için yeni adimlar yeni orta vadeli program (ovp) döneminde, sermaye piyasalarindaki sistemik risklerin tespiti ve erken uyari amaciyla yatirimci risk merkezi kurulacak, yerli ve milli kart şemasi troy&#x27;un kullanim yayginliğini artiracak çalişmalar yürütülecek. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Yeni OVP&#x27;de TROY ve dijital Türk lirası için yeni adımlar</h3>
+            <p>Yeni Orta Vadeli Program (OVP) döneminde, sermaye piyasalarındaki sistemik risklerin tespiti ve erken uyarı amacıyla Yatırımcı Risk Merkezi kurulacak, yerli ve milli kart şeması TROY&#x27;un kullanım yaygınlığını artıracak çalışmalar yürütülecek.</p>
+            <div class="source">TRT Haber · 07.09.2026 11:51</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/yeni-ovpde-troy-ve-dijital-turk-lirasi-icin-yeni-adimlar-956119.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="yeni ovp ile dezenflasyon sürecinin devami hedefleniyor yeni orta vadeli program (ovp) döneminde, dezenflasyon sürecinin devamiyla enflasyondaki ataletin kirilmasi ve tek haneli seviyelerin yeniden görülmesi amaçlaniyor. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Yeni OVP ile dezenflasyon sürecinin devamı hedefleniyor</h3>
+            <p>Yeni Orta Vadeli Program (OVP) döneminde, dezenflasyon sürecinin devamıyla enflasyondaki ataletin kırılması ve tek haneli seviyelerin yeniden görülmesi amaçlanıyor.</p>
+            <div class="source">TRT Haber · 07.09.2026 11:39</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/yeni-ovp-ile-dezenflasyon-surecinin-devami-hedefleniyor-956118.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Teknoloji</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="milli istihbarat akademisi&#x27;nde oryantasyon ve bilimsel hazirlik programi başladi milli istihbarat akademisi 2026-2027 eğitim öğretim yili oryantasyon ve bilimsel hazirlik programi başladi. teknoloji trt haber"
+            data-category="teknoloji"
+            lang="tr"
+        >
+            
+            <p class="category-label">Teknoloji</p>
+            <h3>Milli İstihbarat Akademisi&#x27;nde oryantasyon ve bilimsel hazırlık programı başladı</h3>
+            <p>Milli İstihbarat Akademisi 2026-2027 eğitim öğretim yılı oryantasyon ve bilimsel hazırlık programı başladı.</p>
+            <div class="source">TRT Haber · 07.09.2026 12:45</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/milli-istihbarat-akademisinde-oryantasyon-ve-bilimsel-hazirlik-programi-basladi-956123.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section>
+</section>
+
+<section class="lang-panel" id="panel-en" data-lang="en" aria-label="İngilizce haberler" hidden>
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">7</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">1</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">6</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="millions in the us could face massive consequences unless mccarthy can navigate out of a debt trap he set for biden • desantis goes to washington, a place he once despised, looking for support to take on trump • opinion: for the gop to win, it must ditch trump • chris christie mulling 2024 white house bid • analysis: the fire next time has begun burning in tennessee ekonomi cnn "
+            data-category="ekonomi"
+            lang="en"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</h3>
+            <p>• DeSantis goes to Washington, a place he once despised, looking for support to take on Trump • Opinion: For the GOP to win, it must ditch Trump • Chris Christie mulling 2024 White House bid • Analysis: The fire next time has begun burning in Tennessee</p>
+            <div class="source">CNN  · 18.04.2023 23:34</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">6 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="newly released video shows scene of jeremy renner&#x27;s snowplow accident newly released body camera footage shows firefighters and sheriff&#x27;s deputies rushing to help actor jeremy renner after a near-fatal snowplow accident in january. the &quot;avengers&quot; actor broke more than 30 bones and suffered other severe injuries. cnn&#x27;s chloe melas has more. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Newly released video shows scene of Jeremy Renner&#x27;s snowplow accident</h3>
+            <p>Newly released body camera footage shows firefighters and sheriff&#x27;s deputies rushing to help actor Jeremy Renner after a near-fatal snowplow accident in January. The &quot;Avengers&quot; actor broke more than 30 bones and suffered other severe injuries. CNN&#x27;s Chloe Melas has more.</p>
+            <div class="source">CNN  · 18.04.2023 17:09</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="here are the 20 specific fox broadcasts and tweets dominion says were defamatory • fox-dominion trial delay &#x27;is not unusual,&#x27; judge says • fox news&#x27; defamation battle isn&#x27;t stopping trump&#x27;s election lies dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</h3>
+            <p>• Fox-Dominion trial delay &#x27;is not unusual,&#x27; judge says • Fox News&#x27; defamation battle isn&#x27;t stopping Trump&#x27;s election lies</p>
+            <div class="source">CNN  · 17.04.2023 19:01</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="judge in fox news-dominion defamation trial: &#x27;the parties have resolved their case&#x27; the judge just announced in court that a settlement has been reached in the historic defamation case between fox news and dominion voting systems. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Judge in Fox News-Dominion defamation trial: &#x27;The parties have resolved their case&#x27;</h3>
+            <p>The judge just announced in court that a settlement has been reached in the historic defamation case between Fox News and Dominion Voting Systems.</p>
+            <div class="source">CNN  · 19.04.2023 11:28</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="white homeowner accused of shooting a black teen who rang his doorbell turns himself in to face criminal charges • &#x27;a major part of ralph died&#x27;: aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate new york, officials say dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>White homeowner accused of shooting a Black teen who rang his doorbell turns himself in to face criminal charges</h3>
+            <p>• &#x27;A major part of Ralph died&#x27;: Aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate New York, officials say</p>
+            <div class="source">CNN  · 19.04.2023 07:29</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/us/kansas-city-ralph-yarl-shooting-tuesday/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="jake gyllenhaal and jamie lee curtis spent the covid-19 lockdown together it&#x27;s sourdough bread and handstands for jake gyllenhaal and jamie lee curtis. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Jake Gyllenhaal and Jamie Lee Curtis spent the Covid-19 lockdown together</h3>
+            <p>It&#x27;s sourdough bread and handstands for Jake Gyllenhaal and Jamie Lee Curtis.</p>
+            <div class="source">CNN  · 18.04.2023 17:40</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/entertainment/jake-gyllenhaal-jamie-lee-curtis-pandemic-living/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="toddler crawls through white house fence, prompts secret service response a tiny intruder infiltrated white house grounds tuesday, prompting a swift response from the us secret service. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Toddler crawls through White House fence, prompts Secret Service response</h3>
+            <p>A tiny intruder infiltrated White House grounds Tuesday, prompting a swift response from the US Secret Service.</p>
+            <div class="source">CNN  · 18.04.2023 20:38</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/politics/white-house-toddler/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+</div></section>
+</section>
+
+    </section>
+    
+    <section id="bulten" class="subscribe-box">
+        <h2>Günlük bülten</h2>
+        <p>Günün öne çıkan haberleri e-postana gelsin.</p>
+        <form class="subscribe-form" action="https://buttondown.com/api/emails/embed-subscribe/korhan" method="post" target="_blank">
+            <label class="sr-only" for="bd-email">E-posta adresin</label>
+            <input id="bd-email" type="email" name="email" placeholder="ornek@mail.com" autocomplete="email" required>
+            <button type="submit">Abone ol</button>
+        </form>
+        <p class="subscribe-note">Aboneliği e-postadan onaylayabilir, istediğin zaman iptal edebilirsin.</p>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>AI Haber · RSS kaynaklarından otomatik derlenir</div>
+            <div class="footer-links"><a href="https://github.com/mithdreamer/ai-news-system">GitHub</a> · Korhan ÖRS</div>
+        </div>
+    </footer>
+
+<div id="ios-install-hint" class="ios-hint" hidden>
+    Ana ekrana eklemek için Paylaş <span aria-hidden="true">⎋</span> menüsünden
+    <strong>“Ana Ekrana Ekle”</strong>yi seçin.
+    <button type="button" class="ios-hint-close" aria-label="Kapat">✕</button>
+</div>
+
+</main>
+
+</body>
+</html>

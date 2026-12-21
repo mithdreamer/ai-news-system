@@ -1,706 +1,506 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Günün Haberleri</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 1000px;
-            margin: 40px auto;
-            line-height: 1.6;
-        }
-
-        .stats-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            border: 1px solid #ddd;
-            padding: 12px 20px;
-            border-radius: 8px;
-            min-width: 140px;
-            background: #f7f7f7;
-        }
-
-        .stat-card strong {
-            display: block;
-            color: #444;
-        }
-
-        .stat-card span {
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .featured-list {
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 16px 24px;
-            background: #fafafa;
-            margin-bottom: 35px;
-        }
-
-        .featured-list li {
-            margin-bottom: 8px;
-        }
-
-        .category-title {
-            margin-top: 40px;
-            border-bottom: 2px solid #222;
-            padding-bottom: 6px;
-        }
-
-        .news-card {
-            border: 1px solid #ddd;
-            padding: 16px;
-            margin-bottom: 16px;
-            border-radius: 8px;
-        }
-
-        .news-card h3 {
-            margin-top: 0;
-        }
-
-        .source {
-            font-size: 13px;
-            color: #777;
-            margin-bottom: 8px;
-        }
-
-        a {
-            color: #0066cc;
-        }
-        .search-box {
-    margin: 25px 0;
-    }
-
-        .search-box input {
-            width: 100%;
-            padding: 12px 14px;
-            font-size: 16px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-        }
-
-            .category-filters {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-                margin: 20px 0 30px;
-            }
-
-            .category-filter-btn {
-                padding: 8px 14px;
-                border: 1px solid #ddd;
-                border-radius: 999px;
-                background: #f7f7f7;
-                cursor: pointer;
-            }
-
-            .category-filter-btn.active {
-                background: #222;
-                color: white;
-            }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#215541">
+    <meta name="description" content="Türkçe ve İngilizce haber bülteni. Gelişmeleri ve orijinal kaynakları tek yerde okuyun.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="AI Haber">
+    <title>Günün bülteni | AI Haber</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icons/favicon-32.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/news.css">
+    <script src="assets/js/news.js" defer></script>
 </head>
 <body>
 
-        <nav>
-            <a href="index.html">Güncel Haberler</a> |
-            <a href="archive.html">Arşiv</a> |
-            <a href="search.html">Arama</a>
-        </nav>
-    <h1>Günün Haberleri</h1>
-    <div class="search-box">
-    <input
-        type="text"
-        id="home-search-input"
-        placeholder="Güncel haberlerde ara..."
-    >
-</div>
-
-<div class="category-filters">
-    <button class="category-filter-btn active" data-category="all">Tümü</button>
-    <button class="category-filter-btn" data-category="ekonomi">Ekonomi</button>
-    <button class="category-filter-btn" data-category="teknoloji">Teknoloji</button>
-    <button class="category-filter-btn" data-category="dünya">Dünya</button>
-    <button class="category-filter-btn" data-category="gümrük">Gümrük</button>
-    <button class="category-filter-btn" data-category="genel">Genel</button>
-</div>
-
-
-    <div class="stats-grid">
-
-        <div class="stat-card">
-            <strong>toplam_haber</strong>
-            <span>28</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>dünya</strong>
-            <span>6</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>ekonomi</strong>
-            <span>2</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>genel</strong>
-            <span>19</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>gümrük</strong>
-            <span>1</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>generated_at</strong>
-            <span>2026-09-06 09:28</span>
-        </div>
-
+<a class="skip-link" href="#content">İçeriğe geç</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AI Haber</a>
+        <nav class="nav-links" aria-label="Ana menü"><a href="index.html" class="active" aria-current="page">Güncel</a><a href="archive.html">Arşiv</a><a href="search.html">Arama</a></nav>
+        <button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button>
     </div>
+</header>
 
-    <h2>🔥 Öne Çıkan Haberler</h2>
-    <ul class="featured-list">
+<nav class="tab-bar" aria-label="Alt menü"><a href="index.html" class="active" aria-current="page"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Güncel</span></a><a href="archive.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M10 12.5h4"/></svg><span>Arşiv</span></a><a href="search.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span>Arama</span></a></nav>
 
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/c14dkek2l51o?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Trump'ın temsilcileri Putin ile görüştü, sıra Ukrayna'daki temaslarda</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/c804k5e3yylo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Saksonya-Anhalt seçimleri: Almanya için dönüm noktası, Merz için kader anı</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/egitim/ihtiyac-sahibi-ogrenciler-icin-2-milyar-lira-kaynak-956033.html" target="_blank">
-                <strong>İhtiyaç sahibi öğrenciler için 2 milyar lira kaynak</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/dunya/iranda-ekonomik-savas-karargahi-kuruldu-956031.html" target="_blank">
-                <strong>İran'da Ekonomik Savaş Karargahı kuruldu</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/ekonomi/bakan-simsek-kamuda-tasarrufta-bir-basari-var-956036.html" target="_blank">
-                <strong>Bakan Şimşek: Kamuda tasarrufta bir başarı var</strong>
-            </a>
-        </li>
-
-    </ul>
-
-    <h2 class="category-title">DÜNYA</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            trump'ın temsilcileri putin ile görüştü, sıra ukrayna'daki temaslarda
-            abd'li yetkililerin açıklamasına göre, savaşın sona erdirilmesi amacıyla moskova'da rusya devlet başkanı vladimir putin ile görüşmelerde bulunan iki abd'li temsilci, ukrayna'da da "aynı derecede verimli görüşmeler" gerçekleştirmeyi umuyor.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Trump'ın temsilcileri Putin ile görüştü, sıra Ukrayna'daki temaslarda</h3>
-                    <p>ABD'li yetkililerin açıklamasına göre, savaşın sona erdirilmesi amacıyla Moskova'da Rusya Devlet Başkanı Vladimir Putin ile görüşmelerde bulunan iki ABD'li temsilci, Ukrayna'da da "aynı derecede verimli görüşmeler" gerçekleştirmeyi umuyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c14dkek2l51o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            saksonya-anhalt seçimleri: almanya için dönüm noktası, merz için kader anı
-            dikkatler, almanya'nın saksonya-anhalt eyaletinde 6 eylül pazar günü yapılacak parlamento seçimlerine çevrildi. anketler aşırı sağcı afd'nin, ilk kez bir eyalet seçiminden birinci parti çıkacağına işaret ediyor. almanya siyasetinde sarsıntıya yol açabilecek seçim sonuçları, başbakan merz'i koltuğundan edebilir.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Saksonya-Anhalt seçimleri: Almanya için dönüm noktası, Merz için kader anı</h3>
-                    <p>Dikkatler, Almanya'nın Saksonya-Anhalt eyaletinde 6 Eylül Pazar günü yapılacak parlamento seçimlerine çevrildi. Anketler aşırı sağcı AfD'nin, ilk kez bir eyalet seçiminden birinci parti çıkacağına işaret ediyor. Almanya siyasetinde sarsıntıya yol açabilecek seçim sonuçları, Başbakan Merz'i koltuğundan edebilir.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c804k5e3yylo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇htiyaç sahibi öğrenciler için 2 milyar lira kaynak
-            aile ve sosyal hizmetler bakanı mahinur özdemir göktaş, ihtiyaç sahibi hanelerdeki öğrencilerin eğitim ihtiyaçlarının karşılanması amacıyla sosyal yardımlaşma ve dayanışma vakıflarına (sydv) 2026-2027 eğitim-öğretim yılının ilk dönemi için yaklaşık 2 milyar lira kaynak aktardıklarını açıkladı.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>İhtiyaç sahibi öğrenciler için 2 milyar lira kaynak</h3>
-                    <p>Aile ve Sosyal Hizmetler Bakanı Mahinur Özdemir Göktaş, ihtiyaç sahibi hanelerdeki öğrencilerin eğitim ihtiyaçlarının karşılanması amacıyla Sosyal Yardımlaşma ve Dayanışma Vakıflarına (SYDV) 2026-2027 eğitim-öğretim yılının ilk dönemi için yaklaşık 2 milyar lira kaynak aktardıklarını açıkladı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/egitim/ihtiyac-sahibi-ogrenciler-icin-2-milyar-lira-kaynak-956033.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            konyaantalya yolculuğu 20 dakika kısalacak
-            ulaştırma ve altyapı bakanı abdulkadir uraloğlu, konya ile antalya arasındaki ulaşımın önemli geçiş noktalarından alacabel tüneli'nin tamamlanmasıyla seyahat süresinin 20 dakika, güzergahın da mevcut yola göre 7 kilometre kısalacağını açıkladı.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>KonyaAntalya yolculuğu 20 dakika kısalacak</h3>
-                    <p>Ulaştırma ve Altyapı Bakanı Abdulkadir Uraloğlu, Konya ile Antalya arasındaki ulaşımın önemli geçiş noktalarından Alacabel Tüneli'nin tamamlanmasıyla seyahat süresinin 20 dakika, güzergahın da mevcut yola göre 7 kilometre kısalacağını açıkladı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/konya-antalya-yolculugu-20-dakika-kisalacak-956035.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            abd, 3 i̇ran tankerini vurduğunu açıkladı
-            abd ordusu, i̇ran'ın bölgede 2 abd savaş gemisini hedef almasının ardından devrim muhafızlarına ait 3 tankeri yok ettiğini duyurdu.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>ABD, 3 İran tankerini vurduğunu açıkladı</h3>
-                    <p>ABD ordusu, İran'ın bölgede 2 ABD savaş gemisini hedef almasının ardından Devrim Muhafızlarına ait 3 tankeri yok ettiğini duyurdu.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/abd-3-iran-tankerini-vurdugunu-acikladi-956034.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇ran devrim muhafızları: hürmüz boğazı'nda abd ordusuna ait insansız deniz aracını hedef aldık
-            i̇ran devrim muhafızları ordusu, hürmüz boğazı'na girmeye çalışan abd ordusuna ait bir insansız deniz aracına saldırı düzenlediğini​​​​​​​ duyurdu.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>İran Devrim Muhafızları: Hürmüz Boğazı'nda ABD ordusuna ait insansız deniz aracını hedef aldık</h3>
-                    <p>İran Devrim Muhafızları Ordusu, Hürmüz Boğazı'na girmeye çalışan ABD ordusuna ait bir insansız deniz aracına saldırı düzenlediğini​​​​​​​ duyurdu.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/iran-devrim-muhafizlari-hurmuz-bogazinda-abd-ordusuna-ait-insansiz-deniz-aracini-hedef-aldik-956027.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">EKONOMI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            i̇ran'da ekonomik savaş karargahı kuruldu
-            i̇ran ekonomi bakan yardımcısı murteza zemaniyan, savaş koşullarının yol açtığı sorunlara hızlı çözüm üretmek amacıyla ekonomi bakanlığı bünyesinde "ekonomik savaş karargahı" kurulduğunu bildirdi.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>İran'da Ekonomik Savaş Karargahı kuruldu</h3>
-                    <p>İran Ekonomi Bakan Yardımcısı Murteza Zemaniyan, savaş koşullarının yol açtığı sorunlara hızlı çözüm üretmek amacıyla Ekonomi Bakanlığı bünyesinde "Ekonomik Savaş Karargahı" kurulduğunu bildirdi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/iranda-ekonomik-savas-karargahi-kuruldu-956031.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            ekonomide 3 yıllık yol haritası belli oluyor
-            cumhurbaşkanı yardımcısı cevdet yılmaz, orta vadeli programı açıkladı.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Ekonomide 3 yıllık yol haritası belli oluyor</h3>
-                    <p>Cumhurbaşkanı Yardımcısı Cevdet Yılmaz, Orta Vadeli Programı açıkladı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/ekonomide-3-yillik-yol-haritasi-belli-oluyor-956032.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">GENEL</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            bakan şimşek: kamuda tasarrufta bir başarı var
-            hazine ve maliye bakanı mehmet şimşek, "kamuda tasarrufta bir başarı var. i̇zleme, denetleme ve yaptırımla iyi sonuçlar alıyoruz. 484 milyar lira tasarruf yapıldı, bu da 6 bakanlığın bütçesinde denk." dedi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Bakan Şimşek: Kamuda tasarrufta bir başarı var</h3>
-                    <p>Hazine ve Maliye Bakanı Mehmet Şimşek, "Kamuda tasarrufta bir başarı var. İzleme, denetleme ve yaptırımla iyi sonuçlar alıyoruz. 484 milyar lira tasarruf yapıldı, bu da 6 bakanlığın bütçesinde denk." dedi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/bakan-simsek-kamuda-tasarrufta-bir-basari-var-956036.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            'siyasi açıdan hassas ürün': hindistan'da soğan ekspres treni nasıl ortaya çıktı?
-            hindistan'da soğan fiyatlarının hızla yükselmesi nedeniyle, temel gıda maddesi olan soğanın büyük şehirlere sevkiyatı ekspres trenle yapılıyor. hindistan'da çok büyük miktarlarda soğan üretiliyor ve tüketiliyor; fiyat değişimlerinin geçmişte siyasi sonuçları olmuştu.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>'Siyasi açıdan hassas ürün': Hindistan'da soğan ekspres treni nasıl ortaya çıktı?</h3>
-                    <p>Hindistan'da soğan fiyatlarının hızla yükselmesi nedeniyle, temel gıda maddesi olan soğanın büyük şehirlere sevkiyatı ekspres trenle yapılıyor. Hindistan'da çok büyük miktarlarda soğan üretiliyor ve tüketiliyor; fiyat değişimlerinin geçmişte siyasi sonuçları olmuştu.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/clym21p7xvyo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            tuğberk i̇mamoğlu yük gemisinin battığı olaya dair ne biliyoruz?
-            marmara denizi'nde 2 eylül sabahı iki geminin çarpışması sonucu alsu adlı tankerin çarptığı tuğberk i̇mamoğlu adlı yük gemisi battı, mürettebatından haber alınamıyor. konuya dair silivri başsavcılığı tarafından soruşturma açıldı. uzmanlar, karara dair merak edilenleri bbc türkçe'ye değerlendirdi.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Tuğberk İmamoğlu yük gemisinin battığı olaya dair ne biliyoruz?</h3>
-                    <p>Marmara Denizi'nde 2 Eylül sabahı iki geminin çarpışması sonucu ALSU adlı tankerin çarptığı Tuğberk İmamoğlu adlı yük gemisi battı, mürettebatından haber alınamıyor. Konuya dair Silivri Başsavcılığı tarafından soruşturma açıldı. Uzmanlar, karara dair merak edilenleri BBC Türkçe'ye değerlendirdi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cx2zel73rxzo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            'kızım elimden kayıp gitti tutamadım'
-            kıbrıs'ın kuzeyinde girne açıklarındaki feribotun batışı öncesi ve sonrasına ait çok sayıda görüntü sosyal medyada paylaşıldı. kurtulan yolculardan bazıları katamaran seyir halindeyken içeri su dolmaya başladığını aktardı.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>'Kızım elimden kayıp gitti tutamadım'</h3>
-                    <p>Kıbrıs'ın kuzeyinde Girne açıklarındaki feribotun batışı öncesi ve sonrasına ait çok sayıda görüntü sosyal medyada paylaşıldı. Kurtulan yolculardan bazıları katamaran seyir halindeyken içeri su dolmaya başladığını aktardı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cj4j9r87gjjo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            kpss maratonu başladı
-            ölçme, seçme ve yerleştirme merkezince (ösym) düzenlenen kamu personeli seçme sınavı'nın (kpss) genel yetenek-genel kültür oturumu başladı. kpss lisans sonuçları 7 ekim'de açıklanacak. sonuçlar iki yıl geçerli olacak.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>KPSS maratonu başladı</h3>
-                    <p>Ölçme, Seçme ve Yerleştirme Merkezince (ÖSYM) düzenlenen Kamu Personeli Seçme Sınavı'nın (KPSS) Genel Yetenek-Genel Kültür oturumu başladı. KPSS Lisans sonuçları 7 Ekim'de açıklanacak. Sonuçlar iki yıl geçerli olacak.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/kpss-maratonu-basladi-956030.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            tırdan dökülen mazot 10 aracı birbirine kattı
-            bursa'da seyir halindeki tırdan yakıt dökülmesi üzerine zincirleme kaza meydana geldi. yaklaşık 10 araç kazaya karıştığı kazada yaralılar hastanelere kaldırılırken, trafiğin kitlendiği anlar da dron ile kaydedildi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Tırdan dökülen mazot 10 aracı birbirine kattı</h3>
-                    <p>Bursa'da seyir halindeki tırdan yakıt dökülmesi üzerine zincirleme kaza meydana geldi. Yaklaşık 10 araç kazaya karıştığı kazada yaralılar hastanelere kaldırılırken, trafiğin kitlendiği anlar da dron ile kaydedildi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/tirdan-dokulen-mazot-10-araci-birbirine-katti-956028.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            'difficult to say with a straight face': tapper reacts to fox news' statement on settlement
-            a settlement has been reached in dominion voting systems' defamation case against fox news, the judge for the case announced. the network will pay more than $787 million to dominion, a lawyer for the company said.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>'Difficult to say with a straight face': Tapper reacts to Fox News' statement on settlement</h3>
-                    <p>A settlement has been reached in Dominion Voting Systems' defamation case against Fox News, the judge for the case announced. The network will pay more than $787 million to Dominion, a lawyer for the company said.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            millions in the us could face massive consequences unless mccarthy can navigate out of a debt trap he set for biden
-            • desantis goes to washington, a place he once despised, looking for support to take on trump • opinion: for the gop to win, it must ditch trump • chris christie mulling 2024 white house bid • analysis: the fire next time has begun burning in tennessee
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</h3>
-                    <p>• DeSantis goes to Washington, a place he once despised, looking for support to take on Trump • Opinion: For the GOP to win, it must ditch Trump • Chris Christie mulling 2024 White House bid • Analysis: The fire next time has begun burning in Tennessee</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            newly released video shows scene of jeremy renner's snowplow accident
-            newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor jeremy renner after a near-fatal snowplow accident in january. the "avengers" actor broke more than 30 bones and suffered other severe injuries. cnn's chloe melas has more.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Newly released video shows scene of Jeremy Renner's snowplow accident</h3>
-                    <p>Newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor Jeremy Renner after a near-fatal snowplow accident in January. The "Avengers" actor broke more than 30 bones and suffered other severe injuries. CNN's Chloe Melas has more.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            'anneliğe layık olmadığımı söylediler': i̇ngiltere'de bebekleri zorla evlatlık verilen 250 bin bekar kadının hikayesi
-            marion mcmillan, 1949 ile 1976 yılları arasında bebeklerini evlatlık vermeye zorlanan yaklaşık 250 bin kadından biriydi.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>'Anneliğe layık olmadığımı söylediler': İngiltere'de bebekleri zorla evlatlık verilen 250 bin bekar kadının hikayesi</h3>
-                    <p>Marion McMillan, 1949 ile 1976 yılları arasında bebeklerini evlatlık vermeye zorlanan yaklaşık 250 bin kadından biriydi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cwyzqkej2v1o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            bir sineğin beyin haritası insan davranışlarına dair neler anlatıyor?
-            erkek ve dişi sineklerin beyinleri arasındaki bir karşılaştırma, genlerin biz de dahil olmak üzere diğer hayvanların davranışlarını nasıl şekillendirdiğine dair anlayışımızı dönüştürebilir.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Bir sineğin beyin haritası insan davranışlarına dair neler anlatıyor?</h3>
-                    <p>Erkek ve dişi sineklerin beyinleri arasındaki bir karşılaştırma, genlerin biz de dahil olmak üzere diğer hayvanların davranışlarını nasıl şekillendirdiğine dair anlayışımızı dönüştürebilir.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cz7z9jqv42qo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            doğada vakit geçirmek gerçekten sağlığa faydalı mı?
-            kaygıyı azaltmaktan kan basıncını düşürmeye kadar, doğada vakit geçirmenin her türlü faydası olduğu söyleniyor. ancak yeni araştırmalar, herkesin aynı şekilde tepki vermeyebileceğini öne sürüyor.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Doğada vakit geçirmek gerçekten sağlığa faydalı mı?</h3>
-                    <p>Kaygıyı azaltmaktan kan basıncını düşürmeye kadar, doğada vakit geçirmenin her türlü faydası olduğu söyleniyor. Ancak yeni araştırmalar, herkesin aynı şekilde tepki vermeyebileceğini öne sürüyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cy4zly1y434o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            tuğberk i̇mamoğlu: silivri açıklarında batan geminin yeri tespit edildi
-            marmara denizi'nde silivri açıklarında 2 eylül'de sabaha karşı 03.00 sıralarında çarpışan iki gemiden biri battı. i̇lgili ön raporda, kazanın temel sebepleri sayıldı ve karşılıklı ihmaller sıralandı.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Tuğberk İmamoğlu: Silivri açıklarında batan geminin yeri tespit edildi</h3>
-                    <p>Marmara Denizi'nde Silivri açıklarında 2 Eylül'de sabaha karşı 03.00 sıralarında çarpışan iki gemiden biri battı. İlgili ön raporda, kazanın temel sebepleri sayıldı ve karşılıklı ihmaller sıralandı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cx2z034d3pdo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇şgalci i̇srail'in lübnan'a düzenlediği saldırılarda en az 4 kişi öldü, 20 kişi yaralandı
-            i̇şgalci i̇srail ordusunun lübnan'ın çeşitli bölgelerine bu sabah düzenlediği hava saldırılarında ilk belirlemelere göre 4 kişi hayatını kaybetti, 20 kişi yaralandı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>İşgalci İsrail'in Lübnan'a düzenlediği saldırılarda en az 4 kişi öldü, 20 kişi yaralandı</h3>
-                    <p>İşgalci İsrail ordusunun Lübnan'ın çeşitli bölgelerine bu sabah düzenlediği hava saldırılarında ilk belirlemelere göre 4 kişi hayatını kaybetti, 20 kişi yaralandı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/isgalci-israilin-lubnana-duzenledigi-saldirilarda-en-az-4-kisi-oldu-20-kisi-yaralandi-956037.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            here are the 20 specific fox broadcasts and tweets dominion says were defamatory
-            • fox-dominion trial delay 'is not unusual,' judge says • fox news' defamation battle isn't stopping trump's election lies
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</h3>
-                    <p>• Fox-Dominion trial delay 'is not unusual,' judge says • Fox News' defamation battle isn't stopping Trump's election lies</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            judge in fox news-dominion defamation trial: 'the parties have resolved their case'
-            the judge just announced in court that a settlement has been reached in the historic defamation case between fox news and dominion voting systems.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Judge in Fox News-Dominion defamation trial: 'The parties have resolved their case'</h3>
-                    <p>The judge just announced in court that a settlement has been reached in the historic defamation case between Fox News and Dominion Voting Systems.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            white homeowner accused of shooting a black teen who rang his doorbell turns himself in to face criminal charges
-            • 'a major part of ralph died': aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate new york, officials say
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>White homeowner accused of shooting a Black teen who rang his doorbell turns himself in to face criminal charges</h3>
-                    <p>• 'A major part of Ralph died': Aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate New York, officials say</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/us/kansas-city-ralph-yarl-shooting-tuesday/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            jake gyllenhaal and jamie lee curtis spent the covid-19 lockdown together
-            it's sourdough bread and handstands for jake gyllenhaal and jamie lee curtis.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Jake Gyllenhaal and Jamie Lee Curtis spent the Covid-19 lockdown together</h3>
-                    <p>It's sourdough bread and handstands for Jake Gyllenhaal and Jamie Lee Curtis.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/entertainment/jake-gyllenhaal-jamie-lee-curtis-pandemic-living/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            toddler crawls through white house fence, prompts secret service response
-            a tiny intruder infiltrated white house grounds tuesday, prompting a swift response from the us secret service.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Toddler crawls through White House fence, prompts Secret Service response</h3>
-                    <p>A tiny intruder infiltrated White House grounds Tuesday, prompting a swift response from the US Secret Service.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/politics/white-house-toddler/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">GÜMRÜK</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            girne açıklarında batan feribotta can kaybı 12'ye çıktı
-            31 ağustos pazar günü girne limanından ayrıldıktan sonra alabora olan feribottaki iki kişinin daha cenazesine ulaşıldı ve resmi ölü sayısı 12'ye yükseldi.
-            gümrük
-            bbc türkçe
-            "
-                    data-category="gümrük"
-                >
-                    <h3>Girne açıklarında batan feribotta can kaybı 12'ye çıktı</h3>
-                    <p>31 Ağustos Pazar günü Girne limanından ayrıldıktan sonra alabora olan feribottaki iki kişinin daha cenazesine ulaşıldı ve resmi ölü sayısı 12'ye yükseldi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/clye4w3ll51o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-        <script>
-            const homeSearchInput = document.querySelector("#home-search-input");
-            const newsCards = document.querySelectorAll(".news-card");
-            const categoryButtons = document.querySelectorAll(".category-filter-btn");
-
-            let selectedCategory = "all";
-
-            function filterNews() {
-                const query = homeSearchInput.value.toLowerCase();
-
-                newsCards.forEach(function (card) {
-                    const text = card.dataset.search || "";
-                    const category = card.dataset.category || "genel";
-
-                    const matchesSearch = text.includes(query);
-                    const matchesCategory =
-                        selectedCategory === "all" || category === selectedCategory;
-
-                    if (matchesSearch && matchesCategory) {
-                        card.style.display = "block";
-                    } else {
-                        card.style.display = "none";
-                    }
-                });
-            }
-
-            homeSearchInput.addEventListener("input", filterNews);
-
-            categoryButtons.forEach(function (button) {
-                button.addEventListener("click", function () {
-                    categoryButtons.forEach(function (btn) {
-                        btn.classList.remove("active");
-                    });
-
-                    button.classList.add("active");
-                    selectedCategory = button.dataset.category;
-
-                    filterNews();
-                });
-            });
-        </script>
-
-    </body>
-    </html>
+<main id="content" class="site-wrapper" tabindex="-1">
+    <header class="hero">
+        <div><p class="hero-date">HABER BÜLTENİ</p><h1>Günün bülteni</h1></div>
+        <div class="edition-meta"><time datetime="2026-09-06">6 Eylül 2026</time><span>28 haber</span><a class="edition-subscribe" href="#bulten">Bültene abone ol</a></div>
+    </header>
+    <div class="lang-tabs" role="group" aria-label="Haber dili"><button type="button" class="lang-tab" data-lang="tr" aria-pressed="true">Türkçe <span class="count">20</span></button><button type="button" class="lang-tab" data-lang="en" aria-pressed="false">İngilizce <span class="count">8</span></button></div>
     
+<section class="edition-stories" data-brief-lang="tr" aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Dünya</p>
+            <h2 lang="tr">Trump&#x27;ın temsilcileri Putin ile görüştü, sıra Ukrayna&#x27;daki temaslarda</h2>
+            <p lang="tr">ABD&#x27;li yetkililerin açıklamasına göre, savaşın sona erdirilmesi amacıyla Moskova&#x27;da Rusya Devlet Başkanı Vladimir Putin ile görüşmelerde bulunan iki ABD&#x27;li temsilci, Ukrayna&#x27;da da &quot;aynı derecede verimli görüşmeler&quot; gerçekleştirmeyi umuyor.</p>
+            <div class="card-footer"><span class="source">BBC Türkçe · 06.09.2026 11:05</span>
+            <a class="read-link" href="https://www.bbc.com/turkce/articles/c14dkek2l51o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/c804k5e3yylo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Saksonya-Anhalt seçimleri: Almanya için dönüm noktası, Merz için kader anı</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/egitim/ihtiyac-sahibi-ogrenciler-icin-2-milyar-lira-kaynak-956033.html" target="_blank" rel="noopener">İhtiyaç sahibi öğrenciler için 2 milyar lira kaynak</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/dunya/iranda-ekonomik-savas-karargahi-kuruldu-956031.html" target="_blank" rel="noopener">İran&#x27;da Ekonomik Savaş Karargahı kuruldu</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/ekonomi/bakan-simsek-kamuda-tasarrufta-bir-basari-var-956036.html" target="_blank" rel="noopener">Bakan Şimşek: Kamuda tasarrufta bir başarı var</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+<section class="edition-stories" data-brief-lang="en" hidden aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Ekonomi</p>
+            <h2 lang="en">&#x27;Difficult to say with a straight face&#x27;: Tapper reacts to Fox News&#x27; statement on settlement</h2>
+            <p lang="en">A settlement has been reached in Dominion Voting Systems&#x27; defamation case against Fox News, the judge for the case announced. The network will pay more than $787 million to Dominion, a lawyer for the company said.</p>
+            <div class="card-footer"><span class="source">CNN  · 19.04.2023 00:17</span>
+            <a class="read-link" href="https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank" rel="noopener">Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank" rel="noopener">Newly released video shows scene of Jeremy Renner&#x27;s snowplow accident</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank" rel="noopener">Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank" rel="noopener">Judge in Fox News-Dominion defamation trial: &#x27;The parties have resolved their case&#x27;</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+    <section class="feed-tools" aria-labelledby="feed-title">
+        <h2 id="feed-title">Haber akışı</h2>
+        <div class="search-box">
+            <span class="search-icon" aria-hidden="true">Ara</span>
+            <label class="sr-only" for="home-search-input">Bu bültende ara</label>
+            <input type="search" id="home-search-input" placeholder="Bu bültende ara">
+        </div>
+        
+<section class="lang-panel" id="panel-tr" data-lang="tr" aria-label="Türkçe haberler">
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">19</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">7</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">3</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="genel">Genel <span class="count">8</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="teknoloji">Teknoloji <span class="count">1</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">7 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="saksonya-anhalt seçimleri: almanya için dönüm noktasi, merz için kader ani dikkatler, almanya&#x27;nin saksonya-anhalt eyaletinde 6 eylül pazar günü yapilacak parlamento seçimlerine çevrildi. anketler aşiri sağci afd&#x27;nin, ilk kez bir eyalet seçiminden birinci parti çikacağina işaret ediyor. almanya siyasetinde sarsintiya yol açabilecek seçim sonuçlari, başbakan merz&#x27;i koltuğundan edebilir. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Saksonya-Anhalt seçimleri: Almanya için dönüm noktası, Merz için kader anı</h3>
+            <p>Dikkatler, Almanya&#x27;nın Saksonya-Anhalt eyaletinde 6 Eylül Pazar günü yapılacak parlamento seçimlerine çevrildi. Anketler aşırı sağcı AfD&#x27;nin, ilk kez bir eyalet seçiminden birinci parti çıkacağına işaret ediyor. Almanya siyasetinde sarsıntıya yol açabilecek seçim sonuçları, Başbakan Merz&#x27;i koltuğundan edebilir.</p>
+            <div class="source">BBC Türkçe · 05.09.2026 11:45</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c804k5e3yylo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="iran&#x27;da ekonomik savaş karargahi kuruldu iran ekonomi bakan yardimcisi murteza zemaniyan, savaş koşullarinin yol açtiği sorunlara hizli çözüm üretmek amaciyla ekonomi bakanliği bünyesinde &quot;ekonomik savaş karargahi&quot; kurulduğunu bildirdi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>İran&#x27;da Ekonomik Savaş Karargahı kuruldu</h3>
+            <p>İran Ekonomi Bakan Yardımcısı Murteza Zemaniyan, savaş koşullarının yol açtığı sorunlara hızlı çözüm üretmek amacıyla Ekonomi Bakanlığı bünyesinde &quot;Ekonomik Savaş Karargahı&quot; kurulduğunu bildirdi.</p>
+            <div class="source">TRT Haber · 06.09.2026 10:23</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/iranda-ekonomik-savas-karargahi-kuruldu-956031.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="&#x27;siyasi açidan hassas ürün&#x27;: hindistan&#x27;da soğan ekspres treni nasil ortaya çikti? hindistan&#x27;da soğan fiyatlarinin hizla yükselmesi nedeniyle, temel gida maddesi olan soğanin büyük şehirlere sevkiyati ekspres trenle yapiliyor. hindistan&#x27;da çok büyük miktarlarda soğan üretiliyor ve tüketiliyor; fiyat değişimlerinin geçmişte siyasi sonuçlari olmuştu. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>&#x27;Siyasi açıdan hassas ürün&#x27;: Hindistan&#x27;da soğan ekspres treni nasıl ortaya çıktı?</h3>
+            <p>Hindistan&#x27;da soğan fiyatlarının hızla yükselmesi nedeniyle, temel gıda maddesi olan soğanın büyük şehirlere sevkiyatı ekspres trenle yapılıyor. Hindistan&#x27;da çok büyük miktarlarda soğan üretiliyor ve tüketiliyor; fiyat değişimlerinin geçmişte siyasi sonuçları olmuştu.</p>
+            <div class="source">BBC Türkçe · 06.09.2026 10:25</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/clym21p7xvyo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="abd, 3 iran tankerini vurduğunu açikladi abd ordusu, iran&#x27;in bölgede 2 abd savaş gemisini hedef almasinin ardindan devrim muhafizlarina ait 3 tankeri yok ettiğini duyurdu. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>ABD, 3 İran tankerini vurduğunu açıkladı</h3>
+            <p>ABD ordusu, İran&#x27;ın bölgede 2 ABD savaş gemisini hedef almasının ardından Devrim Muhafızlarına ait 3 tankeri yok ettiğini duyurdu.</p>
+            <div class="source">TRT Haber · 06.09.2026 11:17</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/abd-3-iran-tankerini-vurdugunu-acikladi-956034.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="&#x27;anneliğe layik olmadiğimi söylediler&#x27;: ingiltere&#x27;de bebekleri zorla evlatlik verilen 250 bin bekar kadinin hikayesi marion mcmillan, 1949 ile 1976 yillari arasinda bebeklerini evlatlik vermeye zorlanan yaklaşik 250 bin kadindan biriydi. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>&#x27;Anneliğe layık olmadığımı söylediler&#x27;: İngiltere&#x27;de bebekleri zorla evlatlık verilen 250 bin bekar kadının hikayesi</h3>
+            <p>Marion McMillan, 1949 ile 1976 yılları arasında bebeklerini evlatlık vermeye zorlanan yaklaşık 250 bin kadından biriydi.</p>
+            <div class="source">BBC Türkçe · 06.09.2026 10:23</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cwyzqkej2v1o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="işgalci israil&#x27;in lübnan&#x27;a düzenlediği saldirilarda en az 4 kişi öldü, 20 kişi yaralandi işgalci israil ordusunun lübnan&#x27;in çeşitli bölgelerine bu sabah düzenlediği hava saldirilarinda ilk belirlemelere göre 4 kişi hayatini kaybetti, 20 kişi yaralandi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>İşgalci İsrail&#x27;in Lübnan&#x27;a düzenlediği saldırılarda en az 4 kişi öldü, 20 kişi yaralandı</h3>
+            <p>İşgalci İsrail ordusunun Lübnan&#x27;ın çeşitli bölgelerine bu sabah düzenlediği hava saldırılarında ilk belirlemelere göre 4 kişi hayatını kaybetti, 20 kişi yaralandı.</p>
+            <div class="source">TRT Haber · 06.09.2026 11:47</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/isgalci-israilin-lubnana-duzenledigi-saldirilarda-en-az-4-kisi-oldu-20-kisi-yaralandi-956037.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="iran devrim muhafizlari: hürmüz boğazi&#x27;nda abd ordusuna ait insansiz deniz aracini hedef aldik iran devrim muhafizlari ordusu, hürmüz boğazi&#x27;na girmeye çalişan abd ordusuna ait bir insansiz deniz aracina saldiri düzenlediğini​​​​​​​ duyurdu. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>İran Devrim Muhafızları: Hürmüz Boğazı&#x27;nda ABD ordusuna ait insansız deniz aracını hedef aldık</h3>
+            <p>İran Devrim Muhafızları Ordusu, Hürmüz Boğazı&#x27;na girmeye çalışan ABD ordusuna ait bir insansız deniz aracına saldırı düzenlediğini​​​​​​​ duyurdu.</p>
+            <div class="source">TRT Haber · 06.09.2026 09:23</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/iran-devrim-muhafizlari-hurmuz-bogazinda-abd-ordusuna-ait-insansiz-deniz-aracini-hedef-aldik-956027.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">3 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="ihtiyaç sahibi öğrenciler için 2 milyar lira kaynak aile ve sosyal hizmetler bakani mahinur özdemir göktaş, ihtiyaç sahibi hanelerdeki öğrencilerin eğitim ihtiyaçlarinin karşilanmasi amaciyla sosyal yardimlaşma ve dayanişma vakiflarina (sydv) 2026-2027 eğitim-öğretim yilinin ilk dönemi için yaklaşik 2 milyar lira kaynak aktardiklarini açikladi. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>İhtiyaç sahibi öğrenciler için 2 milyar lira kaynak</h3>
+            <p>Aile ve Sosyal Hizmetler Bakanı Mahinur Özdemir Göktaş, ihtiyaç sahibi hanelerdeki öğrencilerin eğitim ihtiyaçlarının karşılanması amacıyla Sosyal Yardımlaşma ve Dayanışma Vakıflarına (SYDV) 2026-2027 eğitim-öğretim yılının ilk dönemi için yaklaşık 2 milyar lira kaynak aktardıklarını açıkladı.</p>
+            <div class="source">TRT Haber · 06.09.2026 10:59</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/egitim/ihtiyac-sahibi-ogrenciler-icin-2-milyar-lira-kaynak-956033.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="bakan şimşek: kamuda tasarrufta bir başari var hazine ve maliye bakani mehmet şimşek, &quot;kamuda tasarrufta bir başari var. izleme, denetleme ve yaptirimla iyi sonuçlar aliyoruz. 484 milyar lira tasarruf yapildi, bu da 6 bakanliğin bütçesinde denk.&quot; dedi. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Bakan Şimşek: Kamuda tasarrufta bir başarı var</h3>
+            <p>Hazine ve Maliye Bakanı Mehmet Şimşek, &quot;Kamuda tasarrufta bir başarı var. İzleme, denetleme ve yaptırımla iyi sonuçlar alıyoruz. 484 milyar lira tasarruf yapıldı, bu da 6 bakanlığın bütçesinde denk.&quot; dedi.</p>
+            <div class="source">TRT Haber · 06.09.2026 12:08</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/bakan-simsek-kamuda-tasarrufta-bir-basari-var-956036.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="ekonomide 3 yillik yol haritasi belli oluyor cumhurbaşkani yardimcisi cevdet yilmaz, orta vadeli programi açikladi. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Ekonomide 3 yıllık yol haritası belli oluyor</h3>
+            <p>Cumhurbaşkanı Yardımcısı Cevdet Yılmaz, Orta Vadeli Programı açıkladı.</p>
+            <div class="source">TRT Haber · 06.09.2026 11:01</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/ekonomide-3-yillik-yol-haritasi-belli-oluyor-956032.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Genel</h3><span class="category-count">8 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="konyaantalya yolculuğu 20 dakika kisalacak ulaştirma ve altyapi bakani abdulkadir uraloğlu, konya ile antalya arasindaki ulaşimin önemli geçiş noktalarindan alacabel tüneli&#x27;nin tamamlanmasiyla seyahat süresinin 20 dakika, güzergahin da mevcut yola göre 7 kilometre kisalacağini açikladi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>KonyaAntalya yolculuğu 20 dakika kısalacak</h3>
+            <p>Ulaştırma ve Altyapı Bakanı Abdulkadir Uraloğlu, Konya ile Antalya arasındaki ulaşımın önemli geçiş noktalarından Alacabel Tüneli&#x27;nin tamamlanmasıyla seyahat süresinin 20 dakika, güzergahın da mevcut yola göre 7 kilometre kısalacağını açıkladı.</p>
+            <div class="source">TRT Haber · 06.09.2026 11:49</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/konya-antalya-yolculugu-20-dakika-kisalacak-956035.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="tuğberk imamoğlu yük gemisinin battiği olaya dair ne biliyoruz? marmara denizi&#x27;nde 2 eylül sabahi iki geminin çarpişmasi sonucu alsu adli tankerin çarptiği tuğberk imamoğlu adli yük gemisi batti, mürettebatindan haber alinamiyor. konuya dair silivri başsavciliği tarafindan soruşturma açildi. uzmanlar, karara dair merak edilenleri bbc türkçe&#x27;ye değerlendirdi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Tuğberk İmamoğlu yük gemisinin battığı olaya dair ne biliyoruz?</h3>
+            <p>Marmara Denizi&#x27;nde 2 Eylül sabahı iki geminin çarpışması sonucu ALSU adlı tankerin çarptığı Tuğberk İmamoğlu adlı yük gemisi battı, mürettebatından haber alınamıyor. Konuya dair Silivri Başsavcılığı tarafından soruşturma açıldı. Uzmanlar, karara dair merak edilenleri BBC Türkçe&#x27;ye değerlendirdi.</p>
+            <div class="source">BBC Türkçe · 03.09.2026 15:19</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cx2zel73rxzo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="kpss maratonu başladi ölçme, seçme ve yerleştirme merkezince (ösym) düzenlenen kamu personeli seçme sinavi&#x27;nin (kpss) genel yetenek-genel kültür oturumu başladi. kpss lisans sonuçlari 7 ekim&#x27;de açiklanacak. sonuçlar iki yil geçerli olacak. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>KPSS maratonu başladı</h3>
+            <p>Ölçme, Seçme ve Yerleştirme Merkezince (ÖSYM) düzenlenen Kamu Personeli Seçme Sınavı&#x27;nın (KPSS) Genel Yetenek-Genel Kültür oturumu başladı. KPSS Lisans sonuçları 7 Ekim&#x27;de açıklanacak. Sonuçlar iki yıl geçerli olacak.</p>
+            <div class="source">TRT Haber · 06.09.2026 10:16</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/kpss-maratonu-basladi-956030.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="tirdan dökülen mazot 10 araci birbirine katti bursa&#x27;da seyir halindeki tirdan yakit dökülmesi üzerine zincirleme kaza meydana geldi. yaklaşik 10 araç kazaya kariştiği kazada yaralilar hastanelere kaldirilirken, trafiğin kitlendiği anlar da dron ile kaydedildi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Tırdan dökülen mazot 10 aracı birbirine kattı</h3>
+            <p>Bursa&#x27;da seyir halindeki tırdan yakıt dökülmesi üzerine zincirleme kaza meydana geldi. Yaklaşık 10 araç kazaya karıştığı kazada yaralılar hastanelere kaldırılırken, trafiğin kitlendiği anlar da dron ile kaydedildi.</p>
+            <div class="source">TRT Haber · 06.09.2026 09:53</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/tirdan-dokulen-mazot-10-araci-birbirine-katti-956028.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="bir sineğin beyin haritasi insan davranişlarina dair neler anlatiyor? erkek ve dişi sineklerin beyinleri arasindaki bir karşilaştirma, genlerin biz de dahil olmak üzere diğer hayvanlarin davranişlarini nasil şekillendirdiğine dair anlayişimizi dönüştürebilir. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Bir sineğin beyin haritası insan davranışlarına dair neler anlatıyor?</h3>
+            <p>Erkek ve dişi sineklerin beyinleri arasındaki bir karşılaştırma, genlerin biz de dahil olmak üzere diğer hayvanların davranışlarını nasıl şekillendirdiğine dair anlayışımızı dönüştürebilir.</p>
+            <div class="source">BBC Türkçe · 06.09.2026 10:23</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cz7z9jqv42qo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="doğada vakit geçirmek gerçekten sağliğa faydali mi? kaygiyi azaltmaktan kan basincini düşürmeye kadar, doğada vakit geçirmenin her türlü faydasi olduğu söyleniyor. ancak yeni araştirmalar, herkesin ayni şekilde tepki vermeyebileceğini öne sürüyor. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Doğada vakit geçirmek gerçekten sağlığa faydalı mı?</h3>
+            <p>Kaygıyı azaltmaktan kan basıncını düşürmeye kadar, doğada vakit geçirmenin her türlü faydası olduğu söyleniyor. Ancak yeni araştırmalar, herkesin aynı şekilde tepki vermeyebileceğini öne sürüyor.</p>
+            <div class="source">BBC Türkçe · 06.09.2026 10:27</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cy4zly1y434o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="tuğberk imamoğlu: silivri açiklarinda batan geminin yeri tespit edildi marmara denizi&#x27;nde silivri açiklarinda 2 eylül&#x27;de sabaha karşi 03.00 siralarinda çarpişan iki gemiden biri batti. ilgili ön raporda, kazanin temel sebepleri sayildi ve karşilikli ihmaller siralandi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Tuğberk İmamoğlu: Silivri açıklarında batan geminin yeri tespit edildi</h3>
+            <p>Marmara Denizi&#x27;nde Silivri açıklarında 2 Eylül&#x27;de sabaha karşı 03.00 sıralarında çarpışan iki gemiden biri battı. İlgili ön raporda, kazanın temel sebepleri sayıldı ve karşılıklı ihmaller sıralandı.</p>
+            <div class="source">BBC Türkçe · 04.09.2026 14:23</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cx2z034d3pdo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="girne açiklarinda batan feribotta can kaybi 12&#x27;ye çikti 31 ağustos pazar günü girne limanindan ayrildiktan sonra alabora olan feribottaki iki kişinin daha cenazesine ulaşildi ve resmi ölü sayisi 12&#x27;ye yükseldi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Girne açıklarında batan feribotta can kaybı 12&#x27;ye çıktı</h3>
+            <p>31 Ağustos Pazar günü Girne limanından ayrıldıktan sonra alabora olan feribottaki iki kişinin daha cenazesine ulaşıldı ve resmi ölü sayısı 12&#x27;ye yükseldi.</p>
+            <div class="source">BBC Türkçe · 04.09.2026 11:16</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/clye4w3ll51o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Teknoloji</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="&#x27;kizim elimden kayip gitti tutamadim&#x27; kibris&#x27;in kuzeyinde girne açiklarindaki feribotun batişi öncesi ve sonrasina ait çok sayida görüntü sosyal medyada paylaşildi. kurtulan yolculardan bazilari katamaran seyir halindeyken içeri su dolmaya başladiğini aktardi. teknoloji bbc türkçe"
+            data-category="teknoloji"
+            lang="tr"
+        >
+            
+            <p class="category-label">Teknoloji</p>
+            <h3>&#x27;Kızım elimden kayıp gitti tutamadım&#x27;</h3>
+            <p>Kıbrıs&#x27;ın kuzeyinde Girne açıklarındaki feribotun batışı öncesi ve sonrasına ait çok sayıda görüntü sosyal medyada paylaşıldı. Kurtulan yolculardan bazıları katamaran seyir halindeyken içeri su dolmaya başladığını aktardı.</p>
+            <div class="source">BBC Türkçe · 31.08.2026 15:16</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cj4j9r87gjjo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section>
+</section>
+
+<section class="lang-panel" id="panel-en" data-lang="en" aria-label="İngilizce haberler" hidden>
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">7</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">1</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">6</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="millions in the us could face massive consequences unless mccarthy can navigate out of a debt trap he set for biden • desantis goes to washington, a place he once despised, looking for support to take on trump • opinion: for the gop to win, it must ditch trump • chris christie mulling 2024 white house bid • analysis: the fire next time has begun burning in tennessee ekonomi cnn "
+            data-category="ekonomi"
+            lang="en"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</h3>
+            <p>• DeSantis goes to Washington, a place he once despised, looking for support to take on Trump • Opinion: For the GOP to win, it must ditch Trump • Chris Christie mulling 2024 White House bid • Analysis: The fire next time has begun burning in Tennessee</p>
+            <div class="source">CNN  · 18.04.2023 23:34</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">6 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="newly released video shows scene of jeremy renner&#x27;s snowplow accident newly released body camera footage shows firefighters and sheriff&#x27;s deputies rushing to help actor jeremy renner after a near-fatal snowplow accident in january. the &quot;avengers&quot; actor broke more than 30 bones and suffered other severe injuries. cnn&#x27;s chloe melas has more. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Newly released video shows scene of Jeremy Renner&#x27;s snowplow accident</h3>
+            <p>Newly released body camera footage shows firefighters and sheriff&#x27;s deputies rushing to help actor Jeremy Renner after a near-fatal snowplow accident in January. The &quot;Avengers&quot; actor broke more than 30 bones and suffered other severe injuries. CNN&#x27;s Chloe Melas has more.</p>
+            <div class="source">CNN  · 18.04.2023 17:09</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="here are the 20 specific fox broadcasts and tweets dominion says were defamatory • fox-dominion trial delay &#x27;is not unusual,&#x27; judge says • fox news&#x27; defamation battle isn&#x27;t stopping trump&#x27;s election lies dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</h3>
+            <p>• Fox-Dominion trial delay &#x27;is not unusual,&#x27; judge says • Fox News&#x27; defamation battle isn&#x27;t stopping Trump&#x27;s election lies</p>
+            <div class="source">CNN  · 17.04.2023 19:01</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="judge in fox news-dominion defamation trial: &#x27;the parties have resolved their case&#x27; the judge just announced in court that a settlement has been reached in the historic defamation case between fox news and dominion voting systems. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Judge in Fox News-Dominion defamation trial: &#x27;The parties have resolved their case&#x27;</h3>
+            <p>The judge just announced in court that a settlement has been reached in the historic defamation case between Fox News and Dominion Voting Systems.</p>
+            <div class="source">CNN  · 19.04.2023 11:28</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="white homeowner accused of shooting a black teen who rang his doorbell turns himself in to face criminal charges • &#x27;a major part of ralph died&#x27;: aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate new york, officials say dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>White homeowner accused of shooting a Black teen who rang his doorbell turns himself in to face criminal charges</h3>
+            <p>• &#x27;A major part of Ralph died&#x27;: Aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate New York, officials say</p>
+            <div class="source">CNN  · 19.04.2023 07:29</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/us/kansas-city-ralph-yarl-shooting-tuesday/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="jake gyllenhaal and jamie lee curtis spent the covid-19 lockdown together it&#x27;s sourdough bread and handstands for jake gyllenhaal and jamie lee curtis. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Jake Gyllenhaal and Jamie Lee Curtis spent the Covid-19 lockdown together</h3>
+            <p>It&#x27;s sourdough bread and handstands for Jake Gyllenhaal and Jamie Lee Curtis.</p>
+            <div class="source">CNN  · 18.04.2023 17:40</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/entertainment/jake-gyllenhaal-jamie-lee-curtis-pandemic-living/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="toddler crawls through white house fence, prompts secret service response a tiny intruder infiltrated white house grounds tuesday, prompting a swift response from the us secret service. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Toddler crawls through White House fence, prompts Secret Service response</h3>
+            <p>A tiny intruder infiltrated White House grounds Tuesday, prompting a swift response from the US Secret Service.</p>
+            <div class="source">CNN  · 18.04.2023 20:38</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/politics/white-house-toddler/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+</div></section>
+</section>
+
+    </section>
+    
+    <section id="bulten" class="subscribe-box">
+        <h2>Günlük bülten</h2>
+        <p>Günün öne çıkan haberleri e-postana gelsin.</p>
+        <form class="subscribe-form" action="https://buttondown.com/api/emails/embed-subscribe/korhan" method="post" target="_blank">
+            <label class="sr-only" for="bd-email">E-posta adresin</label>
+            <input id="bd-email" type="email" name="email" placeholder="ornek@mail.com" autocomplete="email" required>
+            <button type="submit">Abone ol</button>
+        </form>
+        <p class="subscribe-note">Aboneliği e-postadan onaylayabilir, istediğin zaman iptal edebilirsin.</p>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>AI Haber · RSS kaynaklarından otomatik derlenir</div>
+            <div class="footer-links"><a href="https://github.com/mithdreamer/ai-news-system">GitHub</a> · Korhan ÖRS</div>
+        </div>
+    </footer>
+
+<div id="ios-install-hint" class="ios-hint" hidden>
+    Ana ekrana eklemek için Paylaş <span aria-hidden="true">⎋</span> menüsünden
+    <strong>“Ana Ekrana Ekle”</strong>yi seçin.
+    <button type="button" class="ios-hint-close" aria-label="Kapat">✕</button>
+</div>
+
+</main>
+
+</body>
+</html>

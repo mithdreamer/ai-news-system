@@ -1,578 +1,381 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Günün Haberleri</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 1000px;
-            margin: 40px auto;
-            line-height: 1.6;
-        }
-
-        .stats-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            border: 1px solid #ddd;
-            padding: 12px 20px;
-            border-radius: 8px;
-            min-width: 140px;
-            background: #f7f7f7;
-        }
-
-        .stat-card strong {
-            display: block;
-            color: #444;
-        }
-
-        .stat-card span {
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .featured-list {
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 16px 24px;
-            background: #fafafa;
-            margin-bottom: 35px;
-        }
-
-        .featured-list li {
-            margin-bottom: 8px;
-        }
-
-        .category-title {
-            margin-top: 40px;
-            border-bottom: 2px solid #222;
-            padding-bottom: 6px;
-        }
-
-        .news-card {
-            border: 1px solid #ddd;
-            padding: 16px;
-            margin-bottom: 16px;
-            border-radius: 8px;
-        }
-
-        .news-card h3 {
-            margin-top: 0;
-        }
-
-        .source {
-            font-size: 13px;
-            color: #777;
-            margin-bottom: 8px;
-        }
-
-        a {
-            color: #0066cc;
-        }
-        .search-box {
-    margin: 25px 0;
-    }
-
-        .search-box input {
-            width: 100%;
-            padding: 12px 14px;
-            font-size: 16px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-        }
-
-            .category-filters {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-                margin: 20px 0 30px;
-            }
-
-            .category-filter-btn {
-                padding: 8px 14px;
-                border: 1px solid #ddd;
-                border-radius: 999px;
-                background: #f7f7f7;
-                cursor: pointer;
-            }
-
-            .category-filter-btn.active {
-                background: #222;
-                color: white;
-            }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#215541">
+    <meta name="description" content="Türkçe ve İngilizce haber bülteni. Gelişmeleri ve orijinal kaynakları tek yerde okuyun.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="AI Haber">
+    <title>Günün bülteni | AI Haber</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icons/favicon-32.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/news.css">
+    <script src="assets/js/news.js" defer></script>
 </head>
 <body>
 
-        <nav>
-            <a href="index.html">Güncel Haberler</a> |
-            <a href="archive.html">Arşiv</a> |
-            <a href="search.html">Arama</a>
-        </nav>
-    <h1>Günün Haberleri</h1>
-    <div class="search-box">
-    <input
-        type="text"
-        id="home-search-input"
-        placeholder="Güncel haberlerde ara..."
-    >
-</div>
-
-<div class="category-filters">
-    <button class="category-filter-btn active" data-category="all">Tümü</button>
-    <button class="category-filter-btn" data-category="ekonomi">Ekonomi</button>
-    <button class="category-filter-btn" data-category="teknoloji">Teknoloji</button>
-    <button class="category-filter-btn" data-category="dünya">Dünya</button>
-    <button class="category-filter-btn" data-category="gümrük">Gümrük</button>
-    <button class="category-filter-btn" data-category="genel">Genel</button>
-</div>
-
-
-    <div class="stats-grid">
-
-        <div class="stat-card">
-            <strong>toplam_haber</strong>
-            <span>20</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>dünya</strong>
-            <span>6</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>genel</strong>
-            <span>12</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>ekonomi</strong>
-            <span>1</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>spor</strong>
-            <span>1</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>generated_at</strong>
-            <span>2026-07-15 14:36</span>
-        </div>
-
+<a class="skip-link" href="#content">İçeriğe geç</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AI Haber</a>
+        <nav class="nav-links" aria-label="Ana menü"><a href="index.html" class="active" aria-current="page">Güncel</a><a href="archive.html">Arşiv</a><a href="search.html">Arama</a></nav>
+        <button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button>
     </div>
+</header>
 
-    <h2>🔥 Öne Çıkan Haberler</h2>
-    <ul class="featured-list">
+<nav class="tab-bar" aria-label="Alt menü"><a href="index.html" class="active" aria-current="page"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Güncel</span></a><a href="archive.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M10 12.5h4"/></svg><span>Arşiv</span></a><a href="search.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span>Arama</span></a></nav>
 
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cz9lpdw2qj3o?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>15 Temmuz darbe girişiminden sonra Türkiye'de neler değişti?</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cq512d9zqldo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>'Milli şuur ve vatandaşlık bilinci': 15 Temmuz okullarda nasıl anlatılıyor?</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cn0vlyk40r2o?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>FIFA Dünya Kupası'nı 64 takıma çıkarmayı görüşecek</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/dunya/nato-ittifak-uyesi-olup-ab-uyesi-olmayan-muttefikler-ortak-savunma-acisindan-hayati-onem-tasiyor-951305.html" target="_blank">
-                <strong>NATO: İttifak üyesi olup, AB üyesi olmayan müttefikler, ortak savunma açısından hayati önem taşıyor</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/dunya/abdnin-250-yili-anisina-trump-portreli-para-basilacak-951304.html" target="_blank">
-                <strong>ABD'nin 250. yılı anısına Trump portreli para basılacak</strong>
-            </a>
-        </li>
-
-    </ul>
-
-    <h2 class="category-title">DÜNYA</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            15 temmuz darbe girişiminden sonra türkiye'de neler değişti?
-            15 temmuz 2016 gecesi türkiye, yakın tarihinin en uzun gecelerinden birini yaşadı. darbe girişimi sokaklara çıkan milyonlarca kişinin, askerin içinde direnen unsurların ve polisin işbirliği ile 16 temmuz'un erken saatlerinde bastırıldı. türkiye'de darbe girişimini savunan hiçbir siyasi kesim yok. ancak sonrasında yaşanan değişimlere dair önemli yorum farkları bulunuyor. peki 15 temmuz darbe girişimi sonrasında neler yaşandı ve türkiye nasıl değişti?
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>15 Temmuz darbe girişiminden sonra Türkiye'de neler değişti?</h3>
-                    <p>15 Temmuz 2016 gecesi Türkiye, yakın tarihinin en uzun gecelerinden birini yaşadı. Darbe girişimi sokaklara çıkan milyonlarca kişinin, askerin içinde direnen unsurların ve polisin işbirliği ile 16 Temmuz'un erken saatlerinde bastırıldı. Türkiye'de darbe girişimini savunan hiçbir siyasi kesim yok. Ancak sonrasında yaşanan değişimlere dair önemli yorum farkları bulunuyor. Peki 15 Temmuz darbe girişimi sonrasında neler yaşandı ve Türkiye nasıl değişti?</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cz9lpdw2qj3o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            fifa dünya kupası'nı 64 takıma çıkarmayı görüşecek
-            fifa başkanı gianni infantino, organizasyonun "tüm dünya için" olması gerektiğini söyleyerek, bu yılki turnuvanın ardından erkekler dünya kupası'nın 64 takıma çıkarılması planlarının değerlendirileceğini açıkladı.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>FIFA Dünya Kupası'nı 64 takıma çıkarmayı görüşecek</h3>
-                    <p>FIFA Başkanı Gianni Infantino, organizasyonun "tüm dünya için" olması gerektiğini söyleyerek, bu yılki turnuvanın ardından erkekler Dünya Kupası'nın 64 takıma çıkarılması planlarının değerlendirileceğini açıkladı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cn0vlyk40r2o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            nato: i̇ttifak üyesi olup, ab üyesi olmayan müttefikler, ortak savunma açısından hayati önem taşıyor
-            nato genel sekreter yardımcısı radmila shekerinska, avrupa birliği'nin (ab) daha güçlü savunma çabalarının nato'yla uyumlu ve tamamlayıcı olması gerektiğini belirterek, "nato üyesi olup, ab üyesi olmayan müttefiklerin, katkıları ve kabiliyetleri de bu denklemin vazgeçilmez bir parçasıdır. ortak savunmamız açısından bunlar hayati önem taşıyor" dedi.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>NATO: İttifak üyesi olup, AB üyesi olmayan müttefikler, ortak savunma açısından hayati önem taşıyor</h3>
-                    <p>NATO Genel Sekreter Yardımcısı Radmila Shekerinska, Avrupa Birliği'nin (AB) daha güçlü savunma çabalarının NATO'yla uyumlu ve tamamlayıcı olması gerektiğini belirterek, "NATO üyesi olup, AB üyesi olmayan müttefiklerin, katkıları ve kabiliyetleri de bu denklemin vazgeçilmez bir parçasıdır. Ortak savunmamız açısından bunlar hayati önem taşıyor" dedi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/nato-ittifak-uyesi-olup-ab-uyesi-olmayan-muttefikler-ortak-savunma-acisindan-hayati-onem-tasiyor-951305.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            gökbilimciler en sönük gezegeni tesadüfen fotoğrafladı
-            avrupa güney rasathanesi’nin çok büyük teleskop’u ve james webb uzay teleskobu verilerini inceleyen gökbilimciler, başka bir gezegeni gözlemlemeye çalışırken tesadüfen dünya'dan doğrudan görüntülenebilen en sönük ötegezegeni keşfetti.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Gökbilimciler en sönük gezegeni tesadüfen fotoğrafladı</h3>
-                    <p>Avrupa Güney Rasathanesi’nin Çok Büyük Teleskop’u ve James Webb Uzay Teleskobu verilerini inceleyen gökbilimciler, başka bir gezegeni gözlemlemeye çalışırken tesadüfen Dünya'dan doğrudan görüntülenebilen en sönük ötegezegeni keşfetti.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/bilim-teknoloji/gokbilimciler-en-sonuk-gezegeni-tesadufen-fotografladi-951303.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇ngiltere - arjantin: altmış yıllık tartışmalar ve bitmeyen rekabet
-            i̇ngiltere, 60 yıllık dünya kupası finali hasretini sona erdirmek için tarihi rekabetin, tartışmalı anların ve lionel messi faktörünün gölgesinde arjantin karşısına çıkıyor
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>İngiltere - Arjantin: Altmış yıllık tartışmalar ve bitmeyen rekabet</h3>
-                    <p>İngiltere, 60 yıllık Dünya Kupası finali hasretini sona erdirmek için tarihi rekabetin, tartışmalı anların ve Lionel Messi faktörünün gölgesinde Arjantin karşısına çıkıyor</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cvgqgx7rwj7o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            abd'de yaz saati kalıcı hale getiriliyor
-            abd temsilciler meclisi yaz saatini kalıcı hale getirme ve yılda iki kere yapılan saat değişimlerini sonlandırma yönünde oy kullandı.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>ABD'de yaz saati kalıcı hale getiriliyor</h3>
-                    <p>ABD Temsilciler Meclisi yaz saatini kalıcı hale getirme ve yılda iki kere yapılan saat değişimlerini sonlandırma yönünde oy kullandı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c3vyv41k757o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">GENEL</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            'milli şuur ve vatandaşlık bilinci': 15 temmuz okullarda nasıl anlatılıyor?
-            15 temmuz 2016'daki darbe girişimi anaokulu seviyesi dahil okul müfredatlarında yer alıyor. peki o gece yaşananlar kitaplarda nasıl anlatılıyor? öğrenciler, öğretmenler ve sendikalar memnun mu? milli eğitim bakanlığı eleştirilere nasıl yanıt veriyor?
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>'Milli şuur ve vatandaşlık bilinci': 15 Temmuz okullarda nasıl anlatılıyor?</h3>
-                    <p>15 Temmuz 2016'daki darbe girişimi anaokulu seviyesi dahil okul müfredatlarında yer alıyor. Peki o gece yaşananlar kitaplarda nasıl anlatılıyor? Öğrenciler, öğretmenler ve sendikalar memnun mu? Milli Eğitim Bakanlığı eleştirilere nasıl yanıt veriyor?</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cq512d9zqldo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            haluk levent emniyetteki ifadesinde neler söyledi?
-            haluk levent emniyetteki ifadesinde "ahbap çeklerini ve senetlerini kimi yerlerde teminat olarak kullandım. yüksek miktarda borçlandım. bunun adına usulsüzlük diyebilirsiniz ama yolsuzluk diyemezsiniz" dedi.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Haluk Levent emniyetteki ifadesinde neler söyledi?</h3>
-                    <p>Haluk Levent emniyetteki ifadesinde "Ahbap çeklerini ve senetlerini kimi yerlerde teminat olarak kullandım. Yüksek miktarda borçlandım. Bunun adına usulsüzlük diyebilirsiniz ama yolsuzluk diyemezsiniz" dedi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cql1lw33p7wo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇nsan plasentası: tıbbi atık mı yoksa mucizevi tedavi mi?
-            pakistan'da yürütülen bir soruşturmada bir çete, yaşlanma karşıtı tedavilerde kullanmak üzere hastanelerden insan plasentası kaçırmakla suçlanıyor. ancak bu olay, çok daha büyük bir hikâyeyi gözler önüne seriyor: doğumdan sonra atılan geçici organ etrafında kurulan, hızla büyüyen küresel bir pazar.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>İnsan plasentası: Tıbbi atık mı yoksa mucizevi tedavi mi?</h3>
-                    <p>Pakistan'da yürütülen bir soruşturmada bir çete, yaşlanma karşıtı tedavilerde kullanmak üzere hastanelerden insan plasentası kaçırmakla suçlanıyor. Ancak bu olay, çok daha büyük bir hikâyeyi gözler önüne seriyor: Doğumdan sonra atılan geçici organ etrafında kurulan, hızla büyüyen küresel bir pazar.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cq5159g658go?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            dünya kupası'nın ilk finalisti i̇spanya
-            2026 fifa dünya kupası'nda finale yükselen ilk takım, fransa'yı 2-0 yenen i̇spanya oldu. i̇spanya, finalde 15 temmuz'da oynanacak i̇ngiltere-norveç maçının kazananıyla karşı karşıya gelecek. final maçı 19 temmuz'da oynanacak.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Dünya Kupası'nın ilk finalisti İspanya</h3>
-                    <p>2026 FIFA Dünya Kupası'nda finale yükselen ilk takım, Fransa'yı 2-0 yenen İspanya oldu. İspanya, finalde 15 Temmuz'da oynanacak İngiltere-Norveç maçının kazananıyla karşı karşıya gelecek. Final maçı 19 Temmuz'da oynanacak.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cdx7rg1dnjlo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            çankaya belediye başkanı görevden uzaklaştırıldı
-            i̇çişleri bakanlığınca, çankaya belediye başkanı hüseyin can güner görevden uzaklaştırıldı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Çankaya Belediye Başkanı görevden uzaklaştırıldı</h3>
-                    <p>İçişleri Bakanlığınca, Çankaya Belediye Başkanı Hüseyin Can Güner görevden uzaklaştırıldı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/cankaya-belediye-baskani-gorevden-uzaklastirildi-951300.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇ngilterede 16 ve 17 yaşındaki gençlere gece yarısı sosyal medya kısıtlaması geliyor
-            i̇ngiltere, 16 ve 17 yaş grubundaki gençlerin uyku kalitesini ve odaklanmasını artırmak amacıyla gece yarısı ile sabah 06:00 saatleri arasında sosyal medya kullanımına kısıtlama getirileceğini açıkladı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>İngilterede 16 ve 17 yaşındaki gençlere gece yarısı sosyal medya kısıtlaması geliyor</h3>
-                    <p>İngiltere, 16 ve 17 yaş grubundaki gençlerin uyku kalitesini ve odaklanmasını artırmak amacıyla gece yarısı ile sabah 06:00 saatleri arasında sosyal medya kullanımına kısıtlama getirileceğini açıkladı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/ingilterede-16-ve-17-yasindaki-genclere-gece-yarisi-sosyal-medya-kisitlamasi-geliyor-951295.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            yarı final ve final maçlarını canlı takip edin
-            hiçbir golü kaçırmayın: takvim ve anlık sonuçlar
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Yarı final ve final maçlarını canlı takip edin</h3>
-                    <p>Hiçbir golü kaçırmayın: Takvim ve anlık sonuçlar</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cq8pljlkx0wo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            muş'ta traktör römorku devrildi: 1 ölü, 23 yaralı
-            muş'un bulanık ilçesinde traktörün römorkunun devrilmesi sonucu 1 kişi hayatını kaybetti, 23 kişi yaralandı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Muş'ta traktör römorku devrildi: 1 ölü, 23 yaralı</h3>
-                    <p>Muş'un Bulanık ilçesinde traktörün römorkunun devrilmesi sonucu 1 kişi hayatını kaybetti, 23 kişi yaralandı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/musta-traktor-romorku-devrildi-1-olu-23-yarali-951301.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            numan kurtulmuş: milletimiz darbeler geleneğini tarihin çöplüğüne attı
-            tbmm başkanı numan kurtulmuş, "darbeler zincirine milletimiz 15 temmuz gecesinin sabahı damga vurmuş ve artık darbeler geleneğini tarihin çöplüğüne atmıştır" dedi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Numan Kurtulmuş: Milletimiz darbeler geleneğini tarihin çöplüğüne attı</h3>
-                    <p>TBMM Başkanı Numan Kurtulmuş, "Darbeler zincirine milletimiz 15 Temmuz gecesinin sabahı damga vurmuş ve artık darbeler geleneğini tarihin çöplüğüne atmıştır" dedi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/numan-kurtulmus-milletimiz-darbeler-gelenegini-tarihin-coplugune-atti-951299.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            ankara'da kontrolden çıkan ego otobüsü iş yerine çarptı
-            ankara'nın mamak ilçesinde kontrolden çıkan ego otobüsünün, yol kenarındaki iş yerine çarpması sonucu ilk belirlemelere göre 7 kişi yaralandı. kazayla ilgili inceleme sürüyor.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Ankara'da kontrolden çıkan EGO otobüsü iş yerine çarptı</h3>
-                    <p>Ankara'nın Mamak ilçesinde kontrolden çıkan EGO otobüsünün, yol kenarındaki iş yerine çarpması sonucu ilk belirlemelere göre 7 kişi yaralandı. Kazayla ilgili inceleme sürüyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/ankarada-kontrolden-cikan-ego-otobusu-is-yerine-carpti-951298.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            burhanettin duran'dan 'onuncu yılında 15 temmuz: i̇rade bizim, zafer bizim' makalesi
-            cumhurbaşkanlığı i̇letişim başkanı prof. dr. burhanettin duran, 15 temmuz demokrasi ve milli birlik günü vesilesiyle "onuncu yılında 15 temmuz: i̇rade bizim, zafer bizim" başlıklı makale kaleme aldı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Burhanettin Duran'dan 'Onuncu Yılında 15 Temmuz: İrade Bizim, Zafer Bizim' makalesi</h3>
-                    <p>Cumhurbaşkanlığı İletişim Başkanı Prof. Dr. Burhanettin Duran, 15 Temmuz Demokrasi ve Milli Birlik Günü vesilesiyle "Onuncu Yılında 15 Temmuz: İrade Bizim, Zafer Bizim" başlıklı makale kaleme aldı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/burhanettin-durandan-onuncu-yilinda-15-temmuz-irade-bizim-zafer-bizim-makalesi-951297.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            zeytinburnu'nda 15 saatlik su kesintisi
-            i̇stanbul su ve kanalizasyon i̇daresi (i̇ski̇), bölgedeki isale hattında yapılacak çalışmalar nedeniyle yarın zeytinburnu'nun bazı mahallelerine 15 saat süreyle su verilemeyeceğini duyurdu.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Zeytinburnu'nda 15 saatlik su kesintisi</h3>
-                    <p>İstanbul Su ve Kanalizasyon İdaresi (İSKİ), bölgedeki isale hattında yapılacak çalışmalar nedeniyle yarın Zeytinburnu'nun bazı mahallelerine 15 saat süreyle su verilemeyeceğini duyurdu.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/zeytinburnunda-15-saatlik-su-kesintisi-951296.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">EKONOMI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            abd'nin 250. yılı anısına trump portreli para basılacak
-            abd hazine bakanı scott bessent, ülkenin bağımsızlığının 250. yılı anısına, üzerinde abd başkanı donald trump'ın portresinin yer alacağı 1 dolarlık yeni bir "altın para" basılacağını duyurdu.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>ABD'nin 250. yılı anısına Trump portreli para basılacak</h3>
-                    <p>ABD Hazine Bakanı Scott Bessent, ülkenin bağımsızlığının 250. yılı anısına, üzerinde ABD Başkanı Donald Trump'ın portresinin yer alacağı 1 dolarlık yeni bir "altın para" basılacağını duyurdu.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/abdnin-250-yili-anisina-trump-portreli-para-basilacak-951304.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">SPOR</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            su molaları dünya kupası'nda daha fazla gole mi yol açtı?
-            bbc dünya servisi'nin ulaştığı, grup aşamasından çeyrek finallere kadar oynanan 100 maça ilişkin istatistiksel analiz, futbolun yönetim organı fifa tarafından getirilen tartışmalı su molalarının, oyunun durmasının ardından beklenmedik derecede yüksek sayıda gole yol açtığını gösteriyor.
-            spor
-            bbc türkçe
-            "
-                    data-category="spor"
-                >
-                    <h3>Su molaları Dünya Kupası'nda daha fazla gole mi yol açtı?</h3>
-                    <p>BBC Dünya Servisi'nin ulaştığı, grup aşamasından çeyrek finallere kadar oynanan 100 maça ilişkin istatistiksel analiz, futbolun yönetim organı FIFA tarafından getirilen tartışmalı su molalarının, oyunun durmasının ardından beklenmedik derecede yüksek sayıda gole yol açtığını gösteriyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cddld8645yvo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-        <script>
-            const homeSearchInput = document.querySelector("#home-search-input");
-            const newsCards = document.querySelectorAll(".news-card");
-            const categoryButtons = document.querySelectorAll(".category-filter-btn");
-
-            let selectedCategory = "all";
-
-            function filterNews() {
-                const query = homeSearchInput.value.toLowerCase();
-
-                newsCards.forEach(function (card) {
-                    const text = card.dataset.search || "";
-                    const category = card.dataset.category || "genel";
-
-                    const matchesSearch = text.includes(query);
-                    const matchesCategory =
-                        selectedCategory === "all" || category === selectedCategory;
-
-                    if (matchesSearch && matchesCategory) {
-                        card.style.display = "block";
-                    } else {
-                        card.style.display = "none";
-                    }
-                });
-            }
-
-            homeSearchInput.addEventListener("input", filterNews);
-
-            categoryButtons.forEach(function (button) {
-                button.addEventListener("click", function () {
-                    categoryButtons.forEach(function (btn) {
-                        btn.classList.remove("active");
-                    });
-
-                    button.classList.add("active");
-                    selectedCategory = button.dataset.category;
-
-                    filterNews();
-                });
-            });
-        </script>
-
-    </body>
-    </html>
+<main id="content" class="site-wrapper" tabindex="-1">
+    <header class="hero">
+        <div><p class="hero-date">HABER BÜLTENİ</p><h1>Günün bülteni</h1></div>
+        <div class="edition-meta"><time datetime="2026-07-15">15 Temmuz 2026</time><span>20 haber</span><a class="edition-subscribe" href="#bulten">Bültene abone ol</a></div>
+    </header>
     
+    
+<section class="edition-stories" data-brief-lang="tr" aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Genel</p>
+            <h2 lang="tr">15 Temmuz darbe girişiminden sonra Türkiye&#x27;de neler değişti?</h2>
+            <p lang="tr">15 Temmuz 2016 gecesi Türkiye, yakın tarihinin en uzun gecelerinden birini yaşadı. Darbe girişimi sokaklara çıkan milyonlarca kişinin, askerin içinde direnen unsurların ve polisin işbirliği ile 16 Temmuz&#x27;un erken saatlerinde bastırıldı. Türkiye&#x27;de darbe girişimini savunan hiçbir siyasi kesim yok. Ancak sonrasında yaşanan değişimlere dair önemli yorum farkları bulunuyor. Peki 15 Temmuz darbe girişimi sonrasında neler yaşandı ve Türkiye nasıl değişti?</p>
+            <div class="card-footer"><span class="source">BBC Türkçe · 15.07.2026 03:56</span>
+            <a class="read-link" href="https://www.bbc.com/turkce/articles/cz9lpdw2qj3o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/cq512d9zqldo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">&#x27;Milli şuur ve vatandaşlık bilinci&#x27;: 15 Temmuz okullarda nasıl anlatılıyor?</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/cn0vlyk40r2o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">FIFA Dünya Kupası&#x27;nı 64 takıma çıkarmayı görüşecek</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/dunya/nato-ittifak-uyesi-olup-ab-uyesi-olmayan-muttefikler-ortak-savunma-acisindan-hayati-onem-tasiyor-951305.html" target="_blank" rel="noopener">NATO: İttifak üyesi olup, AB üyesi olmayan müttefikler, ortak savunma açısından hayati önem taşıyor</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/dunya/abdnin-250-yili-anisina-trump-portreli-para-basilacak-951304.html" target="_blank" rel="noopener">ABD&#x27;nin 250. yılı anısına Trump portreli para basılacak</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+    <section class="feed-tools" aria-labelledby="feed-title">
+        <h2 id="feed-title">Haber akışı</h2>
+        <div class="search-box">
+            <span class="search-icon" aria-hidden="true">Ara</span>
+            <label class="sr-only" for="home-search-input">Bu bültende ara</label>
+            <input type="search" id="home-search-input" placeholder="Bu bültende ara">
+        </div>
+        
+<section class="lang-panel" id="panel-tr" data-lang="tr" aria-label="Türkçe haberler">
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">19</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="genel">Genel <span class="count">8</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="spor">Spor <span class="count">4</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">6</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="teknoloji">Teknoloji <span class="count">1</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Genel</h3><span class="category-count">8 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="&#x27;milli şuur ve vatandaşlik bilinci&#x27;: 15 temmuz okullarda nasil anlatiliyor? 15 temmuz 2016&#x27;daki darbe girişimi anaokulu seviyesi dahil okul müfredatlarinda yer aliyor. peki o gece yaşananlar kitaplarda nasil anlatiliyor? öğrenciler, öğretmenler ve sendikalar memnun mu? milli eğitim bakanliği eleştirilere nasil yanit veriyor? genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>&#x27;Milli şuur ve vatandaşlık bilinci&#x27;: 15 Temmuz okullarda nasıl anlatılıyor?</h3>
+            <p>15 Temmuz 2016&#x27;daki darbe girişimi anaokulu seviyesi dahil okul müfredatlarında yer alıyor. Peki o gece yaşananlar kitaplarda nasıl anlatılıyor? Öğrenciler, öğretmenler ve sendikalar memnun mu? Milli Eğitim Bakanlığı eleştirilere nasıl yanıt veriyor?</p>
+            <div class="source">BBC Türkçe · 15.07.2026 06:25</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cq512d9zqldo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="haluk levent emniyetteki ifadesinde neler söyledi? haluk levent emniyetteki ifadesinde &quot;ahbap çeklerini ve senetlerini kimi yerlerde teminat olarak kullandim. yüksek miktarda borçlandim. bunun adina usulsüzlük diyebilirsiniz ama yolsuzluk diyemezsiniz&quot; dedi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Haluk Levent emniyetteki ifadesinde neler söyledi?</h3>
+            <p>Haluk Levent emniyetteki ifadesinde &quot;Ahbap çeklerini ve senetlerini kimi yerlerde teminat olarak kullandım. Yüksek miktarda borçlandım. Bunun adına usulsüzlük diyebilirsiniz ama yolsuzluk diyemezsiniz&quot; dedi.</p>
+            <div class="source">BBC Türkçe · 15.07.2026 12:32</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cql1lw33p7wo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="çankaya belediye başkani görevden uzaklaştirildi içişleri bakanliğinca, çankaya belediye başkani hüseyin can güner görevden uzaklaştirildi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Çankaya Belediye Başkanı görevden uzaklaştırıldı</h3>
+            <p>İçişleri Bakanlığınca, Çankaya Belediye Başkanı Hüseyin Can Güner görevden uzaklaştırıldı.</p>
+            <div class="source">TRT Haber · 15.07.2026 16:07</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/cankaya-belediye-baskani-gorevden-uzaklastirildi-951300.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="muş&#x27;ta traktör römorku devrildi: 1 ölü, 23 yarali muş&#x27;un bulanik ilçesinde traktörün römorkunun devrilmesi sonucu 1 kişi hayatini kaybetti, 23 kişi yaralandi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Muş&#x27;ta traktör römorku devrildi: 1 ölü, 23 yaralı</h3>
+            <p>Muş&#x27;un Bulanık ilçesinde traktörün römorkunun devrilmesi sonucu 1 kişi hayatını kaybetti, 23 kişi yaralandı.</p>
+            <div class="source">TRT Haber · 15.07.2026 16:06</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/musta-traktor-romorku-devrildi-1-olu-23-yarali-951301.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="numan kurtulmuş: milletimiz darbeler geleneğini tarihin çöplüğüne atti tbmm başkani numan kurtulmuş, &quot;darbeler zincirine milletimiz 15 temmuz gecesinin sabahi damga vurmuş ve artik darbeler geleneğini tarihin çöplüğüne atmiştir&quot; dedi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Numan Kurtulmuş: Milletimiz darbeler geleneğini tarihin çöplüğüne attı</h3>
+            <p>TBMM Başkanı Numan Kurtulmuş, &quot;Darbeler zincirine milletimiz 15 Temmuz gecesinin sabahı damga vurmuş ve artık darbeler geleneğini tarihin çöplüğüne atmıştır&quot; dedi.</p>
+            <div class="source">TRT Haber · 15.07.2026 16:05</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/numan-kurtulmus-milletimiz-darbeler-gelenegini-tarihin-coplugune-atti-951299.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="ankara&#x27;da kontrolden çikan ego otobüsü iş yerine çarpti ankara&#x27;nin mamak ilçesinde kontrolden çikan ego otobüsünün, yol kenarindaki iş yerine çarpmasi sonucu ilk belirlemelere göre 7 kişi yaralandi. kazayla ilgili inceleme sürüyor. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Ankara&#x27;da kontrolden çıkan EGO otobüsü iş yerine çarptı</h3>
+            <p>Ankara&#x27;nın Mamak ilçesinde kontrolden çıkan EGO otobüsünün, yol kenarındaki iş yerine çarpması sonucu ilk belirlemelere göre 7 kişi yaralandı. Kazayla ilgili inceleme sürüyor.</p>
+            <div class="source">TRT Haber · 15.07.2026 15:59</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/ankarada-kontrolden-cikan-ego-otobusu-is-yerine-carpti-951298.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="burhanettin duran&#x27;dan &#x27;onuncu yilinda 15 temmuz: irade bizim, zafer bizim&#x27; makalesi cumhurbaşkanliği iletişim başkani prof. dr. burhanettin duran, 15 temmuz demokrasi ve milli birlik günü vesilesiyle &quot;onuncu yilinda 15 temmuz: irade bizim, zafer bizim&quot; başlikli makale kaleme aldi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Burhanettin Duran&#x27;dan &#x27;Onuncu Yılında 15 Temmuz: İrade Bizim, Zafer Bizim&#x27; makalesi</h3>
+            <p>Cumhurbaşkanlığı İletişim Başkanı Prof. Dr. Burhanettin Duran, 15 Temmuz Demokrasi ve Milli Birlik Günü vesilesiyle &quot;Onuncu Yılında 15 Temmuz: İrade Bizim, Zafer Bizim&quot; başlıklı makale kaleme aldı.</p>
+            <div class="source">TRT Haber · 15.07.2026 15:54</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/burhanettin-durandan-onuncu-yilinda-15-temmuz-irade-bizim-zafer-bizim-makalesi-951297.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="zeytinburnu&#x27;nda 15 saatlik su kesintisi istanbul su ve kanalizasyon idaresi (iski), bölgedeki isale hattinda yapilacak çalişmalar nedeniyle yarin zeytinburnu&#x27;nun bazi mahallelerine 15 saat süreyle su verilemeyeceğini duyurdu. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Zeytinburnu&#x27;nda 15 saatlik su kesintisi</h3>
+            <p>İstanbul Su ve Kanalizasyon İdaresi (İSKİ), bölgedeki isale hattında yapılacak çalışmalar nedeniyle yarın Zeytinburnu&#x27;nun bazı mahallelerine 15 saat süreyle su verilemeyeceğini duyurdu.</p>
+            <div class="source">TRT Haber · 15.07.2026 15:51</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/zeytinburnunda-15-saatlik-su-kesintisi-951296.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Spor</h3><span class="category-count">4 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="fifa dünya kupasi&#x27;ni 64 takima çikarmayi görüşecek fifa başkani gianni infantino, organizasyonun &quot;tüm dünya için&quot; olmasi gerektiğini söyleyerek, bu yilki turnuvanin ardindan erkekler dünya kupasi&#x27;nin 64 takima çikarilmasi planlarinin değerlendirileceğini açikladi. spor bbc türkçe"
+            data-category="spor"
+            lang="tr"
+        >
+            
+            <p class="category-label">Spor</p>
+            <h3>FIFA Dünya Kupası&#x27;nı 64 takıma çıkarmayı görüşecek</h3>
+            <p>FIFA Başkanı Gianni Infantino, organizasyonun &quot;tüm dünya için&quot; olması gerektiğini söyleyerek, bu yılki turnuvanın ardından erkekler Dünya Kupası&#x27;nın 64 takıma çıkarılması planlarının değerlendirileceğini açıkladı.</p>
+            <div class="source">BBC Türkçe · 13.07.2026 14:24</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cn0vlyk40r2o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="su molalari dünya kupasi&#x27;nda daha fazla gole mi yol açti? bbc dünya servisi&#x27;nin ulaştiği, grup aşamasindan çeyrek finallere kadar oynanan 100 maça ilişkin istatistiksel analiz, futbolun yönetim organi fifa tarafindan getirilen tartişmali su molalarinin, oyunun durmasinin ardindan beklenmedik derecede yüksek sayida gole yol açtiğini gösteriyor. spor bbc türkçe"
+            data-category="spor"
+            lang="tr"
+        >
+            
+            <p class="category-label">Spor</p>
+            <h3>Su molaları Dünya Kupası&#x27;nda daha fazla gole mi yol açtı?</h3>
+            <p>BBC Dünya Servisi&#x27;nin ulaştığı, grup aşamasından çeyrek finallere kadar oynanan 100 maça ilişkin istatistiksel analiz, futbolun yönetim organı FIFA tarafından getirilen tartışmalı su molalarının, oyunun durmasının ardından beklenmedik derecede yüksek sayıda gole yol açtığını gösteriyor.</p>
+            <div class="source">BBC Türkçe · 15.07.2026 14:20</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cddld8645yvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="dünya kupasi&#x27;nin ilk finalisti ispanya 2026 fifa dünya kupasi&#x27;nda finale yükselen ilk takim, fransa&#x27;yi 2-0 yenen ispanya oldu. ispanya, finalde 15 temmuz&#x27;da oynanacak ingiltere-norveç maçinin kazananiyla karşi karşiya gelecek. final maçi 19 temmuz&#x27;da oynanacak. spor bbc türkçe"
+            data-category="spor"
+            lang="tr"
+        >
+            
+            <p class="category-label">Spor</p>
+            <h3>Dünya Kupası&#x27;nın ilk finalisti İspanya</h3>
+            <p>2026 FIFA Dünya Kupası&#x27;nda finale yükselen ilk takım, Fransa&#x27;yı 2-0 yenen İspanya oldu. İspanya, finalde 15 Temmuz&#x27;da oynanacak İngiltere-Norveç maçının kazananıyla karşı karşıya gelecek. Final maçı 19 Temmuz&#x27;da oynanacak.</p>
+            <div class="source">BBC Türkçe · 15.07.2026 01:20</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cdx7rg1dnjlo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="yari final ve final maçlarini canli takip edin hiçbir golü kaçirmayin: takvim ve anlik sonuçlar spor bbc türkçe"
+            data-category="spor"
+            lang="tr"
+        >
+            
+            <p class="category-label">Spor</p>
+            <h3>Yarı final ve final maçlarını canlı takip edin</h3>
+            <p>Hiçbir golü kaçırmayın: Takvim ve anlık sonuçlar</p>
+            <div class="source">BBC Türkçe · 04.06.2026 10:01</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cq8pljlkx0wo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">6 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="nato: ittifak üyesi olup, ab üyesi olmayan müttefikler, ortak savunma açisindan hayati önem taşiyor nato genel sekreter yardimcisi radmila shekerinska, avrupa birliği&#x27;nin (ab) daha güçlü savunma çabalarinin nato&#x27;yla uyumlu ve tamamlayici olmasi gerektiğini belirterek, &quot;nato üyesi olup, ab üyesi olmayan müttefiklerin, katkilari ve kabiliyetleri de bu denklemin vazgeçilmez bir parçasidir. ortak savunmamiz açisindan bunlar hayati önem taşiyor&quot; dedi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>NATO: İttifak üyesi olup, AB üyesi olmayan müttefikler, ortak savunma açısından hayati önem taşıyor</h3>
+            <p>NATO Genel Sekreter Yardımcısı Radmila Shekerinska, Avrupa Birliği&#x27;nin (AB) daha güçlü savunma çabalarının NATO&#x27;yla uyumlu ve tamamlayıcı olması gerektiğini belirterek, &quot;NATO üyesi olup, AB üyesi olmayan müttefiklerin, katkıları ve kabiliyetleri de bu denklemin vazgeçilmez bir parçasıdır. Ortak savunmamız açısından bunlar hayati önem taşıyor&quot; dedi.</p>
+            <div class="source">TRT Haber · 15.07.2026 17:25</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/nato-ittifak-uyesi-olup-ab-uyesi-olmayan-muttefikler-ortak-savunma-acisindan-hayati-onem-tasiyor-951305.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="abd&#x27;nin 250. yili anisina trump portreli para basilacak abd hazine bakani scott bessent, ülkenin bağimsizliğinin 250. yili anisina, üzerinde abd başkani donald trump&#x27;in portresinin yer alacaği 1 dolarlik yeni bir &quot;altin para&quot; basilacağini duyurdu. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>ABD&#x27;nin 250. yılı anısına Trump portreli para basılacak</h3>
+            <p>ABD Hazine Bakanı Scott Bessent, ülkenin bağımsızlığının 250. yılı anısına, üzerinde ABD Başkanı Donald Trump&#x27;ın portresinin yer alacağı 1 dolarlık yeni bir &quot;altın para&quot; basılacağını duyurdu.</p>
+            <div class="source">TRT Haber · 15.07.2026 17:13</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/abdnin-250-yili-anisina-trump-portreli-para-basilacak-951304.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="insan plasentasi: tibbi atik mi yoksa mucizevi tedavi mi? pakistan&#x27;da yürütülen bir soruşturmada bir çete, yaşlanma karşiti tedavilerde kullanmak üzere hastanelerden insan plasentasi kaçirmakla suçlaniyor. ancak bu olay, çok daha büyük bir hikâyeyi gözler önüne seriyor: doğumdan sonra atilan geçici organ etrafinda kurulan, hizla büyüyen küresel bir pazar. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>İnsan plasentası: Tıbbi atık mı yoksa mucizevi tedavi mi?</h3>
+            <p>Pakistan&#x27;da yürütülen bir soruşturmada bir çete, yaşlanma karşıtı tedavilerde kullanmak üzere hastanelerden insan plasentası kaçırmakla suçlanıyor. Ancak bu olay, çok daha büyük bir hikâyeyi gözler önüne seriyor: Doğumdan sonra atılan geçici organ etrafında kurulan, hızla büyüyen küresel bir pazar.</p>
+            <div class="source">BBC Türkçe · 15.07.2026 05:30</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cq5159g658go?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="ingiltere - arjantin: altmiş yillik tartişmalar ve bitmeyen rekabet ingiltere, 60 yillik dünya kupasi finali hasretini sona erdirmek için tarihi rekabetin, tartişmali anlarin ve lionel messi faktörünün gölgesinde arjantin karşisina çikiyor dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>İngiltere - Arjantin: Altmış yıllık tartışmalar ve bitmeyen rekabet</h3>
+            <p>İngiltere, 60 yıllık Dünya Kupası finali hasretini sona erdirmek için tarihi rekabetin, tartışmalı anların ve Lionel Messi faktörünün gölgesinde Arjantin karşısına çıkıyor</p>
+            <div class="source">BBC Türkçe · 15.07.2026 14:13</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cvgqgx7rwj7o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="ingilterede 16 ve 17 yaşindaki gençlere gece yarisi sosyal medya kisitlamasi geliyor ingiltere, 16 ve 17 yaş grubundaki gençlerin uyku kalitesini ve odaklanmasini artirmak amaciyla gece yarisi ile sabah 06:00 saatleri arasinda sosyal medya kullanimina kisitlama getirileceğini açikladi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>İngilterede 16 ve 17 yaşındaki gençlere gece yarısı sosyal medya kısıtlaması geliyor</h3>
+            <p>İngiltere, 16 ve 17 yaş grubundaki gençlerin uyku kalitesini ve odaklanmasını artırmak amacıyla gece yarısı ile sabah 06:00 saatleri arasında sosyal medya kullanımına kısıtlama getirileceğini açıkladı.</p>
+            <div class="source">TRT Haber · 15.07.2026 15:45</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/ingilterede-16-ve-17-yasindaki-genclere-gece-yarisi-sosyal-medya-kisitlamasi-geliyor-951295.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="abd&#x27;de yaz saati kalici hale getiriliyor abd temsilciler meclisi yaz saatini kalici hale getirme ve yilda iki kere yapilan saat değişimlerini sonlandirma yönünde oy kullandi. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>ABD&#x27;de yaz saati kalıcı hale getiriliyor</h3>
+            <p>ABD Temsilciler Meclisi yaz saatini kalıcı hale getirme ve yılda iki kere yapılan saat değişimlerini sonlandırma yönünde oy kullandı.</p>
+            <div class="source">BBC Türkçe · 15.07.2026 12:57</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c3vyv41k757o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Teknoloji</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="gökbilimciler en sönük gezegeni tesadüfen fotoğrafladi avrupa güney rasathanesi’nin çok büyük teleskop’u ve james webb uzay teleskobu verilerini inceleyen gökbilimciler, başka bir gezegeni gözlemlemeye çalişirken tesadüfen dünya&#x27;dan doğrudan görüntülenebilen en sönük ötegezegeni keşfetti. teknoloji trt haber"
+            data-category="teknoloji"
+            lang="tr"
+        >
+            
+            <p class="category-label">Teknoloji</p>
+            <h3>Gökbilimciler en sönük gezegeni tesadüfen fotoğrafladı</h3>
+            <p>Avrupa Güney Rasathanesi’nin Çok Büyük Teleskop’u ve James Webb Uzay Teleskobu verilerini inceleyen gökbilimciler, başka bir gezegeni gözlemlemeye çalışırken tesadüfen Dünya&#x27;dan doğrudan görüntülenebilen en sönük ötegezegeni keşfetti.</p>
+            <div class="source">TRT Haber · 15.07.2026 16:30</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/bilim-teknoloji/gokbilimciler-en-sonuk-gezegeni-tesadufen-fotografladi-951303.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section>
+</section>
+
+    </section>
+    
+    <section id="bulten" class="subscribe-box">
+        <h2>Günlük bülten</h2>
+        <p>Günün öne çıkan haberleri e-postana gelsin.</p>
+        <form class="subscribe-form" action="https://buttondown.com/api/emails/embed-subscribe/korhan" method="post" target="_blank">
+            <label class="sr-only" for="bd-email">E-posta adresin</label>
+            <input id="bd-email" type="email" name="email" placeholder="ornek@mail.com" autocomplete="email" required>
+            <button type="submit">Abone ol</button>
+        </form>
+        <p class="subscribe-note">Aboneliği e-postadan onaylayabilir, istediğin zaman iptal edebilirsin.</p>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>AI Haber · RSS kaynaklarından otomatik derlenir</div>
+            <div class="footer-links"><a href="https://github.com/mithdreamer/ai-news-system">GitHub</a> · Korhan ÖRS</div>
+        </div>
+    </footer>
+
+<div id="ios-install-hint" class="ios-hint" hidden>
+    Ana ekrana eklemek için Paylaş <span aria-hidden="true">⎋</span> menüsünden
+    <strong>“Ana Ekrana Ekle”</strong>yi seçin.
+    <button type="button" class="ios-hint-close" aria-label="Kapat">✕</button>
+</div>
+
+</main>
+
+</body>
+</html>

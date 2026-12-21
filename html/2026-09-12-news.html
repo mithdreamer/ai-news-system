@@ -1,713 +1,506 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Günün Haberleri</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 1000px;
-            margin: 40px auto;
-            line-height: 1.6;
-        }
-
-        .stats-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            border: 1px solid #ddd;
-            padding: 12px 20px;
-            border-radius: 8px;
-            min-width: 140px;
-            background: #f7f7f7;
-        }
-
-        .stat-card strong {
-            display: block;
-            color: #444;
-        }
-
-        .stat-card span {
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .featured-list {
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 16px 24px;
-            background: #fafafa;
-            margin-bottom: 35px;
-        }
-
-        .featured-list li {
-            margin-bottom: 8px;
-        }
-
-        .category-title {
-            margin-top: 40px;
-            border-bottom: 2px solid #222;
-            padding-bottom: 6px;
-        }
-
-        .news-card {
-            border: 1px solid #ddd;
-            padding: 16px;
-            margin-bottom: 16px;
-            border-radius: 8px;
-        }
-
-        .news-card h3 {
-            margin-top: 0;
-        }
-
-        .source {
-            font-size: 13px;
-            color: #777;
-            margin-bottom: 8px;
-        }
-
-        a {
-            color: #0066cc;
-        }
-        .search-box {
-    margin: 25px 0;
-    }
-
-        .search-box input {
-            width: 100%;
-            padding: 12px 14px;
-            font-size: 16px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-        }
-
-            .category-filters {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-                margin: 20px 0 30px;
-            }
-
-            .category-filter-btn {
-                padding: 8px 14px;
-                border: 1px solid #ddd;
-                border-radius: 999px;
-                background: #f7f7f7;
-                cursor: pointer;
-            }
-
-            .category-filter-btn.active {
-                background: #222;
-                color: white;
-            }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#215541">
+    <meta name="description" content="Türkçe ve İngilizce haber bülteni. Gelişmeleri ve orijinal kaynakları tek yerde okuyun.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="AI Haber">
+    <title>Günün bülteni | AI Haber</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icons/favicon-32.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/news.css">
+    <script src="assets/js/news.js" defer></script>
 </head>
 <body>
 
-        <nav>
-            <a href="index.html">Güncel Haberler</a> |
-            <a href="archive.html">Arşiv</a> |
-            <a href="search.html">Arama</a>
-        </nav>
-    <h1>Günün Haberleri</h1>
-    <div class="search-box">
-    <input
-        type="text"
-        id="home-search-input"
-        placeholder="Güncel haberlerde ara..."
-    >
-</div>
-
-<div class="category-filters">
-    <button class="category-filter-btn active" data-category="all">Tümü</button>
-    <button class="category-filter-btn" data-category="ekonomi">Ekonomi</button>
-    <button class="category-filter-btn" data-category="teknoloji">Teknoloji</button>
-    <button class="category-filter-btn" data-category="dünya">Dünya</button>
-    <button class="category-filter-btn" data-category="gümrük">Gümrük</button>
-    <button class="category-filter-btn" data-category="genel">Genel</button>
-</div>
-
-
-    <div class="stats-grid">
-
-        <div class="stat-card">
-            <strong>toplam_haber</strong>
-            <span>28</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>ekonomi</strong>
-            <span>1</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>dünya</strong>
-            <span>4</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>teknoloji</strong>
-            <span>3</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>genel</strong>
-            <span>19</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>gümrük</strong>
-            <span>1</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>generated_at</strong>
-            <span>2026-09-12 09:24</span>
-        </div>
-
+<a class="skip-link" href="#content">İçeriğe geç</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AI Haber</a>
+        <nav class="nav-links" aria-label="Ana menü"><a href="index.html" class="active" aria-current="page">Güncel</a><a href="archive.html">Arşiv</a><a href="search.html">Arama</a></nav>
+        <button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button>
     </div>
+</header>
 
-    <h2>🔥 Öne Çıkan Haberler</h2>
-    <ul class="featured-list">
+<nav class="tab-bar" aria-label="Alt menü"><a href="index.html" class="active" aria-current="page"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Güncel</span></a><a href="archive.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M10 12.5h4"/></svg><span>Arşiv</span></a><a href="search.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span>Arama</span></a></nav>
 
-        <li>
-            <a href="https://www.trthaber.com/haber/turkiye/afad-sanayi-bolgelerini-de-depreme-hazirliyor-956638.html" target="_blank">
-                <strong>AFAD, sanayi bölgelerini de depreme hazırlıyor</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/ekonomi/turkiye-ve-azerbaycan-arasinda-3-buyuk-elektrik-projesi-planlaniyor-956633.html" target="_blank">
-                <strong>Türkiye ve Azerbaycan arasında 3 büyük elektrik projesi planlanıyor</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cn07xl1k1v4o?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Google'ın ardından Anthropic'ten de yapay zekayla biyolojik silah uyarısı</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/dunya/abd-temsilciler-meclisinde-yapay-zekaya-iliskin-endiseler-nedeniyle-oturumlarin-surdurulmesi-cagrisi-956637.html" target="_blank">
-                <strong>ABD Temsilciler Meclisinde yapay zekaya ilişkin endişeler nedeniyle oturumların sürdürülmesi çağrısı</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/turkiye/avrupa-ve-turkiye-bu-yil-iki-farkli-yaz-yasadi-956634.html" target="_blank">
-                <strong>Avrupa ve Türkiye bu yıl iki farklı yaz yaşadı</strong>
-            </a>
-        </li>
-
-    </ul>
-
-    <h2 class="category-title">EKONOMI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            afad, sanayi bölgelerini de depreme hazırlıyor
-            afad, olası marmara depremine hazırlık kapsamında i̇stanbul ve bölge illerindeki risklerin azaltılmasına yönelik çalışmalarını sürdürürken, sanayi bölgelerinde de deprem sonrasında binaların ayakta kalması, tedarik zincirinin kesilmemesi ve üretim bantlarının durmaması için çalışmalar yürütüyor.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>AFAD, sanayi bölgelerini de depreme hazırlıyor</h3>
-                    <p>AFAD, olası Marmara depremine hazırlık kapsamında İstanbul ve bölge illerindeki risklerin azaltılmasına yönelik çalışmalarını sürdürürken, sanayi bölgelerinde de deprem sonrasında binaların ayakta kalması, tedarik zincirinin kesilmemesi ve üretim bantlarının durmaması için çalışmalar yürütüyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/afad-sanayi-bolgelerini-de-depreme-hazirliyor-956638.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">DÜNYA</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            türkiye ve azerbaycan arasında 3 büyük elektrik projesi planlanıyor
-            enerji ve tabii kaynaklar bakanı bayraktar, türkiye ve azerbaycan'ın elektrik alanında üç büyük projeyi hayata geçirmeyi planladığını belirtti. projeler arasında nahçıvan-türkiye elektrik hattı, dörtlü yeşil enerji koridoru ve karadeniz'in altından avrupa'ya uzanacak elektrik iletim hattı bulunuyor.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Türkiye ve Azerbaycan arasında 3 büyük elektrik projesi planlanıyor</h3>
-                    <p>Enerji ve Tabii Kaynaklar Bakanı Bayraktar, Türkiye ve Azerbaycan'ın elektrik alanında üç büyük projeyi hayata geçirmeyi planladığını belirtti. Projeler arasında Nahçıvan-Türkiye elektrik hattı, dörtlü yeşil enerji koridoru ve Karadeniz'in altından Avrupa'ya uzanacak elektrik iletim hattı bulunuyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/turkiye-ve-azerbaycan-arasinda-3-buyuk-elektrik-projesi-planlaniyor-956633.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            avrupa ve türkiye bu yıl iki farklı yaz yaşadı
-            yaz aylarında i̇ngiltere'nin kuzeybatısına yerleşen inatçı bir yüksek basınç nedeniyle batı avrupa normalden 3-5 derece fazla ısınırken türkiye'de sıcaklıklar ise mevsim normalleri civarında kaldı ve 2026 yazının bir önceki yaza göre belirgin biçimde serin geçti.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Avrupa ve Türkiye bu yıl iki farklı yaz yaşadı</h3>
-                    <p>Yaz aylarında İngiltere'nin kuzeybatısına yerleşen inatçı bir yüksek basınç nedeniyle Batı Avrupa normalden 3-5 derece fazla ısınırken Türkiye'de sıcaklıklar ise mevsim normalleri civarında kaldı ve 2026 yazının bir önceki yaza göre belirgin biçimde serin geçti.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/avrupa-ve-turkiye-bu-yil-iki-farkli-yaz-yasadi-956634.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            trump 11 eylül anma töreninde konuştu: 'asla unutmayacağız'
-            11 eylül saldırılarının 25. yıldönümünde abd'de new york, pensilvanya ve virginia eyaletlerinde anma etkinlikleri düzenleniyor. doksan farklı ülkeden 2.977 kişinin hayatını kaybettiği saldırıların etkileri dünya genelinde hissedilmeye devam ediyor.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Trump 11 Eylül anma töreninde konuştu: 'Asla unutmayacağız'</h3>
-                    <p>11 Eylül saldırılarının 25. yıldönümünde ABD'de New York, Pensilvanya ve Virginia eyaletlerinde anma etkinlikleri düzenleniyor. Doksan farklı ülkeden 2.977 kişinin hayatını kaybettiği saldırıların etkileri dünya genelinde hissedilmeye devam ediyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/ckgv6p1gll8o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            'tiran dişleri': arnavutluk, diş turizminde yeni türkiye olmayı umuyor
-            balkan ülkesi, yeni bir tıbbi turizm merkezi olmayı hedefliyor.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>'Tiran dişleri': Arnavutluk, diş turizminde yeni Türkiye olmayı umuyor</h3>
-                    <p>Balkan ülkesi, yeni bir tıbbi turizm merkezi olmayı hedefliyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c624w95vnw5o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">TEKNOLOJI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            google'ın ardından anthropic'ten de yapay zekayla biyolojik silah uyarısı
-            anthropic yapay zeka modelinin, biyolojik silah geliştirilmesini destekleyebilecek "kötü amaçlı faaliyetler" için kullanılmasına yönelik girişimler tespit ettiğini ve bunları engellediğini açıkladı.
-            teknoloji
-            bbc türkçe
-            "
-                    data-category="teknoloji"
-                >
-                    <h3>Google'ın ardından Anthropic'ten de yapay zekayla biyolojik silah uyarısı</h3>
-                    <p>Anthropic yapay zeka modelinin, biyolojik silah geliştirilmesini destekleyebilecek "kötü amaçlı faaliyetler" için kullanılmasına yönelik girişimler tespit ettiğini ve bunları engellediğini açıkladı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cn07xl1k1v4o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            abd temsilciler meclisinde yapay zekaya ilişkin endişeler nedeniyle oturumların sürdürülmesi çağrısı
-            abd'de son haftalarda yapay zekanın potansiyeline ilişkin geniş yankı bulan endişelerin ardından temsilciler meclisinde bu konuyla alakalı önlem alınana kadar oturumların sürdürülmesi çağrısı yapıldı.
-            teknoloji
-            trt haber
-            "
-                    data-category="teknoloji"
-                >
-                    <h3>ABD Temsilciler Meclisinde yapay zekaya ilişkin endişeler nedeniyle oturumların sürdürülmesi çağrısı</h3>
-                    <p>ABD'de son haftalarda yapay zekanın potansiyeline ilişkin geniş yankı bulan endişelerin ardından Temsilciler Meclisinde bu konuyla alakalı önlem alınana kadar oturumların sürdürülmesi çağrısı yapıldı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/abd-temsilciler-meclisinde-yapay-zekaya-iliskin-endiseler-nedeniyle-oturumlarin-surdurulmesi-cagrisi-956637.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇nsanlar yapay zekanın kontrolünü elinde tutabilecek mi?
-            yapay zekâ ajanları kontrolsüz bir siber saldırı başlattı ve bu durum sektördeki bazı kişileri endişelendirdi.
-            teknoloji
-            bbc türkçe
-            "
-                    data-category="teknoloji"
-                >
-                    <h3>İnsanlar yapay zekanın kontrolünü elinde tutabilecek mi?</h3>
-                    <p>Yapay zekâ ajanları kontrolsüz bir siber saldırı başlattı ve bu durum sektördeki bazı kişileri endişelendirdi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c20l701x45vo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">GENEL</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            aşil kalkanı: türkiye ve yunanistan arasındaki yumuşama bitiyor mu?
-            türkiye ve yunanistan'ın son dönemde yaptığı karşılıklı deniz parkı ve deniz mekânsal planlama açıklamaları, hava sahası ihlali iddiaları ve farklı bölgesel aktörlerle hizalanmaları ege'de suların tekrar kızışabileceğine işaret ediyor. peki ege'nin iki kıyısında gerilim tekrar artacak mı? yakınlaşma dönemi sona mı erecek?
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Aşil Kalkanı: Türkiye ve Yunanistan arasındaki yumuşama bitiyor mu?</h3>
-                    <p>Türkiye ve Yunanistan'ın son dönemde yaptığı karşılıklı deniz parkı ve deniz mekânsal planlama açıklamaları, hava sahası ihlali iddiaları ve farklı bölgesel aktörlerle hizalanmaları Ege'de suların tekrar kızışabileceğine işaret ediyor. Peki Ege'nin iki kıyısında gerilim tekrar artacak mı? Yakınlaşma dönemi sona mı erecek?</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c4g7vdwzp1yo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            türkiye her beş gölünden dördünü kaybetti, bilim insanları kalanı kurtarmaya çalışıyor
-            dünyanın en önemli kuş göç yollarından biri, türkiye'nin doğusundaki sulak alanlardan geçiyor. bir kuş gözlemcisi ekibinin gösterdiği büyük çaba olmasaydı, bu alanlar toz çölüne dönüşme riskiyle karşı karşıya kalacaktı.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Türkiye her beş gölünden dördünü kaybetti, bilim insanları kalanı kurtarmaya çalışıyor</h3>
-                    <p>Dünyanın en önemli kuş göç yollarından biri, Türkiye'nin doğusundaki sulak alanlardan geçiyor. Bir kuş gözlemcisi ekibinin gösterdiği büyük çaba olmasaydı, bu alanlar toz çölüne dönüşme riskiyle karşı karşıya kalacaktı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/clyl7xekzeyo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            ekrem i̇mamoğlu'na, hakaret davasında 2 yıl 1 ay hapis cezası
-            görevden uzaklaştırılan i̇stanbul büyükşehir belediye (i̇bb) başkanı ekrem i̇mamoğlu hakkında, eski tuzla belediye başkanı şadi yazıcı'nın şikâyeti üzerine açılan hakaret davasında mahkeme iki yıl bir ay hapis cezası verdi. karara karşı istinaf ve temyiz yolu açık.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Ekrem İmamoğlu'na, hakaret davasında 2 yıl 1 ay hapis cezası</h3>
-                    <p>Görevden uzaklaştırılan İstanbul Büyükşehir Belediye (İBB) Başkanı Ekrem İmamoğlu hakkında, eski Tuzla Belediye Başkanı Şadi Yazıcı'nın şikâyeti üzerine açılan hakaret davasında mahkeme iki yıl bir ay hapis cezası verdi. Karara karşı istinaf ve temyiz yolu açık.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cvgy9m66610o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            alabora olan teknenin üzerinde günlerce kalan çocuk kurtarıldı
-            alaska'nın soğuk sularında balık avındayken teknelerinin alabora olması sonucu ağabeyini ve kuzenini kaybeden 15 yaşındaki çocuk, ters dönen teknenin üzerinde iki gün boyunca hayatta kalmayı başardıktan sonra bir balıkçı teknesi tarafından kurtarıldı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Alabora olan teknenin üzerinde günlerce kalan çocuk kurtarıldı</h3>
-                    <p>Alaska'nın soğuk sularında balık avındayken teknelerinin alabora olması sonucu ağabeyini ve kuzenini kaybeden 15 yaşındaki çocuk, ters dönen teknenin üzerinde iki gün boyunca hayatta kalmayı başardıktan sonra bir balıkçı teknesi tarafından kurtarıldı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/alabora-olan-teknenin-uzerinde-gunlerce-kalan-cocuk-kurtarildi-956635.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            motosikletlere sıkın denetim: 8 ayda 9,9 milyon araç denetlendi
-            trafik güvenliğinin artırılmasına yönelik çalışmalar kapsamında yılın 8 ayında 9 milyon 891 bin 408 motosiklet denetlendi. böylece motosikletlere yönelik denetim sayısı, 2021-2025 yıllarının aynı dönemindeki ortalamaya göre yüzde 108 arttı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Motosikletlere sıkın denetim: 8 ayda 9,9 milyon araç denetlendi</h3>
-                    <p>Trafik güvenliğinin artırılmasına yönelik çalışmalar kapsamında yılın 8 ayında 9 milyon 891 bin 408 motosiklet denetlendi. Böylece motosikletlere yönelik denetim sayısı, 2021-2025 yıllarının aynı dönemindeki ortalamaya göre yüzde 108 arttı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/motosikletlere-sikin-denetim-8-ayda-99-milyon-arac-denetlendi-956631.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            'difficult to say with a straight face': tapper reacts to fox news' statement on settlement
-            a settlement has been reached in dominion voting systems' defamation case against fox news, the judge for the case announced. the network will pay more than $787 million to dominion, a lawyer for the company said.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>'Difficult to say with a straight face': Tapper reacts to Fox News' statement on settlement</h3>
-                    <p>A settlement has been reached in Dominion Voting Systems' defamation case against Fox News, the judge for the case announced. The network will pay more than $787 million to Dominion, a lawyer for the company said.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            millions in the us could face massive consequences unless mccarthy can navigate out of a debt trap he set for biden
-            • desantis goes to washington, a place he once despised, looking for support to take on trump • opinion: for the gop to win, it must ditch trump • chris christie mulling 2024 white house bid • analysis: the fire next time has begun burning in tennessee
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</h3>
-                    <p>• DeSantis goes to Washington, a place he once despised, looking for support to take on Trump • Opinion: For the GOP to win, it must ditch Trump • Chris Christie mulling 2024 White House bid • Analysis: The fire next time has begun burning in Tennessee</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            newly released video shows scene of jeremy renner's snowplow accident
-            newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor jeremy renner after a near-fatal snowplow accident in january. the "avengers" actor broke more than 30 bones and suffered other severe injuries. cnn's chloe melas has more.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Newly released video shows scene of Jeremy Renner's snowplow accident</h3>
-                    <p>Newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor Jeremy Renner after a near-fatal snowplow accident in January. The "Avengers" actor broke more than 30 bones and suffered other severe injuries. CNN's Chloe Melas has more.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            lise yıllarında yaşadıklarımızı neden hiç tam anlamıyla aşamıyoruz?
-            ergenlik kültürünün o kafa karıştırıcı kodları, hayatımızın geri kalanını derinden etkileyebilir. ancak bu erken dönem deneyimlerinin bizi nasıl şekillendirdiğini değiştirmemiz de mümkün.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Lise yıllarında yaşadıklarımızı neden hiç tam anlamıyla aşamıyoruz?</h3>
-                    <p>Ergenlik kültürünün o kafa karıştırıcı kodları, hayatımızın geri kalanını derinden etkileyebilir. Ancak bu erken dönem deneyimlerinin bizi nasıl şekillendirdiğini değiştirmemiz de mümkün.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cevwzxyx08lo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            casuslar, stratejiler ve kaçırılan fırsatlar: 11 eylül saldırılarından çıkarılan dersler
-            dünyayı değiştiren i̇kiz kuleler saldırılarından strateji ve istihbarat konusunda dersler çıkarıldı, ancak saldırılara verilen yanıtla ilgili sorular hâlâ devam ediyor.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Casuslar, stratejiler ve kaçırılan fırsatlar: 11 Eylül saldırılarından çıkarılan dersler</h3>
-                    <p>Dünyayı değiştiren İkiz Kuleler saldırılarından strateji ve istihbarat konusunda dersler çıkarıldı, ancak saldırılara verilen yanıtla ilgili sorular hâlâ devam ediyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c4gkqv4w5neo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            ankara'nın barajlarındaki doluluk geçen yıla göre yüzde 108 arttı
-            başkente su sağlayan barajlarda doluluk oranı, geçen yıla göre iki kat artarak yüzde 40,13'e ulaştı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Ankara'nın barajlarındaki doluluk geçen yıla göre yüzde 108 arttı</h3>
-                    <p>Başkente su sağlayan barajlarda doluluk oranı, geçen yıla göre iki kat artarak yüzde 40,13'e ulaştı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/ankaranin-barajlarindaki-doluluk-gecen-yila-gore-yuzde-108-artti-956636.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            yükümlüler doğu'nun okullarını yeni eğitim öğretim yılına hazırladı
-            diyarbakır, elazığ, siirt, mardin, şırnak ve bingöl'de denetimli serbestlik tedbiri uygulanan yükümlüler, okulların bakım, temizlik ve çevre düzenleme çalışmalarına katkı sağladı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Yükümlüler Doğu'nun okullarını yeni eğitim öğretim yılına hazırladı</h3>
-                    <p>Diyarbakır, Elazığ, Siirt, Mardin, Şırnak ve Bingöl'de denetimli serbestlik tedbiri uygulanan yükümlüler, okulların bakım, temizlik ve çevre düzenleme çalışmalarına katkı sağladı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/yukumluler-dogunun-okullarini-yeni-egitim-ogretim-yilina-hazirladi-956632.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            irakta bazı sınır kapıları güvenlik gerekçesiyle kapatıldı
-            irak yönetimi, bazı sınır kapılarında idari ve güvenlik düzenlemeleri kapsamında çalışmalar başlatıldığını ve bu süreç nedeniyle kapıların kapatıldığını duyurdu.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Irakta bazı sınır kapıları güvenlik gerekçesiyle kapatıldı</h3>
-                    <p>Irak yönetimi, bazı sınır kapılarında idari ve güvenlik düzenlemeleri kapsamında çalışmalar başlatıldığını ve bu süreç nedeniyle kapıların kapatıldığını duyurdu.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/irakta-bazi-sinir-kapilari-guvenlik-gerekcesiyle-kapatildi-956630.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            kiralık sosyal konutta başvurular pazartesi başlıyor
-            i̇stanbul'da dar gelirli vatandaşların uygun fiyatlarla konuta erişimini kolaylaştırmak amacıyla hayata geçirilen kiralık sosyal konut projesine başvurular 14 eylül pazartesi başlayacak.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Kiralık sosyal konutta başvurular pazartesi başlıyor</h3>
-                    <p>İstanbul'da dar gelirli vatandaşların uygun fiyatlarla konuta erişimini kolaylaştırmak amacıyla hayata geçirilen kiralık sosyal konut projesine başvurular 14 Eylül Pazartesi başlayacak.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/kiralik-sosyal-konutta-basvurular-pazartesi-basliyor-956629.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            here are the 20 specific fox broadcasts and tweets dominion says were defamatory
-            • fox-dominion trial delay 'is not unusual,' judge says • fox news' defamation battle isn't stopping trump's election lies
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</h3>
-                    <p>• Fox-Dominion trial delay 'is not unusual,' judge says • Fox News' defamation battle isn't stopping Trump's election lies</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            judge in fox news-dominion defamation trial: 'the parties have resolved their case'
-            the judge just announced in court that a settlement has been reached in the historic defamation case between fox news and dominion voting systems.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Judge in Fox News-Dominion defamation trial: 'The parties have resolved their case'</h3>
-                    <p>The judge just announced in court that a settlement has been reached in the historic defamation case between Fox News and Dominion Voting Systems.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            white homeowner accused of shooting a black teen who rang his doorbell turns himself in to face criminal charges
-            • 'a major part of ralph died': aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate new york, officials say
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>White homeowner accused of shooting a Black teen who rang his doorbell turns himself in to face criminal charges</h3>
-                    <p>• 'A major part of Ralph died': Aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate New York, officials say</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/us/kansas-city-ralph-yarl-shooting-tuesday/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            jake gyllenhaal and jamie lee curtis spent the covid-19 lockdown together
-            it's sourdough bread and handstands for jake gyllenhaal and jamie lee curtis.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Jake Gyllenhaal and Jamie Lee Curtis spent the Covid-19 lockdown together</h3>
-                    <p>It's sourdough bread and handstands for Jake Gyllenhaal and Jamie Lee Curtis.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/entertainment/jake-gyllenhaal-jamie-lee-curtis-pandemic-living/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            toddler crawls through white house fence, prompts secret service response
-            a tiny intruder infiltrated white house grounds tuesday, prompting a swift response from the us secret service.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Toddler crawls through White House fence, prompts Secret Service response</h3>
-                    <p>A tiny intruder infiltrated White House grounds Tuesday, prompting a swift response from the US Secret Service.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/politics/white-house-toddler/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">GÜMRÜK</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            yemen'de husiler babülmendep boğazı'ndaki stratejik adayı da ele geçirdi
-            yemen'deki husi milisleri, suudi arabistan destekli hükümet yanlısı güçlerin elindeki stratejik kızıldeniz liman kenti muha'nın ardından, babülmendep boğazı'ndaki meyyun adası'nı da ele geçirdi.
-            gümrük
-            bbc türkçe
-            "
-                    data-category="gümrük"
-                >
-                    <h3>Yemen'de Husiler Babülmendep Boğazı'ndaki stratejik adayı da ele geçirdi</h3>
-                    <p>Yemen'deki Husi milisleri, Suudi Arabistan destekli hükümet yanlısı güçlerin elindeki stratejik Kızıldeniz liman kenti Muha'nın ardından, Babülmendep Boğazı'ndaki Meyyun Adası'nı da ele geçirdi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cly748xzle0o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-        <script>
-            const homeSearchInput = document.querySelector("#home-search-input");
-            const newsCards = document.querySelectorAll(".news-card");
-            const categoryButtons = document.querySelectorAll(".category-filter-btn");
-
-            let selectedCategory = "all";
-
-            function filterNews() {
-                const query = homeSearchInput.value.toLowerCase();
-
-                newsCards.forEach(function (card) {
-                    const text = card.dataset.search || "";
-                    const category = card.dataset.category || "genel";
-
-                    const matchesSearch = text.includes(query);
-                    const matchesCategory =
-                        selectedCategory === "all" || category === selectedCategory;
-
-                    if (matchesSearch && matchesCategory) {
-                        card.style.display = "block";
-                    } else {
-                        card.style.display = "none";
-                    }
-                });
-            }
-
-            homeSearchInput.addEventListener("input", filterNews);
-
-            categoryButtons.forEach(function (button) {
-                button.addEventListener("click", function () {
-                    categoryButtons.forEach(function (btn) {
-                        btn.classList.remove("active");
-                    });
-
-                    button.classList.add("active");
-                    selectedCategory = button.dataset.category;
-
-                    filterNews();
-                });
-            });
-        </script>
-
-    </body>
-    </html>
+<main id="content" class="site-wrapper" tabindex="-1">
+    <header class="hero">
+        <div><p class="hero-date">HABER BÜLTENİ</p><h1>Günün bülteni</h1></div>
+        <div class="edition-meta"><time datetime="2026-09-12">12 Eylül 2026</time><span>28 haber</span><a class="edition-subscribe" href="#bulten">Bültene abone ol</a></div>
+    </header>
+    <div class="lang-tabs" role="group" aria-label="Haber dili"><button type="button" class="lang-tab" data-lang="tr" aria-pressed="true">Türkçe <span class="count">20</span></button><button type="button" class="lang-tab" data-lang="en" aria-pressed="false">İngilizce <span class="count">8</span></button></div>
     
+<section class="edition-stories" data-brief-lang="tr" aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Ekonomi</p>
+            <h2 lang="tr">AFAD, sanayi bölgelerini de depreme hazırlıyor</h2>
+            <p lang="tr">AFAD, olası Marmara depremine hazırlık kapsamında İstanbul ve bölge illerindeki risklerin azaltılmasına yönelik çalışmalarını sürdürürken, sanayi bölgelerinde de deprem sonrasında binaların ayakta kalması, tedarik zincirinin kesilmemesi ve üretim bantlarının durmaması için çalışmalar yürütüyor.</p>
+            <div class="card-footer"><span class="source">TRT Haber · 12.09.2026 12:13</span>
+            <a class="read-link" href="https://www.trthaber.com/haber/turkiye/afad-sanayi-bolgelerini-de-depreme-hazirliyor-956638.html" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/ekonomi/turkiye-ve-azerbaycan-arasinda-3-buyuk-elektrik-projesi-planlaniyor-956633.html" target="_blank" rel="noopener">Türkiye ve Azerbaycan arasında 3 büyük elektrik projesi planlanıyor</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/cn07xl1k1v4o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Google&#x27;ın ardından Anthropic&#x27;ten de yapay zekayla biyolojik silah uyarısı</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/dunya/abd-temsilciler-meclisinde-yapay-zekaya-iliskin-endiseler-nedeniyle-oturumlarin-surdurulmesi-cagrisi-956637.html" target="_blank" rel="noopener">ABD Temsilciler Meclisinde yapay zekaya ilişkin endişeler nedeniyle oturumların sürdürülmesi çağrısı</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/turkiye/avrupa-ve-turkiye-bu-yil-iki-farkli-yaz-yasadi-956634.html" target="_blank" rel="noopener">Avrupa ve Türkiye bu yıl iki farklı yaz yaşadı</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+<section class="edition-stories" data-brief-lang="en" hidden aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Ekonomi</p>
+            <h2 lang="en">&#x27;Difficult to say with a straight face&#x27;: Tapper reacts to Fox News&#x27; statement on settlement</h2>
+            <p lang="en">A settlement has been reached in Dominion Voting Systems&#x27; defamation case against Fox News, the judge for the case announced. The network will pay more than $787 million to Dominion, a lawyer for the company said.</p>
+            <div class="card-footer"><span class="source">CNN  · 19.04.2023 00:17</span>
+            <a class="read-link" href="https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank" rel="noopener">Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank" rel="noopener">Newly released video shows scene of Jeremy Renner&#x27;s snowplow accident</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank" rel="noopener">Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank" rel="noopener">Judge in Fox News-Dominion defamation trial: &#x27;The parties have resolved their case&#x27;</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+    <section class="feed-tools" aria-labelledby="feed-title">
+        <h2 id="feed-title">Haber akışı</h2>
+        <div class="search-box">
+            <span class="search-icon" aria-hidden="true">Ara</span>
+            <label class="sr-only" for="home-search-input">Bu bültende ara</label>
+            <input type="search" id="home-search-input" placeholder="Bu bültende ara">
+        </div>
+        
+<section class="lang-panel" id="panel-tr" data-lang="tr" aria-label="Türkçe haberler">
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">19</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">2</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="teknoloji">Teknoloji <span class="count">3</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">7</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="genel">Genel <span class="count">7</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">2 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="türkiye ve azerbaycan arasinda 3 büyük elektrik projesi planlaniyor enerji ve tabii kaynaklar bakani bayraktar, türkiye ve azerbaycan&#x27;in elektrik alaninda üç büyük projeyi hayata geçirmeyi planladiğini belirtti. projeler arasinda nahçivan-türkiye elektrik hatti, dörtlü yeşil enerji koridoru ve karadeniz&#x27;in altindan avrupa&#x27;ya uzanacak elektrik iletim hatti bulunuyor. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Türkiye ve Azerbaycan arasında 3 büyük elektrik projesi planlanıyor</h3>
+            <p>Enerji ve Tabii Kaynaklar Bakanı Bayraktar, Türkiye ve Azerbaycan&#x27;ın elektrik alanında üç büyük projeyi hayata geçirmeyi planladığını belirtti. Projeler arasında Nahçıvan-Türkiye elektrik hattı, dörtlü yeşil enerji koridoru ve Karadeniz&#x27;in altından Avrupa&#x27;ya uzanacak elektrik iletim hattı bulunuyor.</p>
+            <div class="source">TRT Haber · 12.09.2026 11:46</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/turkiye-ve-azerbaycan-arasinda-3-buyuk-elektrik-projesi-planlaniyor-956633.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="kiralik sosyal konutta başvurular pazartesi başliyor istanbul&#x27;da dar gelirli vatandaşlarin uygun fiyatlarla konuta erişimini kolaylaştirmak amaciyla hayata geçirilen kiralik sosyal konut projesine başvurular 14 eylül pazartesi başlayacak. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Kiralık sosyal konutta başvurular pazartesi başlıyor</h3>
+            <p>İstanbul&#x27;da dar gelirli vatandaşların uygun fiyatlarla konuta erişimini kolaylaştırmak amacıyla hayata geçirilen kiralık sosyal konut projesine başvurular 14 Eylül Pazartesi başlayacak.</p>
+            <div class="source">TRT Haber · 12.09.2026 11:20</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/kiralik-sosyal-konutta-basvurular-pazartesi-basliyor-956629.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Teknoloji</h3><span class="category-count">3 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="google&#x27;in ardindan anthropic&#x27;ten de yapay zekayla biyolojik silah uyarisi anthropic yapay zeka modelinin, biyolojik silah geliştirilmesini destekleyebilecek &quot;kötü amaçli faaliyetler&quot; için kullanilmasina yönelik girişimler tespit ettiğini ve bunlari engellediğini açikladi. teknoloji bbc türkçe"
+            data-category="teknoloji"
+            lang="tr"
+        >
+            
+            <p class="category-label">Teknoloji</p>
+            <h3>Google&#x27;ın ardından Anthropic&#x27;ten de yapay zekayla biyolojik silah uyarısı</h3>
+            <p>Anthropic yapay zeka modelinin, biyolojik silah geliştirilmesini destekleyebilecek &quot;kötü amaçlı faaliyetler&quot; için kullanılmasına yönelik girişimler tespit ettiğini ve bunları engellediğini açıkladı.</p>
+            <div class="source">BBC Türkçe · 11.09.2026 22:14</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cn07xl1k1v4o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="insanlar yapay zekanin kontrolünü elinde tutabilecek mi? yapay zekâ ajanlari kontrolsüz bir siber saldiri başlatti ve bu durum sektördeki bazi kişileri endişelendirdi. teknoloji bbc türkçe"
+            data-category="teknoloji"
+            lang="tr"
+        >
+            
+            <p class="category-label">Teknoloji</p>
+            <h3>İnsanlar yapay zekanın kontrolünü elinde tutabilecek mi?</h3>
+            <p>Yapay zekâ ajanları kontrolsüz bir siber saldırı başlattı ve bu durum sektördeki bazı kişileri endişelendirdi.</p>
+            <div class="source">BBC Türkçe · 12.09.2026 10:21</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c20l701x45vo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="türkiye her beş gölünden dördünü kaybetti, bilim insanlari kalani kurtarmaya çalişiyor dünyanin en önemli kuş göç yollarindan biri, türkiye&#x27;nin doğusundaki sulak alanlardan geçiyor. bir kuş gözlemcisi ekibinin gösterdiği büyük çaba olmasaydi, bu alanlar toz çölüne dönüşme riskiyle karşi karşiya kalacakti. teknoloji bbc türkçe"
+            data-category="teknoloji"
+            lang="tr"
+        >
+            
+            <p class="category-label">Teknoloji</p>
+            <h3>Türkiye her beş gölünden dördünü kaybetti, bilim insanları kalanı kurtarmaya çalışıyor</h3>
+            <p>Dünyanın en önemli kuş göç yollarından biri, Türkiye&#x27;nin doğusundaki sulak alanlardan geçiyor. Bir kuş gözlemcisi ekibinin gösterdiği büyük çaba olmasaydı, bu alanlar toz çölüne dönüşme riskiyle karşı karşıya kalacaktı.</p>
+            <div class="source">BBC Türkçe · 11.09.2026 19:40</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/clyl7xekzeyo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">7 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="abd temsilciler meclisinde yapay zekaya ilişkin endişeler nedeniyle oturumlarin sürdürülmesi çağrisi abd&#x27;de son haftalarda yapay zekanin potansiyeline ilişkin geniş yanki bulan endişelerin ardindan temsilciler meclisinde bu konuyla alakali önlem alinana kadar oturumlarin sürdürülmesi çağrisi yapildi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>ABD Temsilciler Meclisinde yapay zekaya ilişkin endişeler nedeniyle oturumların sürdürülmesi çağrısı</h3>
+            <p>ABD&#x27;de son haftalarda yapay zekanın potansiyeline ilişkin geniş yankı bulan endişelerin ardından Temsilciler Meclisinde bu konuyla alakalı önlem alınana kadar oturumların sürdürülmesi çağrısı yapıldı.</p>
+            <div class="source">TRT Haber · 12.09.2026 12:10</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/abd-temsilciler-meclisinde-yapay-zekaya-iliskin-endiseler-nedeniyle-oturumlarin-surdurulmesi-cagrisi-956637.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="avrupa ve türkiye bu yil iki farkli yaz yaşadi yaz aylarinda ingiltere&#x27;nin kuzeybatisina yerleşen inatçi bir yüksek basinç nedeniyle bati avrupa normalden 3-5 derece fazla isinirken türkiye&#x27;de sicakliklar ise mevsim normalleri civarinda kaldi ve 2026 yazinin bir önceki yaza göre belirgin biçimde serin geçti. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Avrupa ve Türkiye bu yıl iki farklı yaz yaşadı</h3>
+            <p>Yaz aylarında İngiltere&#x27;nin kuzeybatısına yerleşen inatçı bir yüksek basınç nedeniyle Batı Avrupa normalden 3-5 derece fazla ısınırken Türkiye&#x27;de sıcaklıklar ise mevsim normalleri civarında kaldı ve 2026 yazının bir önceki yaza göre belirgin biçimde serin geçti.</p>
+            <div class="source">TRT Haber · 12.09.2026 11:55</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/avrupa-ve-turkiye-bu-yil-iki-farkli-yaz-yasadi-956634.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="aşil kalkani: türkiye ve yunanistan arasindaki yumuşama bitiyor mu? türkiye ve yunanistan&#x27;in son dönemde yaptiği karşilikli deniz parki ve deniz mekânsal planlama açiklamalari, hava sahasi ihlali iddialari ve farkli bölgesel aktörlerle hizalanmalari ege&#x27;de sularin tekrar kizişabileceğine işaret ediyor. peki ege&#x27;nin iki kiyisinda gerilim tekrar artacak mi? yakinlaşma dönemi sona mi erecek? dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Aşil Kalkanı: Türkiye ve Yunanistan arasındaki yumuşama bitiyor mu?</h3>
+            <p>Türkiye ve Yunanistan&#x27;ın son dönemde yaptığı karşılıklı deniz parkı ve deniz mekânsal planlama açıklamaları, hava sahası ihlali iddiaları ve farklı bölgesel aktörlerle hizalanmaları Ege&#x27;de suların tekrar kızışabileceğine işaret ediyor. Peki Ege&#x27;nin iki kıyısında gerilim tekrar artacak mı? Yakınlaşma dönemi sona mı erecek?</p>
+            <div class="source">BBC Türkçe · 12.09.2026 10:16</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c4g7vdwzp1yo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="trump 11 eylül anma töreninde konuştu: &#x27;asla unutmayacağiz&#x27; 11 eylül saldirilarinin 25. yildönümünde abd&#x27;de new york, pensilvanya ve virginia eyaletlerinde anma etkinlikleri düzenleniyor. doksan farkli ülkeden 2.977 kişinin hayatini kaybettiği saldirilarin etkileri dünya genelinde hissedilmeye devam ediyor. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Trump 11 Eylül anma töreninde konuştu: &#x27;Asla unutmayacağız&#x27;</h3>
+            <p>11 Eylül saldırılarının 25. yıldönümünde ABD&#x27;de New York, Pensilvanya ve Virginia eyaletlerinde anma etkinlikleri düzenleniyor. Doksan farklı ülkeden 2.977 kişinin hayatını kaybettiği saldırıların etkileri dünya genelinde hissedilmeye devam ediyor.</p>
+            <div class="source">BBC Türkçe · 11.09.2026 19:22</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/ckgv6p1gll8o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="alabora olan teknenin üzerinde günlerce kalan çocuk kurtarildi alaska&#x27;nin soğuk sularinda balik avindayken teknelerinin alabora olmasi sonucu ağabeyini ve kuzenini kaybeden 15 yaşindaki çocuk, ters dönen teknenin üzerinde iki gün boyunca hayatta kalmayi başardiktan sonra bir balikçi teknesi tarafindan kurtarildi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Alabora olan teknenin üzerinde günlerce kalan çocuk kurtarıldı</h3>
+            <p>Alaska&#x27;nın soğuk sularında balık avındayken teknelerinin alabora olması sonucu ağabeyini ve kuzenini kaybeden 15 yaşındaki çocuk, ters dönen teknenin üzerinde iki gün boyunca hayatta kalmayı başardıktan sonra bir balıkçı teknesi tarafından kurtarıldı.</p>
+            <div class="source">TRT Haber · 12.09.2026 11:53</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/alabora-olan-teknenin-uzerinde-gunlerce-kalan-cocuk-kurtarildi-956635.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="yemen&#x27;de husiler babülmendep boğazi&#x27;ndaki stratejik adayi da ele geçirdi yemen&#x27;deki husi milisleri, suudi arabistan destekli hükümet yanlisi güçlerin elindeki stratejik kizildeniz liman kenti muha&#x27;nin ardindan, babülmendep boğazi&#x27;ndaki meyyun adasi&#x27;ni da ele geçirdi. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Yemen&#x27;de Husiler Babülmendep Boğazı&#x27;ndaki stratejik adayı da ele geçirdi</h3>
+            <p>Yemen&#x27;deki Husi milisleri, Suudi Arabistan destekli hükümet yanlısı güçlerin elindeki stratejik Kızıldeniz liman kenti Muha&#x27;nın ardından, Babülmendep Boğazı&#x27;ndaki Meyyun Adası&#x27;nı da ele geçirdi.</p>
+            <div class="source">BBC Türkçe · 11.09.2026 23:00</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cly748xzle0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="irakta bazi sinir kapilari güvenlik gerekçesiyle kapatildi irak yönetimi, bazi sinir kapilarinda idari ve güvenlik düzenlemeleri kapsaminda çalişmalar başlatildiğini ve bu süreç nedeniyle kapilarin kapatildiğini duyurdu. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Irakta bazı sınır kapıları güvenlik gerekçesiyle kapatıldı</h3>
+            <p>Irak yönetimi, bazı sınır kapılarında idari ve güvenlik düzenlemeleri kapsamında çalışmalar başlatıldığını ve bu süreç nedeniyle kapıların kapatıldığını duyurdu.</p>
+            <div class="source">TRT Haber · 12.09.2026 11:24</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/irakta-bazi-sinir-kapilari-guvenlik-gerekcesiyle-kapatildi-956630.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Genel</h3><span class="category-count">7 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="ekrem imamoğlu&#x27;na, hakaret davasinda 2 yil 1 ay hapis cezasi görevden uzaklaştirilan istanbul büyükşehir belediye (ibb) başkani ekrem imamoğlu hakkinda, eski tuzla belediye başkani şadi yazici&#x27;nin şikâyeti üzerine açilan hakaret davasinda mahkeme iki yil bir ay hapis cezasi verdi. karara karşi istinaf ve temyiz yolu açik. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Ekrem İmamoğlu&#x27;na, hakaret davasında 2 yıl 1 ay hapis cezası</h3>
+            <p>Görevden uzaklaştırılan İstanbul Büyükşehir Belediye (İBB) Başkanı Ekrem İmamoğlu hakkında, eski Tuzla Belediye Başkanı Şadi Yazıcı&#x27;nın şikâyeti üzerine açılan hakaret davasında mahkeme iki yıl bir ay hapis cezası verdi. Karara karşı istinaf ve temyiz yolu açık.</p>
+            <div class="source">BBC Türkçe · 11.09.2026 19:08</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cvgy9m66610o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="motosikletlere sikin denetim: 8 ayda 9,9 milyon araç denetlendi trafik güvenliğinin artirilmasina yönelik çalişmalar kapsaminda yilin 8 ayinda 9 milyon 891 bin 408 motosiklet denetlendi. böylece motosikletlere yönelik denetim sayisi, 2021-2025 yillarinin ayni dönemindeki ortalamaya göre yüzde 108 artti. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Motosikletlere sıkın denetim: 8 ayda 9,9 milyon araç denetlendi</h3>
+            <p>Trafik güvenliğinin artırılmasına yönelik çalışmalar kapsamında yılın 8 ayında 9 milyon 891 bin 408 motosiklet denetlendi. Böylece motosikletlere yönelik denetim sayısı, 2021-2025 yıllarının aynı dönemindeki ortalamaya göre yüzde 108 arttı.</p>
+            <div class="source">TRT Haber · 12.09.2026 11:27</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/motosikletlere-sikin-denetim-8-ayda-99-milyon-arac-denetlendi-956631.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="&#x27;tiran dişleri&#x27;: arnavutluk, diş turizminde yeni türkiye olmayi umuyor balkan ülkesi, yeni bir tibbi turizm merkezi olmayi hedefliyor. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>&#x27;Tiran dişleri&#x27;: Arnavutluk, diş turizminde yeni Türkiye olmayı umuyor</h3>
+            <p>Balkan ülkesi, yeni bir tıbbi turizm merkezi olmayı hedefliyor.</p>
+            <div class="source">BBC Türkçe · 12.09.2026 10:20</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c624w95vnw5o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="lise yillarinda yaşadiklarimizi neden hiç tam anlamiyla aşamiyoruz? ergenlik kültürünün o kafa kariştirici kodlari, hayatimizin geri kalanini derinden etkileyebilir. ancak bu erken dönem deneyimlerinin bizi nasil şekillendirdiğini değiştirmemiz de mümkün. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Lise yıllarında yaşadıklarımızı neden hiç tam anlamıyla aşamıyoruz?</h3>
+            <p>Ergenlik kültürünün o kafa karıştırıcı kodları, hayatımızın geri kalanını derinden etkileyebilir. Ancak bu erken dönem deneyimlerinin bizi nasıl şekillendirdiğini değiştirmemiz de mümkün.</p>
+            <div class="source">BBC Türkçe · 12.09.2026 10:19</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cevwzxyx08lo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="casuslar, stratejiler ve kaçirilan firsatlar: 11 eylül saldirilarindan çikarilan dersler dünyayi değiştiren ikiz kuleler saldirilarindan strateji ve istihbarat konusunda dersler çikarildi, ancak saldirilara verilen yanitla ilgili sorular hâlâ devam ediyor. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Casuslar, stratejiler ve kaçırılan fırsatlar: 11 Eylül saldırılarından çıkarılan dersler</h3>
+            <p>Dünyayı değiştiren İkiz Kuleler saldırılarından strateji ve istihbarat konusunda dersler çıkarıldı, ancak saldırılara verilen yanıtla ilgili sorular hâlâ devam ediyor.</p>
+            <div class="source">BBC Türkçe · 11.09.2026 08:28</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c4gkqv4w5neo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="ankara&#x27;nin barajlarindaki doluluk geçen yila göre yüzde 108 artti başkente su sağlayan barajlarda doluluk orani, geçen yila göre iki kat artarak yüzde 40,13&#x27;e ulaşti. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Ankara&#x27;nın barajlarındaki doluluk geçen yıla göre yüzde 108 arttı</h3>
+            <p>Başkente su sağlayan barajlarda doluluk oranı, geçen yıla göre iki kat artarak yüzde 40,13&#x27;e ulaştı.</p>
+            <div class="source">TRT Haber · 12.09.2026 11:59</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/ankaranin-barajlarindaki-doluluk-gecen-yila-gore-yuzde-108-artti-956636.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="yükümlüler doğu&#x27;nun okullarini yeni eğitim öğretim yilina hazirladi diyarbakir, elaziğ, siirt, mardin, şirnak ve bingöl&#x27;de denetimli serbestlik tedbiri uygulanan yükümlüler, okullarin bakim, temizlik ve çevre düzenleme çalişmalarina katki sağladi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Yükümlüler Doğu&#x27;nun okullarını yeni eğitim öğretim yılına hazırladı</h3>
+            <p>Diyarbakır, Elazığ, Siirt, Mardin, Şırnak ve Bingöl&#x27;de denetimli serbestlik tedbiri uygulanan yükümlüler, okulların bakım, temizlik ve çevre düzenleme çalışmalarına katkı sağladı.</p>
+            <div class="source">TRT Haber · 12.09.2026 11:38</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/yukumluler-dogunun-okullarini-yeni-egitim-ogretim-yilina-hazirladi-956632.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section>
+</section>
+
+<section class="lang-panel" id="panel-en" data-lang="en" aria-label="İngilizce haberler" hidden>
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">7</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">1</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">6</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="millions in the us could face massive consequences unless mccarthy can navigate out of a debt trap he set for biden • desantis goes to washington, a place he once despised, looking for support to take on trump • opinion: for the gop to win, it must ditch trump • chris christie mulling 2024 white house bid • analysis: the fire next time has begun burning in tennessee ekonomi cnn "
+            data-category="ekonomi"
+            lang="en"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</h3>
+            <p>• DeSantis goes to Washington, a place he once despised, looking for support to take on Trump • Opinion: For the GOP to win, it must ditch Trump • Chris Christie mulling 2024 White House bid • Analysis: The fire next time has begun burning in Tennessee</p>
+            <div class="source">CNN  · 18.04.2023 23:34</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">6 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="newly released video shows scene of jeremy renner&#x27;s snowplow accident newly released body camera footage shows firefighters and sheriff&#x27;s deputies rushing to help actor jeremy renner after a near-fatal snowplow accident in january. the &quot;avengers&quot; actor broke more than 30 bones and suffered other severe injuries. cnn&#x27;s chloe melas has more. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Newly released video shows scene of Jeremy Renner&#x27;s snowplow accident</h3>
+            <p>Newly released body camera footage shows firefighters and sheriff&#x27;s deputies rushing to help actor Jeremy Renner after a near-fatal snowplow accident in January. The &quot;Avengers&quot; actor broke more than 30 bones and suffered other severe injuries. CNN&#x27;s Chloe Melas has more.</p>
+            <div class="source">CNN  · 18.04.2023 17:09</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="here are the 20 specific fox broadcasts and tweets dominion says were defamatory • fox-dominion trial delay &#x27;is not unusual,&#x27; judge says • fox news&#x27; defamation battle isn&#x27;t stopping trump&#x27;s election lies dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</h3>
+            <p>• Fox-Dominion trial delay &#x27;is not unusual,&#x27; judge says • Fox News&#x27; defamation battle isn&#x27;t stopping Trump&#x27;s election lies</p>
+            <div class="source">CNN  · 17.04.2023 19:01</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="judge in fox news-dominion defamation trial: &#x27;the parties have resolved their case&#x27; the judge just announced in court that a settlement has been reached in the historic defamation case between fox news and dominion voting systems. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Judge in Fox News-Dominion defamation trial: &#x27;The parties have resolved their case&#x27;</h3>
+            <p>The judge just announced in court that a settlement has been reached in the historic defamation case between Fox News and Dominion Voting Systems.</p>
+            <div class="source">CNN  · 19.04.2023 11:28</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="white homeowner accused of shooting a black teen who rang his doorbell turns himself in to face criminal charges • &#x27;a major part of ralph died&#x27;: aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate new york, officials say dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>White homeowner accused of shooting a Black teen who rang his doorbell turns himself in to face criminal charges</h3>
+            <p>• &#x27;A major part of Ralph died&#x27;: Aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate New York, officials say</p>
+            <div class="source">CNN  · 19.04.2023 07:29</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/us/kansas-city-ralph-yarl-shooting-tuesday/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="jake gyllenhaal and jamie lee curtis spent the covid-19 lockdown together it&#x27;s sourdough bread and handstands for jake gyllenhaal and jamie lee curtis. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Jake Gyllenhaal and Jamie Lee Curtis spent the Covid-19 lockdown together</h3>
+            <p>It&#x27;s sourdough bread and handstands for Jake Gyllenhaal and Jamie Lee Curtis.</p>
+            <div class="source">CNN  · 18.04.2023 17:40</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/entertainment/jake-gyllenhaal-jamie-lee-curtis-pandemic-living/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="toddler crawls through white house fence, prompts secret service response a tiny intruder infiltrated white house grounds tuesday, prompting a swift response from the us secret service. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Toddler crawls through White House fence, prompts Secret Service response</h3>
+            <p>A tiny intruder infiltrated White House grounds Tuesday, prompting a swift response from the US Secret Service.</p>
+            <div class="source">CNN  · 18.04.2023 20:38</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/politics/white-house-toddler/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+</div></section>
+</section>
+
+    </section>
+    
+    <section id="bulten" class="subscribe-box">
+        <h2>Günlük bülten</h2>
+        <p>Günün öne çıkan haberleri e-postana gelsin.</p>
+        <form class="subscribe-form" action="https://buttondown.com/api/emails/embed-subscribe/korhan" method="post" target="_blank">
+            <label class="sr-only" for="bd-email">E-posta adresin</label>
+            <input id="bd-email" type="email" name="email" placeholder="ornek@mail.com" autocomplete="email" required>
+            <button type="submit">Abone ol</button>
+        </form>
+        <p class="subscribe-note">Aboneliği e-postadan onaylayabilir, istediğin zaman iptal edebilirsin.</p>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>AI Haber · RSS kaynaklarından otomatik derlenir</div>
+            <div class="footer-links"><a href="https://github.com/mithdreamer/ai-news-system">GitHub</a> · Korhan ÖRS</div>
+        </div>
+    </footer>
+
+<div id="ios-install-hint" class="ios-hint" hidden>
+    Ana ekrana eklemek için Paylaş <span aria-hidden="true">⎋</span> menüsünden
+    <strong>“Ana Ekrana Ekle”</strong>yi seçin.
+    <button type="button" class="ios-hint-close" aria-label="Kapat">✕</button>
+</div>
+
+</main>
+
+</body>
+</html>

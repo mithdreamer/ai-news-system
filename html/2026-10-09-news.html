@@ -1,699 +1,506 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Günün Haberleri</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 1000px;
-            margin: 40px auto;
-            line-height: 1.6;
-        }
-
-        .stats-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            border: 1px solid #ddd;
-            padding: 12px 20px;
-            border-radius: 8px;
-            min-width: 140px;
-            background: #f7f7f7;
-        }
-
-        .stat-card strong {
-            display: block;
-            color: #444;
-        }
-
-        .stat-card span {
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .featured-list {
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 16px 24px;
-            background: #fafafa;
-            margin-bottom: 35px;
-        }
-
-        .featured-list li {
-            margin-bottom: 8px;
-        }
-
-        .category-title {
-            margin-top: 40px;
-            border-bottom: 2px solid #222;
-            padding-bottom: 6px;
-        }
-
-        .news-card {
-            border: 1px solid #ddd;
-            padding: 16px;
-            margin-bottom: 16px;
-            border-radius: 8px;
-        }
-
-        .news-card h3 {
-            margin-top: 0;
-        }
-
-        .source {
-            font-size: 13px;
-            color: #777;
-            margin-bottom: 8px;
-        }
-
-        a {
-            color: #0066cc;
-        }
-        .search-box {
-    margin: 25px 0;
-    }
-
-        .search-box input {
-            width: 100%;
-            padding: 12px 14px;
-            font-size: 16px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-        }
-
-            .category-filters {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-                margin: 20px 0 30px;
-            }
-
-            .category-filter-btn {
-                padding: 8px 14px;
-                border: 1px solid #ddd;
-                border-radius: 999px;
-                background: #f7f7f7;
-                cursor: pointer;
-            }
-
-            .category-filter-btn.active {
-                background: #222;
-                color: white;
-            }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#215541">
+    <meta name="description" content="Türkçe ve İngilizce haber bülteni. Gelişmeleri ve orijinal kaynakları tek yerde okuyun.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="AI Haber">
+    <title>Günün bülteni | AI Haber</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icons/favicon-32.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/news.css">
+    <script src="assets/js/news.js" defer></script>
 </head>
 <body>
 
-        <nav>
-            <a href="index.html">Güncel Haberler</a> |
-            <a href="archive.html">Arşiv</a> |
-            <a href="search.html">Arama</a>
-        </nav>
-    <h1>Günün Haberleri</h1>
-    <div class="search-box">
-    <input
-        type="text"
-        id="home-search-input"
-        placeholder="Güncel haberlerde ara..."
-    >
-</div>
-
-<div class="category-filters">
-    <button class="category-filter-btn active" data-category="all">Tümü</button>
-    <button class="category-filter-btn" data-category="ekonomi">Ekonomi</button>
-    <button class="category-filter-btn" data-category="teknoloji">Teknoloji</button>
-    <button class="category-filter-btn" data-category="dünya">Dünya</button>
-    <button class="category-filter-btn" data-category="gümrük">Gümrük</button>
-    <button class="category-filter-btn" data-category="genel">Genel</button>
-</div>
-
-
-    <div class="stats-grid">
-
-        <div class="stat-card">
-            <strong>toplam_haber</strong>
-            <span>28</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>genel</strong>
-            <span>23</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>dünya</strong>
-            <span>3</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>ekonomi</strong>
-            <span>2</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>generated_at</strong>
-            <span>2026-10-09 11:55</span>
-        </div>
-
+<a class="skip-link" href="#content">İçeriğe geç</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AI Haber</a>
+        <nav class="nav-links" aria-label="Ana menü"><a href="index.html" class="active" aria-current="page">Güncel</a><a href="archive.html">Arşiv</a><a href="search.html">Arama</a></nav>
+        <button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button>
     </div>
+</header>
 
-    <h2>🔥 Öne Çıkan Haberler</h2>
-    <ul class="featured-list">
+<nav class="tab-bar" aria-label="Alt menü"><a href="index.html" class="active" aria-current="page"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Güncel</span></a><a href="archive.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M10 12.5h4"/></svg><span>Arşiv</span></a><a href="search.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span>Arama</span></a></nav>
 
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/c6wyr1ln2z8eo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Nobel Barış Ödülü, Gazze savaş suçları soruşturma komisyonu başkanı Navi Pillay'e verildi</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cm4g12gydw28o?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Keskin nişancılar ve havan topları: Yemen'de çocukların tehlikeli okul yolu</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cmkg7n4xd0p1o?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Fon krizi AKP'de nasıl tartışılıyor, hangi adımlar atılabilir?</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/c5rmy7wkek47o?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Akın Gürlek: '214 kişi üç fondan yaklaşık 188 milyar lira kar elde etti'</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/ckgeljxrzx9xo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>17 yatırım fonuna ait ödemeler başladı</strong>
-            </a>
-        </li>
-
-    </ul>
-
-    <h2 class="category-title">GENEL</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            nobel barış ödülü, gazze savaş suçları soruşturma komisyonu başkanı navi pillay'e verildi
-            eski bm i̇nsan hakları yüksek komiseri navi pillay, 2026 nobel barış ödülü'nü kazandı. güney afrikalı hukukçu, eylül 2025'te i̇srail'in "gazze'de soykırım işlediği" sonucuna varan bm soruşturma komisyonuna başkanlık etmişti.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Nobel Barış Ödülü, Gazze savaş suçları soruşturma komisyonu başkanı Navi Pillay'e verildi</h3>
-                    <p>Eski BM İnsan Hakları Yüksek Komiseri Navi Pillay, 2026 Nobel Barış Ödülü'nü kazandı. Güney Afrikalı hukukçu, Eylül 2025'te İsrail'in "Gazze'de soykırım işlediği" sonucuna varan BM soruşturma komisyonuna başkanlık etmişti.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c6wyr1ln2z8eo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            keskin nişancılar ve havan topları: yemen'de çocukların tehlikeli okul yolu
-            bbc dünya servici, uluslararası basından çok az erişimin olduğu taiz'de savaştan etkilenen çocuklarla, öğretmenlerle ve ailelerle konuştu. 10 yaşındaki rafeef doktor olmak istiyor. ancak her okula gidişinde, sırtı keskin nişancılara dönük bir şekilde yokuş yukarı yürümek zorunda kalıyor: "korkuyorum" diyor.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Keskin nişancılar ve havan topları: Yemen'de çocukların tehlikeli okul yolu</h3>
-                    <p>BBC Dünya Servici, uluslararası basından çok az erişimin olduğu Taiz'de savaştan etkilenen çocuklarla, öğretmenlerle ve ailelerle konuştu. 10 yaşındaki Rafeef doktor olmak istiyor. Ancak her okula gidişinde, sırtı keskin nişancılara dönük bir şekilde yokuş yukarı yürümek zorunda kalıyor: "Korkuyorum" diyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cm4g12gydw28o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            fon krizi akp'de nasıl tartışılıyor, hangi adımlar atılabilir?
-            akp kulislerinde krizin, şimdiye kadar parti yönetiminde en fazla rahatsızlık yaratan konulardan biri olduğu belirtilirken, sadece sorumluların değil, sistemdeki zafiyetlerin de ortaya çıkarılması gerektiği görüşü dile getiriliyor
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Fon krizi AKP'de nasıl tartışılıyor, hangi adımlar atılabilir?</h3>
-                    <p>AKP kulislerinde krizin, şimdiye kadar parti yönetiminde en fazla rahatsızlık yaratan konulardan biri olduğu belirtilirken, sadece sorumluların değil, sistemdeki zafiyetlerin de ortaya çıkarılması gerektiği görüşü dile getiriliyor</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cmkg7n4xd0p1o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            17 yatırım fonuna ait ödemeler başladı
-            fon krizinde 1 milyon tl'ye kadar yatırımcı ödemelerinin bugün başlaması bekleniyor. cumhurbaşkanı yardımcısı cevdet yılmaz, 7 ekim'de tbmm genel kurulu'nda bu konuda bilgi verdi.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>17 yatırım fonuna ait ödemeler başladı</h3>
-                    <p>Fon krizinde 1 milyon TL'ye kadar yatırımcı ödemelerinin bugün başlaması bekleniyor. Cumhurbaşkanı Yardımcısı Cevdet Yılmaz, 7 Ekim'de TBMM Genel Kurulu'nda bu konuda bilgi verdi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/ckgeljxrzx9xo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            bakan göktaş'tan fon iddialarıyla ilgili isimlere suç duyurusu
-            aile ve sosyal hizmetler bakanı mahinur özdemir göktaş, şahsını ve ailesini hedef alan "fon" iddialarına ilişkin ümit özlale, cemal enginyurt ve ali mahir başarır hakkında suç duyurusunda bulunduğunu bildirdi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Bakan Göktaş'tan fon iddialarıyla ilgili isimlere suç duyurusu</h3>
-                    <p>Aile ve Sosyal Hizmetler Bakanı Mahinur Özdemir Göktaş, şahsını ve ailesini hedef alan "fon" iddialarına ilişkin Ümit Özlale, Cemal Enginyurt ve Ali Mahir Başarır hakkında suç duyurusunda bulunduğunu bildirdi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/bakan-goktastan-fon-iddialariyla-ilgili-isimlere-suc-duyurusu-959654.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            dört gazeteciye fon iddiaları soruşturması
-            i̇stanbul cumhuriyet başsavcılığı'nın "kamuoyunu yanıltıcı nitelikle yayın ve paylaşımlar" soruşturmasında sözcü gazetesi editörü mustafa balcı ve şaban sevinç gözaltına alındı. i̇smail saymaz ve murat ağırel'in "şüpheli" sıfatıyla ifadesi alınacak.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Dört gazeteciye fon iddiaları soruşturması</h3>
-                    <p>İstanbul Cumhuriyet Başsavcılığı'nın "kamuoyunu yanıltıcı nitelikle yayın ve paylaşımlar" soruşturmasında Sözcü gazetesi editörü Mustafa Balcı ve Şaban Sevinç gözaltına alındı. İsmail Saymaz ve Murat Ağırel'in "şüpheli" sıfatıyla ifadesi alınacak.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cwvg0e409xp3o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            maltepe'de çöken binada beş kişi hayatını kaybetti
-            i̇stanbul'un maltepe ilçesinde yedi katlı bir binadaki çökme sonucu hayatını kaybedenlerin sayısı beşe yükseldi. 9 ekim itibarıyla arama kurtarma çalışmaları tamamlandı. üçü çocuk 10 kişinin de yaralı kurtarıldığı bildirildi.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Maltepe'de çöken binada beş kişi hayatını kaybetti</h3>
-                    <p>İstanbul'un Maltepe ilçesinde yedi katlı bir binadaki çökme sonucu hayatını kaybedenlerin sayısı beşe yükseldi. 9 Ekim itibarıyla arama kurtarma çalışmaları tamamlandı. Üçü çocuk 10 kişinin de yaralı kurtarıldığı bildirildi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cj93zg0k2p97o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            türkiye yeni bir yağışlı sistemin etkisi altına girecek
-            türkiye yeni bir yağışlı sistemin etkisi altına girmeye hazırlanıyor. hafta sonu yurt genelinde mevsim normalleri civarında seyreden hava sıcaklıkları, önümüzdeki haftanın başından itibaren yerini yağışlı bir sisteme ve kademeli sıcaklık düşüşüne bırakacak.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Türkiye yeni bir yağışlı sistemin etkisi altına girecek</h3>
-                    <p>Türkiye yeni bir yağışlı sistemin etkisi altına girmeye hazırlanıyor. Hafta sonu yurt genelinde mevsim normalleri civarında seyreden hava sıcaklıkları, önümüzdeki haftanın başından itibaren yerini yağışlı bir sisteme ve kademeli sıcaklık düşüşüne bırakacak.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/turkiye-yeni-bir-yagisli-sistemin-etkisi-altina-girecek-959657.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            bm: gazze'de ekim 2023'ten bu yana yaklaşık 50 bin kadın ve kız çocuğu öldü veya yaralandı
-            birleşmiş milletler kadın birimi (un women) cenevre ofisi direktörü sofia calltorp, gazze'de ekim 2023'ten bu yana yaklaşık 50 bin kadın ve kız çocuğunun öldürüldüğünü veya ağır yaralandığını tahmin ettiklerini bildirdi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>BM: Gazze'de Ekim 2023'ten bu yana yaklaşık 50 bin kadın ve kız çocuğu öldü veya yaralandı</h3>
-                    <p>Birleşmiş Milletler Kadın Birimi (UN Women) Cenevre Ofisi Direktörü Sofia Calltorp, Gazze'de Ekim 2023'ten bu yana yaklaşık 50 bin kadın ve kız çocuğunun öldürüldüğünü veya ağır yaralandığını tahmin ettiklerini bildirdi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/bm-gazzede-ekim-2023ten-bu-yana-yaklasik-50-bin-kadin-ve-kiz-cocugu-oldu-veya-yaralandi-959656.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            maltepe'de kısmen çöken binanın bilirkişi ön raporu trt haber'de
-            maltepe'de 7 katlı binanın çökmesine ilişkin bilirkişi ön raporuna trt haber ulaştı. ruhsat harici, sonradan yapımı gerçekleştirilen 4 katın yıkımına karar verildiği ancak kararın uygulanmadığı tespit edildi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Maltepe'de kısmen çöken binanın bilirkişi ön raporu TRT Haber'de</h3>
-                    <p>Maltepe'de 7 katlı binanın çökmesine ilişkin bilirkişi ön raporuna TRT Haber ulaştı. Ruhsat harici, sonradan yapımı gerçekleştirilen 4 katın yıkımına karar verildiği ancak kararın uygulanmadığı tespit edildi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/maltepede-kismen-coken-binanin-bilirkisi-on-raporu-trt-haberde-959652.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            'difficult to say with a straight face': tapper reacts to fox news' statement on settlement
-            a settlement has been reached in dominion voting systems' defamation case against fox news, the judge for the case announced. the network will pay more than $787 million to dominion, a lawyer for the company said.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>'Difficult to say with a straight face': Tapper reacts to Fox News' statement on settlement</h3>
-                    <p>A settlement has been reached in Dominion Voting Systems' defamation case against Fox News, the judge for the case announced. The network will pay more than $787 million to Dominion, a lawyer for the company said.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            millions in the us could face massive consequences unless mccarthy can navigate out of a debt trap he set for biden
-            • desantis goes to washington, a place he once despised, looking for support to take on trump • opinion: for the gop to win, it must ditch trump • chris christie mulling 2024 white house bid • analysis: the fire next time has begun burning in tennessee
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</h3>
-                    <p>• DeSantis goes to Washington, a place he once despised, looking for support to take on Trump • Opinion: For the GOP to win, it must ditch Trump • Chris Christie mulling 2024 White House bid • Analysis: The fire next time has begun burning in Tennessee</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            newly released video shows scene of jeremy renner's snowplow accident
-            newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor jeremy renner after a near-fatal snowplow accident in january. the "avengers" actor broke more than 30 bones and suffered other severe injuries. cnn's chloe melas has more.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Newly released video shows scene of Jeremy Renner's snowplow accident</h3>
-                    <p>Newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor Jeremy Renner after a near-fatal snowplow accident in January. The "Avengers" actor broke more than 30 bones and suffered other severe injuries. CNN's Chloe Melas has more.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            pentagon: i̇dam mangasıyla infaz canlı yayınlanacak
-            pete hegseth, infazın kamuoyu önünde gerçekleşeceğini söylüyor ancak bbc'ye konuşan bir hukuk uzmanı, "emsalsiz" kararın "belirsiz bir hukuki zeminde" olduğunu belirtiyor.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Pentagon: İdam mangasıyla infaz canlı yayınlanacak</h3>
-                    <p>Pete Hegseth, infazın kamuoyu önünde gerçekleşeceğini söylüyor ancak BBC'ye konuşan bir hukuk uzmanı, "emsalsiz" kararın "belirsiz bir hukuki zeminde" olduğunu belirtiyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cqrmy7w0jpj3o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            fatma betül sayan kaya ve eşi i̇lyas kaya ifade verdi: 'özel bilgi ve yönlendirme almadık'
-            i̇stanbul cumhuriyet başsavcılığı'nın yürüttüğü fon soruşturmaları kapsamında, fatma betül sayan kaya ve eşi i̇lyas kaya, şüpheli sıfatıyla 7 ekim'de ifade verdi.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Fatma Betül Sayan Kaya ve eşi İlyas Kaya ifade verdi: 'Özel bilgi ve yönlendirme almadık'</h3>
-                    <p>İstanbul Cumhuriyet Başsavcılığı'nın yürüttüğü fon soruşturmaları kapsamında, Fatma Betül Sayan Kaya ve eşi İlyas Kaya, şüpheli sıfatıyla 7 Ekim'de ifade verdi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cw77p42vg76do?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            ak parti genel sekreteri i̇nan: partimize ve hükümetimize operasyon çektirmeyiz
-            ak parti genel sekreteri eyyüp kadir i̇nan, fon dolandırıcılığı iddiaları üzerinden yürütülen tartışmalara ve chp genel başkanı özgür özel'in açıklamalarına sert tepki gösterdi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>AK Parti Genel Sekreteri İnan: Partimize ve hükümetimize operasyon çektirmeyiz</h3>
-                    <p>AK Parti Genel Sekreteri Eyyüp Kadir İnan, fon dolandırıcılığı iddiaları üzerinden yürütülen tartışmalara ve CHP Genel Başkanı Özgür Özel'in açıklamalarına sert tepki gösterdi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/ak-parti-genel-sekreteri-inan-partimize-ve-hukumetimize-operasyon-cektirmeyiz-959653.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            doğal gaz ulaştırılan yerleşim yeri sayısı 1000'e yükseldi
-            türkiye'de bu yıl doğal gaza erişimi sağlanan yerleşim yeri sayısının 1000'e çıkarılması hedefleniyor.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Doğal gaz ulaştırılan yerleşim yeri sayısı 1000'e yükseldi</h3>
-                    <p>Türkiye'de bu yıl doğal gaza erişimi sağlanan yerleşim yeri sayısının 1000'e çıkarılması hedefleniyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/dogal-gaz-ulastirilan-yerlesim-yeri-sayisi-1000e-yukseldi-959651.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            polonya'da gece alkol satışı ve alkollü içeceklerin reklamını yasaklayan tasarı kabul edildi
-            polonya parlamentosunun alt kanadı sejm, ülke genelinde gece saatlerinde alkol satışını ve tüm alkollü içeceklerin reklam ve tanıtımını yasaklayan yasa tasarısını kabul etti.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Polonya'da gece alkol satışı ve alkollü içeceklerin reklamını yasaklayan tasarı kabul edildi</h3>
-                    <p>Polonya Parlamentosunun alt kanadı Sejm, ülke genelinde gece saatlerinde alkol satışını ve tüm alkollü içeceklerin reklam ve tanıtımını yasaklayan yasa tasarısını kabul etti.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/polonyada-gece-alkol-satisi-ve-alkollu-iceceklerin-reklamini-yasaklayan-tasari-kabul-edildi-959649.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            here are the 20 specific fox broadcasts and tweets dominion says were defamatory
-            • fox-dominion trial delay 'is not unusual,' judge says • fox news' defamation battle isn't stopping trump's election lies
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</h3>
-                    <p>• Fox-Dominion trial delay 'is not unusual,' judge says • Fox News' defamation battle isn't stopping Trump's election lies</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            judge in fox news-dominion defamation trial: 'the parties have resolved their case'
-            the judge just announced in court that a settlement has been reached in the historic defamation case between fox news and dominion voting systems.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Judge in Fox News-Dominion defamation trial: 'The parties have resolved their case'</h3>
-                    <p>The judge just announced in court that a settlement has been reached in the historic defamation case between Fox News and Dominion Voting Systems.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            white homeowner accused of shooting a black teen who rang his doorbell turns himself in to face criminal charges
-            • 'a major part of ralph died': aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate new york, officials say
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>White homeowner accused of shooting a Black teen who rang his doorbell turns himself in to face criminal charges</h3>
-                    <p>• 'A major part of Ralph died': Aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate New York, officials say</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/us/kansas-city-ralph-yarl-shooting-tuesday/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            jake gyllenhaal and jamie lee curtis spent the covid-19 lockdown together
-            it's sourdough bread and handstands for jake gyllenhaal and jamie lee curtis.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Jake Gyllenhaal and Jamie Lee Curtis spent the Covid-19 lockdown together</h3>
-                    <p>It's sourdough bread and handstands for Jake Gyllenhaal and Jamie Lee Curtis.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/entertainment/jake-gyllenhaal-jamie-lee-curtis-pandemic-living/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            toddler crawls through white house fence, prompts secret service response
-            a tiny intruder infiltrated white house grounds tuesday, prompting a swift response from the us secret service.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Toddler crawls through White House fence, prompts Secret Service response</h3>
-                    <p>A tiny intruder infiltrated White House grounds Tuesday, prompting a swift response from the US Secret Service.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/politics/white-house-toddler/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">DÜNYA</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            akın gürlek: '214 kişi üç fondan yaklaşık 188 milyar lira kar elde etti'
-            adalet bakanı akın gürlek, tasfiye edilen fonlardan 100 milyon liranın üzerinde kazanç sağlayan 214 kişinin tespit edildiğini açıkladı. sabah'ta 9 ekim'de yayımlanan habere göre, gürlek gazeteye yaptığı açıklamada, bu kişilerin 141'inin gerçek, 73'ünün tüzel kişi olduğunu söyledi.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Akın Gürlek: '214 kişi üç fondan yaklaşık 188 milyar lira kar elde etti'</h3>
-                    <p>Adalet Bakanı Akın Gürlek, tasfiye edilen fonlardan 100 milyon liranın üzerinde kazanç sağlayan 214 kişinin tespit edildiğini açıkladı. Sabah'ta 9 Ekim'de yayımlanan habere göre, Gürlek gazeteye yaptığı açıklamada, bu kişilerin 141'inin gerçek, 73'ünün tüzel kişi olduğunu söyledi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c5rmy7wkek47o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            eski kanada başbakanı trudeau: pek çok kanadalı abd'ye seyahat etme konusunda endişeli
-            eski kanada başbakanı justin trudeau, abd başkanı donald trump'ın kanada'yı hedef alan söylemleriyle göçmen ve sınır politikalarının kanadalılar arasında abd'ye seyahat konusunda endişeye yol açtığını belirterek, "hayatlarında ilk kez abd sınırını geçmekten endişe duyan pek çok kanadalı var." dedi.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Eski Kanada Başbakanı Trudeau: Pek çok Kanadalı ABD'ye seyahat etme konusunda endişeli</h3>
-                    <p>Eski Kanada Başbakanı Justin Trudeau, ABD Başkanı Donald Trump'ın Kanada'yı hedef alan söylemleriyle göçmen ve sınır politikalarının Kanadalılar arasında ABD'ye seyahat konusunda endişeye yol açtığını belirterek, "Hayatlarında ilk kez ABD sınırını geçmekten endişe duyan pek çok Kanadalı var." dedi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/eski-kanada-basbakani-trudeau-pek-cok-kanadali-abdye-seyahat-etme-konusunda-endiseli-959650.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            2026 nobel barış ödülü'nü kazanan navi pillay'dan trump'a esprili gönderme
-            barış ve uluslararası hukuka yönelik çalışmalarından dolayı 2026 nobel barış ödülü'ne layık görülen navi pillay, abd başkanı donald trump'ın ödülü kendisinin hak ettiğine yönelik açıklamalarına gönderme yaparak, "biraz daha alkışlarsanız bu ödülü trump ile paylaşabilirim" dedi.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>2026 Nobel Barış Ödülü'nü kazanan Navi Pillay'dan Trump'a esprili gönderme</h3>
-                    <p>Barış ve uluslararası hukuka yönelik çalışmalarından dolayı 2026 Nobel Barış Ödülü'ne layık görülen Navi Pillay, ABD Başkanı Donald Trump'ın ödülü kendisinin hak ettiğine yönelik açıklamalarına gönderme yaparak, "Biraz daha alkışlarsanız bu ödülü Trump ile paylaşabilirim" dedi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/2026-nobel-baris-odulunu-kazanan-navi-pillaydan-trumpa-esprili-gonderme-959658.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">EKONOMI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            akp'li iki bakana fon soruları yönelten özlale: 'i̇simler de meblağ da doğru'
-            akp'den ticaret bakanı ömer bolat ve aile ve sosyal hizmetler bakanı mahinur özdemir göktaş hakkındaki fon yatırımı sorularını dile getiren yeni partili ümit özlale, iddialarının arkasında durdu.
-            ekonomi
-            bbc türkçe
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>AKP'li iki bakana fon soruları yönelten Özlale: 'İsimler de meblağ da doğru'</h3>
-                    <p>AKP'den Ticaret Bakanı Ömer Bolat ve Aile ve Sosyal Hizmetler Bakanı Mahinur Özdemir Göktaş hakkındaki fon yatırımı sorularını dile getiren Yeni Partili Ümit Özlale, iddialarının arkasında durdu.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c6kg59j745mno?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            hürjet'in yapısal parçalarının yüzde 70'ini tomtaş üretecek
-            cumhuriyetin 100. yılında yeniden kurulan havacılık sanayisi şirketi tomtaş, 500'den fazla nitelikli personel, güçlü makine parkı ve 25 bin metrekarenin üzerindeki kapalı alanıyla milli havacılık platformlarının seri üretim sürecine güç katacak.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>HÜRJET'in yapısal parçalarının yüzde 70'ini TOMTAŞ üretecek</h3>
-                    <p>Cumhuriyetin 100. yılında yeniden kurulan havacılık sanayisi şirketi TOMTAŞ, 500'den fazla nitelikli personel, güçlü makine parkı ve 25 bin metrekarenin üzerindeki kapalı alanıyla milli havacılık platformlarının seri üretim sürecine güç katacak.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/savunma/hurjetin-yapisal-parcalarinin-yuzde-70ini-tomtas-uretecek-959655.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-        <script>
-            const homeSearchInput = document.querySelector("#home-search-input");
-            const newsCards = document.querySelectorAll(".news-card");
-            const categoryButtons = document.querySelectorAll(".category-filter-btn");
-
-            let selectedCategory = "all";
-
-            function filterNews() {
-                const query = homeSearchInput.value.toLowerCase();
-
-                newsCards.forEach(function (card) {
-                    const text = card.dataset.search || "";
-                    const category = card.dataset.category || "genel";
-
-                    const matchesSearch = text.includes(query);
-                    const matchesCategory =
-                        selectedCategory === "all" || category === selectedCategory;
-
-                    if (matchesSearch && matchesCategory) {
-                        card.style.display = "block";
-                    } else {
-                        card.style.display = "none";
-                    }
-                });
-            }
-
-            homeSearchInput.addEventListener("input", filterNews);
-
-            categoryButtons.forEach(function (button) {
-                button.addEventListener("click", function () {
-                    categoryButtons.forEach(function (btn) {
-                        btn.classList.remove("active");
-                    });
-
-                    button.classList.add("active");
-                    selectedCategory = button.dataset.category;
-
-                    filterNews();
-                });
-            });
-        </script>
-
-    </body>
-    </html>
+<main id="content" class="site-wrapper" tabindex="-1">
+    <header class="hero">
+        <div><p class="hero-date">HABER BÜLTENİ</p><h1>Günün bülteni</h1></div>
+        <div class="edition-meta"><time datetime="2026-10-09">9 Ekim 2026</time><span>28 haber</span><a class="edition-subscribe" href="#bulten">Bültene abone ol</a></div>
+    </header>
+    <div class="lang-tabs" role="group" aria-label="Haber dili"><button type="button" class="lang-tab" data-lang="tr" aria-pressed="true">Türkçe <span class="count">20</span></button><button type="button" class="lang-tab" data-lang="en" aria-pressed="false">İngilizce <span class="count">8</span></button></div>
     
+<section class="edition-stories" data-brief-lang="tr" aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Dünya</p>
+            <h2 lang="tr">Nobel Barış Ödülü, Gazze savaş suçları soruşturma komisyonu başkanı Navi Pillay&#x27;e verildi</h2>
+            <p lang="tr">Eski BM İnsan Hakları Yüksek Komiseri Navi Pillay, 2026 Nobel Barış Ödülü&#x27;nü kazandı. Güney Afrikalı hukukçu, Eylül 2025&#x27;te İsrail&#x27;in &quot;Gazze&#x27;de soykırım işlediği&quot; sonucuna varan BM soruşturma komisyonuna başkanlık etmişti.</p>
+            <div class="card-footer"><span class="source">BBC Türkçe · 09.10.2026 13:46</span>
+            <a class="read-link" href="https://www.bbc.com/turkce/articles/c6wyr1ln2z8eo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/cm4g12gydw28o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Keskin nişancılar ve havan topları: Yemen&#x27;de çocukların tehlikeli okul yolu</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/cmkg7n4xd0p1o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Fon krizi AKP&#x27;de nasıl tartışılıyor, hangi adımlar atılabilir?</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/c5rmy7wkek47o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Akın Gürlek: &#x27;214 kişi üç fondan yaklaşık 188 milyar lira kar elde etti&#x27;</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/ckgeljxrzx9xo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">17 yatırım fonuna ait ödemeler başladı</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+<section class="edition-stories" data-brief-lang="en" hidden aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Ekonomi</p>
+            <h2 lang="en">&#x27;Difficult to say with a straight face&#x27;: Tapper reacts to Fox News&#x27; statement on settlement</h2>
+            <p lang="en">A settlement has been reached in Dominion Voting Systems&#x27; defamation case against Fox News, the judge for the case announced. The network will pay more than $787 million to Dominion, a lawyer for the company said.</p>
+            <div class="card-footer"><span class="source">CNN  · 19.04.2023 00:17</span>
+            <a class="read-link" href="https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank" rel="noopener">Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank" rel="noopener">Newly released video shows scene of Jeremy Renner&#x27;s snowplow accident</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank" rel="noopener">Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank" rel="noopener">Judge in Fox News-Dominion defamation trial: &#x27;The parties have resolved their case&#x27;</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+    <section class="feed-tools" aria-labelledby="feed-title">
+        <h2 id="feed-title">Haber akışı</h2>
+        <div class="search-box">
+            <span class="search-icon" aria-hidden="true">Ara</span>
+            <label class="sr-only" for="home-search-input">Bu bültende ara</label>
+            <input type="search" id="home-search-input" placeholder="Bu bültende ara">
+        </div>
+        
+<section class="lang-panel" id="panel-tr" data-lang="tr" aria-label="Türkçe haberler">
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">19</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">5</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="genel">Genel <span class="count">9</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">5</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">5 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="keskin nişancilar ve havan toplari: yemen&#x27;de çocuklarin tehlikeli okul yolu bbc dünya servici, uluslararasi basindan çok az erişimin olduğu taiz&#x27;de savaştan etkilenen çocuklarla, öğretmenlerle ve ailelerle konuştu. 10 yaşindaki rafeef doktor olmak istiyor. ancak her okula gidişinde, sirti keskin nişancilara dönük bir şekilde yokuş yukari yürümek zorunda kaliyor: &quot;korkuyorum&quot; diyor. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Keskin nişancılar ve havan topları: Yemen&#x27;de çocukların tehlikeli okul yolu</h3>
+            <p>BBC Dünya Servici, uluslararası basından çok az erişimin olduğu Taiz&#x27;de savaştan etkilenen çocuklarla, öğretmenlerle ve ailelerle konuştu. 10 yaşındaki Rafeef doktor olmak istiyor. Ancak her okula gidişinde, sırtı keskin nişancılara dönük bir şekilde yokuş yukarı yürümek zorunda kalıyor: &quot;Korkuyorum&quot; diyor.</p>
+            <div class="source">BBC Türkçe · 09.10.2026 10:23</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cm4g12gydw28o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="eski kanada başbakani trudeau: pek çok kanadali abd&#x27;ye seyahat etme konusunda endişeli eski kanada başbakani justin trudeau, abd başkani donald trump&#x27;in kanada&#x27;yi hedef alan söylemleriyle göçmen ve sinir politikalarinin kanadalilar arasinda abd&#x27;ye seyahat konusunda endişeye yol açtiğini belirterek, &quot;hayatlarinda ilk kez abd sinirini geçmekten endişe duyan pek çok kanadali var.&quot; dedi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Eski Kanada Başbakanı Trudeau: Pek çok Kanadalı ABD&#x27;ye seyahat etme konusunda endişeli</h3>
+            <p>Eski Kanada Başbakanı Justin Trudeau, ABD Başkanı Donald Trump&#x27;ın Kanada&#x27;yı hedef alan söylemleriyle göçmen ve sınır politikalarının Kanadalılar arasında ABD&#x27;ye seyahat konusunda endişeye yol açtığını belirterek, &quot;Hayatlarında ilk kez ABD sınırını geçmekten endişe duyan pek çok Kanadalı var.&quot; dedi.</p>
+            <div class="source">TRT Haber · 09.10.2026 13:05</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/eski-kanada-basbakani-trudeau-pek-cok-kanadali-abdye-seyahat-etme-konusunda-endiseli-959650.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="2026 nobel bariş ödülü&#x27;nü kazanan navi pillay&#x27;dan trump&#x27;a esprili gönderme bariş ve uluslararasi hukuka yönelik çalişmalarindan dolayi 2026 nobel bariş ödülü&#x27;ne layik görülen navi pillay, abd başkani donald trump&#x27;in ödülü kendisinin hak ettiğine yönelik açiklamalarina gönderme yaparak, &quot;biraz daha alkişlarsaniz bu ödülü trump ile paylaşabilirim&quot; dedi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>2026 Nobel Barış Ödülü&#x27;nü kazanan Navi Pillay&#x27;dan Trump&#x27;a esprili gönderme</h3>
+            <p>Barış ve uluslararası hukuka yönelik çalışmalarından dolayı 2026 Nobel Barış Ödülü&#x27;ne layık görülen Navi Pillay, ABD Başkanı Donald Trump&#x27;ın ödülü kendisinin hak ettiğine yönelik açıklamalarına gönderme yaparak, &quot;Biraz daha alkışlarsanız bu ödülü Trump ile paylaşabilirim&quot; dedi.</p>
+            <div class="source">TRT Haber · 09.10.2026 14:27</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/2026-nobel-baris-odulunu-kazanan-navi-pillaydan-trumpa-esprili-gonderme-959658.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="bm: gazze&#x27;de ekim 2023&#x27;ten bu yana yaklaşik 50 bin kadin ve kiz çocuğu öldü veya yaralandi birleşmiş milletler kadin birimi (un women) cenevre ofisi direktörü sofia calltorp, gazze&#x27;de ekim 2023&#x27;ten bu yana yaklaşik 50 bin kadin ve kiz çocuğunun öldürüldüğünü veya ağir yaralandiğini tahmin ettiklerini bildirdi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>BM: Gazze&#x27;de Ekim 2023&#x27;ten bu yana yaklaşık 50 bin kadın ve kız çocuğu öldü veya yaralandı</h3>
+            <p>Birleşmiş Milletler Kadın Birimi (UN Women) Cenevre Ofisi Direktörü Sofia Calltorp, Gazze&#x27;de Ekim 2023&#x27;ten bu yana yaklaşık 50 bin kadın ve kız çocuğunun öldürüldüğünü veya ağır yaralandığını tahmin ettiklerini bildirdi.</p>
+            <div class="source">TRT Haber · 09.10.2026 14:20</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/bm-gazzede-ekim-2023ten-bu-yana-yaklasik-50-bin-kadin-ve-kiz-cocugu-oldu-veya-yaralandi-959656.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="polonya&#x27;da gece alkol satişi ve alkollü içeceklerin reklamini yasaklayan tasari kabul edildi polonya parlamentosunun alt kanadi sejm, ülke genelinde gece saatlerinde alkol satişini ve tüm alkollü içeceklerin reklam ve tanitimini yasaklayan yasa tasarisini kabul etti. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Polonya&#x27;da gece alkol satışı ve alkollü içeceklerin reklamını yasaklayan tasarı kabul edildi</h3>
+            <p>Polonya Parlamentosunun alt kanadı Sejm, ülke genelinde gece saatlerinde alkol satışını ve tüm alkollü içeceklerin reklam ve tanıtımını yasaklayan yasa tasarısını kabul etti.</p>
+            <div class="source">TRT Haber · 09.10.2026 12:55</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/polonyada-gece-alkol-satisi-ve-alkollu-iceceklerin-reklamini-yasaklayan-tasari-kabul-edildi-959649.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Genel</h3><span class="category-count">9 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="fon krizi akp&#x27;de nasil tartişiliyor, hangi adimlar atilabilir? akp kulislerinde krizin, şimdiye kadar parti yönetiminde en fazla rahatsizlik yaratan konulardan biri olduğu belirtilirken, sadece sorumlularin değil, sistemdeki zafiyetlerin de ortaya çikarilmasi gerektiği görüşü dile getiriliyor genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Fon krizi AKP&#x27;de nasıl tartışılıyor, hangi adımlar atılabilir?</h3>
+            <p>AKP kulislerinde krizin, şimdiye kadar parti yönetiminde en fazla rahatsızlık yaratan konulardan biri olduğu belirtilirken, sadece sorumluların değil, sistemdeki zafiyetlerin de ortaya çıkarılması gerektiği görüşü dile getiriliyor</p>
+            <div class="source">BBC Türkçe · 09.10.2026 02:02</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cmkg7n4xd0p1o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="bakan göktaş&#x27;tan fon iddialariyla ilgili isimlere suç duyurusu aile ve sosyal hizmetler bakani mahinur özdemir göktaş, şahsini ve ailesini hedef alan &quot;fon&quot; iddialarina ilişkin ümit özlale, cemal enginyurt ve ali mahir başarir hakkinda suç duyurusunda bulunduğunu bildirdi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Bakan Göktaş&#x27;tan fon iddialarıyla ilgili isimlere suç duyurusu</h3>
+            <p>Aile ve Sosyal Hizmetler Bakanı Mahinur Özdemir Göktaş, şahsını ve ailesini hedef alan &quot;fon&quot; iddialarına ilişkin Ümit Özlale, Cemal Enginyurt ve Ali Mahir Başarır hakkında suç duyurusunda bulunduğunu bildirdi.</p>
+            <div class="source">TRT Haber · 09.10.2026 14:08</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/bakan-goktastan-fon-iddialariyla-ilgili-isimlere-suc-duyurusu-959654.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="dört gazeteciye fon iddialari soruşturmasi istanbul cumhuriyet başsavciliği&#x27;nin &quot;kamuoyunu yaniltici nitelikle yayin ve paylaşimlar&quot; soruşturmasinda sözcü gazetesi editörü mustafa balci ve şaban sevinç gözaltina alindi. ismail saymaz ve murat ağirel&#x27;in &quot;şüpheli&quot; sifatiyla ifadesi alinacak. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Dört gazeteciye fon iddiaları soruşturması</h3>
+            <p>İstanbul Cumhuriyet Başsavcılığı&#x27;nın &quot;kamuoyunu yanıltıcı nitelikle yayın ve paylaşımlar&quot; soruşturmasında Sözcü gazetesi editörü Mustafa Balcı ve Şaban Sevinç gözaltına alındı. İsmail Saymaz ve Murat Ağırel&#x27;in &quot;şüpheli&quot; sıfatıyla ifadesi alınacak.</p>
+            <div class="source">BBC Türkçe · 09.10.2026 12:23</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cwvg0e409xp3o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="maltepe&#x27;de çöken binada beş kişi hayatini kaybetti istanbul&#x27;un maltepe ilçesinde yedi katli bir binadaki çökme sonucu hayatini kaybedenlerin sayisi beşe yükseldi. 9 ekim itibariyla arama kurtarma çalişmalari tamamlandi. üçü çocuk 10 kişinin de yarali kurtarildiği bildirildi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Maltepe&#x27;de çöken binada beş kişi hayatını kaybetti</h3>
+            <p>İstanbul&#x27;un Maltepe ilçesinde yedi katlı bir binadaki çökme sonucu hayatını kaybedenlerin sayısı beşe yükseldi. 9 Ekim itibarıyla arama kurtarma çalışmaları tamamlandı. Üçü çocuk 10 kişinin de yaralı kurtarıldığı bildirildi.</p>
+            <div class="source">BBC Türkçe · 09.10.2026 08:37</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cj93zg0k2p97o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="türkiye yeni bir yağişli sistemin etkisi altina girecek türkiye yeni bir yağişli sistemin etkisi altina girmeye hazirlaniyor. hafta sonu yurt genelinde mevsim normalleri civarinda seyreden hava sicakliklari, önümüzdeki haftanin başindan itibaren yerini yağişli bir sisteme ve kademeli sicaklik düşüşüne birakacak. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Türkiye yeni bir yağışlı sistemin etkisi altına girecek</h3>
+            <p>Türkiye yeni bir yağışlı sistemin etkisi altına girmeye hazırlanıyor. Hafta sonu yurt genelinde mevsim normalleri civarında seyreden hava sıcaklıkları, önümüzdeki haftanın başından itibaren yerini yağışlı bir sisteme ve kademeli sıcaklık düşüşüne bırakacak.</p>
+            <div class="source">TRT Haber · 09.10.2026 14:18</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/turkiye-yeni-bir-yagisli-sistemin-etkisi-altina-girecek-959657.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="maltepe&#x27;de kismen çöken binanin bilirkişi ön raporu trt haber&#x27;de maltepe&#x27;de 7 katli binanin çökmesine ilişkin bilirkişi ön raporuna trt haber ulaşti. ruhsat harici, sonradan yapimi gerçekleştirilen 4 katin yikimina karar verildiği ancak kararin uygulanmadiği tespit edildi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Maltepe&#x27;de kısmen çöken binanın bilirkişi ön raporu TRT Haber&#x27;de</h3>
+            <p>Maltepe&#x27;de 7 katlı binanın çökmesine ilişkin bilirkişi ön raporuna TRT Haber ulaştı. Ruhsat harici, sonradan yapımı gerçekleştirilen 4 katın yıkımına karar verildiği ancak kararın uygulanmadığı tespit edildi.</p>
+            <div class="source">TRT Haber · 09.10.2026 13:19</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/maltepede-kismen-coken-binanin-bilirkisi-on-raporu-trt-haberde-959652.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="pentagon: idam mangasiyla infaz canli yayinlanacak pete hegseth, infazin kamuoyu önünde gerçekleşeceğini söylüyor ancak bbc&#x27;ye konuşan bir hukuk uzmani, &quot;emsalsiz&quot; kararin &quot;belirsiz bir hukuki zeminde&quot; olduğunu belirtiyor. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Pentagon: İdam mangasıyla infaz canlı yayınlanacak</h3>
+            <p>Pete Hegseth, infazın kamuoyu önünde gerçekleşeceğini söylüyor ancak BBC&#x27;ye konuşan bir hukuk uzmanı, &quot;emsalsiz&quot; kararın &quot;belirsiz bir hukuki zeminde&quot; olduğunu belirtiyor.</p>
+            <div class="source">BBC Türkçe · 09.10.2026 12:35</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cqrmy7w0jpj3o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="fatma betül sayan kaya ve eşi ilyas kaya ifade verdi: &#x27;özel bilgi ve yönlendirme almadik&#x27; istanbul cumhuriyet başsavciliği&#x27;nin yürüttüğü fon soruşturmalari kapsaminda, fatma betül sayan kaya ve eşi ilyas kaya, şüpheli sifatiyla 7 ekim&#x27;de ifade verdi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Fatma Betül Sayan Kaya ve eşi İlyas Kaya ifade verdi: &#x27;Özel bilgi ve yönlendirme almadık&#x27;</h3>
+            <p>İstanbul Cumhuriyet Başsavcılığı&#x27;nın yürüttüğü fon soruşturmaları kapsamında, Fatma Betül Sayan Kaya ve eşi İlyas Kaya, şüpheli sıfatıyla 7 Ekim&#x27;de ifade verdi.</p>
+            <div class="source">BBC Türkçe · 08.10.2026 01:02</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cw77p42vg76do?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="ak parti genel sekreteri inan: partimize ve hükümetimize operasyon çektirmeyiz ak parti genel sekreteri eyyüp kadir inan, fon dolandiriciliği iddialari üzerinden yürütülen tartişmalara ve chp genel başkani özgür özel&#x27;in açiklamalarina sert tepki gösterdi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>AK Parti Genel Sekreteri İnan: Partimize ve hükümetimize operasyon çektirmeyiz</h3>
+            <p>AK Parti Genel Sekreteri Eyyüp Kadir İnan, fon dolandırıcılığı iddiaları üzerinden yürütülen tartışmalara ve CHP Genel Başkanı Özgür Özel&#x27;in açıklamalarına sert tepki gösterdi.</p>
+            <div class="source">TRT Haber · 09.10.2026 13:35</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/ak-parti-genel-sekreteri-inan-partimize-ve-hukumetimize-operasyon-cektirmeyiz-959653.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">5 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="akin gürlek: &#x27;214 kişi üç fondan yaklaşik 188 milyar lira kar elde etti&#x27; adalet bakani akin gürlek, tasfiye edilen fonlardan 100 milyon liranin üzerinde kazanç sağlayan 214 kişinin tespit edildiğini açikladi. sabah&#x27;ta 9 ekim&#x27;de yayimlanan habere göre, gürlek gazeteye yaptiği açiklamada, bu kişilerin 141&#x27;inin gerçek, 73&#x27;ünün tüzel kişi olduğunu söyledi. ekonomi bbc türkçe"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Akın Gürlek: &#x27;214 kişi üç fondan yaklaşık 188 milyar lira kar elde etti&#x27;</h3>
+            <p>Adalet Bakanı Akın Gürlek, tasfiye edilen fonlardan 100 milyon liranın üzerinde kazanç sağlayan 214 kişinin tespit edildiğini açıkladı. Sabah&#x27;ta 9 Ekim&#x27;de yayımlanan habere göre, Gürlek gazeteye yaptığı açıklamada, bu kişilerin 141&#x27;inin gerçek, 73&#x27;ünün tüzel kişi olduğunu söyledi.</p>
+            <div class="source">BBC Türkçe · 09.10.2026 14:06</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c5rmy7wkek47o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="17 yatirim fonuna ait ödemeler başladi fon krizinde 1 milyon tl&#x27;ye kadar yatirimci ödemelerinin bugün başlamasi bekleniyor. cumhurbaşkani yardimcisi cevdet yilmaz, 7 ekim&#x27;de tbmm genel kurulu&#x27;nda bu konuda bilgi verdi. ekonomi bbc türkçe"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>17 yatırım fonuna ait ödemeler başladı</h3>
+            <p>Fon krizinde 1 milyon TL&#x27;ye kadar yatırımcı ödemelerinin bugün başlaması bekleniyor. Cumhurbaşkanı Yardımcısı Cevdet Yılmaz, 7 Ekim&#x27;de TBMM Genel Kurulu&#x27;nda bu konuda bilgi verdi.</p>
+            <div class="source">BBC Türkçe · 08.10.2026 18:16</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/ckgeljxrzx9xo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="akp&#x27;li iki bakana fon sorulari yönelten özlale: &#x27;isimler de meblağ da doğru&#x27; akp&#x27;den ticaret bakani ömer bolat ve aile ve sosyal hizmetler bakani mahinur özdemir göktaş hakkindaki fon yatirimi sorularini dile getiren yeni partili ümit özlale, iddialarinin arkasinda durdu. ekonomi bbc türkçe"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>AKP&#x27;li iki bakana fon soruları yönelten Özlale: &#x27;İsimler de meblağ da doğru&#x27;</h3>
+            <p>AKP&#x27;den Ticaret Bakanı Ömer Bolat ve Aile ve Sosyal Hizmetler Bakanı Mahinur Özdemir Göktaş hakkındaki fon yatırımı sorularını dile getiren Yeni Partili Ümit Özlale, iddialarının arkasında durdu.</p>
+            <div class="source">BBC Türkçe · 09.10.2026 12:07</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c6kg59j745mno?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="hürjet&#x27;in yapisal parçalarinin yüzde 70&#x27;ini tomtaş üretecek cumhuriyetin 100. yilinda yeniden kurulan havacilik sanayisi şirketi tomtaş, 500&#x27;den fazla nitelikli personel, güçlü makine parki ve 25 bin metrekarenin üzerindeki kapali alaniyla milli havacilik platformlarinin seri üretim sürecine güç katacak. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>HÜRJET&#x27;in yapısal parçalarının yüzde 70&#x27;ini TOMTAŞ üretecek</h3>
+            <p>Cumhuriyetin 100. yılında yeniden kurulan havacılık sanayisi şirketi TOMTAŞ, 500&#x27;den fazla nitelikli personel, güçlü makine parkı ve 25 bin metrekarenin üzerindeki kapalı alanıyla milli havacılık platformlarının seri üretim sürecine güç katacak.</p>
+            <div class="source">TRT Haber · 09.10.2026 14:10</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/savunma/hurjetin-yapisal-parcalarinin-yuzde-70ini-tomtas-uretecek-959655.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="doğal gaz ulaştirilan yerleşim yeri sayisi 1000&#x27;e yükseldi türkiye&#x27;de bu yil doğal gaza erişimi sağlanan yerleşim yeri sayisinin 1000&#x27;e çikarilmasi hedefleniyor. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Doğal gaz ulaştırılan yerleşim yeri sayısı 1000&#x27;e yükseldi</h3>
+            <p>Türkiye&#x27;de bu yıl doğal gaza erişimi sağlanan yerleşim yeri sayısının 1000&#x27;e çıkarılması hedefleniyor.</p>
+            <div class="source">TRT Haber · 09.10.2026 13:14</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/dogal-gaz-ulastirilan-yerlesim-yeri-sayisi-1000e-yukseldi-959651.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section>
+</section>
+
+<section class="lang-panel" id="panel-en" data-lang="en" aria-label="İngilizce haberler" hidden>
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">7</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">1</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">6</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="millions in the us could face massive consequences unless mccarthy can navigate out of a debt trap he set for biden • desantis goes to washington, a place he once despised, looking for support to take on trump • opinion: for the gop to win, it must ditch trump • chris christie mulling 2024 white house bid • analysis: the fire next time has begun burning in tennessee ekonomi cnn "
+            data-category="ekonomi"
+            lang="en"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</h3>
+            <p>• DeSantis goes to Washington, a place he once despised, looking for support to take on Trump • Opinion: For the GOP to win, it must ditch Trump • Chris Christie mulling 2024 White House bid • Analysis: The fire next time has begun burning in Tennessee</p>
+            <div class="source">CNN  · 18.04.2023 23:34</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">6 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="newly released video shows scene of jeremy renner&#x27;s snowplow accident newly released body camera footage shows firefighters and sheriff&#x27;s deputies rushing to help actor jeremy renner after a near-fatal snowplow accident in january. the &quot;avengers&quot; actor broke more than 30 bones and suffered other severe injuries. cnn&#x27;s chloe melas has more. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Newly released video shows scene of Jeremy Renner&#x27;s snowplow accident</h3>
+            <p>Newly released body camera footage shows firefighters and sheriff&#x27;s deputies rushing to help actor Jeremy Renner after a near-fatal snowplow accident in January. The &quot;Avengers&quot; actor broke more than 30 bones and suffered other severe injuries. CNN&#x27;s Chloe Melas has more.</p>
+            <div class="source">CNN  · 18.04.2023 17:09</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="here are the 20 specific fox broadcasts and tweets dominion says were defamatory • fox-dominion trial delay &#x27;is not unusual,&#x27; judge says • fox news&#x27; defamation battle isn&#x27;t stopping trump&#x27;s election lies dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</h3>
+            <p>• Fox-Dominion trial delay &#x27;is not unusual,&#x27; judge says • Fox News&#x27; defamation battle isn&#x27;t stopping Trump&#x27;s election lies</p>
+            <div class="source">CNN  · 17.04.2023 19:01</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="judge in fox news-dominion defamation trial: &#x27;the parties have resolved their case&#x27; the judge just announced in court that a settlement has been reached in the historic defamation case between fox news and dominion voting systems. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Judge in Fox News-Dominion defamation trial: &#x27;The parties have resolved their case&#x27;</h3>
+            <p>The judge just announced in court that a settlement has been reached in the historic defamation case between Fox News and Dominion Voting Systems.</p>
+            <div class="source">CNN  · 19.04.2023 11:28</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="white homeowner accused of shooting a black teen who rang his doorbell turns himself in to face criminal charges • &#x27;a major part of ralph died&#x27;: aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate new york, officials say dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>White homeowner accused of shooting a Black teen who rang his doorbell turns himself in to face criminal charges</h3>
+            <p>• &#x27;A major part of Ralph died&#x27;: Aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate New York, officials say</p>
+            <div class="source">CNN  · 19.04.2023 07:29</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/us/kansas-city-ralph-yarl-shooting-tuesday/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="jake gyllenhaal and jamie lee curtis spent the covid-19 lockdown together it&#x27;s sourdough bread and handstands for jake gyllenhaal and jamie lee curtis. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Jake Gyllenhaal and Jamie Lee Curtis spent the Covid-19 lockdown together</h3>
+            <p>It&#x27;s sourdough bread and handstands for Jake Gyllenhaal and Jamie Lee Curtis.</p>
+            <div class="source">CNN  · 18.04.2023 17:40</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/entertainment/jake-gyllenhaal-jamie-lee-curtis-pandemic-living/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="toddler crawls through white house fence, prompts secret service response a tiny intruder infiltrated white house grounds tuesday, prompting a swift response from the us secret service. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Toddler crawls through White House fence, prompts Secret Service response</h3>
+            <p>A tiny intruder infiltrated White House grounds Tuesday, prompting a swift response from the US Secret Service.</p>
+            <div class="source">CNN  · 18.04.2023 20:38</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/politics/white-house-toddler/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+</div></section>
+</section>
+
+    </section>
+    
+    <section id="bulten" class="subscribe-box">
+        <h2>Günlük bülten</h2>
+        <p>Günün öne çıkan haberleri e-postana gelsin.</p>
+        <form class="subscribe-form" action="https://buttondown.com/api/emails/embed-subscribe/korhan" method="post" target="_blank">
+            <label class="sr-only" for="bd-email">E-posta adresin</label>
+            <input id="bd-email" type="email" name="email" placeholder="ornek@mail.com" autocomplete="email" required>
+            <button type="submit">Abone ol</button>
+        </form>
+        <p class="subscribe-note">Aboneliği e-postadan onaylayabilir, istediğin zaman iptal edebilirsin.</p>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>AI Haber · RSS kaynaklarından otomatik derlenir</div>
+            <div class="footer-links"><a href="https://github.com/mithdreamer/ai-news-system">GitHub</a> · Korhan ÖRS</div>
+        </div>
+    </footer>
+
+<div id="ios-install-hint" class="ios-hint" hidden>
+    Ana ekrana eklemek için Paylaş <span aria-hidden="true">⎋</span> menüsünden
+    <strong>“Ana Ekrana Ekle”</strong>yi seçin.
+    <button type="button" class="ios-hint-close" aria-label="Kapat">✕</button>
+</div>
+
+</main>
+
+</body>
+</html>

@@ -1,720 +1,506 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Günün Haberleri</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 1000px;
-            margin: 40px auto;
-            line-height: 1.6;
-        }
-
-        .stats-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            border: 1px solid #ddd;
-            padding: 12px 20px;
-            border-radius: 8px;
-            min-width: 140px;
-            background: #f7f7f7;
-        }
-
-        .stat-card strong {
-            display: block;
-            color: #444;
-        }
-
-        .stat-card span {
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .featured-list {
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 16px 24px;
-            background: #fafafa;
-            margin-bottom: 35px;
-        }
-
-        .featured-list li {
-            margin-bottom: 8px;
-        }
-
-        .category-title {
-            margin-top: 40px;
-            border-bottom: 2px solid #222;
-            padding-bottom: 6px;
-        }
-
-        .news-card {
-            border: 1px solid #ddd;
-            padding: 16px;
-            margin-bottom: 16px;
-            border-radius: 8px;
-        }
-
-        .news-card h3 {
-            margin-top: 0;
-        }
-
-        .source {
-            font-size: 13px;
-            color: #777;
-            margin-bottom: 8px;
-        }
-
-        a {
-            color: #0066cc;
-        }
-        .search-box {
-    margin: 25px 0;
-    }
-
-        .search-box input {
-            width: 100%;
-            padding: 12px 14px;
-            font-size: 16px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-        }
-
-            .category-filters {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-                margin: 20px 0 30px;
-            }
-
-            .category-filter-btn {
-                padding: 8px 14px;
-                border: 1px solid #ddd;
-                border-radius: 999px;
-                background: #f7f7f7;
-                cursor: pointer;
-            }
-
-            .category-filter-btn.active {
-                background: #222;
-                color: white;
-            }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#215541">
+    <meta name="description" content="Türkçe ve İngilizce haber bülteni. Gelişmeleri ve orijinal kaynakları tek yerde okuyun.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="AI Haber">
+    <title>Günün bülteni | AI Haber</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icons/favicon-32.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/news.css">
+    <script src="assets/js/news.js" defer></script>
 </head>
 <body>
 
-        <nav>
-            <a href="index.html">Güncel Haberler</a> |
-            <a href="archive.html">Arşiv</a> |
-            <a href="search.html">Arama</a>
-        </nav>
-    <h1>Günün Haberleri</h1>
-    <div class="search-box">
-    <input
-        type="text"
-        id="home-search-input"
-        placeholder="Güncel haberlerde ara..."
-    >
-</div>
-
-<div class="category-filters">
-    <button class="category-filter-btn active" data-category="all">Tümü</button>
-    <button class="category-filter-btn" data-category="ekonomi">Ekonomi</button>
-    <button class="category-filter-btn" data-category="teknoloji">Teknoloji</button>
-    <button class="category-filter-btn" data-category="dünya">Dünya</button>
-    <button class="category-filter-btn" data-category="gümrük">Gümrük</button>
-    <button class="category-filter-btn" data-category="genel">Genel</button>
-</div>
-
-
-    <div class="stats-grid">
-
-        <div class="stat-card">
-            <strong>toplam_haber</strong>
-            <span>28</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>teknoloji</strong>
-            <span>3</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>genel</strong>
-            <span>20</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>ekonomi</strong>
-            <span>2</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>spor</strong>
-            <span>1</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>dünya</strong>
-            <span>1</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>gümrük</strong>
-            <span>1</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>generated_at</strong>
-            <span>2026-09-10 09:47</span>
-        </div>
-
+<a class="skip-link" href="#content">İçeriğe geç</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AI Haber</a>
+        <nav class="nav-links" aria-label="Ana menü"><a href="index.html" class="active" aria-current="page">Güncel</a><a href="archive.html">Arşiv</a><a href="search.html">Arama</a></nav>
+        <button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button>
     </div>
+</header>
 
-    <h2>🔥 Öne Çıkan Haberler</h2>
-    <ul class="featured-list">
+<nav class="tab-bar" aria-label="Alt menü"><a href="index.html" class="active" aria-current="page"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Güncel</span></a><a href="archive.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M10 12.5h4"/></svg><span>Arşiv</span></a><a href="search.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span>Arama</span></a></nav>
 
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cvgypxrq5ezo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>İHA'lar, siber saldırılar ve dezenformasyon: Rusya'nın Avrupa'ya karşı 'hibrit savaşı'</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/c2e0n4gx81vo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Anthropic'in araştırmacısı: 'Yapay zekanın tüm insanları yok etme ihtimali %10'dan fazla'</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/dunya/yapay-zekanin-tum-insanlari-oldurebilme-ihtimali-yuzde-10dan-fazla-956453.html" target="_blank">
-                <strong>Yapay zekanın tüm insanları öldürebilme ihtimali yüzde 10'dan fazla</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cpq0971yn20o?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Bakan Gürlek: Gülistan Doku'nun naaşı kimyasal maddelerle ortadan kaldırılmış olabilir</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/c804gevp75go?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Trump'tan ara seçim vaadi: 'Kazanırsak her yetişkin vatandaşa 5 bin dolar'</strong>
-            </a>
-        </li>
-
-    </ul>
-
-    <h2 class="category-title">TEKNOLOJI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            i̇ha'lar, siber saldırılar ve dezenformasyon: rusya'nın avrupa'ya karşı 'hibrit savaşı'
-            uzmanlar, rusya'nın açık çatışmaya girmeden baskı uygulamak için askeri ve askeri olmayan taktikler kullanarak avrupa'ya karşı hibrit bir savaş yürüttüğünü söylüyor.
-            teknoloji
-            bbc türkçe
-            "
-                    data-category="teknoloji"
-                >
-                    <h3>İHA'lar, siber saldırılar ve dezenformasyon: Rusya'nın Avrupa'ya karşı 'hibrit savaşı'</h3>
-                    <p>Uzmanlar, Rusya'nın açık çatışmaya girmeden baskı uygulamak için askeri ve askeri olmayan taktikler kullanarak Avrupa'ya karşı hibrit bir savaş yürüttüğünü söylüyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cvgypxrq5ezo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            anthropic'in araştırmacısı: 'yapay zekanın tüm insanları yok etme ihtimali %10'dan fazla'
-            amerikan yapay zeka şirketi anthropic'te çalışan önde gelen bir güvenlik araştırmacısı, yapay zekanın çok hızlı ilerlediğini ve önümüzdeki 10 yıl içinde "tüm insanları öldürme" ihtimalinin %10'dan fazla olduğuna inandığını söyledi.
-            teknoloji
-            bbc türkçe
-            "
-                    data-category="teknoloji"
-                >
-                    <h3>Anthropic'in araştırmacısı: 'Yapay zekanın tüm insanları yok etme ihtimali %10'dan fazla'</h3>
-                    <p>Amerikan yapay zeka şirketi Anthropic'te çalışan önde gelen bir güvenlik araştırmacısı, yapay zekanın çok hızlı ilerlediğini ve önümüzdeki 10 yıl içinde "tüm insanları öldürme" ihtimalinin %10'dan fazla olduğuna inandığını söyledi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c2e0n4gx81vo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            yapay zekanın tüm insanları öldürebilme ihtimali yüzde 10'dan fazla
-            anthropic'te görev yapan araştırmacılardan evan hubinger, yapay zeka teknolojilerinin 10 yıl içinde "tüm insanları öldürebilme" olasılığının yüzde 10'dan fazla olduğuna inandığını belirtti.
-            teknoloji
-            trt haber
-            "
-                    data-category="teknoloji"
-                >
-                    <h3>Yapay zekanın tüm insanları öldürebilme ihtimali yüzde 10'dan fazla</h3>
-                    <p>Anthropic'te görev yapan araştırmacılardan Evan Hubinger, yapay zeka teknolojilerinin 10 yıl içinde "tüm insanları öldürebilme" olasılığının yüzde 10'dan fazla olduğuna inandığını belirtti.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/yapay-zekanin-tum-insanlari-oldurebilme-ihtimali-yuzde-10dan-fazla-956453.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">GENEL</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            bakan gürlek: gülistan doku'nun naaşı kimyasal maddelerle ortadan kaldırılmış olabilir
-            adalet bakanı akın gürlek, 2020'den beri kendisinden haber alınamayan üniversite öğrencisi gülistan doku'nun naaşının kimyasal maddeler kullanılarak tamamen ortadan kaldırılmış olma ihtimalinin değerlendirildiğini açıkladı.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Bakan Gürlek: Gülistan Doku'nun naaşı kimyasal maddelerle ortadan kaldırılmış olabilir</h3>
-                    <p>Adalet Bakanı Akın Gürlek, 2020'den beri kendisinden haber alınamayan üniversite öğrencisi Gülistan Doku'nun naaşının kimyasal maddeler kullanılarak tamamen ortadan kaldırılmış olma ihtimalinin değerlendirildiğini açıkladı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cpq0971yn20o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            depremde 35 kişinin öldüğü ezgi apartmanı davasında karar bekleniyor
-            kahramanmaraş'ta 6 şubat 2023 depremlerinde 35 kişinin hayatını kaybettiği ezgi apartmanı davasında, bugün karar bekleniyor.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Depremde 35 kişinin öldüğü Ezgi Apartmanı davasında karar bekleniyor</h3>
-                    <p>Kahramanmaraş'ta 6 Şubat 2023 depremlerinde 35 kişinin hayatını kaybettiği Ezgi Apartmanı davasında, bugün karar bekleniyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cz9zjp501d5o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            kaşif kozinoğlu soruşturması: i̇kinci dalga operasyonda 9 gözaltı
-            2011 yılında cezaevindeyken hayatını kaybeden eski mi̇t görevlisi kaşif kozinoğlu'nun ölümüyle ilgili yeniden başlatılan soruşturma kapsamında dokuz kişi daha gözaltına alındı. soruşturma silivri cumhuriyet başsavcılığı tarafından yürütülüyor. 10 eylül'de yapılan ikinci dalga operasyonda gözaltına alınan kişilerin ikisi gazeteci ve yedisi de sağlık çalışanı.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Kaşif Kozinoğlu soruşturması: İkinci dalga operasyonda 9 gözaltı</h3>
-                    <p>2011 yılında cezaevindeyken hayatını kaybeden eski MİT görevlisi Kaşif Kozinoğlu'nun ölümüyle ilgili yeniden başlatılan soruşturma kapsamında dokuz kişi daha gözaltına alındı. Soruşturma Silivri Cumhuriyet Başsavcılığı tarafından yürütülüyor. 10 Eylül'de yapılan ikinci dalga operasyonda gözaltına alınan kişilerin ikisi gazeteci ve yedisi de sağlık çalışanı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cwyzxq2g545o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            mehmet akif ersoy hakim karşısına çıkıyor
-            eski habertürk tv genel yayın yönetmeni mehmet akif ersoy ve yedi şüpheli, bugün ilk kez i̇stanbul 19. ağır ceza mahkemesi'nde hakim karşısına çıkacak. ersoy'a "nitelikli cinsel saldırı" ve "suç örgütü kurma" gibi suçlamalar yöneltiliyor.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Mehmet Akif Ersoy hakim karşısına çıkıyor</h3>
-                    <p>Eski Habertürk TV Genel Yayın Yönetmeni Mehmet Akif Ersoy ve yedi şüpheli, bugün ilk kez İstanbul 19. Ağır Ceza Mahkemesi'nde hakim karşısına çıkacak. Ersoy'a "nitelikli cinsel saldırı" ve "suç örgütü kurma" gibi suçlamalar yöneltiliyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cd0pylv014jo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            müşteri bilgilerini internet sitesinde erişime açan satıcıya idari para cezası
-            kişisel verileri koruma kurumu (kvkk), bir giyim mağazasının internet sitesinde müşteriye ait kişisel verilerin üçüncü şahısların erişimine açılmasıyla sonuçlanan veri ihlali nedeniyle ilgili veri sorumlusuna 200 bin lira idari para cezası verdi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Müşteri bilgilerini internet sitesinde erişime açan satıcıya idari para cezası</h3>
-                    <p>Kişisel Verileri Koruma Kurumu (KVKK), bir giyim mağazasının internet sitesinde müşteriye ait kişisel verilerin üçüncü şahısların erişimine açılmasıyla sonuçlanan veri ihlali nedeniyle ilgili veri sorumlusuna 200 bin lira idari para cezası verdi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/musteri-bilgilerini-internet-sitesinde-erisime-acan-saticiya-idari-para-cezasi-956458.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            özgür özel, cumhurbaşkanı erdoğan'a tazminat ödeyecek
-            yeni parti genel başkanı özgür özel’in cumhurbaşkanı recep tayyip erdoğan'a yönelik iddia ve sözleri nedeniyle toplam 800 bin tl manevi tazminat ödeyecek.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Özgür Özel, Cumhurbaşkanı Erdoğan'a tazminat ödeyecek</h3>
-                    <p>Yeni Parti Genel Başkanı Özgür Özel’in Cumhurbaşkanı Recep Tayyip Erdoğan'a yönelik iddia ve sözleri nedeniyle toplam 800 bin TL manevi tazminat ödeyecek.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/ozgur-ozel-cumhurbaskani-erdogana-tazminat-odeyecek-956457.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            menderes belediyesi'ne yönelik soruşturma: 1 şüpheli daha yakalandı
-            i̇zmir'in menderes belediyesine yönelik rüşvet, irtikap, resmi belgede sahtecilik, görevi kötüye kullanma ve imar kirliliğine neden olma suçlarına yönelik soruşturma kapsamında 1 şüpheli gözaltına alındı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Menderes Belediyesi'ne yönelik soruşturma: 1 şüpheli daha yakalandı</h3>
-                    <p>İzmir'in Menderes Belediyesine yönelik rüşvet, irtikap, resmi belgede sahtecilik, görevi kötüye kullanma ve imar kirliliğine neden olma suçlarına yönelik soruşturma kapsamında 1 şüpheli gözaltına alındı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/menderes-belediyesine-yonelik-sorusturma-1-supheli-daha-yakalandi-956454.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            saralların eylem planı deşifre edildi: 19 şüpheli tutuklandı
-            i̇stanbul'da "sarallar" çıkar amaçlı, silahlı ve organize suç örgütünce sedat şahin'e kasten öldürme eylemi hazırlığında olduğu ileri sürülen 7'si i̇ran uyruklu 19 şüpheli düzenlenen operasyonla yakalandı
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Saralların eylem planı deşifre edildi: 19 şüpheli tutuklandı</h3>
-                    <p>İstanbul'da "Sarallar" çıkar amaçlı, silahlı ve organize suç örgütünce Sedat Şahin'e kasten öldürme eylemi hazırlığında olduğu ileri sürülen 7'si İran uyruklu 19 şüpheli düzenlenen operasyonla yakalandı</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/sarallarin-eylem-plani-desifre-edildi-19-supheli-tutuklandi-956451.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            eski mi̇t görevlisi kozinoğlu'nun ölümüne ilişkin soruşturmada ikinci dalga operasyon
-            eski mi̇t görevlisi kaşif kozinoğlu'nun cezaevinde ölümüne ilişkin yeniden başlatılan soruşturma kapsamında ikinci dalga operasyon yapıldı. 7'si sağlık çalışanı olmak üzere 9 kişi daha gözaltına alındı. daha önce gözaltına alınan 10 şüpheli ise adliyeye sevk edildi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Eski MİT görevlisi Kozinoğlu'nun ölümüne ilişkin soruşturmada ikinci dalga operasyon</h3>
-                    <p>Eski MİT görevlisi Kaşif Kozinoğlu'nun cezaevinde ölümüne ilişkin yeniden başlatılan soruşturma kapsamında ikinci dalga operasyon yapıldı. 7'si sağlık çalışanı olmak üzere 9 kişi daha gözaltına alındı. Daha önce gözaltına alınan 10 şüpheli ise adliyeye sevk edildi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/eski-mit-gorevlisi-kozinoglunun-olumune-iliskin-sorusturmada-ikinci-dalga-operasyon-956449.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            'difficult to say with a straight face': tapper reacts to fox news' statement on settlement
-            a settlement has been reached in dominion voting systems' defamation case against fox news, the judge for the case announced. the network will pay more than $787 million to dominion, a lawyer for the company said.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>'Difficult to say with a straight face': Tapper reacts to Fox News' statement on settlement</h3>
-                    <p>A settlement has been reached in Dominion Voting Systems' defamation case against Fox News, the judge for the case announced. The network will pay more than $787 million to Dominion, a lawyer for the company said.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            millions in the us could face massive consequences unless mccarthy can navigate out of a debt trap he set for biden
-            • desantis goes to washington, a place he once despised, looking for support to take on trump • opinion: for the gop to win, it must ditch trump • chris christie mulling 2024 white house bid • analysis: the fire next time has begun burning in tennessee
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</h3>
-                    <p>• DeSantis goes to Washington, a place he once despised, looking for support to take on Trump • Opinion: For the GOP to win, it must ditch Trump • Chris Christie mulling 2024 White House bid • Analysis: The fire next time has begun burning in Tennessee</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            newly released video shows scene of jeremy renner's snowplow accident
-            newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor jeremy renner after a near-fatal snowplow accident in january. the "avengers" actor broke more than 30 bones and suffered other severe injuries. cnn's chloe melas has more.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Newly released video shows scene of Jeremy Renner's snowplow accident</h3>
-                    <p>Newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor Jeremy Renner after a near-fatal snowplow accident in January. The "Avengers" actor broke more than 30 bones and suffered other severe injuries. CNN's Chloe Melas has more.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇nternet erişimine sahip girişimlerin oranı yüzde 92,7 oldu
-            türkiye'de 10 veya daha fazla çalışanı olan girişimlerin internet erişimine sahip olma oranı bu yıl yüzde 92,7 oldu. sosyal medya uygulamalarını kullanan girişimlerin oranı yüzde 57,7'ye çıktı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>İnternet erişimine sahip girişimlerin oranı yüzde 92,7 oldu</h3>
-                    <p>Türkiye'de 10 veya daha fazla çalışanı olan girişimlerin internet erişimine sahip olma oranı bu yıl yüzde 92,7 oldu. Sosyal medya uygulamalarını kullanan girişimlerin oranı yüzde 57,7'ye çıktı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/bilim-teknoloji/internet-erisimine-sahip-girisimlerin-orani-yuzde-927-oldu-956456.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            sinemada bu hafta 13 yeni yapım
-            komediden drama, aksiyondan gerilime ve animasyona farklı türlerde 13 yapım sinemaseverlerle buluşacak.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Sinemada bu hafta 13 yeni yapım</h3>
-                    <p>Komediden drama, aksiyondan gerilime ve animasyona farklı türlerde 13 yapım sinemaseverlerle buluşacak.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/kultur-sanat/sinemada-bu-hafta-13-yeni-yapim-956455.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇spanya tarihinin en sıcak yazını geçirdi
-            aşırı sıcak havaların en fazla etkili olduğu ülkelerin başında gelen i̇spanya, tarihinin en sıcak yaz mevsimini geçirdi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>İspanya tarihinin en sıcak yazını geçirdi</h3>
-                    <p>Aşırı sıcak havaların en fazla etkili olduğu ülkelerin başında gelen İspanya, tarihinin en sıcak yaz mevsimini geçirdi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/ispanya-tarihinin-en-sicak-yazini-gecirdi-956452.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            here are the 20 specific fox broadcasts and tweets dominion says were defamatory
-            • fox-dominion trial delay 'is not unusual,' judge says • fox news' defamation battle isn't stopping trump's election lies
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</h3>
-                    <p>• Fox-Dominion trial delay 'is not unusual,' judge says • Fox News' defamation battle isn't stopping Trump's election lies</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            judge in fox news-dominion defamation trial: 'the parties have resolved their case'
-            the judge just announced in court that a settlement has been reached in the historic defamation case between fox news and dominion voting systems.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Judge in Fox News-Dominion defamation trial: 'The parties have resolved their case'</h3>
-                    <p>The judge just announced in court that a settlement has been reached in the historic defamation case between Fox News and Dominion Voting Systems.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            white homeowner accused of shooting a black teen who rang his doorbell turns himself in to face criminal charges
-            • 'a major part of ralph died': aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate new york, officials say
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>White homeowner accused of shooting a Black teen who rang his doorbell turns himself in to face criminal charges</h3>
-                    <p>• 'A major part of Ralph died': Aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate New York, officials say</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/us/kansas-city-ralph-yarl-shooting-tuesday/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            jake gyllenhaal and jamie lee curtis spent the covid-19 lockdown together
-            it's sourdough bread and handstands for jake gyllenhaal and jamie lee curtis.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Jake Gyllenhaal and Jamie Lee Curtis spent the Covid-19 lockdown together</h3>
-                    <p>It's sourdough bread and handstands for Jake Gyllenhaal and Jamie Lee Curtis.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/entertainment/jake-gyllenhaal-jamie-lee-curtis-pandemic-living/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            toddler crawls through white house fence, prompts secret service response
-            a tiny intruder infiltrated white house grounds tuesday, prompting a swift response from the us secret service.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Toddler crawls through White House fence, prompts Secret Service response</h3>
-                    <p>A tiny intruder infiltrated White House grounds Tuesday, prompting a swift response from the US Secret Service.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/politics/white-house-toddler/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">EKONOMI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            trump'tan ara seçim vaadi: 'kazanırsak her yetişkin vatandaşa 5 bin dolar'
-            abd başkanı, kasım ayında yapılacak ara seçimlerde kongre'nin iki kanadında da çoğunluğun cumhuriyetçi parti'de kalması halinde, her yetişkin abd vatandaşına 5.000 dolar verme vaadinde bulundu.
-            ekonomi
-            bbc türkçe
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Trump'tan ara seçim vaadi: 'Kazanırsak her yetişkin vatandaşa 5 bin dolar'</h3>
-                    <p>ABD Başkanı, Kasım ayında yapılacak ara seçimlerde Kongre'nin iki kanadında da çoğunluğun Cumhuriyetçi Parti'de kalması halinde, her yetişkin ABD vatandaşına 5.000 dolar verme vaadinde bulundu.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c804gevp75go?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            merkez bankası faiz kararını açıklayacak: beklentiler ne yönde?
-            türkiye cumhuriyet merkez bankası, bugün yapacağı para politikası kurulu toplantısında faiz kararını açıklayacak. banka, ağustos ayında faizi %37'de sabit tutmuştu.
-            ekonomi
-            bbc türkçe
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Merkez Bankası faiz kararını açıklayacak: Beklentiler ne yönde?</h3>
-                    <p>Türkiye Cumhuriyet Merkez Bankası, bugün yapacağı Para Politikası Kurulu toplantısında faiz kararını açıklayacak. Banka, ağustos ayında faizi %37'de sabit tutmuştu.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cvgypkn91kno?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">SPOR</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            fenerbahçe 18 yıl aradan sonra şampiyonlar ligi'nde, rakip roma
-            fenerbahçe'nin en son 2008-2009 sezonunda katıldığı şampiyonlar ligi'nde ilk maçı bugün: sarı lacivertliler kadıköy'de roma'yı ağırlayacak.
-            spor
-            bbc türkçe
-            "
-                    data-category="spor"
-                >
-                    <h3>Fenerbahçe 18 yıl aradan sonra Şampiyonlar Ligi'nde, rakip Roma</h3>
-                    <p>Fenerbahçe'nin en son 2008-2009 sezonunda katıldığı Şampiyonlar Ligi'nde ilk maçı bugün: Sarı lacivertliler Kadıköy'de Roma'yı ağırlayacak.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cyvz7pqn4qjo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">DÜNYA</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            i̇ran, nükleer anlaşmaya uymadığı gerekçesiyle bm güvenlik konseyi'ne sevk edildi
-            tahran, abd ve i̇srail'in nükleer tesislerine yönelik saldırılarının denetimleri aksattığını belirterek kararı kınadı.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>İran, nükleer anlaşmaya uymadığı gerekçesiyle BM Güvenlik Konseyi'ne sevk edildi</h3>
-                    <p>Tahran, ABD ve İsrail'in nükleer tesislerine yönelik saldırılarının denetimleri aksattığını belirterek kararı kınadı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/ckgvdgveyvjo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">GÜMRÜK</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            gayrettepehalkalı metrosunda yolcu rekoru
-            gayrettepe-i̇stanbul havalimanı-halkalı metro hattı'nda, 7 eylül'de 57 bin 139, 8 eylül'de ise 57 bin 309 ile günlük yolcu taşıma sayısında art arda rekorlar kırıldı.
-            gümrük
-            trt haber
-            "
-                    data-category="gümrük"
-                >
-                    <h3>GayrettepeHalkalı metrosunda yolcu rekoru</h3>
-                    <p>Gayrettepe-İstanbul Havalimanı-Halkalı Metro Hattı'nda, 7 Eylül'de 57 bin 139, 8 Eylül'de ise 57 bin 309 ile günlük yolcu taşıma sayısında art arda rekorlar kırıldı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/gayrettepe-halkali-metrosunda-yolcu-rekoru-956450.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-        <script>
-            const homeSearchInput = document.querySelector("#home-search-input");
-            const newsCards = document.querySelectorAll(".news-card");
-            const categoryButtons = document.querySelectorAll(".category-filter-btn");
-
-            let selectedCategory = "all";
-
-            function filterNews() {
-                const query = homeSearchInput.value.toLowerCase();
-
-                newsCards.forEach(function (card) {
-                    const text = card.dataset.search || "";
-                    const category = card.dataset.category || "genel";
-
-                    const matchesSearch = text.includes(query);
-                    const matchesCategory =
-                        selectedCategory === "all" || category === selectedCategory;
-
-                    if (matchesSearch && matchesCategory) {
-                        card.style.display = "block";
-                    } else {
-                        card.style.display = "none";
-                    }
-                });
-            }
-
-            homeSearchInput.addEventListener("input", filterNews);
-
-            categoryButtons.forEach(function (button) {
-                button.addEventListener("click", function () {
-                    categoryButtons.forEach(function (btn) {
-                        btn.classList.remove("active");
-                    });
-
-                    button.classList.add("active");
-                    selectedCategory = button.dataset.category;
-
-                    filterNews();
-                });
-            });
-        </script>
-
-    </body>
-    </html>
+<main id="content" class="site-wrapper" tabindex="-1">
+    <header class="hero">
+        <div><p class="hero-date">HABER BÜLTENİ</p><h1>Günün bülteni</h1></div>
+        <div class="edition-meta"><time datetime="2026-09-10">10 Eylül 2026</time><span>28 haber</span><a class="edition-subscribe" href="#bulten">Bültene abone ol</a></div>
+    </header>
+    <div class="lang-tabs" role="group" aria-label="Haber dili"><button type="button" class="lang-tab" data-lang="tr" aria-pressed="true">Türkçe <span class="count">20</span></button><button type="button" class="lang-tab" data-lang="en" aria-pressed="false">İngilizce <span class="count">8</span></button></div>
     
+<section class="edition-stories" data-brief-lang="tr" aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Dünya</p>
+            <h2 lang="tr">İHA&#x27;lar, siber saldırılar ve dezenformasyon: Rusya&#x27;nın Avrupa&#x27;ya karşı &#x27;hibrit savaşı&#x27;</h2>
+            <p lang="tr">Uzmanlar, Rusya&#x27;nın açık çatışmaya girmeden baskı uygulamak için askeri ve askeri olmayan taktikler kullanarak Avrupa&#x27;ya karşı hibrit bir savaş yürüttüğünü söylüyor.</p>
+            <div class="card-footer"><span class="source">BBC Türkçe · 10.09.2026 04:48</span>
+            <a class="read-link" href="https://www.bbc.com/turkce/articles/cvgypxrq5ezo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/c2e0n4gx81vo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Anthropic&#x27;in araştırmacısı: &#x27;Yapay zekanın tüm insanları yok etme ihtimali %10&#x27;dan fazla&#x27;</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/dunya/yapay-zekanin-tum-insanlari-oldurebilme-ihtimali-yuzde-10dan-fazla-956453.html" target="_blank" rel="noopener">Yapay zekanın tüm insanları öldürebilme ihtimali yüzde 10&#x27;dan fazla</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/cpq0971yn20o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Bakan Gürlek: Gülistan Doku&#x27;nun naaşı kimyasal maddelerle ortadan kaldırılmış olabilir</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/c804gevp75go?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Trump&#x27;tan ara seçim vaadi: &#x27;Kazanırsak her yetişkin vatandaşa 5 bin dolar&#x27;</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+<section class="edition-stories" data-brief-lang="en" hidden aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Ekonomi</p>
+            <h2 lang="en">&#x27;Difficult to say with a straight face&#x27;: Tapper reacts to Fox News&#x27; statement on settlement</h2>
+            <p lang="en">A settlement has been reached in Dominion Voting Systems&#x27; defamation case against Fox News, the judge for the case announced. The network will pay more than $787 million to Dominion, a lawyer for the company said.</p>
+            <div class="card-footer"><span class="source">CNN  · 19.04.2023 00:17</span>
+            <a class="read-link" href="https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank" rel="noopener">Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank" rel="noopener">Newly released video shows scene of Jeremy Renner&#x27;s snowplow accident</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank" rel="noopener">Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank" rel="noopener">Judge in Fox News-Dominion defamation trial: &#x27;The parties have resolved their case&#x27;</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+    <section class="feed-tools" aria-labelledby="feed-title">
+        <h2 id="feed-title">Haber akışı</h2>
+        <div class="search-box">
+            <span class="search-icon" aria-hidden="true">Ara</span>
+            <label class="sr-only" for="home-search-input">Bu bültende ara</label>
+            <input type="search" id="home-search-input" placeholder="Bu bültende ara">
+        </div>
+        
+<section class="lang-panel" id="panel-tr" data-lang="tr" aria-label="Türkçe haberler">
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">19</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="teknoloji">Teknoloji <span class="count">3</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="genel">Genel <span class="count">9</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">3</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">3</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="spor">Spor <span class="count">1</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Teknoloji</h3><span class="category-count">3 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="anthropic&#x27;in araştirmacisi: &#x27;yapay zekanin tüm insanlari yok etme ihtimali %10&#x27;dan fazla&#x27; amerikan yapay zeka şirketi anthropic&#x27;te çalişan önde gelen bir güvenlik araştirmacisi, yapay zekanin çok hizli ilerlediğini ve önümüzdeki 10 yil içinde &quot;tüm insanlari öldürme&quot; ihtimalinin %10&#x27;dan fazla olduğuna inandiğini söyledi. teknoloji bbc türkçe"
+            data-category="teknoloji"
+            lang="tr"
+        >
+            
+            <p class="category-label">Teknoloji</p>
+            <h3>Anthropic&#x27;in araştırmacısı: &#x27;Yapay zekanın tüm insanları yok etme ihtimali %10&#x27;dan fazla&#x27;</h3>
+            <p>Amerikan yapay zeka şirketi Anthropic&#x27;te çalışan önde gelen bir güvenlik araştırmacısı, yapay zekanın çok hızlı ilerlediğini ve önümüzdeki 10 yıl içinde &quot;tüm insanları öldürme&quot; ihtimalinin %10&#x27;dan fazla olduğuna inandığını söyledi.</p>
+            <div class="source">BBC Türkçe · 09.09.2026 16:15</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c2e0n4gx81vo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="yapay zekanin tüm insanlari öldürebilme ihtimali yüzde 10&#x27;dan fazla anthropic&#x27;te görev yapan araştirmacilardan evan hubinger, yapay zeka teknolojilerinin 10 yil içinde &quot;tüm insanlari öldürebilme&quot; olasiliğinin yüzde 10&#x27;dan fazla olduğuna inandiğini belirtti. teknoloji trt haber"
+            data-category="teknoloji"
+            lang="tr"
+        >
+            
+            <p class="category-label">Teknoloji</p>
+            <h3>Yapay zekanın tüm insanları öldürebilme ihtimali yüzde 10&#x27;dan fazla</h3>
+            <p>Anthropic&#x27;te görev yapan araştırmacılardan Evan Hubinger, yapay zeka teknolojilerinin 10 yıl içinde &quot;tüm insanları öldürebilme&quot; olasılığının yüzde 10&#x27;dan fazla olduğuna inandığını belirtti.</p>
+            <div class="source">TRT Haber · 10.09.2026 12:02</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/yapay-zekanin-tum-insanlari-oldurebilme-ihtimali-yuzde-10dan-fazla-956453.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="internet erişimine sahip girişimlerin orani yüzde 92,7 oldu türkiye&#x27;de 10 veya daha fazla çalişani olan girişimlerin internet erişimine sahip olma orani bu yil yüzde 92,7 oldu. sosyal medya uygulamalarini kullanan girişimlerin orani yüzde 57,7&#x27;ye çikti. teknoloji trt haber"
+            data-category="teknoloji"
+            lang="tr"
+        >
+            
+            <p class="category-label">Teknoloji</p>
+            <h3>İnternet erişimine sahip girişimlerin oranı yüzde 92,7 oldu</h3>
+            <p>Türkiye&#x27;de 10 veya daha fazla çalışanı olan girişimlerin internet erişimine sahip olma oranı bu yıl yüzde 92,7 oldu. Sosyal medya uygulamalarını kullanan girişimlerin oranı yüzde 57,7&#x27;ye çıktı.</p>
+            <div class="source">TRT Haber · 10.09.2026 12:21</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/bilim-teknoloji/internet-erisimine-sahip-girisimlerin-orani-yuzde-927-oldu-956456.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Genel</h3><span class="category-count">9 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="bakan gürlek: gülistan doku&#x27;nun naaşi kimyasal maddelerle ortadan kaldirilmiş olabilir adalet bakani akin gürlek, 2020&#x27;den beri kendisinden haber alinamayan üniversite öğrencisi gülistan doku&#x27;nun naaşinin kimyasal maddeler kullanilarak tamamen ortadan kaldirilmiş olma ihtimalinin değerlendirildiğini açikladi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Bakan Gürlek: Gülistan Doku&#x27;nun naaşı kimyasal maddelerle ortadan kaldırılmış olabilir</h3>
+            <p>Adalet Bakanı Akın Gürlek, 2020&#x27;den beri kendisinden haber alınamayan üniversite öğrencisi Gülistan Doku&#x27;nun naaşının kimyasal maddeler kullanılarak tamamen ortadan kaldırılmış olma ihtimalinin değerlendirildiğini açıkladı.</p>
+            <div class="source">BBC Türkçe · 10.09.2026 11:10</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cpq0971yn20o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="depremde 35 kişinin öldüğü ezgi apartmani davasinda karar bekleniyor kahramanmaraş&#x27;ta 6 şubat 2023 depremlerinde 35 kişinin hayatini kaybettiği ezgi apartmani davasinda, bugün karar bekleniyor. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Depremde 35 kişinin öldüğü Ezgi Apartmanı davasında karar bekleniyor</h3>
+            <p>Kahramanmaraş&#x27;ta 6 Şubat 2023 depremlerinde 35 kişinin hayatını kaybettiği Ezgi Apartmanı davasında, bugün karar bekleniyor.</p>
+            <div class="source">BBC Türkçe · 10.09.2026 10:11</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cz9zjp501d5o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="kaşif kozinoğlu soruşturmasi: ikinci dalga operasyonda 9 gözalti 2011 yilinda cezaevindeyken hayatini kaybeden eski mit görevlisi kaşif kozinoğlu&#x27;nun ölümüyle ilgili yeniden başlatilan soruşturma kapsaminda dokuz kişi daha gözaltina alindi. soruşturma silivri cumhuriyet başsavciliği tarafindan yürütülüyor. 10 eylül&#x27;de yapilan ikinci dalga operasyonda gözaltina alinan kişilerin ikisi gazeteci ve yedisi de sağlik çalişani. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Kaşif Kozinoğlu soruşturması: İkinci dalga operasyonda 9 gözaltı</h3>
+            <p>2011 yılında cezaevindeyken hayatını kaybeden eski MİT görevlisi Kaşif Kozinoğlu&#x27;nun ölümüyle ilgili yeniden başlatılan soruşturma kapsamında dokuz kişi daha gözaltına alındı. Soruşturma Silivri Cumhuriyet Başsavcılığı tarafından yürütülüyor. 10 Eylül&#x27;de yapılan ikinci dalga operasyonda gözaltına alınan kişilerin ikisi gazeteci ve yedisi de sağlık çalışanı.</p>
+            <div class="source">BBC Türkçe · 10.09.2026 12:33</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cwyzxq2g545o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="mehmet akif ersoy hakim karşisina çikiyor eski habertürk tv genel yayin yönetmeni mehmet akif ersoy ve yedi şüpheli, bugün ilk kez istanbul 19. ağir ceza mahkemesi&#x27;nde hakim karşisina çikacak. ersoy&#x27;a &quot;nitelikli cinsel saldiri&quot; ve &quot;suç örgütü kurma&quot; gibi suçlamalar yöneltiliyor. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Mehmet Akif Ersoy hakim karşısına çıkıyor</h3>
+            <p>Eski Habertürk TV Genel Yayın Yönetmeni Mehmet Akif Ersoy ve yedi şüpheli, bugün ilk kez İstanbul 19. Ağır Ceza Mahkemesi&#x27;nde hakim karşısına çıkacak. Ersoy&#x27;a &quot;nitelikli cinsel saldırı&quot; ve &quot;suç örgütü kurma&quot; gibi suçlamalar yöneltiliyor.</p>
+            <div class="source">BBC Türkçe · 10.09.2026 05:13</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cd0pylv014jo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="özgür özel, cumhurbaşkani erdoğan&#x27;a tazminat ödeyecek yeni parti genel başkani özgür özel’in cumhurbaşkani recep tayyip erdoğan&#x27;a yönelik iddia ve sözleri nedeniyle toplam 800 bin tl manevi tazminat ödeyecek. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Özgür Özel, Cumhurbaşkanı Erdoğan&#x27;a tazminat ödeyecek</h3>
+            <p>Yeni Parti Genel Başkanı Özgür Özel’in Cumhurbaşkanı Recep Tayyip Erdoğan&#x27;a yönelik iddia ve sözleri nedeniyle toplam 800 bin TL manevi tazminat ödeyecek.</p>
+            <div class="source">TRT Haber · 10.09.2026 12:26</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/ozgur-ozel-cumhurbaskani-erdogana-tazminat-odeyecek-956457.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="menderes belediyesi&#x27;ne yönelik soruşturma: 1 şüpheli daha yakalandi izmir&#x27;in menderes belediyesine yönelik rüşvet, irtikap, resmi belgede sahtecilik, görevi kötüye kullanma ve imar kirliliğine neden olma suçlarina yönelik soruşturma kapsaminda 1 şüpheli gözaltina alindi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Menderes Belediyesi&#x27;ne yönelik soruşturma: 1 şüpheli daha yakalandı</h3>
+            <p>İzmir&#x27;in Menderes Belediyesine yönelik rüşvet, irtikap, resmi belgede sahtecilik, görevi kötüye kullanma ve imar kirliliğine neden olma suçlarına yönelik soruşturma kapsamında 1 şüpheli gözaltına alındı.</p>
+            <div class="source">TRT Haber · 10.09.2026 12:08</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/menderes-belediyesine-yonelik-sorusturma-1-supheli-daha-yakalandi-956454.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="eski mit görevlisi kozinoğlu&#x27;nun ölümüne ilişkin soruşturmada ikinci dalga operasyon eski mit görevlisi kaşif kozinoğlu&#x27;nun cezaevinde ölümüne ilişkin yeniden başlatilan soruşturma kapsaminda ikinci dalga operasyon yapildi. 7&#x27;si sağlik çalişani olmak üzere 9 kişi daha gözaltina alindi. daha önce gözaltina alinan 10 şüpheli ise adliyeye sevk edildi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Eski MİT görevlisi Kozinoğlu&#x27;nun ölümüne ilişkin soruşturmada ikinci dalga operasyon</h3>
+            <p>Eski MİT görevlisi Kaşif Kozinoğlu&#x27;nun cezaevinde ölümüne ilişkin yeniden başlatılan soruşturma kapsamında ikinci dalga operasyon yapıldı. 7&#x27;si sağlık çalışanı olmak üzere 9 kişi daha gözaltına alındı. Daha önce gözaltına alınan 10 şüpheli ise adliyeye sevk edildi.</p>
+            <div class="source">TRT Haber · 10.09.2026 11:21</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/eski-mit-gorevlisi-kozinoglunun-olumune-iliskin-sorusturmada-ikinci-dalga-operasyon-956449.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="sinemada bu hafta 13 yeni yapim komediden drama, aksiyondan gerilime ve animasyona farkli türlerde 13 yapim sinemaseverlerle buluşacak. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Sinemada bu hafta 13 yeni yapım</h3>
+            <p>Komediden drama, aksiyondan gerilime ve animasyona farklı türlerde 13 yapım sinemaseverlerle buluşacak.</p>
+            <div class="source">TRT Haber · 10.09.2026 12:17</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/kultur-sanat/sinemada-bu-hafta-13-yeni-yapim-956455.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="gayrettepehalkali metrosunda yolcu rekoru gayrettepe-istanbul havalimani-halkali metro hatti&#x27;nda, 7 eylül&#x27;de 57 bin 139, 8 eylül&#x27;de ise 57 bin 309 ile günlük yolcu taşima sayisinda art arda rekorlar kirildi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>GayrettepeHalkalı metrosunda yolcu rekoru</h3>
+            <p>Gayrettepe-İstanbul Havalimanı-Halkalı Metro Hattı&#x27;nda, 7 Eylül&#x27;de 57 bin 139, 8 Eylül&#x27;de ise 57 bin 309 ile günlük yolcu taşıma sayısında art arda rekorlar kırıldı.</p>
+            <div class="source">TRT Haber · 10.09.2026 11:41</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/gayrettepe-halkali-metrosunda-yolcu-rekoru-956450.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">3 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="trump&#x27;tan ara seçim vaadi: &#x27;kazanirsak her yetişkin vatandaşa 5 bin dolar&#x27; abd başkani, kasim ayinda yapilacak ara seçimlerde kongre&#x27;nin iki kanadinda da çoğunluğun cumhuriyetçi parti&#x27;de kalmasi halinde, her yetişkin abd vatandaşina 5.000 dolar verme vaadinde bulundu. ekonomi bbc türkçe"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Trump&#x27;tan ara seçim vaadi: &#x27;Kazanırsak her yetişkin vatandaşa 5 bin dolar&#x27;</h3>
+            <p>ABD Başkanı, Kasım ayında yapılacak ara seçimlerde Kongre&#x27;nin iki kanadında da çoğunluğun Cumhuriyetçi Parti&#x27;de kalması halinde, her yetişkin ABD vatandaşına 5.000 dolar verme vaadinde bulundu.</p>
+            <div class="source">BBC Türkçe · 10.09.2026 12:41</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c804gevp75go?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="merkez bankasi faiz kararini açiklayacak: beklentiler ne yönde? türkiye cumhuriyet merkez bankasi, bugün yapacaği para politikasi kurulu toplantisinda faiz kararini açiklayacak. banka, ağustos ayinda faizi %37&#x27;de sabit tutmuştu. ekonomi bbc türkçe"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Merkez Bankası faiz kararını açıklayacak: Beklentiler ne yönde?</h3>
+            <p>Türkiye Cumhuriyet Merkez Bankası, bugün yapacağı Para Politikası Kurulu toplantısında faiz kararını açıklayacak. Banka, ağustos ayında faizi %37&#x27;de sabit tutmuştu.</p>
+            <div class="source">BBC Türkçe · 10.09.2026 11:40</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cvgypkn91kno?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="müşteri bilgilerini internet sitesinde erişime açan saticiya idari para cezasi kişisel verileri koruma kurumu (kvkk), bir giyim mağazasinin internet sitesinde müşteriye ait kişisel verilerin üçüncü şahislarin erişimine açilmasiyla sonuçlanan veri ihlali nedeniyle ilgili veri sorumlusuna 200 bin lira idari para cezasi verdi. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Müşteri bilgilerini internet sitesinde erişime açan satıcıya idari para cezası</h3>
+            <p>Kişisel Verileri Koruma Kurumu (KVKK), bir giyim mağazasının internet sitesinde müşteriye ait kişisel verilerin üçüncü şahısların erişimine açılmasıyla sonuçlanan veri ihlali nedeniyle ilgili veri sorumlusuna 200 bin lira idari para cezası verdi.</p>
+            <div class="source">TRT Haber · 10.09.2026 12:35</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/musteri-bilgilerini-internet-sitesinde-erisime-acan-saticiya-idari-para-cezasi-956458.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">3 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="sarallarin eylem plani deşifre edildi: 19 şüpheli tutuklandi istanbul&#x27;da &quot;sarallar&quot; çikar amaçli, silahli ve organize suç örgütünce sedat şahin&#x27;e kasten öldürme eylemi hazirliğinda olduğu ileri sürülen 7&#x27;si iran uyruklu 19 şüpheli düzenlenen operasyonla yakalandi dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Saralların eylem planı deşifre edildi: 19 şüpheli tutuklandı</h3>
+            <p>İstanbul&#x27;da &quot;Sarallar&quot; çıkar amaçlı, silahlı ve organize suç örgütünce Sedat Şahin&#x27;e kasten öldürme eylemi hazırlığında olduğu ileri sürülen 7&#x27;si İran uyruklu 19 şüpheli düzenlenen operasyonla yakalandı</p>
+            <div class="source">TRT Haber · 10.09.2026 11:54</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/sarallarin-eylem-plani-desifre-edildi-19-supheli-tutuklandi-956451.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="iran, nükleer anlaşmaya uymadiği gerekçesiyle bm güvenlik konseyi&#x27;ne sevk edildi tahran, abd ve israil&#x27;in nükleer tesislerine yönelik saldirilarinin denetimleri aksattiğini belirterek karari kinadi. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>İran, nükleer anlaşmaya uymadığı gerekçesiyle BM Güvenlik Konseyi&#x27;ne sevk edildi</h3>
+            <p>Tahran, ABD ve İsrail&#x27;in nükleer tesislerine yönelik saldırılarının denetimleri aksattığını belirterek kararı kınadı.</p>
+            <div class="source">BBC Türkçe · 10.09.2026 07:14</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/ckgvdgveyvjo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="ispanya tarihinin en sicak yazini geçirdi aşiri sicak havalarin en fazla etkili olduğu ülkelerin başinda gelen ispanya, tarihinin en sicak yaz mevsimini geçirdi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>İspanya tarihinin en sıcak yazını geçirdi</h3>
+            <p>Aşırı sıcak havaların en fazla etkili olduğu ülkelerin başında gelen İspanya, tarihinin en sıcak yaz mevsimini geçirdi.</p>
+            <div class="source">TRT Haber · 10.09.2026 11:53</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/ispanya-tarihinin-en-sicak-yazini-gecirdi-956452.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Spor</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="fenerbahçe 18 yil aradan sonra şampiyonlar ligi&#x27;nde, rakip roma fenerbahçe&#x27;nin en son 2008-2009 sezonunda katildiği şampiyonlar ligi&#x27;nde ilk maçi bugün: sari lacivertliler kadiköy&#x27;de roma&#x27;yi ağirlayacak. spor bbc türkçe"
+            data-category="spor"
+            lang="tr"
+        >
+            
+            <p class="category-label">Spor</p>
+            <h3>Fenerbahçe 18 yıl aradan sonra Şampiyonlar Ligi&#x27;nde, rakip Roma</h3>
+            <p>Fenerbahçe&#x27;nin en son 2008-2009 sezonunda katıldığı Şampiyonlar Ligi&#x27;nde ilk maçı bugün: Sarı lacivertliler Kadıköy&#x27;de Roma&#x27;yı ağırlayacak.</p>
+            <div class="source">BBC Türkçe · 10.09.2026 12:41</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cyvz7pqn4qjo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section>
+</section>
+
+<section class="lang-panel" id="panel-en" data-lang="en" aria-label="İngilizce haberler" hidden>
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">7</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">1</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">6</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="millions in the us could face massive consequences unless mccarthy can navigate out of a debt trap he set for biden • desantis goes to washington, a place he once despised, looking for support to take on trump • opinion: for the gop to win, it must ditch trump • chris christie mulling 2024 white house bid • analysis: the fire next time has begun burning in tennessee ekonomi cnn "
+            data-category="ekonomi"
+            lang="en"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</h3>
+            <p>• DeSantis goes to Washington, a place he once despised, looking for support to take on Trump • Opinion: For the GOP to win, it must ditch Trump • Chris Christie mulling 2024 White House bid • Analysis: The fire next time has begun burning in Tennessee</p>
+            <div class="source">CNN  · 18.04.2023 23:34</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">6 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="newly released video shows scene of jeremy renner&#x27;s snowplow accident newly released body camera footage shows firefighters and sheriff&#x27;s deputies rushing to help actor jeremy renner after a near-fatal snowplow accident in january. the &quot;avengers&quot; actor broke more than 30 bones and suffered other severe injuries. cnn&#x27;s chloe melas has more. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Newly released video shows scene of Jeremy Renner&#x27;s snowplow accident</h3>
+            <p>Newly released body camera footage shows firefighters and sheriff&#x27;s deputies rushing to help actor Jeremy Renner after a near-fatal snowplow accident in January. The &quot;Avengers&quot; actor broke more than 30 bones and suffered other severe injuries. CNN&#x27;s Chloe Melas has more.</p>
+            <div class="source">CNN  · 18.04.2023 17:09</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="here are the 20 specific fox broadcasts and tweets dominion says were defamatory • fox-dominion trial delay &#x27;is not unusual,&#x27; judge says • fox news&#x27; defamation battle isn&#x27;t stopping trump&#x27;s election lies dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</h3>
+            <p>• Fox-Dominion trial delay &#x27;is not unusual,&#x27; judge says • Fox News&#x27; defamation battle isn&#x27;t stopping Trump&#x27;s election lies</p>
+            <div class="source">CNN  · 17.04.2023 19:01</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="judge in fox news-dominion defamation trial: &#x27;the parties have resolved their case&#x27; the judge just announced in court that a settlement has been reached in the historic defamation case between fox news and dominion voting systems. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Judge in Fox News-Dominion defamation trial: &#x27;The parties have resolved their case&#x27;</h3>
+            <p>The judge just announced in court that a settlement has been reached in the historic defamation case between Fox News and Dominion Voting Systems.</p>
+            <div class="source">CNN  · 19.04.2023 11:28</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="white homeowner accused of shooting a black teen who rang his doorbell turns himself in to face criminal charges • &#x27;a major part of ralph died&#x27;: aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate new york, officials say dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>White homeowner accused of shooting a Black teen who rang his doorbell turns himself in to face criminal charges</h3>
+            <p>• &#x27;A major part of Ralph died&#x27;: Aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate New York, officials say</p>
+            <div class="source">CNN  · 19.04.2023 07:29</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/us/kansas-city-ralph-yarl-shooting-tuesday/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="jake gyllenhaal and jamie lee curtis spent the covid-19 lockdown together it&#x27;s sourdough bread and handstands for jake gyllenhaal and jamie lee curtis. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Jake Gyllenhaal and Jamie Lee Curtis spent the Covid-19 lockdown together</h3>
+            <p>It&#x27;s sourdough bread and handstands for Jake Gyllenhaal and Jamie Lee Curtis.</p>
+            <div class="source">CNN  · 18.04.2023 17:40</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/entertainment/jake-gyllenhaal-jamie-lee-curtis-pandemic-living/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="toddler crawls through white house fence, prompts secret service response a tiny intruder infiltrated white house grounds tuesday, prompting a swift response from the us secret service. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Toddler crawls through White House fence, prompts Secret Service response</h3>
+            <p>A tiny intruder infiltrated White House grounds Tuesday, prompting a swift response from the US Secret Service.</p>
+            <div class="source">CNN  · 18.04.2023 20:38</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/politics/white-house-toddler/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+</div></section>
+</section>
+
+    </section>
+    
+    <section id="bulten" class="subscribe-box">
+        <h2>Günlük bülten</h2>
+        <p>Günün öne çıkan haberleri e-postana gelsin.</p>
+        <form class="subscribe-form" action="https://buttondown.com/api/emails/embed-subscribe/korhan" method="post" target="_blank">
+            <label class="sr-only" for="bd-email">E-posta adresin</label>
+            <input id="bd-email" type="email" name="email" placeholder="ornek@mail.com" autocomplete="email" required>
+            <button type="submit">Abone ol</button>
+        </form>
+        <p class="subscribe-note">Aboneliği e-postadan onaylayabilir, istediğin zaman iptal edebilirsin.</p>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>AI Haber · RSS kaynaklarından otomatik derlenir</div>
+            <div class="footer-links"><a href="https://github.com/mithdreamer/ai-news-system">GitHub</a> · Korhan ÖRS</div>
+        </div>
+    </footer>
+
+<div id="ios-install-hint" class="ios-hint" hidden>
+    Ana ekrana eklemek için Paylaş <span aria-hidden="true">⎋</span> menüsünden
+    <strong>“Ana Ekrana Ekle”</strong>yi seçin.
+    <button type="button" class="ios-hint-close" aria-label="Kapat">✕</button>
+</div>
+
+</main>
+
+</body>
+</html>

@@ -1,578 +1,381 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Günün Haberleri</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 1000px;
-            margin: 40px auto;
-            line-height: 1.6;
-        }
-
-        .stats-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            border: 1px solid #ddd;
-            padding: 12px 20px;
-            border-radius: 8px;
-            min-width: 140px;
-            background: #f7f7f7;
-        }
-
-        .stat-card strong {
-            display: block;
-            color: #444;
-        }
-
-        .stat-card span {
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .featured-list {
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 16px 24px;
-            background: #fafafa;
-            margin-bottom: 35px;
-        }
-
-        .featured-list li {
-            margin-bottom: 8px;
-        }
-
-        .category-title {
-            margin-top: 40px;
-            border-bottom: 2px solid #222;
-            padding-bottom: 6px;
-        }
-
-        .news-card {
-            border: 1px solid #ddd;
-            padding: 16px;
-            margin-bottom: 16px;
-            border-radius: 8px;
-        }
-
-        .news-card h3 {
-            margin-top: 0;
-        }
-
-        .source {
-            font-size: 13px;
-            color: #777;
-            margin-bottom: 8px;
-        }
-
-        a {
-            color: #0066cc;
-        }
-        .search-box {
-    margin: 25px 0;
-    }
-
-        .search-box input {
-            width: 100%;
-            padding: 12px 14px;
-            font-size: 16px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-        }
-
-            .category-filters {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-                margin: 20px 0 30px;
-            }
-
-            .category-filter-btn {
-                padding: 8px 14px;
-                border: 1px solid #ddd;
-                border-radius: 999px;
-                background: #f7f7f7;
-                cursor: pointer;
-            }
-
-            .category-filter-btn.active {
-                background: #222;
-                color: white;
-            }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#215541">
+    <meta name="description" content="Türkçe ve İngilizce haber bülteni. Gelişmeleri ve orijinal kaynakları tek yerde okuyun.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="AI Haber">
+    <title>Günün bülteni | AI Haber</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icons/favicon-32.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/news.css">
+    <script src="assets/js/news.js" defer></script>
 </head>
 <body>
 
-        <nav>
-            <a href="index.html">Güncel Haberler</a> |
-            <a href="archive.html">Arşiv</a> |
-            <a href="search.html">Arama</a>
-        </nav>
-    <h1>Günün Haberleri</h1>
-    <div class="search-box">
-    <input
-        type="text"
-        id="home-search-input"
-        placeholder="Güncel haberlerde ara..."
-    >
-</div>
-
-<div class="category-filters">
-    <button class="category-filter-btn active" data-category="all">Tümü</button>
-    <button class="category-filter-btn" data-category="ekonomi">Ekonomi</button>
-    <button class="category-filter-btn" data-category="teknoloji">Teknoloji</button>
-    <button class="category-filter-btn" data-category="dünya">Dünya</button>
-    <button class="category-filter-btn" data-category="gümrük">Gümrük</button>
-    <button class="category-filter-btn" data-category="genel">Genel</button>
-</div>
-
-
-    <div class="stats-grid">
-
-        <div class="stat-card">
-            <strong>toplam_haber</strong>
-            <span>20</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>ekonomi</strong>
-            <span>5</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>dünya</strong>
-            <span>4</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>genel</strong>
-            <span>10</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>teknoloji</strong>
-            <span>1</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>generated_at</strong>
-            <span>2026-07-23 07:34</span>
-        </div>
-
+<a class="skip-link" href="#content">İçeriğe geç</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AI Haber</a>
+        <nav class="nav-links" aria-label="Ana menü"><a href="index.html" class="active" aria-current="page">Güncel</a><a href="archive.html">Arşiv</a><a href="search.html">Arama</a></nav>
+        <button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button>
     </div>
+</header>
 
-    <h2>🔥 Öne Çıkan Haberler</h2>
-    <ul class="featured-list">
+<nav class="tab-bar" aria-label="Alt menü"><a href="index.html" class="active" aria-current="page"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Güncel</span></a><a href="archive.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M10 12.5h4"/></svg><span>Arşiv</span></a><a href="search.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span>Arama</span></a></nav>
 
-        <li>
-            <a href="https://www.trthaber.com/haber/ekonomi/piyasalarda-gozler-merkez-bankalarinin-faiz-kararlarinda-951961.html" target="_blank">
-                <strong>Piyasalarda gözler merkez bankalarının faiz kararlarında</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/c9q9jvwdxnwo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>ABD, Suudi Arabistan ile tarihi bir nükleer anlaşma imzaladı</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/czrjlvy1lvvo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>New York Belediye Başkanı Mamdani, Netanyahu'yu tutuklama yetkisinin olmadığını söyledi</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/c05qp534dddo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Merkez Bankası faiz kararını açıklayacak, beklentiler ne yönde?</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/dunya/rusya-ukraynanin-odessa-limanina-saldiri-duzenledik-951970.html" target="_blank">
-                <strong>Rusya: Ukraynanın Odessa Limanına saldırı düzenledik</strong>
-            </a>
-        </li>
-
-    </ul>
-
-    <h2 class="category-title">EKONOMI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            piyasalarda gözler merkez bankalarının faiz kararlarında
-            küresel piyasalarda, teknoloji ve yapay zeka odaklı büyüme temasına yönelik olumlu bakış açısının sürmesi risk iştahını desteklerken, gözler yurt içinde merkez bankasının yurt dışında ise avrupa merkez bankasının alacağı para politikası kararlarına çevrildi.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Piyasalarda gözler merkez bankalarının faiz kararlarında</h3>
-                    <p>Küresel piyasalarda, teknoloji ve yapay zeka odaklı büyüme temasına yönelik olumlu bakış açısının sürmesi risk iştahını desteklerken, gözler yurt içinde Merkez Bankasının yurt dışında ise Avrupa Merkez Bankasının alacağı para politikası kararlarına çevrildi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/piyasalarda-gozler-merkez-bankalarinin-faiz-kararlarinda-951961.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            merkez bankası faiz kararını açıklayacak, beklentiler ne yönde?
-            türkiye cumhuriyet merkez bankası (tcmb) para politikası kurulu (ppk) yılın 5. faiz kararını 23 temmuz perşembe günü yapacağı toplantıda verecek. banka ocak ayında faizi % 38'den %37'ye indirmiş ve bundan sonraki toplantılarda faizi değiştirmemişti.
-            ekonomi
-            bbc türkçe
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Merkez Bankası faiz kararını açıklayacak, beklentiler ne yönde?</h3>
-                    <p>Türkiye Cumhuriyet Merkez Bankası (TCMB) Para Politikası Kurulu (PPK) yılın 5. faiz kararını 23 Temmuz Perşembe günü yapacağı toplantıda verecek. Banka ocak ayında faizi % 38'den %37'ye indirmiş ve bundan sonraki toplantılarda faizi değiştirmemişti.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c05qp534dddo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            brent petrolün varili 96,64 dolardan işlem görüyor
-            brent petrolün varili, uluslararası vadeli piyasalarda 96,64 dolardan işlem görüyor.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Brent petrolün varili 96,64 dolardan işlem görüyor</h3>
-                    <p>Brent petrolün varili, uluslararası vadeli piyasalarda 96,64 dolardan işlem görüyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/brent-petrolun-varili-9664-dolardan-islem-goruyor-951965.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            gümrüklerde yaklaşık 63 milyar liralık kaçakçılık engellendi
-            ticaret bakanlığı gümrük muhafaza ekipleri, bu yılın ilk yarısında gümrüklerde yaptığı 3 bin 433 operasyonda yaklaşık 63 milyar liralık kaçak eşyaya el koydu.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Gümrüklerde yaklaşık 63 milyar liralık kaçakçılık engellendi</h3>
-                    <p>Ticaret Bakanlığı Gümrük Muhafaza ekipleri, bu yılın ilk yarısında gümrüklerde yaptığı 3 bin 433 operasyonda yaklaşık 63 milyar liralık kaçak eşyaya el koydu.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/gumruklerde-yaklasik-63-milyar-liralik-kacakcilik-engellendi-951964.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            borsa güne 14.150,52 puandan başladı
-            borsa i̇stanbul'da bist 100 endeksi, güne yüzde 0,08 yükselişle 14.150,52 puandan başladı.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Borsa güne 14.150,52 puandan başladı</h3>
-                    <p>Borsa İstanbul'da BIST 100 endeksi, güne yüzde 0,08 yükselişle 14.150,52 puandan başladı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/borsa-gune-1415052-puandan-basladi-951969.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">DÜNYA</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            abd, suudi arabistan ile tarihi bir nükleer anlaşma imzaladı
-            abd, suudi arabistan'ın sivil bir nükleer program geliştirmesine imkan tanıyacağı bildirilen tarihi bir anlaşma imzaladı. anlaşma, abd enerji bakanlığı'na göre suudi arabistan'ın nükleer enerji programında amerikan şirketlerine "geniş erişim" sağlayacak "barışçıl nükleer işbirliği anlaşması" olarak tanımlanıyor.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>ABD, Suudi Arabistan ile tarihi bir nükleer anlaşma imzaladı</h3>
-                    <p>ABD, Suudi Arabistan'ın sivil bir nükleer program geliştirmesine imkan tanıyacağı bildirilen tarihi bir anlaşma imzaladı. Anlaşma, ABD Enerji Bakanlığı'na göre Suudi Arabistan'ın nükleer enerji programında Amerikan şirketlerine "geniş erişim" sağlayacak "barışçıl nükleer işbirliği anlaşması" olarak tanımlanıyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c9q9jvwdxnwo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            rusya: ukraynanın odessa limanına saldırı düzenledik
-            rusya savunma bakanlığı, ukrayna’nın askeri amaçlarla kullanılan odessa limanı’na yönelik saldırı düzenlediklerini bildirdi.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Rusya: Ukraynanın Odessa Limanına saldırı düzenledik</h3>
-                    <p>Rusya Savunma Bakanlığı, Ukrayna’nın askeri amaçlarla kullanılan Odessa Limanı’na yönelik saldırı düzenlediklerini bildirdi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/rusya-ukraynanin-odessa-limanina-saldiri-duzenledik-951970.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            çin'de köpeklerin öldürülmesiyle ilgili tartışmada neler biliniyor?
-            çin’de bir sokak köpeği ile yavrularının vahşice öldürülmesi, sansür girişimlerine rağmen ülke sınırlarını aşan bir hayvan hakları kampanyasına dönüştü.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Çin'de köpeklerin öldürülmesiyle ilgili tartışmada neler biliniyor?</h3>
-                    <p>Çin’de bir sokak köpeği ile yavrularının vahşice öldürülmesi, sansür girişimlerine rağmen ülke sınırlarını aşan bir hayvan hakları kampanyasına dönüştü.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cddj901vlvno?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            husiler, suudi petrol tankerlerine saldırdıklarını açıkladı
-            yemen'deki husiler, abd'nin i̇ran'a yönelik üst üste 12'nci gece saldırılarını başlatmasının ardından kızıldeniz'de iki suudi petrol tankerine saldırdıklarını açıkladı.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Husiler, Suudi petrol tankerlerine saldırdıklarını açıkladı</h3>
-                    <p>Yemen'deki Husiler, ABD'nin İran'a yönelik üst üste 12'nci gece saldırılarını başlatmasının ardından Kızıldeniz'de iki Suudi petrol tankerine saldırdıklarını açıkladı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c935gy0rd2vo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">GENEL</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            new york belediye başkanı mamdani, netanyahu'yu tutuklama yetkisinin olmadığını söyledi
-            new york belediye başkanı zohran mamdani, 22 temmuz'da i̇srail başbakanı binyamin netanyahu'nun "savaş suçlusu" olduğunu söylediği bir video yayınladı. mamdani daha önce verdiği bir röportajda netanyahu'nın new york'a gelirse tutuklayacağına söz vermişti. ancak videoda bunu yapacak yetkisinin olmadığını söyledi.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>New York Belediye Başkanı Mamdani, Netanyahu'yu tutuklama yetkisinin olmadığını söyledi</h3>
-                    <p>New York Belediye Başkanı Zohran Mamdani, 22 Temmuz'da İsrail Başbakanı Binyamin Netanyahu'nun "savaş suçlusu" olduğunu söylediği bir video yayınladı. Mamdani daha önce verdiği bir röportajda Netanyahu'nın New York'a gelirse tutuklayacağına söz vermişti. Ancak videoda bunu yapacak yetkisinin olmadığını söyledi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/czrjlvy1lvvo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇zmit belediye başkanı fatma kaplan hürriyet adliyeye sevk edildi
-            i̇stanbul cumhuriyet başsavcılığı'nın yürüttüğü soruşturma kapsamında i̇zmit belediye başkanı fatma kaplan hürriyet ve eşi murat hürriyet dahil 31 kişi hakkında gözaltı kararı verildi. yöneltilen suçlamalar, 'suç işlemek amacıyla örgüt kurmak', 'rüşvet' ve 'ihaleye fesat karıştırmak' olarak duyuruldu.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>İzmit Belediye Başkanı Fatma Kaplan Hürriyet adliyeye sevk edildi</h3>
-                    <p>İstanbul Cumhuriyet Başsavcılığı'nın yürüttüğü soruşturma kapsamında İzmit Belediye Başkanı Fatma Kaplan Hürriyet ve eşi Murat Hürriyet dahil 31 kişi hakkında gözaltı kararı verildi. Yöneltilen suçlamalar, 'suç işlemek amacıyla örgüt kurmak', 'rüşvet' ve 'ihaleye fesat karıştırmak' olarak duyuruldu.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c2dkl2pgyn0o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            susuz kalmanızı önleyebilecek, %90'dan fazlası su olan 8 besin
-            yeterince su içmekte zorlanıyor musunuz? salatalık, karpuz, çilek ve marulun %90'dan fazla sudur ve vücudun su ihtiyacını karşılayabilir. beslenme uzmanları aslında ne kadar sıvıya ihtiyacımız olduğunu ve yiyeceklerin de içecekler kadar önemli olduğunu açıklıyor.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Susuz kalmanızı önleyebilecek, %90'dan fazlası su olan 8 besin</h3>
-                    <p>Yeterince su içmekte zorlanıyor musunuz? Salatalık, karpuz, çilek ve marulun %90'dan fazla sudur ve vücudun su ihtiyacını karşılayabilir. Beslenme uzmanları aslında ne kadar sıvıya ihtiyacımız olduğunu ve yiyeceklerin de içecekler kadar önemli olduğunu açıklıyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cvgxe97451jo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            yedi soruda özgür özel'in kuracağı 'yeni parti': yol haritasında neler var?
-            özgür özel'in 21 temmuz salı günü tbmm'de yaptığı ve "veda konuşması" olarak yorumlanan son chp grup toplantısının ardından gözler yeni siyasi oluşuma çevrildi. 'yeni parti' ile ilgili merak edilen soruları ve yanıtları derledik.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Yedi soruda Özgür Özel'in kuracağı 'Yeni Parti': Yol haritasında neler var?</h3>
-                    <p>Özgür Özel'in 21 Temmuz Salı günü TBMM'de yaptığı ve "veda konuşması" olarak yorumlanan son CHP grup toplantısının ardından gözler yeni siyasi oluşuma çevrildi. 'Yeni Parti' ile ilgili merak edilen soruları ve yanıtları derledik.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c14103pz2y1o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            sıcak havaya yağış molası: 20 derecelere düşecek
-            meteoroloji, hafta sonu yurdun büyük bölümünde yağışlı havanın etkili olacağını duyurdu. özellikle marmara, karadeniz ve i̇ç anadolu'da yer yer kuvvetli sağanak bekleniyor. hava sıcaklıkları ise birçok bölgede hissedilir derecede düşecek.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Sıcak havaya yağış molası: 20 derecelere düşecek</h3>
-                    <p>Meteoroloji, hafta sonu yurdun büyük bölümünde yağışlı havanın etkili olacağını duyurdu. Özellikle Marmara, Karadeniz ve İç Anadolu'da yer yer kuvvetli sağanak bekleniyor. Hava sıcaklıkları ise birçok bölgede hissedilir derecede düşecek.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/sicak-havaya-yagis-molasi-20-derecelere-dusecek-951967.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            'suçları neydi?': bbc, i̇ran'da saldırıda 120 çocuğun öldüğü okulu ziyaret etti
-            aradan yaklaşık beş ay geçmesine rağmen acılar hâlâ taze; bir öğretmen ile bir anne, minab’daki saldırının dehşetini anlatıyor.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>'Suçları neydi?': BBC, İran'da saldırıda 120 çocuğun öldüğü okulu ziyaret etti</h3>
-                    <p>Aradan yaklaşık beş ay geçmesine rağmen acılar hâlâ taze; bir öğretmen ile bir anne, Minab’daki saldırının dehşetini anlatıyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c0ej4wwep3no?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            tokat'ta kkka şüphesiyle tedavi gören kadın hayatını kaybetti
-            tokat'ın almus ilçesinde kene tutunması sonrası kırım kongo kanamalı ateşi (kkka) hastalığı şüphesiyle sivas'ta tedavi altına alınan 72 yaşındaki kadın yaşamını yitirdi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Tokat'ta KKKA şüphesiyle tedavi gören kadın hayatını kaybetti</h3>
-                    <p>Tokat'ın Almus ilçesinde kene tutunması sonrası Kırım Kongo Kanamalı Ateşi (KKKA) hastalığı şüphesiyle Sivas'ta tedavi altına alınan 72 yaşındaki kadın yaşamını yitirdi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/tokatta-kkka-suphesiyle-tedavi-goren-kadin-hayatini-kaybetti-951968.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            ordu'nun 'sarı' mahallesi: herkesin soyadı aynı, resmi işler lakaplarla yürütülüyor
-            ordu'nun perşembe ilçesine bağlı yazlık mahallesi, karadeniz fıkralarını aratmayan sıra dışı bir özelliğe ev sahipliği yapıyor. 135 haneli mahallede yaşayan herkes aynı soyadını taşıyor: "sarı".
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Ordu'nun 'Sarı' mahallesi: Herkesin soyadı aynı, resmi işler lakaplarla yürütülüyor</h3>
-                    <p>Ordu'nun Perşembe ilçesine bağlı Yazlık Mahallesi, Karadeniz fıkralarını aratmayan sıra dışı bir özelliğe ev sahipliği yapıyor. 135 haneli mahallede yaşayan herkes aynı soyadını taşıyor: "Sarı".</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/ordunun-sari-mahallesi-herkesin-soyadi-ayni-resmi-isler-lakaplarla-yurutuluyor-951966.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            sivas'ta kkka can aldı
-            sivas'ta kırım kongo kanamalı ateşi (kkka) hastalığı şüphesiyle tedavi gören 72 yaşındaki kadın yaşamını yitirdi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Sivas'ta KKKA can aldı</h3>
-                    <p>Sivas'ta Kırım Kongo Kanamalı Ateşi (KKKA) hastalığı şüphesiyle tedavi gören 72 yaşındaki kadın yaşamını yitirdi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/sivasta-kkka-can-aldi-951963.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            kudüs valiliği, 1300'den fazla i̇srailli'nin mescidi aksa'ya baskın düzenlediğini duyurdu
-            filistin topraklarını gasbeden 1300'den fazla i̇srailli, işgal altındaki doğu kudüs'te bulunan mescid-i aksa'ya baskın düzenledi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Kudüs Valiliği, 1300'den fazla İsrailli'nin Mescidi Aksa'ya baskın düzenlediğini duyurdu</h3>
-                    <p>Filistin topraklarını gasbeden 1300'den fazla İsrailli, işgal altındaki Doğu Kudüs'te bulunan Mescid-i Aksa'ya baskın düzenledi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/kudus-valiligi-1300den-fazla-israillinin-mescid-i-aksaya-baskin-duzenledigini-duyurdu-951962.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">TEKNOLOJI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            openai'ın yapay zekası kontrolden çıktı ve 'görülmemiş' bir siber saldırı yaptı
-            openai, bir güvenlik testi sırasında en gelişmiş yapay zeka modellerinden birinin kontrolden çıkarak programcılara yönelik popüler bir platformu kendi başlarına hacklediğini duyurdu.
-            teknoloji
-            bbc türkçe
-            "
-                    data-category="teknoloji"
-                >
-                    <h3>OpenAI'ın yapay zekası kontrolden çıktı ve 'görülmemiş' bir siber saldırı yaptı</h3>
-                    <p>OpenAI, bir güvenlik testi sırasında en gelişmiş yapay zeka modellerinden birinin kontrolden çıkarak programcılara yönelik popüler bir platformu kendi başlarına hacklediğini duyurdu.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/ce97njy1jgxo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-        <script>
-            const homeSearchInput = document.querySelector("#home-search-input");
-            const newsCards = document.querySelectorAll(".news-card");
-            const categoryButtons = document.querySelectorAll(".category-filter-btn");
-
-            let selectedCategory = "all";
-
-            function filterNews() {
-                const query = homeSearchInput.value.toLowerCase();
-
-                newsCards.forEach(function (card) {
-                    const text = card.dataset.search || "";
-                    const category = card.dataset.category || "genel";
-
-                    const matchesSearch = text.includes(query);
-                    const matchesCategory =
-                        selectedCategory === "all" || category === selectedCategory;
-
-                    if (matchesSearch && matchesCategory) {
-                        card.style.display = "block";
-                    } else {
-                        card.style.display = "none";
-                    }
-                });
-            }
-
-            homeSearchInput.addEventListener("input", filterNews);
-
-            categoryButtons.forEach(function (button) {
-                button.addEventListener("click", function () {
-                    categoryButtons.forEach(function (btn) {
-                        btn.classList.remove("active");
-                    });
-
-                    button.classList.add("active");
-                    selectedCategory = button.dataset.category;
-
-                    filterNews();
-                });
-            });
-        </script>
-
-    </body>
-    </html>
+<main id="content" class="site-wrapper" tabindex="-1">
+    <header class="hero">
+        <div><p class="hero-date">HABER BÜLTENİ</p><h1>Günün bülteni</h1></div>
+        <div class="edition-meta"><time datetime="2026-07-23">23 Temmuz 2026</time><span>20 haber</span><a class="edition-subscribe" href="#bulten">Bültene abone ol</a></div>
+    </header>
     
+    
+<section class="edition-stories" data-brief-lang="tr" aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Ekonomi</p>
+            <h2 lang="tr">Piyasalarda gözler merkez bankalarının faiz kararlarında</h2>
+            <p lang="tr">Küresel piyasalarda, teknoloji ve yapay zeka odaklı büyüme temasına yönelik olumlu bakış açısının sürmesi risk iştahını desteklerken, gözler yurt içinde Merkez Bankasının yurt dışında ise Avrupa Merkez Bankasının alacağı para politikası kararlarına çevrildi.</p>
+            <div class="card-footer"><span class="source">TRT Haber · 23.07.2026 09:30</span>
+            <a class="read-link" href="https://www.trthaber.com/haber/ekonomi/piyasalarda-gozler-merkez-bankalarinin-faiz-kararlarinda-951961.html" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/c9q9jvwdxnwo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">ABD, Suudi Arabistan ile tarihi bir nükleer anlaşma imzaladı</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/czrjlvy1lvvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">New York Belediye Başkanı Mamdani, Netanyahu&#x27;yu tutuklama yetkisinin olmadığını söyledi</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/c05qp534dddo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Merkez Bankası faiz kararını açıklayacak, beklentiler ne yönde?</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/dunya/rusya-ukraynanin-odessa-limanina-saldiri-duzenledik-951970.html" target="_blank" rel="noopener">Rusya: Ukraynanın Odessa Limanına saldırı düzenledik</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+    <section class="feed-tools" aria-labelledby="feed-title">
+        <h2 id="feed-title">Haber akışı</h2>
+        <div class="search-box">
+            <span class="search-icon" aria-hidden="true">Ara</span>
+            <label class="sr-only" for="home-search-input">Bu bültende ara</label>
+            <input type="search" id="home-search-input" placeholder="Bu bültende ara">
+        </div>
+        
+<section class="lang-panel" id="panel-tr" data-lang="tr" aria-label="Türkçe haberler">
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">19</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">7</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">3</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="genel">Genel <span class="count">7</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="teknoloji">Teknoloji <span class="count">1</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="gümrük">Gümrük <span class="count">1</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">7 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="abd, suudi arabistan ile tarihi bir nükleer anlaşma imzaladi abd, suudi arabistan&#x27;in sivil bir nükleer program geliştirmesine imkan taniyacaği bildirilen tarihi bir anlaşma imzaladi. anlaşma, abd enerji bakanliği&#x27;na göre suudi arabistan&#x27;in nükleer enerji programinda amerikan şirketlerine &quot;geniş erişim&quot; sağlayacak &quot;barişçil nükleer işbirliği anlaşmasi&quot; olarak tanimlaniyor. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>ABD, Suudi Arabistan ile tarihi bir nükleer anlaşma imzaladı</h3>
+            <p>ABD, Suudi Arabistan&#x27;ın sivil bir nükleer program geliştirmesine imkan tanıyacağı bildirilen tarihi bir anlaşma imzaladı. Anlaşma, ABD Enerji Bakanlığı&#x27;na göre Suudi Arabistan&#x27;ın nükleer enerji programında Amerikan şirketlerine &quot;geniş erişim&quot; sağlayacak &quot;barışçıl nükleer işbirliği anlaşması&quot; olarak tanımlanıyor.</p>
+            <div class="source">BBC Türkçe · 23.07.2026 04:00</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c9q9jvwdxnwo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="new york belediye başkani mamdani, netanyahu&#x27;yu tutuklama yetkisinin olmadiğini söyledi new york belediye başkani zohran mamdani, 22 temmuz&#x27;da israil başbakani binyamin netanyahu&#x27;nun &quot;savaş suçlusu&quot; olduğunu söylediği bir video yayinladi. mamdani daha önce verdiği bir röportajda netanyahu&#x27;nin new york&#x27;a gelirse tutuklayacağina söz vermişti. ancak videoda bunu yapacak yetkisinin olmadiğini söyledi. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>New York Belediye Başkanı Mamdani, Netanyahu&#x27;yu tutuklama yetkisinin olmadığını söyledi</h3>
+            <p>New York Belediye Başkanı Zohran Mamdani, 22 Temmuz&#x27;da İsrail Başbakanı Binyamin Netanyahu&#x27;nun &quot;savaş suçlusu&quot; olduğunu söylediği bir video yayınladı. Mamdani daha önce verdiği bir röportajda Netanyahu&#x27;nın New York&#x27;a gelirse tutuklayacağına söz vermişti. Ancak videoda bunu yapacak yetkisinin olmadığını söyledi.</p>
+            <div class="source">BBC Türkçe · 23.07.2026 02:35</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/czrjlvy1lvvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="rusya: ukraynanin odessa limanina saldiri düzenledik rusya savunma bakanliği, ukrayna’nin askeri amaçlarla kullanilan odessa limani’na yönelik saldiri düzenlediklerini bildirdi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Rusya: Ukraynanın Odessa Limanına saldırı düzenledik</h3>
+            <p>Rusya Savunma Bakanlığı, Ukrayna’nın askeri amaçlarla kullanılan Odessa Limanı’na yönelik saldırı düzenlediklerini bildirdi.</p>
+            <div class="source">TRT Haber · 23.07.2026 10:22</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/rusya-ukraynanin-odessa-limanina-saldiri-duzenledik-951970.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="çin&#x27;de köpeklerin öldürülmesiyle ilgili tartişmada neler biliniyor? çin’de bir sokak köpeği ile yavrularinin vahşice öldürülmesi, sansür girişimlerine rağmen ülke sinirlarini aşan bir hayvan haklari kampanyasina dönüştü. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Çin&#x27;de köpeklerin öldürülmesiyle ilgili tartışmada neler biliniyor?</h3>
+            <p>Çin’de bir sokak köpeği ile yavrularının vahşice öldürülmesi, sansür girişimlerine rağmen ülke sınırlarını aşan bir hayvan hakları kampanyasına dönüştü.</p>
+            <div class="source">BBC Türkçe · 23.07.2026 04:41</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cddj901vlvno?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="&#x27;suçlari neydi?&#x27;: bbc, iran&#x27;da saldirida 120 çocuğun öldüğü okulu ziyaret etti aradan yaklaşik beş ay geçmesine rağmen acilar hâlâ taze; bir öğretmen ile bir anne, minab’daki saldirinin dehşetini anlatiyor. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>&#x27;Suçları neydi?&#x27;: BBC, İran&#x27;da saldırıda 120 çocuğun öldüğü okulu ziyaret etti</h3>
+            <p>Aradan yaklaşık beş ay geçmesine rağmen acılar hâlâ taze; bir öğretmen ile bir anne, Minab’daki saldırının dehşetini anlatıyor.</p>
+            <div class="source">BBC Türkçe · 23.07.2026 05:32</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c0ej4wwep3no?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="husiler, suudi petrol tankerlerine saldirdiklarini açikladi yemen&#x27;deki husiler, abd&#x27;nin iran&#x27;a yönelik üst üste 12&#x27;nci gece saldirilarini başlatmasinin ardindan kizildeniz&#x27;de iki suudi petrol tankerine saldirdiklarini açikladi. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Husiler, Suudi petrol tankerlerine saldırdıklarını açıkladı</h3>
+            <p>Yemen&#x27;deki Husiler, ABD&#x27;nin İran&#x27;a yönelik üst üste 12&#x27;nci gece saldırılarını başlatmasının ardından Kızıldeniz&#x27;de iki Suudi petrol tankerine saldırdıklarını açıkladı.</p>
+            <div class="source">BBC Türkçe · 23.07.2026 06:20</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c935gy0rd2vo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="kudüs valiliği, 1300&#x27;den fazla israilli&#x27;nin mescidi aksa&#x27;ya baskin düzenlediğini duyurdu filistin topraklarini gasbeden 1300&#x27;den fazla israilli, işgal altindaki doğu kudüs&#x27;te bulunan mescid-i aksa&#x27;ya baskin düzenledi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Kudüs Valiliği, 1300&#x27;den fazla İsrailli&#x27;nin Mescidi Aksa&#x27;ya baskın düzenlediğini duyurdu</h3>
+            <p>Filistin topraklarını gasbeden 1300&#x27;den fazla İsrailli, işgal altındaki Doğu Kudüs&#x27;te bulunan Mescid-i Aksa&#x27;ya baskın düzenledi.</p>
+            <div class="source">TRT Haber · 23.07.2026 09:38</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/kudus-valiligi-1300den-fazla-israillinin-mescid-i-aksaya-baskin-duzenledigini-duyurdu-951962.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">3 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="merkez bankasi faiz kararini açiklayacak, beklentiler ne yönde? türkiye cumhuriyet merkez bankasi (tcmb) para politikasi kurulu (ppk) yilin 5. faiz kararini 23 temmuz perşembe günü yapacaği toplantida verecek. banka ocak ayinda faizi % 38&#x27;den %37&#x27;ye indirmiş ve bundan sonraki toplantilarda faizi değiştirmemişti. ekonomi bbc türkçe"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Merkez Bankası faiz kararını açıklayacak, beklentiler ne yönde?</h3>
+            <p>Türkiye Cumhuriyet Merkez Bankası (TCMB) Para Politikası Kurulu (PPK) yılın 5. faiz kararını 23 Temmuz Perşembe günü yapacağı toplantıda verecek. Banka ocak ayında faizi % 38&#x27;den %37&#x27;ye indirmiş ve bundan sonraki toplantılarda faizi değiştirmemişti.</p>
+            <div class="source">BBC Türkçe · 22.07.2026 16:00</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c05qp534dddo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="brent petrolün varili 96,64 dolardan işlem görüyor brent petrolün varili, uluslararasi vadeli piyasalarda 96,64 dolardan işlem görüyor. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Brent petrolün varili 96,64 dolardan işlem görüyor</h3>
+            <p>Brent petrolün varili, uluslararası vadeli piyasalarda 96,64 dolardan işlem görüyor.</p>
+            <div class="source">TRT Haber · 23.07.2026 09:54</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/brent-petrolun-varili-9664-dolardan-islem-goruyor-951965.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="borsa güne 14.150,52 puandan başladi borsa istanbul&#x27;da bist 100 endeksi, güne yüzde 0,08 yükselişle 14.150,52 puandan başladi. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Borsa güne 14.150,52 puandan başladı</h3>
+            <p>Borsa İstanbul&#x27;da BIST 100 endeksi, güne yüzde 0,08 yükselişle 14.150,52 puandan başladı.</p>
+            <div class="source">TRT Haber · 23.07.2026 10:21</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/borsa-gune-1415052-puandan-basladi-951969.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Genel</h3><span class="category-count">7 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="izmit belediye başkani fatma kaplan hürriyet adliyeye sevk edildi istanbul cumhuriyet başsavciliği&#x27;nin yürüttüğü soruşturma kapsaminda izmit belediye başkani fatma kaplan hürriyet ve eşi murat hürriyet dahil 31 kişi hakkinda gözalti karari verildi. yöneltilen suçlamalar, &#x27;suç işlemek amaciyla örgüt kurmak&#x27;, &#x27;rüşvet&#x27; ve &#x27;ihaleye fesat kariştirmak&#x27; olarak duyuruldu. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>İzmit Belediye Başkanı Fatma Kaplan Hürriyet adliyeye sevk edildi</h3>
+            <p>İstanbul Cumhuriyet Başsavcılığı&#x27;nın yürüttüğü soruşturma kapsamında İzmit Belediye Başkanı Fatma Kaplan Hürriyet ve eşi Murat Hürriyet dahil 31 kişi hakkında gözaltı kararı verildi. Yöneltilen suçlamalar, &#x27;suç işlemek amacıyla örgüt kurmak&#x27;, &#x27;rüşvet&#x27; ve &#x27;ihaleye fesat karıştırmak&#x27; olarak duyuruldu.</p>
+            <div class="source">BBC Türkçe · 23.07.2026 10:05</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c2dkl2pgyn0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="susuz kalmanizi önleyebilecek, %90&#x27;dan fazlasi su olan 8 besin yeterince su içmekte zorlaniyor musunuz? salatalik, karpuz, çilek ve marulun %90&#x27;dan fazla sudur ve vücudun su ihtiyacini karşilayabilir. beslenme uzmanlari aslinda ne kadar siviya ihtiyacimiz olduğunu ve yiyeceklerin de içecekler kadar önemli olduğunu açikliyor. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Susuz kalmanızı önleyebilecek, %90&#x27;dan fazlası su olan 8 besin</h3>
+            <p>Yeterince su içmekte zorlanıyor musunuz? Salatalık, karpuz, çilek ve marulun %90&#x27;dan fazla sudur ve vücudun su ihtiyacını karşılayabilir. Beslenme uzmanları aslında ne kadar sıvıya ihtiyacımız olduğunu ve yiyeceklerin de içecekler kadar önemli olduğunu açıklıyor.</p>
+            <div class="source">BBC Türkçe · 23.07.2026 04:54</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cvgxe97451jo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="yedi soruda özgür özel&#x27;in kuracaği &#x27;yeni parti&#x27;: yol haritasinda neler var? özgür özel&#x27;in 21 temmuz sali günü tbmm&#x27;de yaptiği ve &quot;veda konuşmasi&quot; olarak yorumlanan son chp grup toplantisinin ardindan gözler yeni siyasi oluşuma çevrildi. &#x27;yeni parti&#x27; ile ilgili merak edilen sorulari ve yanitlari derledik. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Yedi soruda Özgür Özel&#x27;in kuracağı &#x27;Yeni Parti&#x27;: Yol haritasında neler var?</h3>
+            <p>Özgür Özel&#x27;in 21 Temmuz Salı günü TBMM&#x27;de yaptığı ve &quot;veda konuşması&quot; olarak yorumlanan son CHP grup toplantısının ardından gözler yeni siyasi oluşuma çevrildi. &#x27;Yeni Parti&#x27; ile ilgili merak edilen soruları ve yanıtları derledik.</p>
+            <div class="source">BBC Türkçe · 22.07.2026 15:50</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c14103pz2y1o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="sicak havaya yağiş molasi: 20 derecelere düşecek meteoroloji, hafta sonu yurdun büyük bölümünde yağişli havanin etkili olacağini duyurdu. özellikle marmara, karadeniz ve iç anadolu&#x27;da yer yer kuvvetli sağanak bekleniyor. hava sicakliklari ise birçok bölgede hissedilir derecede düşecek. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Sıcak havaya yağış molası: 20 derecelere düşecek</h3>
+            <p>Meteoroloji, hafta sonu yurdun büyük bölümünde yağışlı havanın etkili olacağını duyurdu. Özellikle Marmara, Karadeniz ve İç Anadolu&#x27;da yer yer kuvvetli sağanak bekleniyor. Hava sıcaklıkları ise birçok bölgede hissedilir derecede düşecek.</p>
+            <div class="source">TRT Haber · 23.07.2026 10:10</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/sicak-havaya-yagis-molasi-20-derecelere-dusecek-951967.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="tokat&#x27;ta kkka şüphesiyle tedavi gören kadin hayatini kaybetti tokat&#x27;in almus ilçesinde kene tutunmasi sonrasi kirim kongo kanamali ateşi (kkka) hastaliği şüphesiyle sivas&#x27;ta tedavi altina alinan 72 yaşindaki kadin yaşamini yitirdi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Tokat&#x27;ta KKKA şüphesiyle tedavi gören kadın hayatını kaybetti</h3>
+            <p>Tokat&#x27;ın Almus ilçesinde kene tutunması sonrası Kırım Kongo Kanamalı Ateşi (KKKA) hastalığı şüphesiyle Sivas&#x27;ta tedavi altına alınan 72 yaşındaki kadın yaşamını yitirdi.</p>
+            <div class="source">TRT Haber · 23.07.2026 10:12</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/tokatta-kkka-suphesiyle-tedavi-goren-kadin-hayatini-kaybetti-951968.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="ordu&#x27;nun &#x27;sari&#x27; mahallesi: herkesin soyadi ayni, resmi işler lakaplarla yürütülüyor ordu&#x27;nun perşembe ilçesine bağli yazlik mahallesi, karadeniz fikralarini aratmayan sira dişi bir özelliğe ev sahipliği yapiyor. 135 haneli mahallede yaşayan herkes ayni soyadini taşiyor: &quot;sari&quot;. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Ordu&#x27;nun &#x27;Sarı&#x27; mahallesi: Herkesin soyadı aynı, resmi işler lakaplarla yürütülüyor</h3>
+            <p>Ordu&#x27;nun Perşembe ilçesine bağlı Yazlık Mahallesi, Karadeniz fıkralarını aratmayan sıra dışı bir özelliğe ev sahipliği yapıyor. 135 haneli mahallede yaşayan herkes aynı soyadını taşıyor: &quot;Sarı&quot;.</p>
+            <div class="source">TRT Haber · 23.07.2026 09:56</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/ordunun-sari-mahallesi-herkesin-soyadi-ayni-resmi-isler-lakaplarla-yurutuluyor-951966.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="sivas&#x27;ta kkka can aldi sivas&#x27;ta kirim kongo kanamali ateşi (kkka) hastaliği şüphesiyle tedavi gören 72 yaşindaki kadin yaşamini yitirdi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Sivas&#x27;ta KKKA can aldı</h3>
+            <p>Sivas&#x27;ta Kırım Kongo Kanamalı Ateşi (KKKA) hastalığı şüphesiyle tedavi gören 72 yaşındaki kadın yaşamını yitirdi.</p>
+            <div class="source">TRT Haber · 23.07.2026 09:47</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/sivasta-kkka-can-aldi-951963.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Teknoloji</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="openai&#x27;in yapay zekasi kontrolden çikti ve &#x27;görülmemiş&#x27; bir siber saldiri yapti openai, bir güvenlik testi sirasinda en gelişmiş yapay zeka modellerinden birinin kontrolden çikarak programcilara yönelik popüler bir platformu kendi başlarina hacklediğini duyurdu. teknoloji bbc türkçe"
+            data-category="teknoloji"
+            lang="tr"
+        >
+            
+            <p class="category-label">Teknoloji</p>
+            <h3>OpenAI&#x27;ın yapay zekası kontrolden çıktı ve &#x27;görülmemiş&#x27; bir siber saldırı yaptı</h3>
+            <p>OpenAI, bir güvenlik testi sırasında en gelişmiş yapay zeka modellerinden birinin kontrolden çıkarak programcılara yönelik popüler bir platformu kendi başlarına hacklediğini duyurdu.</p>
+            <div class="source">BBC Türkçe · 22.07.2026 17:54</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/ce97njy1jgxo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Gümrük</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="gümrüklerde yaklaşik 63 milyar liralik kaçakçilik engellendi ticaret bakanliği gümrük muhafaza ekipleri, bu yilin ilk yarisinda gümrüklerde yaptiği 3 bin 433 operasyonda yaklaşik 63 milyar liralik kaçak eşyaya el koydu. gümrük trt haber"
+            data-category="gümrük"
+            lang="tr"
+        >
+            
+            <p class="category-label">Gümrük</p>
+            <h3>Gümrüklerde yaklaşık 63 milyar liralık kaçakçılık engellendi</h3>
+            <p>Ticaret Bakanlığı Gümrük Muhafaza ekipleri, bu yılın ilk yarısında gümrüklerde yaptığı 3 bin 433 operasyonda yaklaşık 63 milyar liralık kaçak eşyaya el koydu.</p>
+            <div class="source">TRT Haber · 23.07.2026 09:52</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/gumruklerde-yaklasik-63-milyar-liralik-kacakcilik-engellendi-951964.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section>
+</section>
+
+    </section>
+    
+    <section id="bulten" class="subscribe-box">
+        <h2>Günlük bülten</h2>
+        <p>Günün öne çıkan haberleri e-postana gelsin.</p>
+        <form class="subscribe-form" action="https://buttondown.com/api/emails/embed-subscribe/korhan" method="post" target="_blank">
+            <label class="sr-only" for="bd-email">E-posta adresin</label>
+            <input id="bd-email" type="email" name="email" placeholder="ornek@mail.com" autocomplete="email" required>
+            <button type="submit">Abone ol</button>
+        </form>
+        <p class="subscribe-note">Aboneliği e-postadan onaylayabilir, istediğin zaman iptal edebilirsin.</p>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>AI Haber · RSS kaynaklarından otomatik derlenir</div>
+            <div class="footer-links"><a href="https://github.com/mithdreamer/ai-news-system">GitHub</a> · Korhan ÖRS</div>
+        </div>
+    </footer>
+
+<div id="ios-install-hint" class="ios-hint" hidden>
+    Ana ekrana eklemek için Paylaş <span aria-hidden="true">⎋</span> menüsünden
+    <strong>“Ana Ekrana Ekle”</strong>yi seçin.
+    <button type="button" class="ios-hint-close" aria-label="Kapat">✕</button>
+</div>
+
+</main>
+
+</body>
+</html>

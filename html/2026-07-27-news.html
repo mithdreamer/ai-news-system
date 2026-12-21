@@ -1,571 +1,381 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Günün Haberleri</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 1000px;
-            margin: 40px auto;
-            line-height: 1.6;
-        }
-
-        .stats-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            border: 1px solid #ddd;
-            padding: 12px 20px;
-            border-radius: 8px;
-            min-width: 140px;
-            background: #f7f7f7;
-        }
-
-        .stat-card strong {
-            display: block;
-            color: #444;
-        }
-
-        .stat-card span {
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .featured-list {
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 16px 24px;
-            background: #fafafa;
-            margin-bottom: 35px;
-        }
-
-        .featured-list li {
-            margin-bottom: 8px;
-        }
-
-        .category-title {
-            margin-top: 40px;
-            border-bottom: 2px solid #222;
-            padding-bottom: 6px;
-        }
-
-        .news-card {
-            border: 1px solid #ddd;
-            padding: 16px;
-            margin-bottom: 16px;
-            border-radius: 8px;
-        }
-
-        .news-card h3 {
-            margin-top: 0;
-        }
-
-        .source {
-            font-size: 13px;
-            color: #777;
-            margin-bottom: 8px;
-        }
-
-        a {
-            color: #0066cc;
-        }
-        .search-box {
-    margin: 25px 0;
-    }
-
-        .search-box input {
-            width: 100%;
-            padding: 12px 14px;
-            font-size: 16px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-        }
-
-            .category-filters {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-                margin: 20px 0 30px;
-            }
-
-            .category-filter-btn {
-                padding: 8px 14px;
-                border: 1px solid #ddd;
-                border-radius: 999px;
-                background: #f7f7f7;
-                cursor: pointer;
-            }
-
-            .category-filter-btn.active {
-                background: #222;
-                color: white;
-            }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#215541">
+    <meta name="description" content="Türkçe ve İngilizce haber bülteni. Gelişmeleri ve orijinal kaynakları tek yerde okuyun.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="AI Haber">
+    <title>Günün bülteni | AI Haber</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icons/favicon-32.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/news.css">
+    <script src="assets/js/news.js" defer></script>
 </head>
 <body>
 
-        <nav>
-            <a href="index.html">Güncel Haberler</a> |
-            <a href="archive.html">Arşiv</a> |
-            <a href="search.html">Arama</a>
-        </nav>
-    <h1>Günün Haberleri</h1>
-    <div class="search-box">
-    <input
-        type="text"
-        id="home-search-input"
-        placeholder="Güncel haberlerde ara..."
-    >
-</div>
-
-<div class="category-filters">
-    <button class="category-filter-btn active" data-category="all">Tümü</button>
-    <button class="category-filter-btn" data-category="ekonomi">Ekonomi</button>
-    <button class="category-filter-btn" data-category="teknoloji">Teknoloji</button>
-    <button class="category-filter-btn" data-category="dünya">Dünya</button>
-    <button class="category-filter-btn" data-category="gümrük">Gümrük</button>
-    <button class="category-filter-btn" data-category="genel">Genel</button>
-</div>
-
-
-    <div class="stats-grid">
-
-        <div class="stat-card">
-            <strong>toplam_haber</strong>
-            <span>20</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>dünya</strong>
-            <span>7</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>genel</strong>
-            <span>11</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>ekonomi</strong>
-            <span>2</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>generated_at</strong>
-            <span>2026-07-27 08:34</span>
-        </div>
-
+<a class="skip-link" href="#content">İçeriğe geç</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AI Haber</a>
+        <nav class="nav-links" aria-label="Ana menü"><a href="index.html" class="active" aria-current="page">Güncel</a><a href="archive.html">Arşiv</a><a href="search.html">Arama</a></nav>
+        <button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button>
     </div>
+</header>
 
-    <h2>🔥 Öne Çıkan Haberler</h2>
-    <ul class="featured-list">
+<nav class="tab-bar" aria-label="Alt menü"><a href="index.html" class="active" aria-current="page"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Güncel</span></a><a href="archive.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M10 12.5h4"/></svg><span>Arşiv</span></a><a href="search.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span>Arama</span></a></nav>
 
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cj4k5l7pgdxo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>BM Genel Sekreteri Guterres'in Kıbrıs temaslarından yeni bir 'Annan Planı' çıkar mı?</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cy8mez9g777o?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Gülistan Doku soruşturmasında polislere operasyon: 18 gözaltı</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/gundem/aile-kampi-etkinlikleri-duzenlenecek-952299.html" target="_blank">
-                <strong>Aile Kampı etkinlikleri düzenlenecek</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/turkiye/turkiyede-sicak-hava-dalgalarinin-siddeti-son-75-yilin-zirvesine-cikti-952298.html" target="_blank">
-                <strong>Türkiye'de sıcak hava dalgalarının şiddeti son 75 yılın zirvesine çıktı</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/dunya/abd-buyukelcisi-trump-diplomatik-gorusmelere-alan-acmak-icin-irana-saldirilari-durdurdu-952291.html" target="_blank">
-                <strong>ABD Büyükelçisi: Trump, diplomatik görüşmelere alan açmak için İran'a saldırıları durdurdu</strong>
-            </a>
-        </li>
-
-    </ul>
-
-    <h2 class="category-title">DÜNYA</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            bm genel sekreteri guterres'in kıbrıs temaslarından yeni bir 'annan planı' çıkar mı?
-            bm genel sekreteri antonio guterres, 27-29 temmuz günlerinde kıbrıs cumhuriyeti'ne resmi bir ziyaret düzenliyor. kıbrıs sorununun çözümü için yeni bir süreci başlatma konusunda istekli olan guterres'in bu ziyaretinde kıbrıs rum ve kıbrıs türk taraflarıyla bir araya gelmesi ve üçlü bir toplantı gerçekleştirmesi bekleniyor.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>BM Genel Sekreteri Guterres'in Kıbrıs temaslarından yeni bir 'Annan Planı' çıkar mı?</h3>
-                    <p>BM Genel Sekreteri Antonio Guterres, 27-29 Temmuz günlerinde Kıbrıs Cumhuriyeti'ne resmi bir ziyaret düzenliyor. Kıbrıs sorununun çözümü için yeni bir süreci başlatma konusunda istekli olan Guterres'in bu ziyaretinde Kıbrıs Rum ve Kıbrıs Türk taraflarıyla bir araya gelmesi ve üçlü bir toplantı gerçekleştirmesi bekleniyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cj4k5l7pgdxo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            türkiye'de sıcak hava dalgalarının şiddeti son 75 yılın zirvesine çıktı
-            i̇stanbul teknik üniversitesi (i̇tü) araştırmacılarının avrupa yerbilimleri birliği (egu) konferansı'nda sunulan çalışması, türkiye'de sıcak hava dalgalarının şiddetinin son yıllarda belirgin şekilde arttığını, özellikle 2023 ve 2025 yazlarının son 75 yılın en güçlü sıcak hava dalgalarına sahne olduğunu ortaya koydu.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Türkiye'de sıcak hava dalgalarının şiddeti son 75 yılın zirvesine çıktı</h3>
-                    <p>İstanbul Teknik Üniversitesi (İTÜ) araştırmacılarının Avrupa Yerbilimleri Birliği (EGU) Konferansı'nda sunulan çalışması, Türkiye'de sıcak hava dalgalarının şiddetinin son yıllarda belirgin şekilde arttığını, özellikle 2023 ve 2025 yazlarının son 75 yılın en güçlü sıcak hava dalgalarına sahne olduğunu ortaya koydu.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/turkiyede-sicak-hava-dalgalarinin-siddeti-son-75-yilin-zirvesine-cikti-952298.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            abd büyükelçisi: trump, diplomatik görüşmelere alan açmak için i̇ran'a saldırıları durdurdu
-            abd'nin birleşmiş milletler (bm) daimi temsilcisi mike waltz, abd başkanı donald trump'ın diplomasiye daha fazla zaman tanımak amacıyla i̇ran'a yönelik saldırıları üst üste ikinci gecede de durdurduğunu belirtti.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>ABD Büyükelçisi: Trump, diplomatik görüşmelere alan açmak için İran'a saldırıları durdurdu</h3>
-                    <p>ABD'nin Birleşmiş Milletler (BM) Daimi Temsilcisi Mike Waltz, ABD Başkanı Donald Trump'ın diplomasiye daha fazla zaman tanımak amacıyla İran'a yönelik saldırıları üst üste ikinci gecede de durdurduğunu belirtti.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/abd-buyukelcisi-trump-diplomatik-gorusmelere-alan-acmak-icin-irana-saldirilari-durdurdu-952291.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            ölmek üzere olan babamın hayalini gerçekleştirmek için atlantik okyanusu'nu iki yüzen arabayla geçtik
-            i̇ki genç i̇talyan, ölmek üzere olan babalarının son hayalini gerçekleştirmek için yüzen arabalarla atlantik okyanusu'nu geçmeye çalıştı.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Ölmek üzere olan babamın hayalini gerçekleştirmek için Atlantik Okyanusu'nu iki yüzen arabayla geçtik</h3>
-                    <p>İki genç İtalyan, ölmek üzere olan babalarının son hayalini gerçekleştirmek için yüzen arabalarla Atlantik Okyanusu'nu geçmeye çalıştı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cx2mv115lyvo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            abd ve i̇ran karşılıklı saldırıları durdurdu mu?
-            abd'nin birleşmiş milletler büyükelçisi, başkan trump'ın diplomasiye daha fazla alan tanımak amacıyla i̇ran'a yönelik saldırıları durdurduğunu belirtti. reuters'a konuşan i̇ranlı bir yetkili de abd saldırılara ara verdiği sürece i̇ran'ın da saldırılarını durduracağını söyledi.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>ABD ve İran karşılıklı saldırıları durdurdu mu?</h3>
-                    <p>ABD'nin Birleşmiş Milletler Büyükelçisi, Başkan Trump'ın diplomasiye daha fazla alan tanımak amacıyla İran'a yönelik saldırıları durdurduğunu belirtti. Reuters'a konuşan İranlı bir yetkili de ABD saldırılara ara verdiği sürece İran'ın da saldırılarını durduracağını söyledi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cvgvp3e2dgeo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            mtv ödemelerinde süre daralıyor: son 5 gün
-            motorlu taşıtlar vergisinin (mtv) ikinci taksit ödemeleri için süre daralıyor. ödemeler cuma günü sona eriyor. peki, mtv nereden ve nasıl yatırılabiliyor?
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>MTV ödemelerinde süre daralıyor: Son 5 gün</h3>
-                    <p>Motorlu Taşıtlar Vergisinin (MTV) ikinci taksit ödemeleri için süre daralıyor. Ödemeler cuma günü sona eriyor. Peki, MTV nereden ve nasıl yatırılabiliyor?</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/mtv-odemelerinde-sure-daraliyor-son-5-gun-952295.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            ahbap derneği soruşturmasında 5 isim daha ifadeye çağırıldı
-            i̇stanbul cumhuriyet başsavcılığınca yürütülen ahbaplar suç örgütü soruşturması kapsamında uğur dündar, mahsun kırmızıgül, gülben ergen, elçin sangu ve hayko cepkin ifadeye çağırıldı.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Ahbap Derneği soruşturmasında 5 isim daha ifadeye çağırıldı</h3>
-                    <p>İstanbul Cumhuriyet Başsavcılığınca yürütülen Ahbaplar suç örgütü soruşturması kapsamında Uğur Dündar, Mahsun Kırmızıgül, Gülben Ergen, Elçin Sangu ve Hayko Cepkin ifadeye çağırıldı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/ahbap-dernegi-sorusturmasinda-5-isim-daha-ifadeye-cagirildi-952294.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">GENEL</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            gülistan doku soruşturmasında polislere operasyon: 18 gözaltı
-            adalet bakanı akın gürlek, gülistan doku'nun kaybolmasına dair soruşturmada 18 kişinin gözaltına alındığını açıkladı. soruşturmayı yürüten erzurum başsavcılığı gözaltına alınanlar arasında bir emniyet müdürü, bir emniyet amiri, bir başkomiser, bir komiser, bir başpolis memuru, 10 polis memuru, bir bilgisayar işletmeni ve üç emekli polis memuru olduğunu duyurdu.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Gülistan Doku soruşturmasında polislere operasyon: 18 gözaltı</h3>
-                    <p>Adalet Bakanı Akın Gürlek, Gülistan Doku'nun kaybolmasına dair soruşturmada 18 kişinin gözaltına alındığını açıkladı. Soruşturmayı yürüten Erzurum Başsavcılığı gözaltına alınanlar arasında bir emniyet müdürü, bir emniyet amiri, bir başkomiser, bir komiser, bir başpolis memuru, 10 polis memuru, bir bilgisayar işletmeni ve üç emekli polis memuru olduğunu duyurdu.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cy8mez9g777o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            aile kampı etkinlikleri düzenlenecek
-            tarım ve orman bakanı i̇brahim yumaklı, ailelerin doğayla bağlarını güçlendirmek, çocuklarda doğa sevgisi ve çevre bilinci oluşturmak amacıyla 8 ağustos'ta 81 ilde eş zamanlı "aile kampı" etkinlikleri düzenleneceğini açıkladı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Aile Kampı etkinlikleri düzenlenecek</h3>
-                    <p>Tarım ve Orman Bakanı İbrahim Yumaklı, ailelerin doğayla bağlarını güçlendirmek, çocuklarda doğa sevgisi ve çevre bilinci oluşturmak amacıyla 8 Ağustos'ta 81 ilde eş zamanlı "Aile Kampı" etkinlikleri düzenleneceğini açıkladı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/aile-kampi-etkinlikleri-duzenlenecek-952299.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            chp törenine 'figüran taşındı' iddiasıyla ilgili soruşturma başlatıldı
-            i̇stanbul cumhuriyet başsavcılığı, birgün gazetesinin chp'nin 25 temmuz'daki üye katılım törenine "cast ajanslarından yüzlerce figüranın para karşılığında taşındığı" haberinin ardından soruşturma başlattı.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>CHP törenine 'figüran taşındı' iddiasıyla ilgili soruşturma başlatıldı</h3>
-                    <p>İstanbul Cumhuriyet Başsavcılığı, Birgün gazetesinin CHP'nin 25 Temmuz'daki üye katılım törenine "cast ajanslarından yüzlerce figüranın para karşılığında taşındığı" haberinin ardından soruşturma başlattı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c998pp41130o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            fransa ve i̇spanya'da orman yangınları devam ediyor: 330 bin kişiye tahliye
-            fransa ve i̇spanya'da orman yangınları nedeniyle yüz binlerce kişi tahliye edildi. i̇spanya hükümeti madrid ve komşu avila'da ulusal acil durum ilan etti.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Fransa ve İspanya'da orman yangınları devam ediyor: 330 bin kişiye tahliye</h3>
-                    <p>Fransa ve İspanya'da orman yangınları nedeniyle yüz binlerce kişi tahliye edildi. İspanya hükümeti Madrid ve komşu Avila'da ulusal acil durum ilan etti.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cdx71e1g114o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            gülistan doku soruşturmasında 18 yeni gözaltı
-            tunceli'de 5 ocak 2020'den beri haber alınamayan üniversite öğrencisi gülistan doku ile ilgili soruşturma kapsamında 18 şüpheli daha gözaltına alındı. gözaltına alınanlar arasında emniyet müdürü, emniyet amiri, başkomiser, komiser, başpolis, 10 polis memuru, bilgisayar işletmeni ve 3 emekli polis memuru da bulunuyor.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Gülistan Doku soruşturmasında 18 yeni gözaltı</h3>
-                    <p>Tunceli'de 5 Ocak 2020'den beri haber alınamayan üniversite öğrencisi Gülistan Doku ile ilgili soruşturma kapsamında 18 şüpheli daha gözaltına alındı. Gözaltına alınanlar arasında emniyet müdürü, emniyet amiri, başkomiser, komiser, başpolis, 10 polis memuru, bilgisayar işletmeni ve 3 emekli polis memuru da bulunuyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/gulistan-doku-sorusturmasinda-18-yeni-gozalti-952296.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            suriye lideri şara: 'i̇srail ile güvenlik anlaşması yapmaya çalışıyoruz'
-            suriye lideri el cezire'ye verdiği röportajda i̇srail ile güvenlik anlaşmasından lübnan'a askeri müdahale söylentilerine gündeme ilişkin sorulara yanıt verdi.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Suriye lideri Şara: 'İsrail ile güvenlik anlaşması yapmaya çalışıyoruz'</h3>
-                    <p>Suriye lideri El Cezire'ye verdiği röportajda İsrail ile güvenlik anlaşmasından Lübnan'a askeri müdahale söylentilerine gündeme ilişkin sorulara yanıt verdi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c1l1m2n138go?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            kim jong un'un 'tek idol' olduğu kuzey kore'de k-pop'u keşfedenler
-            k-pop, ağır cezalara rağmen kuzey kore’nin duvarlarını aşarak gençlere dış dünyaya açılan bir pencere ve özgür bir yaşam umudu sunuyor
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Kim Jong Un'un 'tek idol' olduğu Kuzey Kore'de K-pop'u keşfedenler</h3>
-                    <p>K-pop, ağır cezalara rağmen Kuzey Kore’nin duvarlarını aşarak gençlere dış dünyaya açılan bir pencere ve özgür bir yaşam umudu sunuyor</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cn0n8xyklqqo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            filistinliler, i̇srailli yerleşimcilerin batı şeria'da camileri, arabaları ve tarım arazilerini ateşe verdiğini anlatıyor
-            son saldırılar, yerleşimciler ve filistinliler arasında tal köyü yakınlarında çıkan ve dört filistinli ile iki i̇sraillinin ölümüne yol açan çatışmadan iki gün sonra gerçekleşti.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Filistinliler, İsrailli yerleşimcilerin Batı Şeria'da camileri, arabaları ve tarım arazilerini ateşe verdiğini anlatıyor</h3>
-                    <p>Son saldırılar, yerleşimciler ve Filistinliler arasında Tal köyü yakınlarında çıkan ve dört Filistinli ile iki İsraillinin ölümüne yol açan çatışmadan iki gün sonra gerçekleşti.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cp3r161l9kko?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            filenin sultanları şampiyon oldu
-            a milli kadın voleybol takımı, 2026 fivb milletler ligi (vnl) final maçında brezilya'yı 3-1 mağlup ederek şampiyon oldu.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Filenin Sultanları şampiyon oldu</h3>
-                    <p>A Milli Kadın Voleybol Takımı, 2026 FIVB Milletler Ligi (VNL) final maçında Brezilya'yı 3-1 mağlup ederek şampiyon oldu.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c23y5yjpzr0o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            kades'i indiren kadınların sayısı 10 milyona yaklaştı
-            kadınların tehdit anında tek dokunuşla güvenlik birimlerine ulaşmasını sağlayan kadın destek uygulaması (kades) 9 milyon 859 bin 147 kez indirildi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>KADES'i indiren kadınların sayısı 10 milyona yaklaştı</h3>
-                    <p>Kadınların tehdit anında tek dokunuşla güvenlik birimlerine ulaşmasını sağlayan Kadın Destek Uygulaması (KADES) 9 milyon 859 bin 147 kez indirildi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/kadesi-indiren-kadinlarin-sayisi-10-milyona-yaklasti-952297.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            akıntıyla sürüklenen bottaki 15 yaşındaki çocuk kurtarıldı
-            bursa'nın mudanya ilçesinde kontrolden çıkarak sürüklenen bottaki 15 yaşlarındaki çocuk, sahil güvenlik ekiplerince kurtarıldı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Akıntıyla sürüklenen bottaki 15 yaşındaki çocuk kurtarıldı</h3>
-                    <p>Bursa'nın Mudanya ilçesinde kontrolden çıkarak sürüklenen bottaki 15 yaşlarındaki çocuk, Sahil Güvenlik ekiplerince kurtarıldı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/akintiyla-suruklenen-bottaki-15-yasindaki-cocuk-kurtarildi-952292.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">EKONOMI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            barajlarda son yılların en yüksek su seviyesi
-            türkiye genelindeki barajlı santrallere gelen toplam su miktarı geçen yılın aynı dönemine göre yüzde 140 artışla 72,5 milyar metreküpe yükseldi. yılın ilk yarısında hidroelektrik üretimi 57 milyar kilovatsaate çıkarak rekor kırarken elektrik üretiminde hes'lerin payı yüzde 32'yi aştı.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Barajlarda son yılların en yüksek su seviyesi</h3>
-                    <p>Türkiye genelindeki barajlı santrallere gelen toplam su miktarı geçen yılın aynı dönemine göre yüzde 140 artışla 72,5 milyar metreküpe yükseldi. Yılın ilk yarısında hidroelektrik üretimi 57 milyar kilovatsaate çıkarak rekor kırarken elektrik üretiminde HES'lerin payı yüzde 32'yi aştı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/barajlarda-son-yillarin-en-yuksek-su-seviyesi-952300.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            bist 100 endeksi yeni haftaya 14.028,40 puandan başladı
-            borsa i̇stanbul'da bist 100 endeksi, haftaya yüzde 0,61 yükselişle 14.028,40 puandan başladı.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>BIST 100 endeksi yeni haftaya 14.028,40 puandan başladı</h3>
-                    <p>Borsa İstanbul'da BIST 100 endeksi, haftaya yüzde 0,61 yükselişle 14.028,40 puandan başladı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/bist-100-endeksi-yeni-haftaya-1402840-puandan-basladi-952293.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-        <script>
-            const homeSearchInput = document.querySelector("#home-search-input");
-            const newsCards = document.querySelectorAll(".news-card");
-            const categoryButtons = document.querySelectorAll(".category-filter-btn");
-
-            let selectedCategory = "all";
-
-            function filterNews() {
-                const query = homeSearchInput.value.toLowerCase();
-
-                newsCards.forEach(function (card) {
-                    const text = card.dataset.search || "";
-                    const category = card.dataset.category || "genel";
-
-                    const matchesSearch = text.includes(query);
-                    const matchesCategory =
-                        selectedCategory === "all" || category === selectedCategory;
-
-                    if (matchesSearch && matchesCategory) {
-                        card.style.display = "block";
-                    } else {
-                        card.style.display = "none";
-                    }
-                });
-            }
-
-            homeSearchInput.addEventListener("input", filterNews);
-
-            categoryButtons.forEach(function (button) {
-                button.addEventListener("click", function () {
-                    categoryButtons.forEach(function (btn) {
-                        btn.classList.remove("active");
-                    });
-
-                    button.classList.add("active");
-                    selectedCategory = button.dataset.category;
-
-                    filterNews();
-                });
-            });
-        </script>
-
-    </body>
-    </html>
+<main id="content" class="site-wrapper" tabindex="-1">
+    <header class="hero">
+        <div><p class="hero-date">HABER BÜLTENİ</p><h1>Günün bülteni</h1></div>
+        <div class="edition-meta"><time datetime="2026-07-27">27 Temmuz 2026</time><span>20 haber</span><a class="edition-subscribe" href="#bulten">Bültene abone ol</a></div>
+    </header>
     
+    
+<section class="edition-stories" data-brief-lang="tr" aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Dünya</p>
+            <h2 lang="tr">BM Genel Sekreteri Guterres&#x27;in Kıbrıs temaslarından yeni bir &#x27;Annan Planı&#x27; çıkar mı?</h2>
+            <p lang="tr">BM Genel Sekreteri Antonio Guterres, 27-29 Temmuz günlerinde Kıbrıs Cumhuriyeti&#x27;ne resmi bir ziyaret düzenliyor. Kıbrıs sorununun çözümü için yeni bir süreci başlatma konusunda istekli olan Guterres&#x27;in bu ziyaretinde Kıbrıs Rum ve Kıbrıs Türk taraflarıyla bir araya gelmesi ve üçlü bir toplantı gerçekleştirmesi bekleniyor.</p>
+            <div class="card-footer"><span class="source">BBC Türkçe · 27.07.2026 05:45</span>
+            <a class="read-link" href="https://www.bbc.com/turkce/articles/cj4k5l7pgdxo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/cy8mez9g777o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Gülistan Doku soruşturmasında polislere operasyon: 18 gözaltı</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/gundem/aile-kampi-etkinlikleri-duzenlenecek-952299.html" target="_blank" rel="noopener">Aile Kampı etkinlikleri düzenlenecek</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/turkiye/turkiyede-sicak-hava-dalgalarinin-siddeti-son-75-yilin-zirvesine-cikti-952298.html" target="_blank" rel="noopener">Türkiye&#x27;de sıcak hava dalgalarının şiddeti son 75 yılın zirvesine çıktı</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/dunya/abd-buyukelcisi-trump-diplomatik-gorusmelere-alan-acmak-icin-irana-saldirilari-durdurdu-952291.html" target="_blank" rel="noopener">ABD Büyükelçisi: Trump, diplomatik görüşmelere alan açmak için İran&#x27;a saldırıları durdurdu</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+    <section class="feed-tools" aria-labelledby="feed-title">
+        <h2 id="feed-title">Haber akışı</h2>
+        <div class="search-box">
+            <span class="search-icon" aria-hidden="true">Ara</span>
+            <label class="sr-only" for="home-search-input">Bu bültende ara</label>
+            <input type="search" id="home-search-input" placeholder="Bu bültende ara">
+        </div>
+        
+<section class="lang-panel" id="panel-tr" data-lang="tr" aria-label="Türkçe haberler">
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">19</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">5</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="genel">Genel <span class="count">7</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">6</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="spor">Spor <span class="count">1</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">5 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="gülistan doku soruşturmasinda polislere operasyon: 18 gözalti adalet bakani akin gürlek, gülistan doku&#x27;nun kaybolmasina dair soruşturmada 18 kişinin gözaltina alindiğini açikladi. soruşturmayi yürüten erzurum başsavciliği gözaltina alinanlar arasinda bir emniyet müdürü, bir emniyet amiri, bir başkomiser, bir komiser, bir başpolis memuru, 10 polis memuru, bir bilgisayar işletmeni ve üç emekli polis memuru olduğunu duyurdu. ekonomi bbc türkçe"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Gülistan Doku soruşturmasında polislere operasyon: 18 gözaltı</h3>
+            <p>Adalet Bakanı Akın Gürlek, Gülistan Doku&#x27;nun kaybolmasına dair soruşturmada 18 kişinin gözaltına alındığını açıkladı. Soruşturmayı yürüten Erzurum Başsavcılığı gözaltına alınanlar arasında bir emniyet müdürü, bir emniyet amiri, bir başkomiser, bir komiser, bir başpolis memuru, 10 polis memuru, bir bilgisayar işletmeni ve üç emekli polis memuru olduğunu duyurdu.</p>
+            <div class="source">BBC Türkçe · 27.07.2026 11:12</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cy8mez9g777o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="barajlarda son yillarin en yüksek su seviyesi türkiye genelindeki barajli santrallere gelen toplam su miktari geçen yilin ayni dönemine göre yüzde 140 artişla 72,5 milyar metreküpe yükseldi. yilin ilk yarisinda hidroelektrik üretimi 57 milyar kilovatsaate çikarak rekor kirarken elektrik üretiminde hes&#x27;lerin payi yüzde 32&#x27;yi aşti. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Barajlarda son yılların en yüksek su seviyesi</h3>
+            <p>Türkiye genelindeki barajlı santrallere gelen toplam su miktarı geçen yılın aynı dönemine göre yüzde 140 artışla 72,5 milyar metreküpe yükseldi. Yılın ilk yarısında hidroelektrik üretimi 57 milyar kilovatsaate çıkarak rekor kırarken elektrik üretiminde HES&#x27;lerin payı yüzde 32&#x27;yi aştı.</p>
+            <div class="source">TRT Haber · 27.07.2026 11:26</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/barajlarda-son-yillarin-en-yuksek-su-seviyesi-952300.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="gülistan doku soruşturmasinda 18 yeni gözalti tunceli&#x27;de 5 ocak 2020&#x27;den beri haber alinamayan üniversite öğrencisi gülistan doku ile ilgili soruşturma kapsaminda 18 şüpheli daha gözaltina alindi. gözaltina alinanlar arasinda emniyet müdürü, emniyet amiri, başkomiser, komiser, başpolis, 10 polis memuru, bilgisayar işletmeni ve 3 emekli polis memuru da bulunuyor. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Gülistan Doku soruşturmasında 18 yeni gözaltı</h3>
+            <p>Tunceli&#x27;de 5 Ocak 2020&#x27;den beri haber alınamayan üniversite öğrencisi Gülistan Doku ile ilgili soruşturma kapsamında 18 şüpheli daha gözaltına alındı. Gözaltına alınanlar arasında emniyet müdürü, emniyet amiri, başkomiser, komiser, başpolis, 10 polis memuru, bilgisayar işletmeni ve 3 emekli polis memuru da bulunuyor.</p>
+            <div class="source">TRT Haber · 27.07.2026 10:47</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/gulistan-doku-sorusturmasinda-18-yeni-gozalti-952296.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="mtv ödemelerinde süre daraliyor: son 5 gün motorlu taşitlar vergisinin (mtv) ikinci taksit ödemeleri için süre daraliyor. ödemeler cuma günü sona eriyor. peki, mtv nereden ve nasil yatirilabiliyor? ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>MTV ödemelerinde süre daralıyor: Son 5 gün</h3>
+            <p>Motorlu Taşıtlar Vergisinin (MTV) ikinci taksit ödemeleri için süre daralıyor. Ödemeler cuma günü sona eriyor. Peki, MTV nereden ve nasıl yatırılabiliyor?</p>
+            <div class="source">TRT Haber · 27.07.2026 10:41</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/mtv-odemelerinde-sure-daraliyor-son-5-gun-952295.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="bist 100 endeksi yeni haftaya 14.028,40 puandan başladi borsa istanbul&#x27;da bist 100 endeksi, haftaya yüzde 0,61 yükselişle 14.028,40 puandan başladi. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>BIST 100 endeksi yeni haftaya 14.028,40 puandan başladı</h3>
+            <p>Borsa İstanbul&#x27;da BIST 100 endeksi, haftaya yüzde 0,61 yükselişle 14.028,40 puandan başladı.</p>
+            <div class="source">TRT Haber · 27.07.2026 10:16</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/bist-100-endeksi-yeni-haftaya-1402840-puandan-basladi-952293.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Genel</h3><span class="category-count">7 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="aile kampi etkinlikleri düzenlenecek tarim ve orman bakani ibrahim yumakli, ailelerin doğayla bağlarini güçlendirmek, çocuklarda doğa sevgisi ve çevre bilinci oluşturmak amaciyla 8 ağustos&#x27;ta 81 ilde eş zamanli &quot;aile kampi&quot; etkinlikleri düzenleneceğini açikladi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Aile Kampı etkinlikleri düzenlenecek</h3>
+            <p>Tarım ve Orman Bakanı İbrahim Yumaklı, ailelerin doğayla bağlarını güçlendirmek, çocuklarda doğa sevgisi ve çevre bilinci oluşturmak amacıyla 8 Ağustos&#x27;ta 81 ilde eş zamanlı &quot;Aile Kampı&quot; etkinlikleri düzenleneceğini açıkladı.</p>
+            <div class="source">TRT Haber · 27.07.2026 11:20</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/aile-kampi-etkinlikleri-duzenlenecek-952299.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="ölmek üzere olan babamin hayalini gerçekleştirmek için atlantik okyanusu&#x27;nu iki yüzen arabayla geçtik iki genç italyan, ölmek üzere olan babalarinin son hayalini gerçekleştirmek için yüzen arabalarla atlantik okyanusu&#x27;nu geçmeye çalişti. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Ölmek üzere olan babamın hayalini gerçekleştirmek için Atlantik Okyanusu&#x27;nu iki yüzen arabayla geçtik</h3>
+            <p>İki genç İtalyan, ölmek üzere olan babalarının son hayalini gerçekleştirmek için yüzen arabalarla Atlantik Okyanusu&#x27;nu geçmeye çalıştı.</p>
+            <div class="source">BBC Türkçe · 27.07.2026 07:24</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cx2mv115lyvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="chp törenine &#x27;figüran taşindi&#x27; iddiasiyla ilgili soruşturma başlatildi istanbul cumhuriyet başsavciliği, birgün gazetesinin chp&#x27;nin 25 temmuz&#x27;daki üye katilim törenine &quot;cast ajanslarindan yüzlerce figüranin para karşiliğinda taşindiği&quot; haberinin ardindan soruşturma başlatti. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>CHP törenine &#x27;figüran taşındı&#x27; iddiasıyla ilgili soruşturma başlatıldı</h3>
+            <p>İstanbul Cumhuriyet Başsavcılığı, Birgün gazetesinin CHP&#x27;nin 25 Temmuz&#x27;daki üye katılım törenine &quot;cast ajanslarından yüzlerce figüranın para karşılığında taşındığı&quot; haberinin ardından soruşturma başlattı.</p>
+            <div class="source">BBC Türkçe · 27.07.2026 09:22</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c998pp41130o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="ahbap derneği soruşturmasinda 5 isim daha ifadeye çağirildi istanbul cumhuriyet başsavciliğinca yürütülen ahbaplar suç örgütü soruşturmasi kapsaminda uğur dündar, mahsun kirmizigül, gülben ergen, elçin sangu ve hayko cepkin ifadeye çağirildi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Ahbap Derneği soruşturmasında 5 isim daha ifadeye çağırıldı</h3>
+            <p>İstanbul Cumhuriyet Başsavcılığınca yürütülen Ahbaplar suç örgütü soruşturması kapsamında Uğur Dündar, Mahsun Kırmızıgül, Gülben Ergen, Elçin Sangu ve Hayko Cepkin ifadeye çağırıldı.</p>
+            <div class="source">TRT Haber · 27.07.2026 10:33</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/ahbap-dernegi-sorusturmasinda-5-isim-daha-ifadeye-cagirildi-952294.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="kim jong un&#x27;un &#x27;tek idol&#x27; olduğu kuzey kore&#x27;de k-pop&#x27;u keşfedenler k-pop, ağir cezalara rağmen kuzey kore’nin duvarlarini aşarak gençlere diş dünyaya açilan bir pencere ve özgür bir yaşam umudu sunuyor genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Kim Jong Un&#x27;un &#x27;tek idol&#x27; olduğu Kuzey Kore&#x27;de K-pop&#x27;u keşfedenler</h3>
+            <p>K-pop, ağır cezalara rağmen Kuzey Kore’nin duvarlarını aşarak gençlere dış dünyaya açılan bir pencere ve özgür bir yaşam umudu sunuyor</p>
+            <div class="source">BBC Türkçe · 27.07.2026 05:47</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cn0n8xyklqqo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="kades&#x27;i indiren kadinlarin sayisi 10 milyona yaklaşti kadinlarin tehdit aninda tek dokunuşla güvenlik birimlerine ulaşmasini sağlayan kadin destek uygulamasi (kades) 9 milyon 859 bin 147 kez indirildi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>KADES&#x27;i indiren kadınların sayısı 10 milyona yaklaştı</h3>
+            <p>Kadınların tehdit anında tek dokunuşla güvenlik birimlerine ulaşmasını sağlayan Kadın Destek Uygulaması (KADES) 9 milyon 859 bin 147 kez indirildi.</p>
+            <div class="source">TRT Haber · 27.07.2026 11:08</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/kadesi-indiren-kadinlarin-sayisi-10-milyona-yaklasti-952297.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="akintiyla sürüklenen bottaki 15 yaşindaki çocuk kurtarildi bursa&#x27;nin mudanya ilçesinde kontrolden çikarak sürüklenen bottaki 15 yaşlarindaki çocuk, sahil güvenlik ekiplerince kurtarildi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Akıntıyla sürüklenen bottaki 15 yaşındaki çocuk kurtarıldı</h3>
+            <p>Bursa&#x27;nın Mudanya ilçesinde kontrolden çıkarak sürüklenen bottaki 15 yaşlarındaki çocuk, Sahil Güvenlik ekiplerince kurtarıldı.</p>
+            <div class="source">TRT Haber · 27.07.2026 10:13</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/akintiyla-suruklenen-bottaki-15-yasindaki-cocuk-kurtarildi-952292.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">6 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="türkiye&#x27;de sicak hava dalgalarinin şiddeti son 75 yilin zirvesine çikti istanbul teknik üniversitesi (itü) araştirmacilarinin avrupa yerbilimleri birliği (egu) konferansi&#x27;nda sunulan çalişmasi, türkiye&#x27;de sicak hava dalgalarinin şiddetinin son yillarda belirgin şekilde arttiğini, özellikle 2023 ve 2025 yazlarinin son 75 yilin en güçlü sicak hava dalgalarina sahne olduğunu ortaya koydu. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Türkiye&#x27;de sıcak hava dalgalarının şiddeti son 75 yılın zirvesine çıktı</h3>
+            <p>İstanbul Teknik Üniversitesi (İTÜ) araştırmacılarının Avrupa Yerbilimleri Birliği (EGU) Konferansı&#x27;nda sunulan çalışması, Türkiye&#x27;de sıcak hava dalgalarının şiddetinin son yıllarda belirgin şekilde arttığını, özellikle 2023 ve 2025 yazlarının son 75 yılın en güçlü sıcak hava dalgalarına sahne olduğunu ortaya koydu.</p>
+            <div class="source">TRT Haber · 27.07.2026 11:12</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/turkiyede-sicak-hava-dalgalarinin-siddeti-son-75-yilin-zirvesine-cikti-952298.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="abd büyükelçisi: trump, diplomatik görüşmelere alan açmak için iran&#x27;a saldirilari durdurdu abd&#x27;nin birleşmiş milletler (bm) daimi temsilcisi mike waltz, abd başkani donald trump&#x27;in diplomasiye daha fazla zaman tanimak amaciyla iran&#x27;a yönelik saldirilari üst üste ikinci gecede de durdurduğunu belirtti. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>ABD Büyükelçisi: Trump, diplomatik görüşmelere alan açmak için İran&#x27;a saldırıları durdurdu</h3>
+            <p>ABD&#x27;nin Birleşmiş Milletler (BM) Daimi Temsilcisi Mike Waltz, ABD Başkanı Donald Trump&#x27;ın diplomasiye daha fazla zaman tanımak amacıyla İran&#x27;a yönelik saldırıları üst üste ikinci gecede de durdurduğunu belirtti.</p>
+            <div class="source">TRT Haber · 27.07.2026 10:08</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/abd-buyukelcisi-trump-diplomatik-gorusmelere-alan-acmak-icin-irana-saldirilari-durdurdu-952291.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="abd ve iran karşilikli saldirilari durdurdu mu? abd&#x27;nin birleşmiş milletler büyükelçisi, başkan trump&#x27;in diplomasiye daha fazla alan tanimak amaciyla iran&#x27;a yönelik saldirilari durdurduğunu belirtti. reuters&#x27;a konuşan iranli bir yetkili de abd saldirilara ara verdiği sürece iran&#x27;in da saldirilarini durduracağini söyledi. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>ABD ve İran karşılıklı saldırıları durdurdu mu?</h3>
+            <p>ABD&#x27;nin Birleşmiş Milletler Büyükelçisi, Başkan Trump&#x27;ın diplomasiye daha fazla alan tanımak amacıyla İran&#x27;a yönelik saldırıları durdurduğunu belirtti. Reuters&#x27;a konuşan İranlı bir yetkili de ABD saldırılara ara verdiği sürece İran&#x27;ın da saldırılarını durduracağını söyledi.</p>
+            <div class="source">BBC Türkçe · 26.07.2026 18:05</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cvgvp3e2dgeo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="fransa ve ispanya&#x27;da orman yanginlari devam ediyor: 330 bin kişiye tahliye fransa ve ispanya&#x27;da orman yanginlari nedeniyle yüz binlerce kişi tahliye edildi. ispanya hükümeti madrid ve komşu avila&#x27;da ulusal acil durum ilan etti. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Fransa ve İspanya&#x27;da orman yangınları devam ediyor: 330 bin kişiye tahliye</h3>
+            <p>Fransa ve İspanya&#x27;da orman yangınları nedeniyle yüz binlerce kişi tahliye edildi. İspanya hükümeti Madrid ve komşu Avila&#x27;da ulusal acil durum ilan etti.</p>
+            <div class="source">BBC Türkçe · 26.07.2026 15:24</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cdx71e1g114o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="suriye lideri şara: &#x27;israil ile güvenlik anlaşmasi yapmaya çalişiyoruz&#x27; suriye lideri el cezire&#x27;ye verdiği röportajda israil ile güvenlik anlaşmasindan lübnan&#x27;a askeri müdahale söylentilerine gündeme ilişkin sorulara yanit verdi. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Suriye lideri Şara: &#x27;İsrail ile güvenlik anlaşması yapmaya çalışıyoruz&#x27;</h3>
+            <p>Suriye lideri El Cezire&#x27;ye verdiği röportajda İsrail ile güvenlik anlaşmasından Lübnan&#x27;a askeri müdahale söylentilerine gündeme ilişkin sorulara yanıt verdi.</p>
+            <div class="source">BBC Türkçe · 27.07.2026 07:33</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c1l1m2n138go?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="filistinliler, israilli yerleşimcilerin bati şeria&#x27;da camileri, arabalari ve tarim arazilerini ateşe verdiğini anlatiyor son saldirilar, yerleşimciler ve filistinliler arasinda tal köyü yakinlarinda çikan ve dört filistinli ile iki israillinin ölümüne yol açan çatişmadan iki gün sonra gerçekleşti. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Filistinliler, İsrailli yerleşimcilerin Batı Şeria&#x27;da camileri, arabaları ve tarım arazilerini ateşe verdiğini anlatıyor</h3>
+            <p>Son saldırılar, yerleşimciler ve Filistinliler arasında Tal köyü yakınlarında çıkan ve dört Filistinli ile iki İsraillinin ölümüne yol açan çatışmadan iki gün sonra gerçekleşti.</p>
+            <div class="source">BBC Türkçe · 27.07.2026 08:07</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cp3r161l9kko?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Spor</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="filenin sultanlari şampiyon oldu a milli kadin voleybol takimi, 2026 fivb milletler ligi (vnl) final maçinda brezilya&#x27;yi 3-1 mağlup ederek şampiyon oldu. spor bbc türkçe"
+            data-category="spor"
+            lang="tr"
+        >
+            
+            <p class="category-label">Spor</p>
+            <h3>Filenin Sultanları şampiyon oldu</h3>
+            <p>A Milli Kadın Voleybol Takımı, 2026 FIVB Milletler Ligi (VNL) final maçında Brezilya&#x27;yı 3-1 mağlup ederek şampiyon oldu.</p>
+            <div class="source">BBC Türkçe · 26.07.2026 16:41</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c23y5yjpzr0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section>
+</section>
+
+    </section>
+    
+    <section id="bulten" class="subscribe-box">
+        <h2>Günlük bülten</h2>
+        <p>Günün öne çıkan haberleri e-postana gelsin.</p>
+        <form class="subscribe-form" action="https://buttondown.com/api/emails/embed-subscribe/korhan" method="post" target="_blank">
+            <label class="sr-only" for="bd-email">E-posta adresin</label>
+            <input id="bd-email" type="email" name="email" placeholder="ornek@mail.com" autocomplete="email" required>
+            <button type="submit">Abone ol</button>
+        </form>
+        <p class="subscribe-note">Aboneliği e-postadan onaylayabilir, istediğin zaman iptal edebilirsin.</p>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>AI Haber · RSS kaynaklarından otomatik derlenir</div>
+            <div class="footer-links"><a href="https://github.com/mithdreamer/ai-news-system">GitHub</a> · Korhan ÖRS</div>
+        </div>
+    </footer>
+
+<div id="ios-install-hint" class="ios-hint" hidden>
+    Ana ekrana eklemek için Paylaş <span aria-hidden="true">⎋</span> menüsünden
+    <strong>“Ana Ekrana Ekle”</strong>yi seçin.
+    <button type="button" class="ios-hint-close" aria-label="Kapat">✕</button>
+</div>
+
+</main>
+
+</body>
+</html>

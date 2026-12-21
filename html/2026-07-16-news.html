@@ -1,578 +1,381 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Günün Haberleri</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 1000px;
-            margin: 40px auto;
-            line-height: 1.6;
-        }
-
-        .stats-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            border: 1px solid #ddd;
-            padding: 12px 20px;
-            border-radius: 8px;
-            min-width: 140px;
-            background: #f7f7f7;
-        }
-
-        .stat-card strong {
-            display: block;
-            color: #444;
-        }
-
-        .stat-card span {
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .featured-list {
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 16px 24px;
-            background: #fafafa;
-            margin-bottom: 35px;
-        }
-
-        .featured-list li {
-            margin-bottom: 8px;
-        }
-
-        .category-title {
-            margin-top: 40px;
-            border-bottom: 2px solid #222;
-            padding-bottom: 6px;
-        }
-
-        .news-card {
-            border: 1px solid #ddd;
-            padding: 16px;
-            margin-bottom: 16px;
-            border-radius: 8px;
-        }
-
-        .news-card h3 {
-            margin-top: 0;
-        }
-
-        .source {
-            font-size: 13px;
-            color: #777;
-            margin-bottom: 8px;
-        }
-
-        a {
-            color: #0066cc;
-        }
-        .search-box {
-    margin: 25px 0;
-    }
-
-        .search-box input {
-            width: 100%;
-            padding: 12px 14px;
-            font-size: 16px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-        }
-
-            .category-filters {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-                margin: 20px 0 30px;
-            }
-
-            .category-filter-btn {
-                padding: 8px 14px;
-                border: 1px solid #ddd;
-                border-radius: 999px;
-                background: #f7f7f7;
-                cursor: pointer;
-            }
-
-            .category-filter-btn.active {
-                background: #222;
-                color: white;
-            }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#215541">
+    <meta name="description" content="Türkçe ve İngilizce haber bülteni. Gelişmeleri ve orijinal kaynakları tek yerde okuyun.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="AI Haber">
+    <title>Günün bülteni | AI Haber</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icons/favicon-32.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/news.css">
+    <script src="assets/js/news.js" defer></script>
 </head>
 <body>
 
-        <nav>
-            <a href="index.html">Güncel Haberler</a> |
-            <a href="archive.html">Arşiv</a> |
-            <a href="search.html">Arama</a>
-        </nav>
-    <h1>Günün Haberleri</h1>
-    <div class="search-box">
-    <input
-        type="text"
-        id="home-search-input"
-        placeholder="Güncel haberlerde ara..."
-    >
-</div>
-
-<div class="category-filters">
-    <button class="category-filter-btn active" data-category="all">Tümü</button>
-    <button class="category-filter-btn" data-category="ekonomi">Ekonomi</button>
-    <button class="category-filter-btn" data-category="teknoloji">Teknoloji</button>
-    <button class="category-filter-btn" data-category="dünya">Dünya</button>
-    <button class="category-filter-btn" data-category="gümrük">Gümrük</button>
-    <button class="category-filter-btn" data-category="genel">Genel</button>
-</div>
-
-
-    <div class="stats-grid">
-
-        <div class="stat-card">
-            <strong>toplam_haber</strong>
-            <span>20</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>dünya</strong>
-            <span>5</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>ekonomi</strong>
-            <span>1</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>genel</strong>
-            <span>12</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>spor</strong>
-            <span>2</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>generated_at</strong>
-            <span>2026-07-16 07:24</span>
-        </div>
-
+<a class="skip-link" href="#content">İçeriğe geç</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AI Haber</a>
+        <nav class="nav-links" aria-label="Ana menü"><a href="index.html" class="active" aria-current="page">Güncel</a><a href="archive.html">Arşiv</a><a href="search.html">Arama</a></nav>
+        <button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button>
     </div>
+</header>
 
-    <h2>🔥 Öne Çıkan Haberler</h2>
-    <ul class="featured-list">
+<nav class="tab-bar" aria-label="Alt menü"><a href="index.html" class="active" aria-current="page"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Güncel</span></a><a href="archive.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M10 12.5h4"/></svg><span>Arşiv</span></a><a href="search.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span>Arama</span></a></nav>
 
-        <li>
-            <a href="https://www.trthaber.com/haber/gundem/icisleri-bakani-ciftci-golbasi-ozel-harekat-baskanligindaki-15-temmuz-programinda-konustu-951338.html" target="_blank">
-                <strong>İçişleri Bakanı Çiftçi, Gölbaşı Özel Harekat Başkanlığı'ndaki 15 Temmuz programında konuştu</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/c5yzy2k8r6zo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>'Karton gibiydiler': Venezuela'daki depremde Türk müteahhitin yaptığı 100'den fazla sosyal konut çöktü</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/c2lq1z0ze5lo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>ABD ordusu testosteron eksikliği taramasına başlayacak</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cvgqgx7rwj7o?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Dünya Kupası yarı finalinde Arjantin İngiltere'yi 2-1 yendi</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/c24ye7d207no?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Ahbap soruşturması: Haluk Levent tutuklandı</strong>
-            </a>
-        </li>
-
-    </ul>
-
-    <h2 class="category-title">DÜNYA</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            i̇çişleri bakanı çiftçi, gölbaşı özel harekat başkanlığı'ndaki 15 temmuz programında konuştu
-            i̇çişleri bakanı mustafa çiftçi, "i̇çişleri bakanlığı olarak bütün güvenlik birimlerimizle birlikte tehditlerin her birini büyük bir dikkatle takip ediyor, devletimizin güvenliği, milletimizin huzuru ve kamu düzenimizin korunması için sürekli teyakkuz halinde bulunuyoruz." dedi.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>İçişleri Bakanı Çiftçi, Gölbaşı Özel Harekat Başkanlığı'ndaki 15 Temmuz programında konuştu</h3>
-                    <p>İçişleri Bakanı Mustafa Çiftçi, "İçişleri Bakanlığı olarak bütün güvenlik birimlerimizle birlikte tehditlerin her birini büyük bir dikkatle takip ediyor, devletimizin güvenliği, milletimizin huzuru ve kamu düzenimizin korunması için sürekli teyakkuz halinde bulunuyoruz." dedi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/icisleri-bakani-ciftci-golbasi-ozel-harekat-baskanligindaki-15-temmuz-programinda-konustu-951338.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            abd ordusu testosteron eksikliği taramasına başlayacak
-            abd savunma bakanı pete hegseth "yüksek-t [testosteron] departmanı" başlıklıbir video yayınlarak, 30 yaş ve üzeri askeri personelin yıllık sağlık kontrolleri kapsamında bundan böyle testosteron eksikliği testine de tabi tutulacağını duyurdu.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>ABD ordusu testosteron eksikliği taramasına başlayacak</h3>
-                    <p>ABD Savunma Bakanı Pete Hegseth "Yüksek-T [testosteron] Departmanı" başlıklıbir video yayınlarak, 30 yaş ve üzeri askeri personelin yıllık sağlık kontrolleri kapsamında bundan böyle testosteron eksikliği testine de tabi tutulacağını duyurdu.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c2lq1z0ze5lo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            dünya kupası yarı finalinde arjantin i̇ngiltere'yi 2-1 yendi
-            i̇ngiltere, 60 yıllık dünya kupası finali hasretini sona erdirmek için tarihi rekabetin, tartışmalı anların ve lionel messi faktörünün gölgesinde arjantin karşısına çıktı. 85. dakikaya kadar 1-0 önde götürdüğü oyunu, arjantin'in 85 ve 92. dakikadaki golleriyle kaybetti.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Dünya Kupası yarı finalinde Arjantin İngiltere'yi 2-1 yendi</h3>
-                    <p>İngiltere, 60 yıllık Dünya Kupası finali hasretini sona erdirmek için tarihi rekabetin, tartışmalı anların ve Lionel Messi faktörünün gölgesinde Arjantin karşısına çıktı. 85. dakikaya kadar 1-0 önde götürdüğü oyunu, Arjantin'in 85 ve 92. dakikadaki golleriyle kaybetti.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cvgqgx7rwj7o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            'i̇stediğim kariyere ulaşmak için 10 yılda 10 kez iş değiştirdim'
-            z kuşağı, kariyerlerinde. önceki kuşaklara kıyasla çok daha sık iş değiştiriyor. "lily-padding" olarak bilinen bu trend, gençlerin kariyerlerinde ilerlemek için seçtikleri bir yol.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>'İstediğim kariyere ulaşmak için 10 yılda 10 kez iş değiştirdim'</h3>
-                    <p>Z kuşağı, kariyerlerinde. önceki kuşaklara kıyasla çok daha sık iş değiştiriyor. "Lily-padding" olarak bilinen bu trend, gençlerin kariyerlerinde ilerlemek için seçtikleri bir yol.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cr59nd94rlno?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            abd, i̇ran'a başlattığı son saldırı dalgasını bitirdi
-            abd merkez kuvvetler komutanlığı (centcom), tsi̇ 22.00'de (abd doğu saatiyle 15.00) i̇ran'a başlatılan saldırı dalgasının bitirildiğini duyurdu.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>ABD, İran'a başlattığı son saldırı dalgasını bitirdi</h3>
-                    <p>ABD Merkez Kuvvetler Komutanlığı (CENTCOM), TSİ 22.00'de (ABD doğu saatiyle 15.00) İran'a başlatılan saldırı dalgasının bitirildiğini duyurdu.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/abd-irana-baslattigi-son-saldiri-dalgasini-bitirdi-951345.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">EKONOMI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            'karton gibiydiler': venezuela'daki depremde türk müteahhitin yaptığı 100'den fazla sosyal konut çöktü
-            venezuela’da 24 haziran’da meydana gelen depremlerde, türk inşaat şirketi summa’nın inşa ettiği 196 bloğun çoğu ya çöktü ya ağır hasar aldı. bbc türkçe'nin sorularını yanıtlayan şirket, projenin inşası sırasında yürürlükte bulunan venezuela mevzuatına uyulduğunu söylüyor.
-            ekonomi
-            bbc türkçe
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>'Karton gibiydiler': Venezuela'daki depremde Türk müteahhitin yaptığı 100'den fazla sosyal konut çöktü</h3>
-                    <p>Venezuela’da 24 Haziran’da meydana gelen depremlerde, Türk inşaat şirketi Summa’nın inşa ettiği 196 bloğun çoğu ya çöktü ya ağır hasar aldı. BBC Türkçe'nin sorularını yanıtlayan şirket, projenin inşası sırasında yürürlükte bulunan Venezuela mevzuatına uyulduğunu söylüyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c5yzy2k8r6zo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">GENEL</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            ahbap soruşturması: haluk levent tutuklandı
-            ahbap derneği soruşturmasında gözaltında bulunan ve savcılıktaki ifade işlemleri tamamlandıktan sonra tutuklama talebiyle sulh ceza hakimliği'ne sevk edilen haluk levent ve 13 kişi daha, perşembe günü erken saatlerde tutuklandı.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Ahbap soruşturması: Haluk Levent tutuklandı</h3>
-                    <p>Ahbap Derneği soruşturmasında gözaltında bulunan ve savcılıktaki ifade işlemleri tamamlandıktan sonra tutuklama talebiyle Sulh Ceza Hakimliği'ne sevk edilen Haluk Levent ve 13 kişi daha, perşembe günü erken saatlerde tutuklandı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c24ye7d207no?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            dünya kupası'nın ilk finalisti i̇spanya
-            2026 fifa dünya kupası'nda finale yükselen ilk takım, fransa'yı 2-0 yenen i̇spanya oldu. i̇spanya, finalde 15 temmuz'da oynanacak i̇ngiltere-norveç maçının kazananıyla karşı karşıya gelecek. final maçı 19 temmuz'da oynanacak.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Dünya Kupası'nın ilk finalisti İspanya</h3>
-                    <p>2026 FIFA Dünya Kupası'nda finale yükselen ilk takım, Fransa'yı 2-0 yenen İspanya oldu. İspanya, finalde 15 Temmuz'da oynanacak İngiltere-Norveç maçının kazananıyla karşı karşıya gelecek. Final maçı 19 Temmuz'da oynanacak.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cdx7rg1dnjlo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            ünlülere uyuşturucu soruşturması: 25 gözaltı kararı
-            ünlülere uyuşturucu soruşturması... bakırköy cumhuriyet başsavcılığı'nın yürüttüğü soruşturma kapsamında şarkıcı i̇lyas yalçıntaş, sıla gençoğlu ile yapımcı fatih aksoy'un da aralarında olduğu 25 şüpheli hakkında gözaltı kararı verildi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Ünlülere uyuşturucu soruşturması: 25 gözaltı kararı</h3>
-                    <p>Ünlülere uyuşturucu soruşturması... Bakırköy Cumhuriyet Başsavcılığı'nın yürüttüğü soruşturma kapsamında şarkıcı İlyas Yalçıntaş, Sıla Gençoğlu ile yapımcı Fatih Aksoy'un da aralarında olduğu 25 şüpheli hakkında gözaltı kararı verildi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/unlulere-uyusturucu-sorusturmasi-25-gozalti-karari-951342.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            nasuh mahruki hakkında gözaltı kararı
-            arama kurtarma derneği (akut) kurucularından nasuh mahruki hakkında, sosyal medya hesabından yaptığı 15 temmuz darbe girişimine ilişkin paylaşım nedeniyle gözaltı kararı verildi.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Nasuh Mahruki hakkında gözaltı kararı</h3>
-                    <p>Arama Kurtarma Derneği (AKUT) kurucularından Nasuh Mahruki hakkında, sosyal medya hesabından yaptığı 15 Temmuz darbe girişimine ilişkin paylaşım nedeniyle gözaltı kararı verildi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cjwx3ngn3z4o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            final ve üçüncülük maçlarını canlı takip edin
-            hiçbir golü kaçırmayın: takvim ve anlık sonuçlar
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Final ve üçüncülük maçlarını canlı takip edin</h3>
-                    <p>Hiçbir golü kaçırmayın: Takvim ve anlık sonuçlar</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cq8pljlkx0wo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            altın güne düşüşle başladı
-            gram altın, güne düşüşle başlamasının ardından 6 bin 97 liradan işlem görüyor.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Altın güne düşüşle başladı</h3>
-                    <p>Gram altın, güne düşüşle başlamasının ardından 6 bin 97 liradan işlem görüyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/altin-gune-dususle-basladi-951346.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇ran lideri hamaney'in başdanışmanı: hürmüz boğazı i̇ran'a aittir, hiçbir güç i̇ran'ın egemenliğinden alamaz
-            i̇ran lideri ayetullah mücteba hamaney'in başdanışmanı ali ekber velayeti, "hürmüz boğazı'nın i̇ran'a ait olduğunu ve hiçbir dünya gücünün onu i̇ran'ın egemenliğinden alamayacağını" söyledi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>İran lideri Hamaney'in Başdanışmanı: Hürmüz Boğazı İran'a aittir, hiçbir güç İran'ın egemenliğinden alamaz</h3>
-                    <p>İran lideri Ayetullah Mücteba Hamaney'in Başdanışmanı Ali Ekber Velayeti, "Hürmüz Boğazı'nın İran'a ait olduğunu ve hiçbir dünya gücünün onu İran'ın egemenliğinden alamayacağını" söyledi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/iran-lideri-hamaneyin-basdanismani-hurmuz-bogazi-irana-aittir-hicbir-guc-iranin-egemenliginden-alamaz-951344.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            nasuh mahruki'ye 15 temmuz paylaşımı nedeniyle soruşturma
-            eski arama kurtarma derneği başkanı nasuh mahruki hakkında, 15 temmuz darbe teşebbüsüne ilişkin paylaşımı nedeniyle soruşturma başlatıldı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Nasuh Mahruki'ye 15 Temmuz paylaşımı nedeniyle soruşturma</h3>
-                    <p>Eski Arama Kurtarma Derneği Başkanı Nasuh Mahruki hakkında, 15 Temmuz darbe teşebbüsüne ilişkin paylaşımı nedeniyle soruşturma başlatıldı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/nasuh-mahrukiye-15-temmuz-paylasimi-nedeniyle-sorusturma-951343.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            filenin efeleri milletler ligi'nde 6. galibiyetini aldı
-            a milli erkek voleybol takımımız, 2026 fivb milletler ligi'nin üçüncü haftasındaki ilk maçında ev sahibi sırbistan'ı 3-0 yendi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Filenin Efeleri Milletler Ligi'nde 6. galibiyetini aldı</h3>
-                    <p>A Milli Erkek Voleybol Takımımız, 2026 FIVB Milletler Ligi'nin üçüncü haftasındaki ilk maçında ev sahibi Sırbistan'ı 3-0 yendi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/filenin-efeleri-milletler-liginde-6-galibiyetini-aldi-951341.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            amasya'da yolcu otobüsü devrildi: 46 yaralı
-            amasya'nın merzifon ilçesinde yolcu otobüsünün devrilmesi sonucu 46 kişi yaralandı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Amasya'da yolcu otobüsü devrildi: 46 yaralı</h3>
-                    <p>Amasya'nın Merzifon ilçesinde yolcu otobüsünün devrilmesi sonucu 46 kişi yaralandı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/amasyada-yolcu-otobusu-devrildi-46-yarali-951340.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            ahbap derneği soruşturmasında haluk levent dahil 14 kişi tutuklandı
-            "ahbap derneği adına toplanan bağışların şüphelilerin hesaplarına aktarıldığı" iddiasına yönelik yürütülen soruşturmada haluk levent'in de aralarında bulunduğu 14 şüpheli tutuklandı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Ahbap Derneği soruşturmasında Haluk Levent dahil 14 kişi tutuklandı</h3>
-                    <p>"Ahbap Derneği adına toplanan bağışların şüphelilerin hesaplarına aktarıldığı" iddiasına yönelik yürütülen soruşturmada Haluk Levent'in de aralarında bulunduğu 14 şüpheli tutuklandı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/ahbap-dernegi-sorusturmasinda-haluk-levent-dahil-14-kisi-tutuklandi-951339.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            bahreyn'de sirenler çaldı, halka güvenli bölgelere gitme çağrısı yapıldı
-            i̇ran saldırısı nedeniyle sirenlerin çaldığı bahreyn'de halka güvenli yerlere gitmeleri çağrısı yapıldı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Bahreyn'de sirenler çaldı, halka güvenli bölgelere gitme çağrısı yapıldı</h3>
-                    <p>İran saldırısı nedeniyle sirenlerin çaldığı Bahreyn'de halka güvenli yerlere gitmeleri çağrısı yapıldı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/bahreynde-sirenler-caldi-halka-guvenli-bolgelere-gitme-cagrisi-yapildi-951337.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">SPOR</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            arjantin, falkland adaları pankartı nedeniyle ceza alabilir
-            arjantin milli takımı, futbolcuların, i̇ngiltere'ye karşı kazandıkları dünya kupası yarı final zaferini, falkland adaları üzerindeki hak iddialarını destekleyen bir pankartla kutlamaları nedeniyle fifa'dan ceza alma ihtimaliyle karşı karşıya.
-            spor
-            bbc türkçe
-            "
-                    data-category="spor"
-                >
-                    <h3>Arjantin, Falkland Adaları pankartı nedeniyle ceza alabilir</h3>
-                    <p>Arjantin milli takımı, futbolcuların, İngiltere'ye karşı kazandıkları Dünya Kupası yarı final zaferini, Falkland Adaları üzerindeki hak iddialarını destekleyen bir pankartla kutlamaları nedeniyle FIFA'dan ceza alma ihtimaliyle karşı karşıya.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cx2d8j0wrzqo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            su molaları dünya kupası'nda daha fazla gole mi yol açtı?
-            bbc dünya servisi'nin ulaştığı, grup aşamasından çeyrek finallere kadar oynanan 100 maça ilişkin istatistiksel analiz, futbolun yönetim organı fifa tarafından getirilen tartışmalı su molalarının, oyunun durmasının ardından beklenmedik derecede yüksek sayıda gole yol açtığını gösteriyor.
-            spor
-            bbc türkçe
-            "
-                    data-category="spor"
-                >
-                    <h3>Su molaları Dünya Kupası'nda daha fazla gole mi yol açtı?</h3>
-                    <p>BBC Dünya Servisi'nin ulaştığı, grup aşamasından çeyrek finallere kadar oynanan 100 maça ilişkin istatistiksel analiz, futbolun yönetim organı FIFA tarafından getirilen tartışmalı su molalarının, oyunun durmasının ardından beklenmedik derecede yüksek sayıda gole yol açtığını gösteriyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cddld8645yvo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-        <script>
-            const homeSearchInput = document.querySelector("#home-search-input");
-            const newsCards = document.querySelectorAll(".news-card");
-            const categoryButtons = document.querySelectorAll(".category-filter-btn");
-
-            let selectedCategory = "all";
-
-            function filterNews() {
-                const query = homeSearchInput.value.toLowerCase();
-
-                newsCards.forEach(function (card) {
-                    const text = card.dataset.search || "";
-                    const category = card.dataset.category || "genel";
-
-                    const matchesSearch = text.includes(query);
-                    const matchesCategory =
-                        selectedCategory === "all" || category === selectedCategory;
-
-                    if (matchesSearch && matchesCategory) {
-                        card.style.display = "block";
-                    } else {
-                        card.style.display = "none";
-                    }
-                });
-            }
-
-            homeSearchInput.addEventListener("input", filterNews);
-
-            categoryButtons.forEach(function (button) {
-                button.addEventListener("click", function () {
-                    categoryButtons.forEach(function (btn) {
-                        btn.classList.remove("active");
-                    });
-
-                    button.classList.add("active");
-                    selectedCategory = button.dataset.category;
-
-                    filterNews();
-                });
-            });
-        </script>
-
-    </body>
-    </html>
+<main id="content" class="site-wrapper" tabindex="-1">
+    <header class="hero">
+        <div><p class="hero-date">HABER BÜLTENİ</p><h1>Günün bülteni</h1></div>
+        <div class="edition-meta"><time datetime="2026-07-16">16 Temmuz 2026</time><span>20 haber</span><a class="edition-subscribe" href="#bulten">Bültene abone ol</a></div>
+    </header>
     
+    
+<section class="edition-stories" data-brief-lang="tr" aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Genel</p>
+            <h2 lang="tr">İçişleri Bakanı Çiftçi, Gölbaşı Özel Harekat Başkanlığı&#x27;ndaki 15 Temmuz programında konuştu</h2>
+            <p lang="tr">İçişleri Bakanı Mustafa Çiftçi, &quot;İçişleri Bakanlığı olarak bütün güvenlik birimlerimizle birlikte tehditlerin her birini büyük bir dikkatle takip ediyor, devletimizin güvenliği, milletimizin huzuru ve kamu düzenimizin korunması için sürekli teyakkuz halinde bulunuyoruz.&quot; dedi.</p>
+            <div class="card-footer"><span class="source">TRT Haber · 16.07.2026 02:27</span>
+            <a class="read-link" href="https://www.trthaber.com/haber/gundem/icisleri-bakani-ciftci-golbasi-ozel-harekat-baskanligindaki-15-temmuz-programinda-konustu-951338.html" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/c5yzy2k8r6zo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">&#x27;Karton gibiydiler&#x27;: Venezuela&#x27;daki depremde Türk müteahhitin yaptığı 100&#x27;den fazla sosyal konut çöktü</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/c2lq1z0ze5lo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">ABD ordusu testosteron eksikliği taramasına başlayacak</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/cvgqgx7rwj7o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Dünya Kupası yarı finalinde Arjantin İngiltere&#x27;yi 2-1 yendi</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/c24ye7d207no?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Ahbap soruşturması: Haluk Levent tutuklandı</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+    <section class="feed-tools" aria-labelledby="feed-title">
+        <h2 id="feed-title">Haber akışı</h2>
+        <div class="search-box">
+            <span class="search-icon" aria-hidden="true">Ara</span>
+            <label class="sr-only" for="home-search-input">Bu bültende ara</label>
+            <input type="search" id="home-search-input" placeholder="Bu bültende ara">
+        </div>
+        
+<section class="lang-panel" id="panel-tr" data-lang="tr" aria-label="Türkçe haberler">
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">19</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">2</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">4</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="spor">Spor <span class="count">5</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="genel">Genel <span class="count">7</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="teknoloji">Teknoloji <span class="count">1</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">2 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="&#x27;karton gibiydiler&#x27;: venezuela&#x27;daki depremde türk müteahhitin yaptiği 100&#x27;den fazla sosyal konut çöktü venezuela’da 24 haziran’da meydana gelen depremlerde, türk inşaat şirketi summa’nin inşa ettiği 196 bloğun çoğu ya çöktü ya ağir hasar aldi. bbc türkçe&#x27;nin sorularini yanitlayan şirket, projenin inşasi sirasinda yürürlükte bulunan venezuela mevzuatina uyulduğunu söylüyor. ekonomi bbc türkçe"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>&#x27;Karton gibiydiler&#x27;: Venezuela&#x27;daki depremde Türk müteahhitin yaptığı 100&#x27;den fazla sosyal konut çöktü</h3>
+            <p>Venezuela’da 24 Haziran’da meydana gelen depremlerde, Türk inşaat şirketi Summa’nın inşa ettiği 196 bloğun çoğu ya çöktü ya ağır hasar aldı. BBC Türkçe&#x27;nin sorularını yanıtlayan şirket, projenin inşası sırasında yürürlükte bulunan Venezuela mevzuatına uyulduğunu söylüyor.</p>
+            <div class="source">BBC Türkçe · 16.07.2026 05:13</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c5yzy2k8r6zo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="altin güne düşüşle başladi gram altin, güne düşüşle başlamasinin ardindan 6 bin 97 liradan işlem görüyor. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Altın güne düşüşle başladı</h3>
+            <p>Gram altın, güne düşüşle başlamasının ardından 6 bin 97 liradan işlem görüyor.</p>
+            <div class="source">TRT Haber · 16.07.2026 09:45</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/altin-gune-dususle-basladi-951346.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">4 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="abd ordusu testosteron eksikliği taramasina başlayacak abd savunma bakani pete hegseth &quot;yüksek-t [testosteron] departmani&quot; başliklibir video yayinlarak, 30 yaş ve üzeri askeri personelin yillik sağlik kontrolleri kapsaminda bundan böyle testosteron eksikliği testine de tabi tutulacağini duyurdu. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>ABD ordusu testosteron eksikliği taramasına başlayacak</h3>
+            <p>ABD Savunma Bakanı Pete Hegseth &quot;Yüksek-T [testosteron] Departmanı&quot; başlıklıbir video yayınlarak, 30 yaş ve üzeri askeri personelin yıllık sağlık kontrolleri kapsamında bundan böyle testosteron eksikliği testine de tabi tutulacağını duyurdu.</p>
+            <div class="source">BBC Türkçe · 16.07.2026 06:08</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c2lq1z0ze5lo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="abd, iran&#x27;a başlattiği son saldiri dalgasini bitirdi abd merkez kuvvetler komutanliği (centcom), tsi 22.00&#x27;de (abd doğu saatiyle 15.00) iran&#x27;a başlatilan saldiri dalgasinin bitirildiğini duyurdu. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>ABD, İran&#x27;a başlattığı son saldırı dalgasını bitirdi</h3>
+            <p>ABD Merkez Kuvvetler Komutanlığı (CENTCOM), TSİ 22.00&#x27;de (ABD doğu saatiyle 15.00) İran&#x27;a başlatılan saldırı dalgasının bitirildiğini duyurdu.</p>
+            <div class="source">TRT Haber · 16.07.2026 08:52</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/abd-irana-baslattigi-son-saldiri-dalgasini-bitirdi-951345.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="iran lideri hamaney&#x27;in başdanişmani: hürmüz boğazi iran&#x27;a aittir, hiçbir güç iran&#x27;in egemenliğinden alamaz iran lideri ayetullah mücteba hamaney&#x27;in başdanişmani ali ekber velayeti, &quot;hürmüz boğazi&#x27;nin iran&#x27;a ait olduğunu ve hiçbir dünya gücünün onu iran&#x27;in egemenliğinden alamayacağini&quot; söyledi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>İran lideri Hamaney&#x27;in Başdanışmanı: Hürmüz Boğazı İran&#x27;a aittir, hiçbir güç İran&#x27;ın egemenliğinden alamaz</h3>
+            <p>İran lideri Ayetullah Mücteba Hamaney&#x27;in Başdanışmanı Ali Ekber Velayeti, &quot;Hürmüz Boğazı&#x27;nın İran&#x27;a ait olduğunu ve hiçbir dünya gücünün onu İran&#x27;ın egemenliğinden alamayacağını&quot; söyledi.</p>
+            <div class="source">TRT Haber · 16.07.2026 08:48</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/iran-lideri-hamaneyin-basdanismani-hurmuz-bogazi-irana-aittir-hicbir-guc-iranin-egemenliginden-alamaz-951344.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="bahreyn&#x27;de sirenler çaldi, halka güvenli bölgelere gitme çağrisi yapildi iran saldirisi nedeniyle sirenlerin çaldiği bahreyn&#x27;de halka güvenli yerlere gitmeleri çağrisi yapildi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Bahreyn&#x27;de sirenler çaldı, halka güvenli bölgelere gitme çağrısı yapıldı</h3>
+            <p>İran saldırısı nedeniyle sirenlerin çaldığı Bahreyn&#x27;de halka güvenli yerlere gitmeleri çağrısı yapıldı.</p>
+            <div class="source">TRT Haber · 16.07.2026 02:26</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/bahreynde-sirenler-caldi-halka-guvenli-bolgelere-gitme-cagrisi-yapildi-951337.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Spor</h3><span class="category-count">5 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="dünya kupasi yari finalinde arjantin ingiltere&#x27;yi 2-1 yendi ingiltere, 60 yillik dünya kupasi finali hasretini sona erdirmek için tarihi rekabetin, tartişmali anlarin ve lionel messi faktörünün gölgesinde arjantin karşisina çikti. 85. dakikaya kadar 1-0 önde götürdüğü oyunu, arjantin&#x27;in 85 ve 92. dakikadaki golleriyle kaybetti. spor bbc türkçe"
+            data-category="spor"
+            lang="tr"
+        >
+            
+            <p class="category-label">Spor</p>
+            <h3>Dünya Kupası yarı finalinde Arjantin İngiltere&#x27;yi 2-1 yendi</h3>
+            <p>İngiltere, 60 yıllık Dünya Kupası finali hasretini sona erdirmek için tarihi rekabetin, tartışmalı anların ve Lionel Messi faktörünün gölgesinde Arjantin karşısına çıktı. 85. dakikaya kadar 1-0 önde götürdüğü oyunu, Arjantin&#x27;in 85 ve 92. dakikadaki golleriyle kaybetti.</p>
+            <div class="source">BBC Türkçe · 16.07.2026 02:41</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cvgqgx7rwj7o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="arjantin, falkland adalari pankarti nedeniyle ceza alabilir arjantin milli takimi, futbolcularin, ingiltere&#x27;ye karşi kazandiklari dünya kupasi yari final zaferini, falkland adalari üzerindeki hak iddialarini destekleyen bir pankartla kutlamalari nedeniyle fifa&#x27;dan ceza alma ihtimaliyle karşi karşiya. spor bbc türkçe"
+            data-category="spor"
+            lang="tr"
+        >
+            
+            <p class="category-label">Spor</p>
+            <h3>Arjantin, Falkland Adaları pankartı nedeniyle ceza alabilir</h3>
+            <p>Arjantin milli takımı, futbolcuların, İngiltere&#x27;ye karşı kazandıkları Dünya Kupası yarı final zaferini, Falkland Adaları üzerindeki hak iddialarını destekleyen bir pankartla kutlamaları nedeniyle FIFA&#x27;dan ceza alma ihtimaliyle karşı karşıya.</p>
+            <div class="source">BBC Türkçe · 16.07.2026 03:40</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cx2d8j0wrzqo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="su molalari dünya kupasi&#x27;nda daha fazla gole mi yol açti? bbc dünya servisi&#x27;nin ulaştiği, grup aşamasindan çeyrek finallere kadar oynanan 100 maça ilişkin istatistiksel analiz, futbolun yönetim organi fifa tarafindan getirilen tartişmali su molalarinin, oyunun durmasinin ardindan beklenmedik derecede yüksek sayida gole yol açtiğini gösteriyor. spor bbc türkçe"
+            data-category="spor"
+            lang="tr"
+        >
+            
+            <p class="category-label">Spor</p>
+            <h3>Su molaları Dünya Kupası&#x27;nda daha fazla gole mi yol açtı?</h3>
+            <p>BBC Dünya Servisi&#x27;nin ulaştığı, grup aşamasından çeyrek finallere kadar oynanan 100 maça ilişkin istatistiksel analiz, futbolun yönetim organı FIFA tarafından getirilen tartışmalı su molalarının, oyunun durmasının ardından beklenmedik derecede yüksek sayıda gole yol açtığını gösteriyor.</p>
+            <div class="source">BBC Türkçe · 15.07.2026 14:20</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cddld8645yvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="dünya kupasi&#x27;nin ilk finalisti ispanya 2026 fifa dünya kupasi&#x27;nda finale yükselen ilk takim, fransa&#x27;yi 2-0 yenen ispanya oldu. ispanya, finalde 15 temmuz&#x27;da oynanacak ingiltere-norveç maçinin kazananiyla karşi karşiya gelecek. final maçi 19 temmuz&#x27;da oynanacak. spor bbc türkçe"
+            data-category="spor"
+            lang="tr"
+        >
+            
+            <p class="category-label">Spor</p>
+            <h3>Dünya Kupası&#x27;nın ilk finalisti İspanya</h3>
+            <p>2026 FIFA Dünya Kupası&#x27;nda finale yükselen ilk takım, Fransa&#x27;yı 2-0 yenen İspanya oldu. İspanya, finalde 15 Temmuz&#x27;da oynanacak İngiltere-Norveç maçının kazananıyla karşı karşıya gelecek. Final maçı 19 Temmuz&#x27;da oynanacak.</p>
+            <div class="source">BBC Türkçe · 15.07.2026 01:20</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cdx7rg1dnjlo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="filenin efeleri milletler ligi&#x27;nde 6. galibiyetini aldi a milli erkek voleybol takimimiz, 2026 fivb milletler ligi&#x27;nin üçüncü haftasindaki ilk maçinda ev sahibi sirbistan&#x27;i 3-0 yendi. spor trt haber"
+            data-category="spor"
+            lang="tr"
+        >
+            
+            <p class="category-label">Spor</p>
+            <h3>Filenin Efeleri Milletler Ligi&#x27;nde 6. galibiyetini aldı</h3>
+            <p>A Milli Erkek Voleybol Takımımız, 2026 FIVB Milletler Ligi&#x27;nin üçüncü haftasındaki ilk maçında ev sahibi Sırbistan&#x27;ı 3-0 yendi.</p>
+            <div class="source">TRT Haber · 16.07.2026 07:38</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/filenin-efeleri-milletler-liginde-6-galibiyetini-aldi-951341.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Genel</h3><span class="category-count">7 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="ahbap soruşturmasi: haluk levent tutuklandi ahbap derneği soruşturmasinda gözaltinda bulunan ve savciliktaki ifade işlemleri tamamlandiktan sonra tutuklama talebiyle sulh ceza hakimliği&#x27;ne sevk edilen haluk levent ve 13 kişi daha, perşembe günü erken saatlerde tutuklandi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Ahbap soruşturması: Haluk Levent tutuklandı</h3>
+            <p>Ahbap Derneği soruşturmasında gözaltında bulunan ve savcılıktaki ifade işlemleri tamamlandıktan sonra tutuklama talebiyle Sulh Ceza Hakimliği&#x27;ne sevk edilen Haluk Levent ve 13 kişi daha, perşembe günü erken saatlerde tutuklandı.</p>
+            <div class="source">BBC Türkçe · 16.07.2026 03:47</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c24ye7d207no?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="&#x27;istediğim kariyere ulaşmak için 10 yilda 10 kez iş değiştirdim&#x27; z kuşaği, kariyerlerinde. önceki kuşaklara kiyasla çok daha sik iş değiştiriyor. &quot;lily-padding&quot; olarak bilinen bu trend, gençlerin kariyerlerinde ilerlemek için seçtikleri bir yol. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>&#x27;İstediğim kariyere ulaşmak için 10 yılda 10 kez iş değiştirdim&#x27;</h3>
+            <p>Z kuşağı, kariyerlerinde. önceki kuşaklara kıyasla çok daha sık iş değiştiriyor. &quot;Lily-padding&quot; olarak bilinen bu trend, gençlerin kariyerlerinde ilerlemek için seçtikleri bir yol.</p>
+            <div class="source">BBC Türkçe · 16.07.2026 07:02</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cr59nd94rlno?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="ünlülere uyuşturucu soruşturmasi: 25 gözalti karari ünlülere uyuşturucu soruşturmasi... bakirköy cumhuriyet başsavciliği&#x27;nin yürüttüğü soruşturma kapsaminda şarkici ilyas yalçintaş, sila gençoğlu ile yapimci fatih aksoy&#x27;un da aralarinda olduğu 25 şüpheli hakkinda gözalti karari verildi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Ünlülere uyuşturucu soruşturması: 25 gözaltı kararı</h3>
+            <p>Ünlülere uyuşturucu soruşturması... Bakırköy Cumhuriyet Başsavcılığı&#x27;nın yürüttüğü soruşturma kapsamında şarkıcı İlyas Yalçıntaş, Sıla Gençoğlu ile yapımcı Fatih Aksoy&#x27;un da aralarında olduğu 25 şüpheli hakkında gözaltı kararı verildi.</p>
+            <div class="source">TRT Haber · 16.07.2026 07:43</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/unlulere-uyusturucu-sorusturmasi-25-gozalti-karari-951342.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="final ve üçüncülük maçlarini canli takip edin hiçbir golü kaçirmayin: takvim ve anlik sonuçlar genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Final ve üçüncülük maçlarını canlı takip edin</h3>
+            <p>Hiçbir golü kaçırmayın: Takvim ve anlık sonuçlar</p>
+            <div class="source">BBC Türkçe · 04.06.2026 10:01</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cq8pljlkx0wo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="nasuh mahruki&#x27;ye 15 temmuz paylaşimi nedeniyle soruşturma eski arama kurtarma derneği başkani nasuh mahruki hakkinda, 15 temmuz darbe teşebbüsüne ilişkin paylaşimi nedeniyle soruşturma başlatildi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Nasuh Mahruki&#x27;ye 15 Temmuz paylaşımı nedeniyle soruşturma</h3>
+            <p>Eski Arama Kurtarma Derneği Başkanı Nasuh Mahruki hakkında, 15 Temmuz darbe teşebbüsüne ilişkin paylaşımı nedeniyle soruşturma başlatıldı.</p>
+            <div class="source">TRT Haber · 16.07.2026 08:25</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/nasuh-mahrukiye-15-temmuz-paylasimi-nedeniyle-sorusturma-951343.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="amasya&#x27;da yolcu otobüsü devrildi: 46 yarali amasya&#x27;nin merzifon ilçesinde yolcu otobüsünün devrilmesi sonucu 46 kişi yaralandi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Amasya&#x27;da yolcu otobüsü devrildi: 46 yaralı</h3>
+            <p>Amasya&#x27;nın Merzifon ilçesinde yolcu otobüsünün devrilmesi sonucu 46 kişi yaralandı.</p>
+            <div class="source">TRT Haber · 16.07.2026 06:19</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/amasyada-yolcu-otobusu-devrildi-46-yarali-951340.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="ahbap derneği soruşturmasinda haluk levent dahil 14 kişi tutuklandi &quot;ahbap derneği adina toplanan bağişlarin şüphelilerin hesaplarina aktarildiği&quot; iddiasina yönelik yürütülen soruşturmada haluk levent&#x27;in de aralarinda bulunduğu 14 şüpheli tutuklandi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Ahbap Derneği soruşturmasında Haluk Levent dahil 14 kişi tutuklandı</h3>
+            <p>&quot;Ahbap Derneği adına toplanan bağışların şüphelilerin hesaplarına aktarıldığı&quot; iddiasına yönelik yürütülen soruşturmada Haluk Levent&#x27;in de aralarında bulunduğu 14 şüpheli tutuklandı.</p>
+            <div class="source">TRT Haber · 16.07.2026 06:08</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/ahbap-dernegi-sorusturmasinda-haluk-levent-dahil-14-kisi-tutuklandi-951339.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Teknoloji</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="nasuh mahruki hakkinda gözalti karari arama kurtarma derneği (akut) kurucularindan nasuh mahruki hakkinda, sosyal medya hesabindan yaptiği 15 temmuz darbe girişimine ilişkin paylaşim nedeniyle gözalti karari verildi. teknoloji bbc türkçe"
+            data-category="teknoloji"
+            lang="tr"
+        >
+            
+            <p class="category-label">Teknoloji</p>
+            <h3>Nasuh Mahruki hakkında gözaltı kararı</h3>
+            <p>Arama Kurtarma Derneği (AKUT) kurucularından Nasuh Mahruki hakkında, sosyal medya hesabından yaptığı 15 Temmuz darbe girişimine ilişkin paylaşım nedeniyle gözaltı kararı verildi.</p>
+            <div class="source">BBC Türkçe · 16.07.2026 10:10</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cjwx3ngn3z4o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section>
+</section>
+
+    </section>
+    
+    <section id="bulten" class="subscribe-box">
+        <h2>Günlük bülten</h2>
+        <p>Günün öne çıkan haberleri e-postana gelsin.</p>
+        <form class="subscribe-form" action="https://buttondown.com/api/emails/embed-subscribe/korhan" method="post" target="_blank">
+            <label class="sr-only" for="bd-email">E-posta adresin</label>
+            <input id="bd-email" type="email" name="email" placeholder="ornek@mail.com" autocomplete="email" required>
+            <button type="submit">Abone ol</button>
+        </form>
+        <p class="subscribe-note">Aboneliği e-postadan onaylayabilir, istediğin zaman iptal edebilirsin.</p>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>AI Haber · RSS kaynaklarından otomatik derlenir</div>
+            <div class="footer-links"><a href="https://github.com/mithdreamer/ai-news-system">GitHub</a> · Korhan ÖRS</div>
+        </div>
+    </footer>
+
+<div id="ios-install-hint" class="ios-hint" hidden>
+    Ana ekrana eklemek için Paylaş <span aria-hidden="true">⎋</span> menüsünden
+    <strong>“Ana Ekrana Ekle”</strong>yi seçin.
+    <button type="button" class="ios-hint-close" aria-label="Kapat">✕</button>
+</div>
+
+</main>
+
+</body>
+</html>

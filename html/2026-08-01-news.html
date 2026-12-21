@@ -1,564 +1,381 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Günün Haberleri</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 1000px;
-            margin: 40px auto;
-            line-height: 1.6;
-        }
-
-        .stats-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            border: 1px solid #ddd;
-            padding: 12px 20px;
-            border-radius: 8px;
-            min-width: 140px;
-            background: #f7f7f7;
-        }
-
-        .stat-card strong {
-            display: block;
-            color: #444;
-        }
-
-        .stat-card span {
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .featured-list {
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 16px 24px;
-            background: #fafafa;
-            margin-bottom: 35px;
-        }
-
-        .featured-list li {
-            margin-bottom: 8px;
-        }
-
-        .category-title {
-            margin-top: 40px;
-            border-bottom: 2px solid #222;
-            padding-bottom: 6px;
-        }
-
-        .news-card {
-            border: 1px solid #ddd;
-            padding: 16px;
-            margin-bottom: 16px;
-            border-radius: 8px;
-        }
-
-        .news-card h3 {
-            margin-top: 0;
-        }
-
-        .source {
-            font-size: 13px;
-            color: #777;
-            margin-bottom: 8px;
-        }
-
-        a {
-            color: #0066cc;
-        }
-        .search-box {
-    margin: 25px 0;
-    }
-
-        .search-box input {
-            width: 100%;
-            padding: 12px 14px;
-            font-size: 16px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-        }
-
-            .category-filters {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-                margin: 20px 0 30px;
-            }
-
-            .category-filter-btn {
-                padding: 8px 14px;
-                border: 1px solid #ddd;
-                border-radius: 999px;
-                background: #f7f7f7;
-                cursor: pointer;
-            }
-
-            .category-filter-btn.active {
-                background: #222;
-                color: white;
-            }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#215541">
+    <meta name="description" content="Türkçe ve İngilizce haber bülteni. Gelişmeleri ve orijinal kaynakları tek yerde okuyun.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="AI Haber">
+    <title>Günün bülteni | AI Haber</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icons/favicon-32.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/news.css">
+    <script src="assets/js/news.js" defer></script>
 </head>
 <body>
 
-        <nav>
-            <a href="index.html">Güncel Haberler</a> |
-            <a href="archive.html">Arşiv</a> |
-            <a href="search.html">Arama</a>
-        </nav>
-    <h1>Günün Haberleri</h1>
-    <div class="search-box">
-    <input
-        type="text"
-        id="home-search-input"
-        placeholder="Güncel haberlerde ara..."
-    >
-</div>
-
-<div class="category-filters">
-    <button class="category-filter-btn active" data-category="all">Tümü</button>
-    <button class="category-filter-btn" data-category="ekonomi">Ekonomi</button>
-    <button class="category-filter-btn" data-category="teknoloji">Teknoloji</button>
-    <button class="category-filter-btn" data-category="dünya">Dünya</button>
-    <button class="category-filter-btn" data-category="gümrük">Gümrük</button>
-    <button class="category-filter-btn" data-category="genel">Genel</button>
-</div>
-
-
-    <div class="stats-grid">
-
-        <div class="stat-card">
-            <strong>toplam_haber</strong>
-            <span>20</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>genel</strong>
-            <span>14</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>dünya</strong>
-            <span>6</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>generated_at</strong>
-            <span>2026-08-01 07:29</span>
-        </div>
-
+<a class="skip-link" href="#content">İçeriğe geç</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AI Haber</a>
+        <nav class="nav-links" aria-label="Ana menü"><a href="index.html" class="active" aria-current="page">Güncel</a><a href="archive.html">Arşiv</a><a href="search.html">Arama</a></nav>
+        <button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button>
     </div>
+</header>
 
-    <h2>🔥 Öne Çıkan Haberler</h2>
-    <ul class="featured-list">
+<nav class="tab-bar" aria-label="Alt menü"><a href="index.html" class="active" aria-current="page"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Güncel</span></a><a href="archive.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M10 12.5h4"/></svg><span>Arşiv</span></a><a href="search.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span>Arama</span></a></nav>
 
-        <li>
-            <a href="https://www.trthaber.com/haber/gundem/orman-yanginlarina-havadan-mudahale-yogunlasti-952770.html" target="_blank">
-                <strong>Orman yangınlarına havadan müdahale yoğunlaştı</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/gundem/cumhurbaskani-erdogana-suikast-girisiminde-bulunan-fetocu-terorist-yakalandi-952768.html" target="_blank">
-                <strong>Cumhurbaşkanı Erdoğan'a suikast girişiminde bulunan FETÖ'cü terörist yakalandı</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cqx72dgnw28o?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Yeni Parti'nin yol haritası: İlk kurultay ekimde, Doğu ve Güneydoğu için özel heyet</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/gundem/milli-savunma-universitesi-10uncu-yilini-kutluyor-952766.html" target="_blank">
-                <strong>Milli Savunma Üniversitesi 10'uncu yılını kutluyor</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/c998mmz22jpo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Gazze barış anlaşmasının yol haritasında neler var?</strong>
-            </a>
-        </li>
-
-    </ul>
-
-    <h2 class="category-title">GENEL</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            orman yangınlarına havadan müdahale yoğunlaştı
-            tarım ve orman bakanlığı, balıkesir’in susurluk ilçesi başta olmak üzere yurdun çeşitli noktalarında devam eden orman yangınlarına yönelik havadan müdahalenin sabahın ilk ışıklarıyla birlikte yoğunlaştırıldığını bildirdi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Orman yangınlarına havadan müdahale yoğunlaştı</h3>
-                    <p>Tarım ve Orman Bakanlığı, Balıkesir’in Susurluk ilçesi başta olmak üzere yurdun çeşitli noktalarında devam eden orman yangınlarına yönelik havadan müdahalenin sabahın ilk ışıklarıyla birlikte yoğunlaştırıldığını bildirdi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/orman-yanginlarina-havadan-mudahale-yogunlasti-952770.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            cumhurbaşkanı erdoğan'a suikast girişiminde bulunan fetö'cü terörist yakalandı
-            i̇çişleri bakanlığı, 15 temmuz darbe girişimi sırasında cumhurbaşkanı recep tayyip erdoğan’ın marmaris’te konakladığı otele yönelik suikast girişiminde bulunan 37 kişilik fetö'cü timin firari üyesi, kırmızı bültenle aranan b.k'nın afyonkarahisar'da yakalandığını duyurdu.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Cumhurbaşkanı Erdoğan'a suikast girişiminde bulunan FETÖ'cü terörist yakalandı</h3>
-                    <p>İçişleri Bakanlığı, 15 Temmuz darbe girişimi sırasında Cumhurbaşkanı Recep Tayyip Erdoğan’ın Marmaris’te konakladığı otele yönelik suikast girişiminde bulunan 37 kişilik FETÖ'cü timin firari üyesi, kırmızı bültenle aranan B.K'nın Afyonkarahisar'da yakalandığını duyurdu.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/cumhurbaskani-erdogana-suikast-girisiminde-bulunan-fetocu-terorist-yakalandi-952768.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            milli savunma üniversitesi 10'uncu yılını kutluyor
-            milli savunma üniversitesi, fetö darbe girişiminin ardından, 31 temmuz 2016'da kuruldu. milli savunma bakanlığı bünyesinde kurulan üniversite, rektörlüğe bağlı olarak, kurmay subay yetiştirmek ve lisansüstü eğitim vermek amacıyla yeni kurulan enstitülerden, kara, deniz ve hava harp okullarından, astsubay meslek yüksekokullarından oluşuyor.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Milli Savunma Üniversitesi 10'uncu yılını kutluyor</h3>
-                    <p>Milli Savunma Üniversitesi, FETÖ darbe girişiminin ardından, 31 Temmuz 2016'da kuruldu. Milli Savunma Bakanlığı bünyesinde kurulan üniversite, rektörlüğe bağlı olarak, kurmay subay yetiştirmek ve lisansüstü eğitim vermek amacıyla yeni kurulan enstitülerden, kara, deniz ve hava harp okullarından, astsubay meslek yüksekokullarından oluşuyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/milli-savunma-universitesi-10uncu-yilini-kutluyor-952766.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            gazze barış anlaşmasının yol haritasında neler var?
-            hamas’ın ağır silahlarını aşamalı olarak bırakmasını ve i̇srail’in gazze’den kademeli biçimde çekilmesini öngören plan, savaşın sona ermesi yönünde önemli bir adım olarak değerlendiriliyor
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Gazze barış anlaşmasının yol haritasında neler var?</h3>
-                    <p>Hamas’ın ağır silahlarını aşamalı olarak bırakmasını ve İsrail’in Gazze’den kademeli biçimde çekilmesini öngören plan, savaşın sona ermesi yönünde önemli bir adım olarak değerlendiriliyor</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c998mmz22jpo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇spanya'nın afrika'daki toprağı ceuta'ya bir günde 60 bin göçmen girdi; en az 57 kişi hayatını kaybetti
-            i̇spanya'nın afrika'daki toprağı ceuta'ya (sebte) son 24 saatte 60 bin göçmenin giriş yaptığı bildirildi. i̇spanya sınır güvenliğini güçlendirmek amacıyla fas'a komşu toprağına asker konuşlandıracağını açıklamıştı
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>İspanya'nın Afrika'daki toprağı Ceuta'ya bir günde 60 bin göçmen girdi; en az 57 kişi hayatını kaybetti</h3>
-                    <p>İspanya'nın Afrika'daki toprağı Ceuta'ya (Sebte) son 24 saatte 60 bin göçmenin giriş yaptığı bildirildi. İspanya sınır güvenliğini güçlendirmek amacıyla Fas'a komşu toprağına asker konuşlandıracağını açıklamıştı</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cz97klj5x98o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            gelecek partisi kapanıyor: 'derin hayal kırıklığı davutoğlu'nu fesih kararına götürdü'
-            yakın çevresine göre davutoğlu'nun kararının arkasında sonuçsuz kalan ittifak arayışlarının yanı sıra yıllardır inşa etmeye çalıştığı "muhafazakâr reformcu yeni merkez" projesinin hayata geçirilemeyeceğini görmesinden kaynaklı "derin hayal kırıklığı" yatıyor.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Gelecek Partisi kapanıyor: 'Derin hayal kırıklığı Davutoğlu'nu fesih kararına götürdü'</h3>
-                    <p>Yakın çevresine göre Davutoğlu'nun kararının arkasında sonuçsuz kalan ittifak arayışlarının yanı sıra yıllardır inşa etmeye çalıştığı "muhafazakâr reformcu yeni merkez" projesinin hayata geçirilemeyeceğini görmesinden kaynaklı "derin hayal kırıklığı" yatıyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cq897xvyjnzo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            balıkesir, antalya, mersin ve aydın'da yangınlar sürüyor
-            türkiye'nin farklı noktalarında orman yangınları ile mücadele devam ediyor.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Balıkesir, Antalya, Mersin ve Aydın'da yangınlar sürüyor</h3>
-                    <p>Türkiye'nin farklı noktalarında orman yangınları ile mücadele devam ediyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cd7w7pg8g71o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            meb'in son yönetmeliğiyle okul öncesi eğitimde ve ilkokullarda neler değişecek?
-            milli eğitim bakanlığı'nın okul öncesi eğitim ve i̇lköğretim kurumları yönetmeliği'nde yaptığı değişiklikler 28 temmuz'da resmi gazete'de yayımlanarak yürürlüğe girdi.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>MEB'in son yönetmeliğiyle okul öncesi eğitimde ve ilkokullarda neler değişecek?</h3>
-                    <p>Milli Eğitim Bakanlığı'nın Okul Öncesi Eğitim ve İlköğretim Kurumları Yönetmeliği'nde yaptığı değişiklikler 28 Temmuz'da Resmi Gazete'de yayımlanarak yürürlüğe girdi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cn9nyxwjnnjo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            fas'tan i̇spanya'ya geçen 53 bin düzensiz göçmen geri döndü
-            i̇spanya'nın kuzey afrika'daki toprağı sebte (ceuta) kentine geçen düzensiz göçmenlerden yaklaşık 53 bininin gönüllü olarak fas'a geri döndüğü açıklandı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Fas'tan İspanya'ya geçen 53 bin düzensiz göçmen geri döndü</h3>
-                    <p>İspanya'nın Kuzey Afrika'daki toprağı Sebte (Ceuta) kentine geçen düzensiz göçmenlerden yaklaşık 53 bininin gönüllü olarak Fas'a geri döndüğü açıklandı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/fastan-ispanyaya-gecen-53-bin-duzensiz-gocmen-geri-dondu-952763.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            üsküdar belediye başkanı sinem dedetaş dahil dört kişi tutuklandı
-            i̇stanbul anadolu cumhuriyet başsavcılığı'nca yürütülen soruşturma kapsamında gözaltına alınan üsküdar belediye başkanı sinem dedetaş'ın da aralarında bulunduğu dört kişi tutuklandı
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Üsküdar Belediye Başkanı Sinem Dedetaş dahil dört kişi tutuklandı</h3>
-                    <p>İstanbul Anadolu Cumhuriyet Başsavcılığı'nca yürütülen soruşturma kapsamında gözaltına alınan Üsküdar Belediye Başkanı Sinem Dedetaş'ın da aralarında bulunduğu dört kişi tutuklandı</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/ckg4rdn5ydgo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            cem küçük 'halkı yanıltıcı bilgiyi alenen yayma' suçlamasıyla tutuklandı
-            i̇stanbul cumhuriyet başsavcılığı tarafından yürütülen soruşturma kapsamında gözaltına alınan tv yorumcusu cem küçük tutuklandı
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Cem Küçük 'halkı yanıltıcı bilgiyi alenen yayma' suçlamasıyla tutuklandı</h3>
-                    <p>İstanbul Cumhuriyet Başsavcılığı tarafından yürütülen soruşturma kapsamında gözaltına alınan TV yorumcusu Cem Küçük tutuklandı</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cwyqe433j9no?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            kitap seçimleriniz sizinle ilgili neler söylüyor?
-            tatil kitabınızı mı seçtiniz? araştırmalar gösteriyor ki, seçimlerimiz bilinçaltımızda kişiliğimizin önemli yönlerini ortaya çıkarabiliyor.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Kitap seçimleriniz sizinle ilgili neler söylüyor?</h3>
-                    <p>Tatil kitabınızı mı seçtiniz? Araştırmalar gösteriyor ki, seçimlerimiz bilinçaltımızda kişiliğimizin önemli yönlerini ortaya çıkarabiliyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c20417z5ezpo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            kuveyt: hava savunma sistemleri i̇ran'ın i̇ha saldırılarına karşı devreye girdi
-            kuveyt ordusu, hava savunma sistemlerinin i̇ran'ın insansız hava aracı (i̇ha) saldırılarına karşı devreye girdiğini açıkladı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Kuveyt: Hava savunma sistemleri İran'ın İHA saldırılarına karşı devreye girdi</h3>
-                    <p>Kuveyt ordusu, hava savunma sistemlerinin İran'ın insansız hava aracı (İHA) saldırılarına karşı devreye girdiğini açıkladı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/kuveyt-hava-savunma-sistemleri-iranin-iha-saldirilarina-karsi-devreye-girdi-952771.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            beykoz ve arnavutköy'de 2 gün denize girmek yasaklandı
-            i̇stanbul'un beykoz ve arnavutköy ilçelerinde, dalga yüksekliği nedeniyle bugün ve yarın denize girilmesi yasaklandı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Beykoz ve Arnavutköy'de 2 gün denize girmek yasaklandı</h3>
-                    <p>İstanbul'un Beykoz ve Arnavutköy ilçelerinde, dalga yüksekliği nedeniyle bugün ve yarın denize girilmesi yasaklandı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/beykoz-ve-arnavutkoyde-2-gun-denize-girmek-yasaklandi-952765.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">DÜNYA</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            yeni parti'nin yol haritası: i̇lk kurultay ekimde, doğu ve güneydoğu için özel heyet
-            yeni parti genel başkan yardımcısı ensar aytekin, partinin ilk kurultayının ekim ayında yapılmasının öngörüldüğünü, doğu ve güneydoğu bölgelerindeki örgütlenme için özel heyet oluşturulacağını söyledi.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Yeni Parti'nin yol haritası: İlk kurultay ekimde, Doğu ve Güneydoğu için özel heyet</h3>
-                    <p>Yeni Parti Genel Başkan Yardımcısı Ensar Aytekin, partinin ilk kurultayının Ekim ayında yapılmasının öngörüldüğünü, Doğu ve Güneydoğu bölgelerindeki örgütlenme için özel heyet oluşturulacağını söyledi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cqx72dgnw28o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            cemil tugay akp'ye geçecek mi, chp'den istifası sonrası neler söyledi?
-            18 haziran'da chp'den istifa eden i̇zmir büyükşehir belediye başkanı cemil tugay, 24 temmuz'da kurulan yeni parti'ye katılmadı. cemil tugay'ın akp'ye geçeceği iddia edildi. tugay ise bu iddiaları yalanlıyor.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Cemil Tugay AKP'ye geçecek mi, CHP'den istifası sonrası neler söyledi?</h3>
-                    <p>18 Haziran'da CHP'den istifa eden İzmir Büyükşehir Belediye Başkanı Cemil Tugay, 24 Temmuz'da kurulan Yeni Parti'ye katılmadı. Cemil Tugay'ın AKP'ye geçeceği iddia edildi. Tugay ise bu iddiaları yalanlıyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c5ydplgpp89o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            marmara ve kuzey ege için fırtına uyarısı
-            meteoroloji genel müdürlüğü (mgm), marmara bölgesi ve kuzey ege'de beklenen kuvvetli rüzgar ve fırtına nedeniyle 11 il için "sarı" kodlu uyarıda bulundu.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Marmara ve Kuzey Ege için fırtına uyarısı</h3>
-                    <p>Meteoroloji Genel Müdürlüğü (MGM), Marmara Bölgesi ve Kuzey Ege'de beklenen kuvvetli rüzgar ve fırtına nedeniyle 11 il için "sarı" kodlu uyarıda bulundu.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/marmara-ve-kuzey-ege-icin-firtina-uyarisi-952769.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            rusya'dan kiev'e hava saldırısı: 9 ölü, 28 yaralı
-            rus ordusunun ukrayna'nın başkenti kiev'e gerçekleştirdiği hava saldırısında en az 9 kişi hayatını kaybetti ve 28 kişi yaralandı.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Rusya'dan Kiev'e hava saldırısı: 9 ölü, 28 yaralı</h3>
-                    <p>Rus ordusunun Ukrayna'nın başkenti Kiev'e gerçekleştirdiği hava saldırısında en az 9 kişi hayatını kaybetti ve 28 kişi yaralandı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/rusyadan-kieve-hava-saldirisi-9-olu-28-yarali-952767.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            tuna nehri'nin su seviyesinde düşüş sürüyor
-            avrupa'nın en uzun ikinci nehri olan ve 10 ülkenin sınırlarından geçerek karadeniz'e dökülen tuna nehri'nin sırbistan ve bulgaristan kesiminde su seviyesinde düşüş devam ediyor.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Tuna Nehri'nin su seviyesinde düşüş sürüyor</h3>
-                    <p>Avrupa'nın en uzun ikinci nehri olan ve 10 ülkenin sınırlarından geçerek Karadeniz'e dökülen Tuna Nehri'nin Sırbistan ve Bulgaristan kesiminde su seviyesinde düşüş devam ediyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/tuna-nehrinin-su-seviyesinde-dusus-suruyor-952764.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            cbs: abd ve i̇srail i̇ran'daki enerji altyapısını bombalamayı planlıyor
-            abd ve i̇srail'in, bu hafta sonu i̇ran'daki enerji altyapısına karşı "bugüne kadarki en sert bombalamayı" yapmayı planladığı öne sürüldü.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>CBS: ABD ve İsrail İran'daki enerji altyapısını bombalamayı planlıyor</h3>
-                    <p>ABD ve İsrail'in, bu hafta sonu İran'daki enerji altyapısına karşı "bugüne kadarki en sert bombalamayı" yapmayı planladığı öne sürüldü.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/cbs-abd-ve-israil-irandaki-enerji-altyapisini-bombalamayi-planliyor-952762.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-        <script>
-            const homeSearchInput = document.querySelector("#home-search-input");
-            const newsCards = document.querySelectorAll(".news-card");
-            const categoryButtons = document.querySelectorAll(".category-filter-btn");
-
-            let selectedCategory = "all";
-
-            function filterNews() {
-                const query = homeSearchInput.value.toLowerCase();
-
-                newsCards.forEach(function (card) {
-                    const text = card.dataset.search || "";
-                    const category = card.dataset.category || "genel";
-
-                    const matchesSearch = text.includes(query);
-                    const matchesCategory =
-                        selectedCategory === "all" || category === selectedCategory;
-
-                    if (matchesSearch && matchesCategory) {
-                        card.style.display = "block";
-                    } else {
-                        card.style.display = "none";
-                    }
-                });
-            }
-
-            homeSearchInput.addEventListener("input", filterNews);
-
-            categoryButtons.forEach(function (button) {
-                button.addEventListener("click", function () {
-                    categoryButtons.forEach(function (btn) {
-                        btn.classList.remove("active");
-                    });
-
-                    button.classList.add("active");
-                    selectedCategory = button.dataset.category;
-
-                    filterNews();
-                });
-            });
-        </script>
-
-    </body>
-    </html>
+<main id="content" class="site-wrapper" tabindex="-1">
+    <header class="hero">
+        <div><p class="hero-date">HABER BÜLTENİ</p><h1>Günün bülteni</h1></div>
+        <div class="edition-meta"><time datetime="2026-08-01">1 Ağustos 2026</time><span>20 haber</span><a class="edition-subscribe" href="#bulten">Bültene abone ol</a></div>
+    </header>
     
+    
+<section class="edition-stories" data-brief-lang="tr" aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Genel</p>
+            <h2 lang="tr">Orman yangınlarına havadan müdahale yoğunlaştı</h2>
+            <p lang="tr">Tarım ve Orman Bakanlığı, Balıkesir’in Susurluk ilçesi başta olmak üzere yurdun çeşitli noktalarında devam eden orman yangınlarına yönelik havadan müdahalenin sabahın ilk ışıklarıyla birlikte yoğunlaştırıldığını bildirdi.</p>
+            <div class="card-footer"><span class="source">TRT Haber · 01.08.2026 09:31</span>
+            <a class="read-link" href="https://www.trthaber.com/haber/gundem/orman-yanginlarina-havadan-mudahale-yogunlasti-952770.html" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/gundem/cumhurbaskani-erdogana-suikast-girisiminde-bulunan-fetocu-terorist-yakalandi-952768.html" target="_blank" rel="noopener">Cumhurbaşkanı Erdoğan&#x27;a suikast girişiminde bulunan FETÖ&#x27;cü terörist yakalandı</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/cqx72dgnw28o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Yeni Parti&#x27;nin yol haritası: İlk kurultay ekimde, Doğu ve Güneydoğu için özel heyet</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/gundem/milli-savunma-universitesi-10uncu-yilini-kutluyor-952766.html" target="_blank" rel="noopener">Milli Savunma Üniversitesi 10&#x27;uncu yılını kutluyor</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/c998mmz22jpo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Gazze barış anlaşmasının yol haritasında neler var?</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+    <section class="feed-tools" aria-labelledby="feed-title">
+        <h2 id="feed-title">Haber akışı</h2>
+        <div class="search-box">
+            <span class="search-icon" aria-hidden="true">Ara</span>
+            <label class="sr-only" for="home-search-input">Bu bültende ara</label>
+            <input type="search" id="home-search-input" placeholder="Bu bültende ara">
+        </div>
+        
+<section class="lang-panel" id="panel-tr" data-lang="tr" aria-label="Türkçe haberler">
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">19</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="genel">Genel <span class="count">13</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">6</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Genel</h3><span class="category-count">13 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="cumhurbaşkani erdoğan&#x27;a suikast girişiminde bulunan fetö&#x27;cü terörist yakalandi içişleri bakanliği, 15 temmuz darbe girişimi sirasinda cumhurbaşkani recep tayyip erdoğan’in marmaris’te konakladiği otele yönelik suikast girişiminde bulunan 37 kişilik fetö&#x27;cü timin firari üyesi, kirmizi bültenle aranan b.k&#x27;nin afyonkarahisar&#x27;da yakalandiğini duyurdu. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Cumhurbaşkanı Erdoğan&#x27;a suikast girişiminde bulunan FETÖ&#x27;cü terörist yakalandı</h3>
+            <p>İçişleri Bakanlığı, 15 Temmuz darbe girişimi sırasında Cumhurbaşkanı Recep Tayyip Erdoğan’ın Marmaris’te konakladığı otele yönelik suikast girişiminde bulunan 37 kişilik FETÖ&#x27;cü timin firari üyesi, kırmızı bültenle aranan B.K&#x27;nın Afyonkarahisar&#x27;da yakalandığını duyurdu.</p>
+            <div class="source">TRT Haber · 01.08.2026 08:50</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/cumhurbaskani-erdogana-suikast-girisiminde-bulunan-fetocu-terorist-yakalandi-952768.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="yeni parti&#x27;nin yol haritasi: ilk kurultay ekimde, doğu ve güneydoğu için özel heyet yeni parti genel başkan yardimcisi ensar aytekin, partinin ilk kurultayinin ekim ayinda yapilmasinin öngörüldüğünü, doğu ve güneydoğu bölgelerindeki örgütlenme için özel heyet oluşturulacağini söyledi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Yeni Parti&#x27;nin yol haritası: İlk kurultay ekimde, Doğu ve Güneydoğu için özel heyet</h3>
+            <p>Yeni Parti Genel Başkan Yardımcısı Ensar Aytekin, partinin ilk kurultayının Ekim ayında yapılmasının öngörüldüğünü, Doğu ve Güneydoğu bölgelerindeki örgütlenme için özel heyet oluşturulacağını söyledi.</p>
+            <div class="source">BBC Türkçe · 31.07.2026 14:18</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cqx72dgnw28o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="milli savunma üniversitesi 10&#x27;uncu yilini kutluyor milli savunma üniversitesi, fetö darbe girişiminin ardindan, 31 temmuz 2016&#x27;da kuruldu. milli savunma bakanliği bünyesinde kurulan üniversite, rektörlüğe bağli olarak, kurmay subay yetiştirmek ve lisansüstü eğitim vermek amaciyla yeni kurulan enstitülerden, kara, deniz ve hava harp okullarindan, astsubay meslek yüksekokullarindan oluşuyor. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Milli Savunma Üniversitesi 10&#x27;uncu yılını kutluyor</h3>
+            <p>Milli Savunma Üniversitesi, FETÖ darbe girişiminin ardından, 31 Temmuz 2016&#x27;da kuruldu. Milli Savunma Bakanlığı bünyesinde kurulan üniversite, rektörlüğe bağlı olarak, kurmay subay yetiştirmek ve lisansüstü eğitim vermek amacıyla yeni kurulan enstitülerden, kara, deniz ve hava harp okullarından, astsubay meslek yüksekokullarından oluşuyor.</p>
+            <div class="source">TRT Haber · 01.08.2026 07:15</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/milli-savunma-universitesi-10uncu-yilini-kutluyor-952766.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="cemil tugay akp&#x27;ye geçecek mi, chp&#x27;den istifasi sonrasi neler söyledi? 18 haziran&#x27;da chp&#x27;den istifa eden izmir büyükşehir belediye başkani cemil tugay, 24 temmuz&#x27;da kurulan yeni parti&#x27;ye katilmadi. cemil tugay&#x27;in akp&#x27;ye geçeceği iddia edildi. tugay ise bu iddialari yalanliyor. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Cemil Tugay AKP&#x27;ye geçecek mi, CHP&#x27;den istifası sonrası neler söyledi?</h3>
+            <p>18 Haziran&#x27;da CHP&#x27;den istifa eden İzmir Büyükşehir Belediye Başkanı Cemil Tugay, 24 Temmuz&#x27;da kurulan Yeni Parti&#x27;ye katılmadı. Cemil Tugay&#x27;ın AKP&#x27;ye geçeceği iddia edildi. Tugay ise bu iddiaları yalanlıyor.</p>
+            <div class="source">BBC Türkçe · 31.07.2026 17:21</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c5ydplgpp89o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="ispanya&#x27;nin afrika&#x27;daki topraği ceuta&#x27;ya bir günde 60 bin göçmen girdi; en az 57 kişi hayatini kaybetti ispanya&#x27;nin afrika&#x27;daki topraği ceuta&#x27;ya (sebte) son 24 saatte 60 bin göçmenin giriş yaptiği bildirildi. ispanya sinir güvenliğini güçlendirmek amaciyla fas&#x27;a komşu toprağina asker konuşlandiracağini açiklamişti genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>İspanya&#x27;nın Afrika&#x27;daki toprağı Ceuta&#x27;ya bir günde 60 bin göçmen girdi; en az 57 kişi hayatını kaybetti</h3>
+            <p>İspanya&#x27;nın Afrika&#x27;daki toprağı Ceuta&#x27;ya (Sebte) son 24 saatte 60 bin göçmenin giriş yaptığı bildirildi. İspanya sınır güvenliğini güçlendirmek amacıyla Fas&#x27;a komşu toprağına asker konuşlandıracağını açıklamıştı</p>
+            <div class="source">BBC Türkçe · 31.07.2026 21:15</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cz97klj5x98o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="gelecek partisi kapaniyor: &#x27;derin hayal kirikliği davutoğlu&#x27;nu fesih kararina götürdü&#x27; yakin çevresine göre davutoğlu&#x27;nun kararinin arkasinda sonuçsuz kalan ittifak arayişlarinin yani sira yillardir inşa etmeye çaliştiği &quot;muhafazakâr reformcu yeni merkez&quot; projesinin hayata geçirilemeyeceğini görmesinden kaynakli &quot;derin hayal kirikliği&quot; yatiyor. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Gelecek Partisi kapanıyor: &#x27;Derin hayal kırıklığı Davutoğlu&#x27;nu fesih kararına götürdü&#x27;</h3>
+            <p>Yakın çevresine göre Davutoğlu&#x27;nun kararının arkasında sonuçsuz kalan ittifak arayışlarının yanı sıra yıllardır inşa etmeye çalıştığı &quot;muhafazakâr reformcu yeni merkez&quot; projesinin hayata geçirilemeyeceğini görmesinden kaynaklı &quot;derin hayal kırıklığı&quot; yatıyor.</p>
+            <div class="source">BBC Türkçe · 31.07.2026 06:33</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cq897xvyjnzo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="balikesir, antalya, mersin ve aydin&#x27;da yanginlar sürüyor türkiye&#x27;nin farkli noktalarinda orman yanginlari ile mücadele devam ediyor. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Balıkesir, Antalya, Mersin ve Aydın&#x27;da yangınlar sürüyor</h3>
+            <p>Türkiye&#x27;nin farklı noktalarında orman yangınları ile mücadele devam ediyor.</p>
+            <div class="source">BBC Türkçe · 31.07.2026 12:39</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cd7w7pg8g71o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="meb&#x27;in son yönetmeliğiyle okul öncesi eğitimde ve ilkokullarda neler değişecek? milli eğitim bakanliği&#x27;nin okul öncesi eğitim ve ilköğretim kurumlari yönetmeliği&#x27;nde yaptiği değişiklikler 28 temmuz&#x27;da resmi gazete&#x27;de yayimlanarak yürürlüğe girdi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>MEB&#x27;in son yönetmeliğiyle okul öncesi eğitimde ve ilkokullarda neler değişecek?</h3>
+            <p>Milli Eğitim Bakanlığı&#x27;nın Okul Öncesi Eğitim ve İlköğretim Kurumları Yönetmeliği&#x27;nde yaptığı değişiklikler 28 Temmuz&#x27;da Resmi Gazete&#x27;de yayımlanarak yürürlüğe girdi.</p>
+            <div class="source">BBC Türkçe · 30.07.2026 07:19</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cn9nyxwjnnjo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="marmara ve kuzey ege için firtina uyarisi meteoroloji genel müdürlüğü (mgm), marmara bölgesi ve kuzey ege&#x27;de beklenen kuvvetli rüzgar ve firtina nedeniyle 11 il için &quot;sari&quot; kodlu uyarida bulundu. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Marmara ve Kuzey Ege için fırtına uyarısı</h3>
+            <p>Meteoroloji Genel Müdürlüğü (MGM), Marmara Bölgesi ve Kuzey Ege&#x27;de beklenen kuvvetli rüzgar ve fırtına nedeniyle 11 il için &quot;sarı&quot; kodlu uyarıda bulundu.</p>
+            <div class="source">TRT Haber · 01.08.2026 09:24</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/marmara-ve-kuzey-ege-icin-firtina-uyarisi-952769.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="üsküdar belediye başkani sinem dedetaş dahil dört kişi tutuklandi istanbul anadolu cumhuriyet başsavciliği&#x27;nca yürütülen soruşturma kapsaminda gözaltina alinan üsküdar belediye başkani sinem dedetaş&#x27;in da aralarinda bulunduğu dört kişi tutuklandi genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Üsküdar Belediye Başkanı Sinem Dedetaş dahil dört kişi tutuklandı</h3>
+            <p>İstanbul Anadolu Cumhuriyet Başsavcılığı&#x27;nca yürütülen soruşturma kapsamında gözaltına alınan Üsküdar Belediye Başkanı Sinem Dedetaş&#x27;ın da aralarında bulunduğu dört kişi tutuklandı</p>
+            <div class="source">BBC Türkçe · 31.07.2026 23:27</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/ckg4rdn5ydgo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="cem küçük &#x27;halki yaniltici bilgiyi alenen yayma&#x27; suçlamasiyla tutuklandi istanbul cumhuriyet başsavciliği tarafindan yürütülen soruşturma kapsaminda gözaltina alinan tv yorumcusu cem küçük tutuklandi genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Cem Küçük &#x27;halkı yanıltıcı bilgiyi alenen yayma&#x27; suçlamasıyla tutuklandı</h3>
+            <p>İstanbul Cumhuriyet Başsavcılığı tarafından yürütülen soruşturma kapsamında gözaltına alınan TV yorumcusu Cem Küçük tutuklandı</p>
+            <div class="source">BBC Türkçe · 01.08.2026 00:11</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cwyqe433j9no?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="kitap seçimleriniz sizinle ilgili neler söylüyor? tatil kitabinizi mi seçtiniz? araştirmalar gösteriyor ki, seçimlerimiz bilinçaltimizda kişiliğimizin önemli yönlerini ortaya çikarabiliyor. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Kitap seçimleriniz sizinle ilgili neler söylüyor?</h3>
+            <p>Tatil kitabınızı mı seçtiniz? Araştırmalar gösteriyor ki, seçimlerimiz bilinçaltımızda kişiliğimizin önemli yönlerini ortaya çıkarabiliyor.</p>
+            <div class="source">BBC Türkçe · 31.07.2026 07:45</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c20417z5ezpo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="beykoz ve arnavutköy&#x27;de 2 gün denize girmek yasaklandi istanbul&#x27;un beykoz ve arnavutköy ilçelerinde, dalga yüksekliği nedeniyle bugün ve yarin denize girilmesi yasaklandi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Beykoz ve Arnavutköy&#x27;de 2 gün denize girmek yasaklandı</h3>
+            <p>İstanbul&#x27;un Beykoz ve Arnavutköy ilçelerinde, dalga yüksekliği nedeniyle bugün ve yarın denize girilmesi yasaklandı.</p>
+            <div class="source">TRT Haber · 01.08.2026 06:59</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/beykoz-ve-arnavutkoyde-2-gun-denize-girmek-yasaklandi-952765.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">6 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="gazze bariş anlaşmasinin yol haritasinda neler var? hamas’in ağir silahlarini aşamali olarak birakmasini ve israil’in gazze’den kademeli biçimde çekilmesini öngören plan, savaşin sona ermesi yönünde önemli bir adim olarak değerlendiriliyor dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Gazze barış anlaşmasının yol haritasında neler var?</h3>
+            <p>Hamas’ın ağır silahlarını aşamalı olarak bırakmasını ve İsrail’in Gazze’den kademeli biçimde çekilmesini öngören plan, savaşın sona ermesi yönünde önemli bir adım olarak değerlendiriliyor</p>
+            <div class="source">BBC Türkçe · 31.07.2026 22:48</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c998mmz22jpo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="rusya&#x27;dan kiev&#x27;e hava saldirisi: 9 ölü, 28 yarali rus ordusunun ukrayna&#x27;nin başkenti kiev&#x27;e gerçekleştirdiği hava saldirisinda en az 9 kişi hayatini kaybetti ve 28 kişi yaralandi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Rusya&#x27;dan Kiev&#x27;e hava saldırısı: 9 ölü, 28 yaralı</h3>
+            <p>Rus ordusunun Ukrayna&#x27;nın başkenti Kiev&#x27;e gerçekleştirdiği hava saldırısında en az 9 kişi hayatını kaybetti ve 28 kişi yaralandı.</p>
+            <div class="source">TRT Haber · 01.08.2026 08:04</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/rusyadan-kieve-hava-saldirisi-9-olu-28-yarali-952767.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="tuna nehri&#x27;nin su seviyesinde düşüş sürüyor avrupa&#x27;nin en uzun ikinci nehri olan ve 10 ülkenin sinirlarindan geçerek karadeniz&#x27;e dökülen tuna nehri&#x27;nin sirbistan ve bulgaristan kesiminde su seviyesinde düşüş devam ediyor. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Tuna Nehri&#x27;nin su seviyesinde düşüş sürüyor</h3>
+            <p>Avrupa&#x27;nın en uzun ikinci nehri olan ve 10 ülkenin sınırlarından geçerek Karadeniz&#x27;e dökülen Tuna Nehri&#x27;nin Sırbistan ve Bulgaristan kesiminde su seviyesinde düşüş devam ediyor.</p>
+            <div class="source">TRT Haber · 01.08.2026 06:53</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/tuna-nehrinin-su-seviyesinde-dusus-suruyor-952764.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="fas&#x27;tan ispanya&#x27;ya geçen 53 bin düzensiz göçmen geri döndü ispanya&#x27;nin kuzey afrika&#x27;daki topraği sebte (ceuta) kentine geçen düzensiz göçmenlerden yaklaşik 53 bininin gönüllü olarak fas&#x27;a geri döndüğü açiklandi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Fas&#x27;tan İspanya&#x27;ya geçen 53 bin düzensiz göçmen geri döndü</h3>
+            <p>İspanya&#x27;nın Kuzey Afrika&#x27;daki toprağı Sebte (Ceuta) kentine geçen düzensiz göçmenlerden yaklaşık 53 bininin gönüllü olarak Fas&#x27;a geri döndüğü açıklandı.</p>
+            <div class="source">TRT Haber · 01.08.2026 04:30</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/fastan-ispanyaya-gecen-53-bin-duzensiz-gocmen-geri-dondu-952763.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="kuveyt: hava savunma sistemleri iran&#x27;in iha saldirilarina karşi devreye girdi kuveyt ordusu, hava savunma sistemlerinin iran&#x27;in insansiz hava araci (iha) saldirilarina karşi devreye girdiğini açikladi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Kuveyt: Hava savunma sistemleri İran&#x27;ın İHA saldırılarına karşı devreye girdi</h3>
+            <p>Kuveyt ordusu, hava savunma sistemlerinin İran&#x27;ın insansız hava aracı (İHA) saldırılarına karşı devreye girdiğini açıkladı.</p>
+            <div class="source">TRT Haber · 01.08.2026 09:41</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/kuveyt-hava-savunma-sistemleri-iranin-iha-saldirilarina-karsi-devreye-girdi-952771.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="cbs: abd ve israil iran&#x27;daki enerji altyapisini bombalamayi planliyor abd ve israil&#x27;in, bu hafta sonu iran&#x27;daki enerji altyapisina karşi &quot;bugüne kadarki en sert bombalamayi&quot; yapmayi planladiği öne sürüldü. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>CBS: ABD ve İsrail İran&#x27;daki enerji altyapısını bombalamayı planlıyor</h3>
+            <p>ABD ve İsrail&#x27;in, bu hafta sonu İran&#x27;daki enerji altyapısına karşı &quot;bugüne kadarki en sert bombalamayı&quot; yapmayı planladığı öne sürüldü.</p>
+            <div class="source">TRT Haber · 01.08.2026 02:01</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/cbs-abd-ve-israil-irandaki-enerji-altyapisini-bombalamayi-planliyor-952762.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section>
+</section>
+
+    </section>
+    
+    <section id="bulten" class="subscribe-box">
+        <h2>Günlük bülten</h2>
+        <p>Günün öne çıkan haberleri e-postana gelsin.</p>
+        <form class="subscribe-form" action="https://buttondown.com/api/emails/embed-subscribe/korhan" method="post" target="_blank">
+            <label class="sr-only" for="bd-email">E-posta adresin</label>
+            <input id="bd-email" type="email" name="email" placeholder="ornek@mail.com" autocomplete="email" required>
+            <button type="submit">Abone ol</button>
+        </form>
+        <p class="subscribe-note">Aboneliği e-postadan onaylayabilir, istediğin zaman iptal edebilirsin.</p>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>AI Haber · RSS kaynaklarından otomatik derlenir</div>
+            <div class="footer-links"><a href="https://github.com/mithdreamer/ai-news-system">GitHub</a> · Korhan ÖRS</div>
+        </div>
+    </footer>
+
+<div id="ios-install-hint" class="ios-hint" hidden>
+    Ana ekrana eklemek için Paylaş <span aria-hidden="true">⎋</span> menüsünden
+    <strong>“Ana Ekrana Ekle”</strong>yi seçin.
+    <button type="button" class="ios-hint-close" aria-label="Kapat">✕</button>
+</div>
+
+</main>
+
+</body>
+</html>

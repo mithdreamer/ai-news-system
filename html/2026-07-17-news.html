@@ -1,578 +1,381 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Günün Haberleri</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 1000px;
-            margin: 40px auto;
-            line-height: 1.6;
-        }
-
-        .stats-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            border: 1px solid #ddd;
-            padding: 12px 20px;
-            border-radius: 8px;
-            min-width: 140px;
-            background: #f7f7f7;
-        }
-
-        .stat-card strong {
-            display: block;
-            color: #444;
-        }
-
-        .stat-card span {
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .featured-list {
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 16px 24px;
-            background: #fafafa;
-            margin-bottom: 35px;
-        }
-
-        .featured-list li {
-            margin-bottom: 8px;
-        }
-
-        .category-title {
-            margin-top: 40px;
-            border-bottom: 2px solid #222;
-            padding-bottom: 6px;
-        }
-
-        .news-card {
-            border: 1px solid #ddd;
-            padding: 16px;
-            margin-bottom: 16px;
-            border-radius: 8px;
-        }
-
-        .news-card h3 {
-            margin-top: 0;
-        }
-
-        .source {
-            font-size: 13px;
-            color: #777;
-            margin-bottom: 8px;
-        }
-
-        a {
-            color: #0066cc;
-        }
-        .search-box {
-    margin: 25px 0;
-    }
-
-        .search-box input {
-            width: 100%;
-            padding: 12px 14px;
-            font-size: 16px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-        }
-
-            .category-filters {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-                margin: 20px 0 30px;
-            }
-
-            .category-filter-btn {
-                padding: 8px 14px;
-                border: 1px solid #ddd;
-                border-radius: 999px;
-                background: #f7f7f7;
-                cursor: pointer;
-            }
-
-            .category-filter-btn.active {
-                background: #222;
-                color: white;
-            }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#215541">
+    <meta name="description" content="Türkçe ve İngilizce haber bülteni. Gelişmeleri ve orijinal kaynakları tek yerde okuyun.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="AI Haber">
+    <title>Günün bülteni | AI Haber</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icons/favicon-32.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/news.css">
+    <script src="assets/js/news.js" defer></script>
 </head>
 <body>
 
-        <nav>
-            <a href="index.html">Güncel Haberler</a> |
-            <a href="archive.html">Arşiv</a> |
-            <a href="search.html">Arama</a>
-        </nav>
-    <h1>Günün Haberleri</h1>
-    <div class="search-box">
-    <input
-        type="text"
-        id="home-search-input"
-        placeholder="Güncel haberlerde ara..."
-    >
-</div>
-
-<div class="category-filters">
-    <button class="category-filter-btn active" data-category="all">Tümü</button>
-    <button class="category-filter-btn" data-category="ekonomi">Ekonomi</button>
-    <button class="category-filter-btn" data-category="teknoloji">Teknoloji</button>
-    <button class="category-filter-btn" data-category="dünya">Dünya</button>
-    <button class="category-filter-btn" data-category="gümrük">Gümrük</button>
-    <button class="category-filter-btn" data-category="genel">Genel</button>
-</div>
-
-
-    <div class="stats-grid">
-
-        <div class="stat-card">
-            <strong>toplam_haber</strong>
-            <span>20</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>ekonomi</strong>
-            <span>2</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>genel</strong>
-            <span>11</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>dünya</strong>
-            <span>6</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>teknoloji</strong>
-            <span>1</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>generated_at</strong>
-            <span>2026-07-17 07:20</span>
-        </div>
-
+<a class="skip-link" href="#content">İçeriğe geç</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AI Haber</a>
+        <nav class="nav-links" aria-label="Ana menü"><a href="index.html" class="active" aria-current="page">Güncel</a><a href="archive.html">Arşiv</a><a href="search.html">Arama</a></nav>
+        <button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button>
     </div>
+</header>
 
-    <h2>🔥 Öne Çıkan Haberler</h2>
-    <ul class="featured-list">
+<nav class="tab-bar" aria-label="Alt menü"><a href="index.html" class="active" aria-current="page"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Güncel</span></a><a href="archive.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M10 12.5h4"/></svg><span>Arşiv</span></a><a href="search.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span>Arama</span></a></nav>
 
-        <li>
-            <a href="https://www.trthaber.com/haber/ekonomi/petrol-fiyatlari-yon-degistirdi-951444.html" target="_blank">
-                <strong>Petrol fiyatları yön değiştirdi</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cevkpze8wnvo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Türkiye'de sosyal medya üzerinden ruhsatsız silah satışı ne kadar yaygın?</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/c78gln0xe75o?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>İmralı heyetinin çerçeve yasa turu: AKP ve Bahçeli ziyaretlerinde neler konuşuldu?</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cz05783yeeko?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Pew araştırması: Türkiye'de Çin'e yönelik olumlu görüş rekor seviyede</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/gundem/turkiyeden-abnin-ortak-anlayis-belgesine-tepki-951451.html" target="_blank">
-                <strong>Türkiye'den AB'nin Ortak Anlayış belgesine tepki</strong>
-            </a>
-        </li>
-
-    </ul>
-
-    <h2 class="category-title">EKONOMI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            petrol fiyatları yön değiştirdi
-            orta doğu'da tırmanan jeopolitik gerilim ve hürmüz boğazı'ndaki sıcak temaslara rağmen, küresel ekonomik büyüme ile petrol talebine yönelik endişeler fiyatları aşağı çekti. brent petrol, arz riskleri ve talep baskısı kıskacında 84 dolar seviyelerinde işlem görüyor.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Petrol fiyatları yön değiştirdi</h3>
-                    <p>Orta Doğu'da tırmanan jeopolitik gerilim ve Hürmüz Boğazı'ndaki sıcak temaslara rağmen, küresel ekonomik büyüme ile petrol talebine yönelik endişeler fiyatları aşağı çekti. Brent petrol, arz riskleri ve talep baskısı kıskacında 84 dolar seviyelerinde işlem görüyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/petrol-fiyatlari-yon-degistirdi-951444.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            ticaret bakanlığı'ndan ithalat düzenlemesi
-            gümrük beyannamesinin tescili sırasında gümrüklerce tespit ve kabul edilen kıymetin, kayıt belgesinde yer alan kıymeti yüzde 5'ten daha az oranda aşması durumunda ithalat gerçekleştirilebilecek.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Ticaret Bakanlığı'ndan ithalat düzenlemesi</h3>
-                    <p>Gümrük beyannamesinin tescili sırasında gümrüklerce tespit ve kabul edilen kıymetin, kayıt belgesinde yer alan kıymeti yüzde 5'ten daha az oranda aşması durumunda ithalat gerçekleştirilebilecek.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/ticaret-bakanligindan-ithalat-duzenlemesi-951442.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">GENEL</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            türkiye'de sosyal medya üzerinden ruhsatsız silah satışı ne kadar yaygın?
-            i̇çişleri bakanlığı 2024 yılında, türkiye'de ateşli silahlarla gerçekleştirilen saldırıların çoğunda ruhsatsız silahlar kullanıldığını açıkladı. bakanlık ruhsatsız silah taşıyanlara yönelik yoğun operasyonlar düzenliyor. ancak bu tip silahların sosyal medya platformları üzerinden satışı sürüyor. berza şimşek'in haberi
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Türkiye'de sosyal medya üzerinden ruhsatsız silah satışı ne kadar yaygın?</h3>
-                    <p>İçişleri Bakanlığı 2024 yılında, Türkiye'de ateşli silahlarla gerçekleştirilen saldırıların çoğunda ruhsatsız silahlar kullanıldığını açıkladı. Bakanlık ruhsatsız silah taşıyanlara yönelik yoğun operasyonlar düzenliyor. Ancak bu tip silahların sosyal medya platformları üzerinden satışı sürüyor. Berza Şimşek'in haberi</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cevkpze8wnvo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            türkiye'den ab'nin ortak anlayış belgesine tepki
-            dışişleri bakanlığı sözcüsü öncü keçeli, ab tarafından yayımlanan "ortak anlayış" belgesine ilişkin, "türkiye’nin adaylık statüsünü görmezden gelen belge, ab’nin ülkemizle ortak bir gelecek vizyonu geliştirmedeki yetersizliğini ortaya koymaktadır." dedi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Türkiye'den AB'nin Ortak Anlayış belgesine tepki</h3>
-                    <p>Dışişleri Bakanlığı Sözcüsü Öncü Keçeli, AB tarafından yayımlanan "Ortak Anlayış" belgesine ilişkin, "Türkiye’nin adaylık statüsünü görmezden gelen belge, AB’nin ülkemizle ortak bir gelecek vizyonu geliştirmedeki yetersizliğini ortaya koymaktadır." dedi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/turkiyeden-abnin-ortak-anlayis-belgesine-tepki-951451.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            oğuzhan uğur gözaltına alındı
-            i̇nternet fenomeni oğuzhan uğur, ahbap derneği'ne yönelik soruşturma kapsamında gözaltına alındı. uğur, 6 şubat depremleri sonrasında, ahbap ile koordineli çalışan isimlerden biriydi.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Oğuzhan Uğur gözaltına alındı</h3>
-                    <p>İnternet fenomeni Oğuzhan Uğur, Ahbap Derneği'ne yönelik soruşturma kapsamında gözaltına alındı. Uğur, 6 Şubat depremleri sonrasında, Ahbap ile koordineli çalışan isimlerden biriydi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c4g3zn1kdgpo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            ahbap soruşturması: deprem yardımlarına ilişkin bilirkişi heyeti görevlendirildi
-            i̇stanbul cumhuriyet başsavcılığı tarafından ahbap derneği'ne yönelik yürütülen soruşturma kapsamında düzenlenen ikinci dalga operasyonda gözaltına alınan 12 şüpheliden dördü tutuklandı.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Ahbap soruşturması: Deprem yardımlarına ilişkin bilirkişi heyeti görevlendirildi</h3>
-                    <p>İstanbul Cumhuriyet Başsavcılığı tarafından Ahbap Derneği'ne yönelik yürütülen soruşturma kapsamında düzenlenen ikinci dalga operasyonda gözaltına alınan 12 şüpheliden dördü tutuklandı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c24ye7d207no?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            tbmm genel kurulu'nda kabul edilen 12. yargı paketi'nde neler var?
-            uzun süredir kamuoyunda tartışılan 12. yargı paketi, 16 temmuz'da tbmm genel kurulu'nda kabul edilerek yasalaştı. teklif, yargının daha "etkin ve verimli" işlemesini sağlamaya yönelik değişikliklerin yanı sıra anayasa mahkemesi'nin iptal ettiği bazı hükümlere ilişkin yeni düzenlemeleri içeriyor.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>TBMM Genel Kurulu'nda kabul edilen 12. Yargı Paketi'nde neler var?</h3>
-                    <p>Uzun süredir kamuoyunda tartışılan 12. Yargı Paketi, 16 Temmuz'da TBMM Genel Kurulu'nda kabul edilerek yasalaştı. Teklif, yargının daha "etkin ve verimli" işlemesini sağlamaya yönelik değişikliklerin yanı sıra Anayasa Mahkemesi'nin iptal ettiği bazı hükümlere ilişkin yeni düzenlemeleri içeriyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cx26x7vk8yxo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            ünlülere uyuşturucu soruşturması: 4 kişi tutuklandı
-            ünlülere yönelik uyuşturucu soruşturması kapsamında aralarında şarkıcı sıla gençoğlu, yapımcı mehmet fatih aksoy, şarkıcı i̇lyas altıntaş'ın da olduğu 25 kişi gözaltına alındı. gece saatlerinde bu isimlerden dördü tutuklandı.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Ünlülere uyuşturucu soruşturması: 4 kişi tutuklandı</h3>
-                    <p>Ünlülere yönelik uyuşturucu soruşturması kapsamında aralarında şarkıcı Sıla Gençoğlu, yapımcı Mehmet Fatih Aksoy, şarkıcı İlyas Altıntaş'ın da olduğu 25 kişi gözaltına alındı. Gece saatlerinde bu isimlerden dördü tutuklandı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c0l58k1pk60o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            muhsin yazıcıoğlu soruşturmasında 19 şüpheli tutuklandı
-            ankara cumhuriyet başsavcılığınca, büyük birlik partisi (bbp) kurucu genel başkanı muhsin yazıcıoğlu ve beraberindekilerin bulunduğu helikopterin düşmesi sonucu ölümleriyle ilgili yürütülen soruşturma kapsamında gözaltına alınan 27 şüpheliden 19'u tutuklandı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Muhsin Yazıcıoğlu soruşturmasında 19 şüpheli tutuklandı</h3>
-                    <p>Ankara Cumhuriyet Başsavcılığınca, Büyük Birlik Partisi (BBP) Kurucu Genel Başkanı Muhsin Yazıcıoğlu ve beraberindekilerin bulunduğu helikopterin düşmesi sonucu ölümleriyle ilgili yürütülen soruşturma kapsamında gözaltına alınan 27 şüpheliden 19'u tutuklandı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/muhsin-yazicioglu-sorusturmasinda-19-supheli-tutuklandi-951449.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            hafta sonu kavurucu sıcaklıklara dikkat
-            hafta sonu yurdun kuzeydoğu kesimlerinde gök gürültülü sağanak beklenirken; ege, akdeniz ve i̇ç anadolu bölgelerinde yüksek sıcaklıklar etkili olmaya devam edecek. güneydoğu anadolu'da ise toz taşınımı uyarısı yapıldı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Hafta sonu kavurucu sıcaklıklara dikkat</h3>
-                    <p>Hafta sonu yurdun kuzeydoğu kesimlerinde gök gürültülü sağanak beklenirken; Ege, Akdeniz ve İç Anadolu bölgelerinde yüksek sıcaklıklar etkili olmaya devam edecek. Güneydoğu Anadolu'da ise toz taşınımı uyarısı yapıldı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/hafta-sonu-kavurucu-sicakliklara-dikkat-951448.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            odyssey filmine eleştirmenlerin yorumu: 'muazzam bir sinema eseri'
-            yönetmen christopher nolan'ın oppenheimer'dan sonraki ilk filminde matt damon ve zendaya başrolleri paylaşıyor. 17 temmuz'da vizyona girecek olan film, eleştirmenlerin büyük beğenisini aldı.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Odyssey filmine eleştirmenlerin yorumu: 'Muazzam bir sinema eseri'</h3>
-                    <p>Yönetmen Christopher Nolan'ın Oppenheimer'dan sonraki ilk filminde Matt Damon ve Zendaya başrolleri paylaşıyor. 17 Temmuz'da vizyona girecek olan film, eleştirmenlerin büyük beğenisini aldı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c5ywdvgdp5xo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            alanya'da itfaiye aracına yol vermeyen sürücüye 46 bin lira ceza
-            antalya'nın alanya ilçesinde, göreve giden itfaiye aracına yol vermeyerek geçişini engelleyen otomobil sürücüsüne 46 bin lira idari ceza uygulandı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Alanya'da itfaiye aracına yol vermeyen sürücüye 46 bin lira ceza</h3>
-                    <p>Antalya'nın Alanya ilçesinde, göreve giden itfaiye aracına yol vermeyerek geçişini engelleyen otomobil sürücüsüne 46 bin lira idari ceza uygulandı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/alanyada-itfaiye-aracina-yol-vermeyen-surucuye-46-bin-lira-ceza-951450.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            altın güne yükselişle başladı
-            gram altın, haftanın son işlem gününe yükselişle başlamasının ardından 6 bin 49 liradan işlem görüyor. çeyrek altın 9 bin 966 liradan, cumhuriyet altını 39 bin 714 liradan satılıyor.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Altın güne yükselişle başladı</h3>
-                    <p>Gram altın, haftanın son işlem gününe yükselişle başlamasının ardından 6 bin 49 liradan işlem görüyor. Çeyrek altın 9 bin 966 liradan, cumhuriyet altını 39 bin 714 liradan satılıyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/altin-gune-yukselisle-basladi-951441.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">DÜNYA</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            i̇mralı heyetinin çerçeve yasa turu: akp ve bahçeli ziyaretlerinde neler konuşuldu?
-            i̇ktidarın "terörsüz türkiye" olarak adlandırdığı yeni çözüm sürecinin yasal zeminini oluşturacak çerçeve yasa için dem parti i̇mralı heyeti, akp ve mhp genel başkanı devlet bahçeli ile art arda görüşmeler gerçekleştirdi. peki akp'ye hangi talepler iletildi ve bundan sonra hangi adımlar atılacak?
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>İmralı heyetinin çerçeve yasa turu: AKP ve Bahçeli ziyaretlerinde neler konuşuldu?</h3>
-                    <p>İktidarın "Terörsüz Türkiye" olarak adlandırdığı yeni çözüm sürecinin yasal zeminini oluşturacak çerçeve yasa için DEM Parti İmralı heyeti, AKP ve MHP Genel Başkanı Devlet Bahçeli ile art arda görüşmeler gerçekleştirdi. Peki AKP'ye hangi talepler iletildi ve bundan sonra hangi adımlar atılacak?</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c78gln0xe75o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            pew araştırması: türkiye'de çin'e yönelik olumlu görüş rekor seviyede
-            pew araştırma merkezi'nin yeni bir çalışmasına göre, çin artık dünyanın birçok ülkesinde abd'den daha olumlu bir şekilde değerlendiriliyor. araştırmanın bu yılki sonuçlarına göre türkiye'nin de aralarında olduğu bazı ülkelerde çin'e yönelik olumlu görüşler rekor seviyede.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Pew araştırması: Türkiye'de Çin'e yönelik olumlu görüş rekor seviyede</h3>
-                    <p>Pew Araştırma Merkezi'nin yeni bir çalışmasına göre, Çin artık dünyanın birçok ülkesinde ABD'den daha olumlu bir şekilde değerlendiriliyor. Araştırmanın bu yılki sonuçlarına göre Türkiye'nin de aralarında olduğu bazı ülkelerde Çin'e yönelik olumlu görüşler rekor seviyede.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cz05783yeeko?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            abd i̇ran'da köprüleri vurdu
-            abd ile i̇ran arasındaki yeni saldırı dalgasının altıncı gününde abd i̇ran'daki bazı köprüleri vurdu. i̇ran ise misilleme olarak suriye ve kuveyt'teki abd askeri tesislerini hedef aldıklarını açıkladı.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>ABD İran'da köprüleri vurdu</h3>
-                    <p>ABD ile İran arasındaki yeni saldırı dalgasının altıncı gününde ABD İran'daki bazı köprüleri vurdu. İran ise misilleme olarak Suriye ve Kuveyt'teki ABD askeri tesislerini hedef aldıklarını açıkladı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cze9e190y1zo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            abd, yabancı öğrenciler için vize kurallarını sıkılaştırıyor
-            öğrencilerin abd'de dört yıldan daha uzun süre kalabilmeleri için hükümetten izin almaları gerekecek ve üniversiteler vizeleri uzatma yetkisini kaybedecek.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>ABD, yabancı öğrenciler için vize kurallarını sıkılaştırıyor</h3>
-                    <p>Öğrencilerin ABD'de dört yıldan daha uzun süre kalabilmeleri için hükümetten izin almaları gerekecek ve üniversiteler vizeleri uzatma yetkisini kaybedecek.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/ckg92lz8310o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇ran sağlık bakanlığı: abd'nin temmuz ayında başlattığı saldırılarda 38 kişi hayatını kaybetti
-            i̇ran sağlık bakanlığı, abd'nin temmuz ayında ülkeye düzenlediği saldırılarda hayatını kaybedenlerin sayısının 38'e yükseldiğini, yaralı sayısının ise 400'ü aştığını bildirdi.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>İran Sağlık Bakanlığı: ABD'nin temmuz ayında başlattığı saldırılarda 38 kişi hayatını kaybetti</h3>
-                    <p>İran Sağlık Bakanlığı, ABD'nin temmuz ayında ülkeye düzenlediği saldırılarda hayatını kaybedenlerin sayısının 38'e yükseldiğini, yaralı sayısının ise 400'ü aştığını bildirdi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/iran-saglik-bakanligi-abdnin-temmuz-ayinda-baslattigi-saldirilarda-38-kisi-hayatini-kaybetti-951447.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            abd, i̇ran'a başlattığı saldırıları bitirdiğini açıkladı
-            abd merkez kuvvetler komutanlığı (centcom), i̇ran'a yönelik 6 gün art arda devam eden saldırı dalgasının sona erdirildiğini duyurdu.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>ABD, İran'a başlattığı saldırıları bitirdiğini açıkladı</h3>
-                    <p>ABD Merkez Kuvvetler Komutanlığı (CENTCOM), İran'a yönelik 6 gün art arda devam eden saldırı dalgasının sona erdirildiğini duyurdu.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/abd-irana-baslattigi-saldirilari-bitirdigini-acikladi-951446.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">TEKNOLOJI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            bakan fidan: ukrayna'ya son derece verimli bir ziyaret gerçekleştirdik
-            dışişleri bakanı hakan fidan, ukrayna'ya gerçekleştirdiği ziyaretin verimli geçtiğini, devlet başkanı volodimir zelenski tarafından kendisine tevdi edilen nişanı almaktan onur duyduğunu söyledi.
-            teknoloji
-            trt haber
-            "
-                    data-category="teknoloji"
-                >
-                    <h3>Bakan Fidan: Ukrayna'ya son derece verimli bir ziyaret gerçekleştirdik</h3>
-                    <p>Dışişleri Bakanı Hakan Fidan, Ukrayna'ya gerçekleştirdiği ziyaretin verimli geçtiğini, Devlet Başkanı Volodimir Zelenski tarafından kendisine tevdi edilen nişanı almaktan onur duyduğunu söyledi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/bakan-fidan-ukraynaya-son-derece-verimli-bir-ziyaret-gerceklestirdik-951445.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-        <script>
-            const homeSearchInput = document.querySelector("#home-search-input");
-            const newsCards = document.querySelectorAll(".news-card");
-            const categoryButtons = document.querySelectorAll(".category-filter-btn");
-
-            let selectedCategory = "all";
-
-            function filterNews() {
-                const query = homeSearchInput.value.toLowerCase();
-
-                newsCards.forEach(function (card) {
-                    const text = card.dataset.search || "";
-                    const category = card.dataset.category || "genel";
-
-                    const matchesSearch = text.includes(query);
-                    const matchesCategory =
-                        selectedCategory === "all" || category === selectedCategory;
-
-                    if (matchesSearch && matchesCategory) {
-                        card.style.display = "block";
-                    } else {
-                        card.style.display = "none";
-                    }
-                });
-            }
-
-            homeSearchInput.addEventListener("input", filterNews);
-
-            categoryButtons.forEach(function (button) {
-                button.addEventListener("click", function () {
-                    categoryButtons.forEach(function (btn) {
-                        btn.classList.remove("active");
-                    });
-
-                    button.classList.add("active");
-                    selectedCategory = button.dataset.category;
-
-                    filterNews();
-                });
-            });
-        </script>
-
-    </body>
-    </html>
+<main id="content" class="site-wrapper" tabindex="-1">
+    <header class="hero">
+        <div><p class="hero-date">HABER BÜLTENİ</p><h1>Günün bülteni</h1></div>
+        <div class="edition-meta"><time datetime="2026-07-17">17 Temmuz 2026</time><span>20 haber</span><a class="edition-subscribe" href="#bulten">Bültene abone ol</a></div>
+    </header>
     
+    
+<section class="edition-stories" data-brief-lang="tr" aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Ekonomi</p>
+            <h2 lang="tr">Petrol fiyatları yön değiştirdi</h2>
+            <p lang="tr">Orta Doğu&#x27;da tırmanan jeopolitik gerilim ve Hürmüz Boğazı&#x27;ndaki sıcak temaslara rağmen, küresel ekonomik büyüme ile petrol talebine yönelik endişeler fiyatları aşağı çekti. Brent petrol, arz riskleri ve talep baskısı kıskacında 84 dolar seviyelerinde işlem görüyor.</p>
+            <div class="card-footer"><span class="source">TRT Haber · 17.07.2026 09:28</span>
+            <a class="read-link" href="https://www.trthaber.com/haber/ekonomi/petrol-fiyatlari-yon-degistirdi-951444.html" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/cevkpze8wnvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Türkiye&#x27;de sosyal medya üzerinden ruhsatsız silah satışı ne kadar yaygın?</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/c78gln0xe75o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">İmralı heyetinin çerçeve yasa turu: AKP ve Bahçeli ziyaretlerinde neler konuşuldu?</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/cz05783yeeko?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Pew araştırması: Türkiye&#x27;de Çin&#x27;e yönelik olumlu görüş rekor seviyede</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/gundem/turkiyeden-abnin-ortak-anlayis-belgesine-tepki-951451.html" target="_blank" rel="noopener">Türkiye&#x27;den AB&#x27;nin Ortak Anlayış belgesine tepki</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+    <section class="feed-tools" aria-labelledby="feed-title">
+        <h2 id="feed-title">Haber akışı</h2>
+        <div class="search-box">
+            <span class="search-icon" aria-hidden="true">Ara</span>
+            <label class="sr-only" for="home-search-input">Bu bültende ara</label>
+            <input type="search" id="home-search-input" placeholder="Bu bültende ara">
+        </div>
+        
+<section class="lang-panel" id="panel-tr" data-lang="tr" aria-label="Türkçe haberler">
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">19</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="teknoloji">Teknoloji <span class="count">2</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="genel">Genel <span class="count">7</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">7</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="gümrük">Gümrük <span class="count">1</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">2</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Teknoloji</h3><span class="category-count">2 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="türkiye&#x27;de sosyal medya üzerinden ruhsatsiz silah satişi ne kadar yaygin? içişleri bakanliği 2024 yilinda, türkiye&#x27;de ateşli silahlarla gerçekleştirilen saldirilarin çoğunda ruhsatsiz silahlar kullanildiğini açikladi. bakanlik ruhsatsiz silah taşiyanlara yönelik yoğun operasyonlar düzenliyor. ancak bu tip silahlarin sosyal medya platformlari üzerinden satişi sürüyor. berza şimşek&#x27;in haberi teknoloji bbc türkçe"
+            data-category="teknoloji"
+            lang="tr"
+        >
+            
+            <p class="category-label">Teknoloji</p>
+            <h3>Türkiye&#x27;de sosyal medya üzerinden ruhsatsız silah satışı ne kadar yaygın?</h3>
+            <p>İçişleri Bakanlığı 2024 yılında, Türkiye&#x27;de ateşli silahlarla gerçekleştirilen saldırıların çoğunda ruhsatsız silahlar kullanıldığını açıkladı. Bakanlık ruhsatsız silah taşıyanlara yönelik yoğun operasyonlar düzenliyor. Ancak bu tip silahların sosyal medya platformları üzerinden satışı sürüyor. Berza Şimşek&#x27;in haberi</p>
+            <div class="source">BBC Türkçe · 17.07.2026 06:10</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cevkpze8wnvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="oğuzhan uğur gözaltina alindi internet fenomeni oğuzhan uğur, ahbap derneği&#x27;ne yönelik soruşturma kapsaminda gözaltina alindi. uğur, 6 şubat depremleri sonrasinda, ahbap ile koordineli çalişan isimlerden biriydi. teknoloji bbc türkçe"
+            data-category="teknoloji"
+            lang="tr"
+        >
+            
+            <p class="category-label">Teknoloji</p>
+            <h3>Oğuzhan Uğur gözaltına alındı</h3>
+            <p>İnternet fenomeni Oğuzhan Uğur, Ahbap Derneği&#x27;ne yönelik soruşturma kapsamında gözaltına alındı. Uğur, 6 Şubat depremleri sonrasında, Ahbap ile koordineli çalışan isimlerden biriydi.</p>
+            <div class="source">BBC Türkçe · 17.07.2026 10:01</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c4g3zn1kdgpo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Genel</h3><span class="category-count">7 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="imrali heyetinin çerçeve yasa turu: akp ve bahçeli ziyaretlerinde neler konuşuldu? iktidarin &quot;terörsüz türkiye&quot; olarak adlandirdiği yeni çözüm sürecinin yasal zeminini oluşturacak çerçeve yasa için dem parti imrali heyeti, akp ve mhp genel başkani devlet bahçeli ile art arda görüşmeler gerçekleştirdi. peki akp&#x27;ye hangi talepler iletildi ve bundan sonra hangi adimlar atilacak? genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>İmralı heyetinin çerçeve yasa turu: AKP ve Bahçeli ziyaretlerinde neler konuşuldu?</h3>
+            <p>İktidarın &quot;Terörsüz Türkiye&quot; olarak adlandırdığı yeni çözüm sürecinin yasal zeminini oluşturacak çerçeve yasa için DEM Parti İmralı heyeti, AKP ve MHP Genel Başkanı Devlet Bahçeli ile art arda görüşmeler gerçekleştirdi. Peki AKP&#x27;ye hangi talepler iletildi ve bundan sonra hangi adımlar atılacak?</p>
+            <div class="source">BBC Türkçe · 16.07.2026 20:39</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c78gln0xe75o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="ahbap soruşturmasi: deprem yardimlarina ilişkin bilirkişi heyeti görevlendirildi istanbul cumhuriyet başsavciliği tarafindan ahbap derneği&#x27;ne yönelik yürütülen soruşturma kapsaminda düzenlenen ikinci dalga operasyonda gözaltina alinan 12 şüpheliden dördü tutuklandi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Ahbap soruşturması: Deprem yardımlarına ilişkin bilirkişi heyeti görevlendirildi</h3>
+            <p>İstanbul Cumhuriyet Başsavcılığı tarafından Ahbap Derneği&#x27;ne yönelik yürütülen soruşturma kapsamında düzenlenen ikinci dalga operasyonda gözaltına alınan 12 şüpheliden dördü tutuklandı.</p>
+            <div class="source">BBC Türkçe · 17.07.2026 10:07</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c24ye7d207no?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="tbmm genel kurulu&#x27;nda kabul edilen 12. yargi paketi&#x27;nde neler var? uzun süredir kamuoyunda tartişilan 12. yargi paketi, 16 temmuz&#x27;da tbmm genel kurulu&#x27;nda kabul edilerek yasalaşti. teklif, yarginin daha &quot;etkin ve verimli&quot; işlemesini sağlamaya yönelik değişikliklerin yani sira anayasa mahkemesi&#x27;nin iptal ettiği bazi hükümlere ilişkin yeni düzenlemeleri içeriyor. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>TBMM Genel Kurulu&#x27;nda kabul edilen 12. Yargı Paketi&#x27;nde neler var?</h3>
+            <p>Uzun süredir kamuoyunda tartışılan 12. Yargı Paketi, 16 Temmuz&#x27;da TBMM Genel Kurulu&#x27;nda kabul edilerek yasalaştı. Teklif, yargının daha &quot;etkin ve verimli&quot; işlemesini sağlamaya yönelik değişikliklerin yanı sıra Anayasa Mahkemesi&#x27;nin iptal ettiği bazı hükümlere ilişkin yeni düzenlemeleri içeriyor.</p>
+            <div class="source">BBC Türkçe · 17.07.2026 00:14</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cx26x7vk8yxo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="ünlülere uyuşturucu soruşturmasi: 4 kişi tutuklandi ünlülere yönelik uyuşturucu soruşturmasi kapsaminda aralarinda şarkici sila gençoğlu, yapimci mehmet fatih aksoy, şarkici ilyas altintaş&#x27;in da olduğu 25 kişi gözaltina alindi. gece saatlerinde bu isimlerden dördü tutuklandi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Ünlülere uyuşturucu soruşturması: 4 kişi tutuklandı</h3>
+            <p>Ünlülere yönelik uyuşturucu soruşturması kapsamında aralarında şarkıcı Sıla Gençoğlu, yapımcı Mehmet Fatih Aksoy, şarkıcı İlyas Altıntaş&#x27;ın da olduğu 25 kişi gözaltına alındı. Gece saatlerinde bu isimlerden dördü tutuklandı.</p>
+            <div class="source">BBC Türkçe · 17.07.2026 01:55</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c0l58k1pk60o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="muhsin yazicioğlu soruşturmasinda 19 şüpheli tutuklandi ankara cumhuriyet başsavciliğinca, büyük birlik partisi (bbp) kurucu genel başkani muhsin yazicioğlu ve beraberindekilerin bulunduğu helikopterin düşmesi sonucu ölümleriyle ilgili yürütülen soruşturma kapsaminda gözaltina alinan 27 şüpheliden 19&#x27;u tutuklandi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Muhsin Yazıcıoğlu soruşturmasında 19 şüpheli tutuklandı</h3>
+            <p>Ankara Cumhuriyet Başsavcılığınca, Büyük Birlik Partisi (BBP) Kurucu Genel Başkanı Muhsin Yazıcıoğlu ve beraberindekilerin bulunduğu helikopterin düşmesi sonucu ölümleriyle ilgili yürütülen soruşturma kapsamında gözaltına alınan 27 şüpheliden 19&#x27;u tutuklandı.</p>
+            <div class="source">TRT Haber · 17.07.2026 10:02</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/muhsin-yazicioglu-sorusturmasinda-19-supheli-tutuklandi-951449.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="hafta sonu kavurucu sicakliklara dikkat hafta sonu yurdun kuzeydoğu kesimlerinde gök gürültülü sağanak beklenirken; ege, akdeniz ve iç anadolu bölgelerinde yüksek sicakliklar etkili olmaya devam edecek. güneydoğu anadolu&#x27;da ise toz taşinimi uyarisi yapildi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Hafta sonu kavurucu sıcaklıklara dikkat</h3>
+            <p>Hafta sonu yurdun kuzeydoğu kesimlerinde gök gürültülü sağanak beklenirken; Ege, Akdeniz ve İç Anadolu bölgelerinde yüksek sıcaklıklar etkili olmaya devam edecek. Güneydoğu Anadolu&#x27;da ise toz taşınımı uyarısı yapıldı.</p>
+            <div class="source">TRT Haber · 17.07.2026 09:41</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/hafta-sonu-kavurucu-sicakliklara-dikkat-951448.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="odyssey filmine eleştirmenlerin yorumu: &#x27;muazzam bir sinema eseri&#x27; yönetmen christopher nolan&#x27;in oppenheimer&#x27;dan sonraki ilk filminde matt damon ve zendaya başrolleri paylaşiyor. 17 temmuz&#x27;da vizyona girecek olan film, eleştirmenlerin büyük beğenisini aldi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Odyssey filmine eleştirmenlerin yorumu: &#x27;Muazzam bir sinema eseri&#x27;</h3>
+            <p>Yönetmen Christopher Nolan&#x27;ın Oppenheimer&#x27;dan sonraki ilk filminde Matt Damon ve Zendaya başrolleri paylaşıyor. 17 Temmuz&#x27;da vizyona girecek olan film, eleştirmenlerin büyük beğenisini aldı.</p>
+            <div class="source">BBC Türkçe · 17.07.2026 05:50</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c5ywdvgdp5xo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">7 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="pew araştirmasi: türkiye&#x27;de çin&#x27;e yönelik olumlu görüş rekor seviyede pew araştirma merkezi&#x27;nin yeni bir çalişmasina göre, çin artik dünyanin birçok ülkesinde abd&#x27;den daha olumlu bir şekilde değerlendiriliyor. araştirmanin bu yilki sonuçlarina göre türkiye&#x27;nin de aralarinda olduğu bazi ülkelerde çin&#x27;e yönelik olumlu görüşler rekor seviyede. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Pew araştırması: Türkiye&#x27;de Çin&#x27;e yönelik olumlu görüş rekor seviyede</h3>
+            <p>Pew Araştırma Merkezi&#x27;nin yeni bir çalışmasına göre, Çin artık dünyanın birçok ülkesinde ABD&#x27;den daha olumlu bir şekilde değerlendiriliyor. Araştırmanın bu yılki sonuçlarına göre Türkiye&#x27;nin de aralarında olduğu bazı ülkelerde Çin&#x27;e yönelik olumlu görüşler rekor seviyede.</p>
+            <div class="source">BBC Türkçe · 17.07.2026 06:40</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cz05783yeeko?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="türkiye&#x27;den ab&#x27;nin ortak anlayiş belgesine tepki dişişleri bakanliği sözcüsü öncü keçeli, ab tarafindan yayimlanan &quot;ortak anlayiş&quot; belgesine ilişkin, &quot;türkiye’nin adaylik statüsünü görmezden gelen belge, ab’nin ülkemizle ortak bir gelecek vizyonu geliştirmedeki yetersizliğini ortaya koymaktadir.&quot; dedi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Türkiye&#x27;den AB&#x27;nin Ortak Anlayış belgesine tepki</h3>
+            <p>Dışişleri Bakanlığı Sözcüsü Öncü Keçeli, AB tarafından yayımlanan &quot;Ortak Anlayış&quot; belgesine ilişkin, &quot;Türkiye’nin adaylık statüsünü görmezden gelen belge, AB’nin ülkemizle ortak bir gelecek vizyonu geliştirmedeki yetersizliğini ortaya koymaktadır.&quot; dedi.</p>
+            <div class="source">TRT Haber · 17.07.2026 10:07</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/turkiyeden-abnin-ortak-anlayis-belgesine-tepki-951451.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="abd iran&#x27;da köprüleri vurdu abd ile iran arasindaki yeni saldiri dalgasinin altinci gününde abd iran&#x27;daki bazi köprüleri vurdu. iran ise misilleme olarak suriye ve kuveyt&#x27;teki abd askeri tesislerini hedef aldiklarini açikladi. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>ABD İran&#x27;da köprüleri vurdu</h3>
+            <p>ABD ile İran arasındaki yeni saldırı dalgasının altıncı gününde ABD İran&#x27;daki bazı köprüleri vurdu. İran ise misilleme olarak Suriye ve Kuveyt&#x27;teki ABD askeri tesislerini hedef aldıklarını açıkladı.</p>
+            <div class="source">BBC Türkçe · 17.07.2026 08:01</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cze9e190y1zo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="abd, yabanci öğrenciler için vize kurallarini sikilaştiriyor öğrencilerin abd&#x27;de dört yildan daha uzun süre kalabilmeleri için hükümetten izin almalari gerekecek ve üniversiteler vizeleri uzatma yetkisini kaybedecek. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>ABD, yabancı öğrenciler için vize kurallarını sıkılaştırıyor</h3>
+            <p>Öğrencilerin ABD&#x27;de dört yıldan daha uzun süre kalabilmeleri için hükümetten izin almaları gerekecek ve üniversiteler vizeleri uzatma yetkisini kaybedecek.</p>
+            <div class="source">BBC Türkçe · 17.07.2026 07:23</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/ckg92lz8310o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="iran sağlik bakanliği: abd&#x27;nin temmuz ayinda başlattiği saldirilarda 38 kişi hayatini kaybetti iran sağlik bakanliği, abd&#x27;nin temmuz ayinda ülkeye düzenlediği saldirilarda hayatini kaybedenlerin sayisinin 38&#x27;e yükseldiğini, yarali sayisinin ise 400&#x27;ü aştiğini bildirdi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>İran Sağlık Bakanlığı: ABD&#x27;nin temmuz ayında başlattığı saldırılarda 38 kişi hayatını kaybetti</h3>
+            <p>İran Sağlık Bakanlığı, ABD&#x27;nin temmuz ayında ülkeye düzenlediği saldırılarda hayatını kaybedenlerin sayısının 38&#x27;e yükseldiğini, yaralı sayısının ise 400&#x27;ü aştığını bildirdi.</p>
+            <div class="source">TRT Haber · 17.07.2026 09:44</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/iran-saglik-bakanligi-abdnin-temmuz-ayinda-baslattigi-saldirilarda-38-kisi-hayatini-kaybetti-951447.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="bakan fidan: ukrayna&#x27;ya son derece verimli bir ziyaret gerçekleştirdik dişişleri bakani hakan fidan, ukrayna&#x27;ya gerçekleştirdiği ziyaretin verimli geçtiğini, devlet başkani volodimir zelenski tarafindan kendisine tevdi edilen nişani almaktan onur duyduğunu söyledi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Bakan Fidan: Ukrayna&#x27;ya son derece verimli bir ziyaret gerçekleştirdik</h3>
+            <p>Dışişleri Bakanı Hakan Fidan, Ukrayna&#x27;ya gerçekleştirdiği ziyaretin verimli geçtiğini, Devlet Başkanı Volodimir Zelenski tarafından kendisine tevdi edilen nişanı almaktan onur duyduğunu söyledi.</p>
+            <div class="source">TRT Haber · 17.07.2026 09:30</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/bakan-fidan-ukraynaya-son-derece-verimli-bir-ziyaret-gerceklestirdik-951445.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="abd, iran&#x27;a başlattiği saldirilari bitirdiğini açikladi abd merkez kuvvetler komutanliği (centcom), iran&#x27;a yönelik 6 gün art arda devam eden saldiri dalgasinin sona erdirildiğini duyurdu. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>ABD, İran&#x27;a başlattığı saldırıları bitirdiğini açıkladı</h3>
+            <p>ABD Merkez Kuvvetler Komutanlığı (CENTCOM), İran&#x27;a yönelik 6 gün art arda devam eden saldırı dalgasının sona erdirildiğini duyurdu.</p>
+            <div class="source">TRT Haber · 17.07.2026 09:38</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/abd-irana-baslattigi-saldirilari-bitirdigini-acikladi-951446.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Gümrük</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="ticaret bakanliği&#x27;ndan ithalat düzenlemesi gümrük beyannamesinin tescili sirasinda gümrüklerce tespit ve kabul edilen kiymetin, kayit belgesinde yer alan kiymeti yüzde 5&#x27;ten daha az oranda aşmasi durumunda ithalat gerçekleştirilebilecek. gümrük trt haber"
+            data-category="gümrük"
+            lang="tr"
+        >
+            
+            <p class="category-label">Gümrük</p>
+            <h3>Ticaret Bakanlığı&#x27;ndan ithalat düzenlemesi</h3>
+            <p>Gümrük beyannamesinin tescili sırasında gümrüklerce tespit ve kabul edilen kıymetin, kayıt belgesinde yer alan kıymeti yüzde 5&#x27;ten daha az oranda aşması durumunda ithalat gerçekleştirilebilecek.</p>
+            <div class="source">TRT Haber · 17.07.2026 09:26</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/ticaret-bakanligindan-ithalat-duzenlemesi-951442.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">2 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="alanya&#x27;da itfaiye aracina yol vermeyen sürücüye 46 bin lira ceza antalya&#x27;nin alanya ilçesinde, göreve giden itfaiye aracina yol vermeyerek geçişini engelleyen otomobil sürücüsüne 46 bin lira idari ceza uygulandi. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Alanya&#x27;da itfaiye aracına yol vermeyen sürücüye 46 bin lira ceza</h3>
+            <p>Antalya&#x27;nın Alanya ilçesinde, göreve giden itfaiye aracına yol vermeyerek geçişini engelleyen otomobil sürücüsüne 46 bin lira idari ceza uygulandı.</p>
+            <div class="source">TRT Haber · 17.07.2026 10:04</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/alanyada-itfaiye-aracina-yol-vermeyen-surucuye-46-bin-lira-ceza-951450.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="altin güne yükselişle başladi gram altin, haftanin son işlem gününe yükselişle başlamasinin ardindan 6 bin 49 liradan işlem görüyor. çeyrek altin 9 bin 966 liradan, cumhuriyet altini 39 bin 714 liradan satiliyor. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Altın güne yükselişle başladı</h3>
+            <p>Gram altın, haftanın son işlem gününe yükselişle başlamasının ardından 6 bin 49 liradan işlem görüyor. Çeyrek altın 9 bin 966 liradan, cumhuriyet altını 39 bin 714 liradan satılıyor.</p>
+            <div class="source">TRT Haber · 17.07.2026 09:23</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/altin-gune-yukselisle-basladi-951441.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section>
+</section>
+
+    </section>
+    
+    <section id="bulten" class="subscribe-box">
+        <h2>Günlük bülten</h2>
+        <p>Günün öne çıkan haberleri e-postana gelsin.</p>
+        <form class="subscribe-form" action="https://buttondown.com/api/emails/embed-subscribe/korhan" method="post" target="_blank">
+            <label class="sr-only" for="bd-email">E-posta adresin</label>
+            <input id="bd-email" type="email" name="email" placeholder="ornek@mail.com" autocomplete="email" required>
+            <button type="submit">Abone ol</button>
+        </form>
+        <p class="subscribe-note">Aboneliği e-postadan onaylayabilir, istediğin zaman iptal edebilirsin.</p>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>AI Haber · RSS kaynaklarından otomatik derlenir</div>
+            <div class="footer-links"><a href="https://github.com/mithdreamer/ai-news-system">GitHub</a> · Korhan ÖRS</div>
+        </div>
+    </footer>
+
+<div id="ios-install-hint" class="ios-hint" hidden>
+    Ana ekrana eklemek için Paylaş <span aria-hidden="true">⎋</span> menüsünden
+    <strong>“Ana Ekrana Ekle”</strong>yi seçin.
+    <button type="button" class="ios-hint-close" aria-label="Kapat">✕</button>
+</div>
+
+</main>
+
+</body>
+</html>

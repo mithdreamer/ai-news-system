@@ -1,706 +1,506 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Günün Haberleri</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 1000px;
-            margin: 40px auto;
-            line-height: 1.6;
-        }
-
-        .stats-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            border: 1px solid #ddd;
-            padding: 12px 20px;
-            border-radius: 8px;
-            min-width: 140px;
-            background: #f7f7f7;
-        }
-
-        .stat-card strong {
-            display: block;
-            color: #444;
-        }
-
-        .stat-card span {
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .featured-list {
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 16px 24px;
-            background: #fafafa;
-            margin-bottom: 35px;
-        }
-
-        .featured-list li {
-            margin-bottom: 8px;
-        }
-
-        .category-title {
-            margin-top: 40px;
-            border-bottom: 2px solid #222;
-            padding-bottom: 6px;
-        }
-
-        .news-card {
-            border: 1px solid #ddd;
-            padding: 16px;
-            margin-bottom: 16px;
-            border-radius: 8px;
-        }
-
-        .news-card h3 {
-            margin-top: 0;
-        }
-
-        .source {
-            font-size: 13px;
-            color: #777;
-            margin-bottom: 8px;
-        }
-
-        a {
-            color: #0066cc;
-        }
-        .search-box {
-    margin: 25px 0;
-    }
-
-        .search-box input {
-            width: 100%;
-            padding: 12px 14px;
-            font-size: 16px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-        }
-
-            .category-filters {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-                margin: 20px 0 30px;
-            }
-
-            .category-filter-btn {
-                padding: 8px 14px;
-                border: 1px solid #ddd;
-                border-radius: 999px;
-                background: #f7f7f7;
-                cursor: pointer;
-            }
-
-            .category-filter-btn.active {
-                background: #222;
-                color: white;
-            }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#215541">
+    <meta name="description" content="Türkçe ve İngilizce haber bülteni. Gelişmeleri ve orijinal kaynakları tek yerde okuyun.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="AI Haber">
+    <title>Günün bülteni | AI Haber</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icons/favicon-32.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/news.css">
+    <script src="assets/js/news.js" defer></script>
 </head>
 <body>
 
-        <nav>
-            <a href="index.html">Güncel Haberler</a> |
-            <a href="archive.html">Arşiv</a> |
-            <a href="search.html">Arama</a>
-        </nav>
-    <h1>Günün Haberleri</h1>
-    <div class="search-box">
-    <input
-        type="text"
-        id="home-search-input"
-        placeholder="Güncel haberlerde ara..."
-    >
-</div>
-
-<div class="category-filters">
-    <button class="category-filter-btn active" data-category="all">Tümü</button>
-    <button class="category-filter-btn" data-category="ekonomi">Ekonomi</button>
-    <button class="category-filter-btn" data-category="teknoloji">Teknoloji</button>
-    <button class="category-filter-btn" data-category="dünya">Dünya</button>
-    <button class="category-filter-btn" data-category="gümrük">Gümrük</button>
-    <button class="category-filter-btn" data-category="genel">Genel</button>
-</div>
-
-
-    <div class="stats-grid">
-
-        <div class="stat-card">
-            <strong>toplam_haber</strong>
-            <span>28</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>teknoloji</strong>
-            <span>1</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>dünya</strong>
-            <span>5</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>genel</strong>
-            <span>21</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>ekonomi</strong>
-            <span>1</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>generated_at</strong>
-            <span>2026-10-29 11:32</span>
-        </div>
-
+<a class="skip-link" href="#content">İçeriğe geç</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AI Haber</a>
+        <nav class="nav-links" aria-label="Ana menü"><a href="index.html" class="active" aria-current="page">Güncel</a><a href="archive.html">Arşiv</a><a href="search.html">Arama</a></nav>
+        <button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button>
     </div>
+</header>
 
-    <h2>🔥 Öne Çıkan Haberler</h2>
-    <ul class="featured-list">
+<nav class="tab-bar" aria-label="Alt menü"><a href="index.html" class="active" aria-current="page"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Güncel</span></a><a href="archive.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M10 12.5h4"/></svg><span>Arşiv</span></a><a href="search.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span>Arama</span></a></nav>
 
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cqjdm88ml7p3o?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Putin: Elon Musk 'gerçek bir dahi, yakın temastayız '</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/dunya/gazzede-21-bin-468-hasta-ve-yarali-tahliye-bekliyor-961618.html" target="_blank">
-                <strong>Gazze'de 21 bin 468 hasta ve yaralı tahliye bekliyor</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/ckq6nj1vpzjeo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Sinem Dedetaş için tahliye ve ev hapsi kararı</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cmx23v6nx3n2o?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>İspanya'daki tren kazasında can kaybı 69'a yükseldi</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cmeq3wdn4xjqo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Türk Devletleri Teşkilatı Dışişleri Bakanları Konseyi başladı</strong>
-            </a>
-        </li>
-
-    </ul>
-
-    <h2 class="category-title">TEKNOLOJI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            putin: elon musk 'gerçek bir dahi, yakın temastayız '
-            rusya devlet başkanı vladimir putin, elon musk'ın "gerçek bir dahi" olduğunu belirtti ve uydu teknolojisi konusunda "yakın" temas halinde olduklarını açıkladı.
-            teknoloji
-            bbc türkçe
-            "
-                    data-category="teknoloji"
-                >
-                    <h3>Putin: Elon Musk 'gerçek bir dahi, yakın temastayız '</h3>
-                    <p>Rusya Devlet Başkanı Vladimir Putin, Elon Musk'ın "gerçek bir dahi" olduğunu belirtti ve uydu teknolojisi konusunda "yakın" temas halinde olduklarını açıkladı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cqjdm88ml7p3o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">DÜNYA</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            gazze'de 21 bin 468 hasta ve yaralı tahliye bekliyor
-            katil i̇srail ordusunun soykırıma varan saldırılarıyla 175 binden fazla kişiyi yaraladığı ve tıbbi imkanların kısıtlı olduğu gazze şeridi'nde 21 bin 468 filistinlinin bölge dışında tedavi olmak için beklediği bildirildi.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Gazze'de 21 bin 468 hasta ve yaralı tahliye bekliyor</h3>
-                    <p>Katil İsrail ordusunun soykırıma varan saldırılarıyla 175 binden fazla kişiyi yaraladığı ve tıbbi imkanların kısıtlı olduğu Gazze Şeridi'nde 21 bin 468 Filistinlinin bölge dışında tedavi olmak için beklediği bildirildi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/gazzede-21-bin-468-hasta-ve-yarali-tahliye-bekliyor-961618.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            sinem dedetaş için tahliye ve ev hapsi kararı
-            tutuklandıktan sonra üsküdar belediye başkanlığı görevinden uzaklaştırılan sinem dedetaş hakkında tahliye ve ev hapsi kararı verildi. dedetaş 31 temmuz'dan bu yana tutuklu bulunuyordu.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Sinem Dedetaş için tahliye ve ev hapsi kararı</h3>
-                    <p>Tutuklandıktan sonra Üsküdar Belediye Başkanlığı görevinden uzaklaştırılan Sinem Dedetaş hakkında tahliye ve ev hapsi kararı verildi. Dedetaş 31 Temmuz'dan bu yana tutuklu bulunuyordu.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/ckq6nj1vpzjeo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            abd'ye giden flavio bolsonaro'dan 'kaçmadım' açıklaması
-            brezilya'da seçimi kaybeden sağcı cumhurbaşkanı adayı flavio bolsonaro ve ailesini abd'ye taşıdığı düşünülen uçak miami'ye vardı.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>ABD'ye giden Flavio Bolsonaro'dan 'kaçmadım' açıklaması</h3>
-                    <p>Brezilya'da seçimi kaybeden sağcı cumhurbaşkanı adayı Flavio Bolsonaro ve ailesini ABD'ye taşıdığı düşünülen uçak Miami'ye vardı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cwx284my7y5ko?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            yeni parti'den sarıgül açıklaması: 'hakkında yoğun iddialar var, şu anda parti ile ilişkisi yok'
-            erzincan milletvekili mustafa sarıgül, kendisi ve ailesine yönelik 16 ekim'de başlatılan soruşturma tamamlanıncaya kadar yeni parti üyeliğinin askıya alınması için başvuru yaptı.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Yeni Parti'den Sarıgül açıklaması: 'Hakkında yoğun iddialar var, şu anda parti ile ilişkisi yok'</h3>
-                    <p>Erzincan Milletvekili Mustafa Sarıgül, kendisi ve ailesine yönelik 16 Ekim'de başlatılan soruşturma tamamlanıncaya kadar Yeni Parti üyeliğinin askıya alınması için başvuru yaptı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cxdd8q9ejvglo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            abd'li oyuncu hayden panettiere'nin ölümünün kaza sonucu olduğu belirlendi
-            heroes ve nashville dizilerinin yıldızı, ağustos ayında fentanil, xanax ve diğer bazı ilaçların toksik etkileri nedeniyle hayatını kaybetti.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>ABD'li oyuncu Hayden Panettiere'nin ölümünün kaza sonucu olduğu belirlendi</h3>
-                    <p>Heroes ve Nashville dizilerinin yıldızı, Ağustos ayında fentanil, Xanax ve diğer bazı ilaçların toksik etkileri nedeniyle hayatını kaybetti.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cm62yl58x6gko?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">GENEL</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            i̇spanya'daki tren kazasında can kaybı 69'a yükseldi
-            i̇spanya'da en az 69 kişinin hayatını kaybettiği hızlı tren kazası sonrası madrid'deki protestoda polis göstericilere müdahale etti. başkentteki protestoda aşırı sağcı gruplar i̇spanyol polisiyle çatıştı. oscar puente santiago'nun istifası istendi.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>İspanya'daki tren kazasında can kaybı 69'a yükseldi</h3>
-                    <p>İspanya'da en az 69 kişinin hayatını kaybettiği hızlı tren kazası sonrası Madrid'deki protestoda polis göstericilere müdahale etti. Başkentteki protestoda aşırı sağcı gruplar İspanyol polisiyle çatıştı. Oscar Puente Santiago'nun istifası istendi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cmx23v6nx3n2o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            türk devletleri teşkilatı dışişleri bakanları konseyi başladı
-            türk devletleri teşkilatı'nın (tdt) 13. zirvesi kapsamında ankara'da gerçekleştirilen dışişleri bakanları konseyi toplantısı başladı. toplantıya dışişleri bakanı hakan fidan ev sahipliği yapıyor.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Türk Devletleri Teşkilatı Dışişleri Bakanları Konseyi başladı</h3>
-                    <p>Türk Devletleri Teşkilatı'nın (TDT) 13. zirvesi kapsamında Ankara'da gerçekleştirilen Dışişleri Bakanları Konseyi Toplantısı başladı. Toplantıya Dışişleri Bakanı Hakan Fidan ev sahipliği yapıyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cmeq3wdn4xjqo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            cumhurbaşkanı erdoğan, tebrikleri kabul etti
-            cumhurbaşkanı recep tayyip erdoğan, 29 ekim cumhuriyet bayramı tebriklerini kabul etti.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Cumhurbaşkanı Erdoğan, tebrikleri kabul etti</h3>
-                    <p>Cumhurbaşkanı Recep Tayyip Erdoğan, 29 Ekim Cumhuriyet Bayramı tebriklerini kabul etti.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/cumhurbaskani-erdogan-tebrikleri-kabul-etti-961621.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            cumhurbaşkanı erdoğan'ın kırmızı kravatında kaan detayı
-            cumhurbaşkanı recep tayyip erdoğan, 29 ekim cumhuriyet bayramı dolayısıyla anıtkabir'de düzenlenen törende, milli muharip uçak kaan figürlerinin yer aldığı kırmızı kravatı tercih etti.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Cumhurbaşkanı Erdoğan'ın kırmızı kravatında KAAN detayı</h3>
-                    <p>Cumhurbaşkanı Recep Tayyip Erdoğan, 29 Ekim Cumhuriyet Bayramı dolayısıyla Anıtkabir'de düzenlenen törende, milli muharip uçak KAAN figürlerinin yer aldığı kırmızı kravatı tercih etti.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/cumhurbaskani-erdoganin-kirmizi-kravatinda-kaan-detayi-961620.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            'difficult to say with a straight face': tapper reacts to fox news' statement on settlement
-            a settlement has been reached in dominion voting systems' defamation case against fox news, the judge for the case announced. the network will pay more than $787 million to dominion, a lawyer for the company said.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>'Difficult to say with a straight face': Tapper reacts to Fox News' statement on settlement</h3>
-                    <p>A settlement has been reached in Dominion Voting Systems' defamation case against Fox News, the judge for the case announced. The network will pay more than $787 million to Dominion, a lawyer for the company said.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            millions in the us could face massive consequences unless mccarthy can navigate out of a debt trap he set for biden
-            • desantis goes to washington, a place he once despised, looking for support to take on trump • opinion: for the gop to win, it must ditch trump • chris christie mulling 2024 white house bid • analysis: the fire next time has begun burning in tennessee
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</h3>
-                    <p>• DeSantis goes to Washington, a place he once despised, looking for support to take on Trump • Opinion: For the GOP to win, it must ditch Trump • Chris Christie mulling 2024 White House bid • Analysis: The fire next time has begun burning in Tennessee</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            newly released video shows scene of jeremy renner's snowplow accident
-            newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor jeremy renner after a near-fatal snowplow accident in january. the "avengers" actor broke more than 30 bones and suffered other severe injuries. cnn's chloe melas has more.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Newly released video shows scene of Jeremy Renner's snowplow accident</h3>
-                    <p>Newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor Jeremy Renner after a near-fatal snowplow accident in January. The "Avengers" actor broke more than 30 bones and suffered other severe injuries. CNN's Chloe Melas has more.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇srail seçim çıkmazını nasıl aşabilir? olası dört senaryo
-            oyların büyük kısmı sayıldıktan sonra, her şey bir çıkmaza işaret ediyor. en muhtemel sonuç yeni seçimler olabilir.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>İsrail seçim çıkmazını nasıl aşabilir? Olası dört senaryo</h3>
-                    <p>Oyların büyük kısmı sayıldıktan sonra, her şey bir çıkmaza işaret ediyor. En muhtemel sonuç yeni seçimler olabilir.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/ck87zw3p5lx5o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            bebekken çantalara konularak terk edilen kardeşler yıllar sonra biraraya geldi
-            david mcbride, bebekken terk edildikten sonra on yıllarca annesini aradı. ancak bunun yerine bir kız kardeşi ve bir erkek kardeşi buldu.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Bebekken çantalara konularak terk edilen kardeşler yıllar sonra biraraya geldi</h3>
-                    <p>David McBride, bebekken terk edildikten sonra on yıllarca annesini aradı. Ancak bunun yerine bir kız kardeşi ve bir erkek kardeşi buldu.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cq77pm63373mo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇srail seçim sonuçları: netanyahu'nun bloğu önde ancak meclis çoğunluğunu sağlayamıyor
-            i̇srail'de 27 ekim salı günü yapılan parlamento seçimlerinde türkiye saatiyle 15.30 itibarıyla oyların %85,6'sı sayıldı.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>İsrail seçim sonuçları: Netanyahu'nun bloğu önde ancak meclis çoğunluğunu sağlayamıyor</h3>
-                    <p>İsrail'de 27 Ekim Salı günü yapılan parlamento seçimlerinde Türkiye saatiyle 15.30 itibarıyla oyların %85,6'sı sayıldı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c6ewez914w98o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            şehit olan polis memuruna veda
-            van'ın gürpınar ilçesinde dün meydana gelen trafik kazasında şehit olan polis memuru tayfun akalan'ın naaşı, düzenlenen törenin ardından ankara'ya uğurlandı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Şehit olan polis memuruna veda</h3>
-                    <p>Van'ın Gürpınar ilçesinde dün meydana gelen trafik kazasında şehit olan polis memuru Tayfun Akalan'ın naaşı, düzenlenen törenin ardından Ankara'ya uğurlandı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/sehit-olan-polis-memuruna-veda-961624.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇spanya'da 2 hızlı treninin çarpıştığı kazada ölenlerin sayısı 69'a çıktı
-            i̇spanya'nın toledo kenti yakınlarında 2 hızlı yolcu treninin çarpıştığı kazada ölenlerin sayısı 69'a yükseldi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>İspanya'da 2 hızlı treninin çarpıştığı kazada ölenlerin sayısı 69'a çıktı</h3>
-                    <p>İspanya'nın Toledo kenti yakınlarında 2 hızlı yolcu treninin çarpıştığı kazada ölenlerin sayısı 69'a yükseldi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/ispanyada-2-hizli-treninin-carpistigi-kazada-olenlerin-sayisi-69a-cikti-961623.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            güney kore'de eski devlet başkanı yoon'un idamı talep edildi
-            güney kore'de özel yetkili savcılar, "ayaklanmaya liderlik etmekten" suçlu bulunan ve müebbet hapse çarptırılan eski devlet başkanı yoon suk yeol'a idam cezası verilmesini talep etti.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Güney Kore'de eski devlet başkanı Yoon'un idamı talep edildi</h3>
-                    <p>Güney Kore'de özel yetkili savcılar, "ayaklanmaya liderlik etmekten" suçlu bulunan ve müebbet hapse çarptırılan eski Devlet Başkanı Yoon Suk Yeol'a idam cezası verilmesini talep etti.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/guney-korede-eski-devlet-baskani-yoonun-idami-talep-edildi-961622.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            nato'nun farklı komutanlıklarından türkiye'ye 29 ekim cumhuriyet bayramı kutlaması
-            brüksel'deki nato karargahı ve dünyanın çeşitli yerlerindeki nato komutanlıklarının resmi hesaplarından paylaşılan mesajlarla, türkiye cumhuriyeti'nin kuruluşunun 103. yıl dönümü kutlandı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>NATO'nun farklı komutanlıklarından Türkiye'ye 29 Ekim Cumhuriyet Bayramı kutlaması</h3>
-                    <p>Brüksel'deki NATO Karargahı ve dünyanın çeşitli yerlerindeki NATO komutanlıklarının resmi hesaplarından paylaşılan mesajlarla, Türkiye Cumhuriyeti'nin kuruluşunun 103. yıl dönümü kutlandı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/natonun-farkli-komutanliklarindan-turkiyeye-29-ekim-cumhuriyet-bayrami-kutlamasi-961619.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            çankırı'da otomobil devrildi: 1 ölü, 2 yaralı
-            çankırı'nın çerkeş ilçesinde otomobilin devrilmesi sonucu 1 kişi öldü, 2 kişi yaralandı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Çankırı'da otomobil devrildi: 1 ölü, 2 yaralı</h3>
-                    <p>Çankırı'nın Çerkeş ilçesinde otomobilin devrilmesi sonucu 1 kişi öldü, 2 kişi yaralandı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/cankirida-otomobil-devrildi-1-olu-2-yarali-961617.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            cumhuriyet'in 103. yılı coşkuyla kutlanıyor
-            29 ekim cumhuriyet bayramı ve cumhuriyet'in ilanının 103. yıl dönümü, yurdun dört bir yanında coşkuyla kutlanıyor.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Cumhuriyet'in 103. yılı coşkuyla kutlanıyor</h3>
-                    <p>29 Ekim Cumhuriyet Bayramı ve Cumhuriyet'in ilanının 103. yıl dönümü, yurdun dört bir yanında coşkuyla kutlanıyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/cumhuriyetin-103-yili-coskuyla-kutlaniyor-961616.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            here are the 20 specific fox broadcasts and tweets dominion says were defamatory
-            • fox-dominion trial delay 'is not unusual,' judge says • fox news' defamation battle isn't stopping trump's election lies
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</h3>
-                    <p>• Fox-Dominion trial delay 'is not unusual,' judge says • Fox News' defamation battle isn't stopping Trump's election lies</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            judge in fox news-dominion defamation trial: 'the parties have resolved their case'
-            the judge just announced in court that a settlement has been reached in the historic defamation case between fox news and dominion voting systems.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Judge in Fox News-Dominion defamation trial: 'The parties have resolved their case'</h3>
-                    <p>The judge just announced in court that a settlement has been reached in the historic defamation case between Fox News and Dominion Voting Systems.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            white homeowner accused of shooting a black teen who rang his doorbell turns himself in to face criminal charges
-            • 'a major part of ralph died': aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate new york, officials say
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>White homeowner accused of shooting a Black teen who rang his doorbell turns himself in to face criminal charges</h3>
-                    <p>• 'A major part of Ralph died': Aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate New York, officials say</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/us/kansas-city-ralph-yarl-shooting-tuesday/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            jake gyllenhaal and jamie lee curtis spent the covid-19 lockdown together
-            it's sourdough bread and handstands for jake gyllenhaal and jamie lee curtis.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Jake Gyllenhaal and Jamie Lee Curtis spent the Covid-19 lockdown together</h3>
-                    <p>It's sourdough bread and handstands for Jake Gyllenhaal and Jamie Lee Curtis.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/entertainment/jake-gyllenhaal-jamie-lee-curtis-pandemic-living/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            toddler crawls through white house fence, prompts secret service response
-            a tiny intruder infiltrated white house grounds tuesday, prompting a swift response from the us secret service.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Toddler crawls through White House fence, prompts Secret Service response</h3>
-                    <p>A tiny intruder infiltrated White House grounds Tuesday, prompting a swift response from the US Secret Service.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/politics/white-house-toddler/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">EKONOMI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            i̇stanbul'da kaçak sigara operasyonu: 3 şüpheli gözaltına alındı
-            i̇stanbul çekmeköy'de bir eve düzenlenen operasyonda kaçak sigara, makaron ve sigara üretiminde kullanılan malzemeler ele geçirildi, 3 şüpheli gözaltına alındı.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>İstanbul'da kaçak sigara operasyonu: 3 şüpheli gözaltına alındı</h3>
-                    <p>İstanbul Çekmeköy'de bir eve düzenlenen operasyonda kaçak sigara, makaron ve sigara üretiminde kullanılan malzemeler ele geçirildi, 3 şüpheli gözaltına alındı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/istanbulda-kacak-sigara-operasyonu-3-supheli-gozaltina-alindi-961625.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-        <script>
-            const homeSearchInput = document.querySelector("#home-search-input");
-            const newsCards = document.querySelectorAll(".news-card");
-            const categoryButtons = document.querySelectorAll(".category-filter-btn");
-
-            let selectedCategory = "all";
-
-            function filterNews() {
-                const query = homeSearchInput.value.toLowerCase();
-
-                newsCards.forEach(function (card) {
-                    const text = card.dataset.search || "";
-                    const category = card.dataset.category || "genel";
-
-                    const matchesSearch = text.includes(query);
-                    const matchesCategory =
-                        selectedCategory === "all" || category === selectedCategory;
-
-                    if (matchesSearch && matchesCategory) {
-                        card.style.display = "block";
-                    } else {
-                        card.style.display = "none";
-                    }
-                });
-            }
-
-            homeSearchInput.addEventListener("input", filterNews);
-
-            categoryButtons.forEach(function (button) {
-                button.addEventListener("click", function () {
-                    categoryButtons.forEach(function (btn) {
-                        btn.classList.remove("active");
-                    });
-
-                    button.classList.add("active");
-                    selectedCategory = button.dataset.category;
-
-                    filterNews();
-                });
-            });
-        </script>
-
-    </body>
-    </html>
+<main id="content" class="site-wrapper" tabindex="-1">
+    <header class="hero">
+        <div><p class="hero-date">HABER BÜLTENİ</p><h1>Günün bülteni</h1></div>
+        <div class="edition-meta"><time datetime="2026-10-29">29 Ekim 2026</time><span>28 haber</span><a class="edition-subscribe" href="#bulten">Bültene abone ol</a></div>
+    </header>
+    <div class="lang-tabs" role="group" aria-label="Haber dili"><button type="button" class="lang-tab" data-lang="tr" aria-pressed="true">Türkçe <span class="count">20</span></button><button type="button" class="lang-tab" data-lang="en" aria-pressed="false">İngilizce <span class="count">8</span></button></div>
     
+<section class="edition-stories" data-brief-lang="tr" aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Dünya</p>
+            <h2 lang="tr">Putin: Elon Musk &#x27;gerçek bir dahi, yakın temastayız &#x27;</h2>
+            <p lang="tr">Rusya Devlet Başkanı Vladimir Putin, Elon Musk&#x27;ın &quot;gerçek bir dahi&quot; olduğunu belirtti ve uydu teknolojisi konusunda &quot;yakın&quot; temas halinde olduklarını açıkladı.</p>
+            <div class="card-footer"><span class="source">BBC Türkçe · 29.10.2026 11:19</span>
+            <a class="read-link" href="https://www.bbc.com/turkce/articles/cqjdm88ml7p3o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/dunya/gazzede-21-bin-468-hasta-ve-yarali-tahliye-bekliyor-961618.html" target="_blank" rel="noopener">Gazze&#x27;de 21 bin 468 hasta ve yaralı tahliye bekliyor</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/ckq6nj1vpzjeo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Sinem Dedetaş için tahliye ve ev hapsi kararı</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/cmx23v6nx3n2o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">İspanya&#x27;daki tren kazasında can kaybı 69&#x27;a yükseldi</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/cmeq3wdn4xjqo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Türk Devletleri Teşkilatı Dışişleri Bakanları Konseyi başladı</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+<section class="edition-stories" data-brief-lang="en" hidden aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Ekonomi</p>
+            <h2 lang="en">&#x27;Difficult to say with a straight face&#x27;: Tapper reacts to Fox News&#x27; statement on settlement</h2>
+            <p lang="en">A settlement has been reached in Dominion Voting Systems&#x27; defamation case against Fox News, the judge for the case announced. The network will pay more than $787 million to Dominion, a lawyer for the company said.</p>
+            <div class="card-footer"><span class="source">CNN  · 19.04.2023 00:17</span>
+            <a class="read-link" href="https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank" rel="noopener">Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank" rel="noopener">Newly released video shows scene of Jeremy Renner&#x27;s snowplow accident</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank" rel="noopener">Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank" rel="noopener">Judge in Fox News-Dominion defamation trial: &#x27;The parties have resolved their case&#x27;</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+    <section class="feed-tools" aria-labelledby="feed-title">
+        <h2 id="feed-title">Haber akışı</h2>
+        <div class="search-box">
+            <span class="search-icon" aria-hidden="true">Ara</span>
+            <label class="sr-only" for="home-search-input">Bu bültende ara</label>
+            <input type="search" id="home-search-input" placeholder="Bu bültende ara">
+        </div>
+        
+<section class="lang-panel" id="panel-tr" data-lang="tr" aria-label="Türkçe haberler">
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">19</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">9</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="genel">Genel <span class="count">10</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">9 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="gazze&#x27;de 21 bin 468 hasta ve yarali tahliye bekliyor katil israil ordusunun soykirima varan saldirilariyla 175 binden fazla kişiyi yaraladiği ve tibbi imkanlarin kisitli olduğu gazze şeridi&#x27;nde 21 bin 468 filistinlinin bölge dişinda tedavi olmak için beklediği bildirildi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Gazze&#x27;de 21 bin 468 hasta ve yaralı tahliye bekliyor</h3>
+            <p>Katil İsrail ordusunun soykırıma varan saldırılarıyla 175 binden fazla kişiyi yaraladığı ve tıbbi imkanların kısıtlı olduğu Gazze Şeridi&#x27;nde 21 bin 468 Filistinlinin bölge dışında tedavi olmak için beklediği bildirildi.</p>
+            <div class="source">TRT Haber · 29.10.2026 13:15</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/gazzede-21-bin-468-hasta-ve-yarali-tahliye-bekliyor-961618.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="türk devletleri teşkilati dişişleri bakanlari konseyi başladi türk devletleri teşkilati&#x27;nin (tdt) 13. zirvesi kapsaminda ankara&#x27;da gerçekleştirilen dişişleri bakanlari konseyi toplantisi başladi. toplantiya dişişleri bakani hakan fidan ev sahipliği yapiyor. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Türk Devletleri Teşkilatı Dışişleri Bakanları Konseyi başladı</h3>
+            <p>Türk Devletleri Teşkilatı&#x27;nın (TDT) 13. zirvesi kapsamında Ankara&#x27;da gerçekleştirilen Dışişleri Bakanları Konseyi Toplantısı başladı. Toplantıya Dışişleri Bakanı Hakan Fidan ev sahipliği yapıyor.</p>
+            <div class="source">BBC Türkçe · 29.10.2026 14:30</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cmeq3wdn4xjqo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="abd&#x27;ye giden flavio bolsonaro&#x27;dan &#x27;kaçmadim&#x27; açiklamasi brezilya&#x27;da seçimi kaybeden sağci cumhurbaşkani adayi flavio bolsonaro ve ailesini abd&#x27;ye taşidiği düşünülen uçak miami&#x27;ye vardi. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>ABD&#x27;ye giden Flavio Bolsonaro&#x27;dan &#x27;kaçmadım&#x27; açıklaması</h3>
+            <p>Brezilya&#x27;da seçimi kaybeden sağcı cumhurbaşkanı adayı Flavio Bolsonaro ve ailesini ABD&#x27;ye taşıdığı düşünülen uçak Miami&#x27;ye vardı.</p>
+            <div class="source">BBC Türkçe · 29.10.2026 13:46</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cwx284my7y5ko?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="israil seçim çikmazini nasil aşabilir? olasi dört senaryo oylarin büyük kismi sayildiktan sonra, her şey bir çikmaza işaret ediyor. en muhtemel sonuç yeni seçimler olabilir. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>İsrail seçim çıkmazını nasıl aşabilir? Olası dört senaryo</h3>
+            <p>Oyların büyük kısmı sayıldıktan sonra, her şey bir çıkmaza işaret ediyor. En muhtemel sonuç yeni seçimler olabilir.</p>
+            <div class="source">BBC Türkçe · 29.10.2026 09:53</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/ck87zw3p5lx5o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="israil seçim sonuçlari: netanyahu&#x27;nun bloğu önde ancak meclis çoğunluğunu sağlayamiyor israil&#x27;de 27 ekim sali günü yapilan parlamento seçimlerinde türkiye saatiyle 15.30 itibariyla oylarin %85,6&#x27;si sayildi. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>İsrail seçim sonuçları: Netanyahu&#x27;nun bloğu önde ancak meclis çoğunluğunu sağlayamıyor</h3>
+            <p>İsrail&#x27;de 27 Ekim Salı günü yapılan parlamento seçimlerinde Türkiye saatiyle 15.30 itibarıyla oyların %85,6&#x27;sı sayıldı.</p>
+            <div class="source">BBC Türkçe · 28.10.2026 21:24</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c6ewez914w98o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="abd&#x27;li oyuncu hayden panettiere&#x27;nin ölümünün kaza sonucu olduğu belirlendi heroes ve nashville dizilerinin yildizi, ağustos ayinda fentanil, xanax ve diğer bazi ilaçlarin toksik etkileri nedeniyle hayatini kaybetti. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>ABD&#x27;li oyuncu Hayden Panettiere&#x27;nin ölümünün kaza sonucu olduğu belirlendi</h3>
+            <p>Heroes ve Nashville dizilerinin yıldızı, Ağustos ayında fentanil, Xanax ve diğer bazı ilaçların toksik etkileri nedeniyle hayatını kaybetti.</p>
+            <div class="source">BBC Türkçe · 29.10.2026 03:07</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cm62yl58x6gko?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="ispanya&#x27;da 2 hizli treninin çarpiştiği kazada ölenlerin sayisi 69&#x27;a çikti ispanya&#x27;nin toledo kenti yakinlarinda 2 hizli yolcu treninin çarpiştiği kazada ölenlerin sayisi 69&#x27;a yükseldi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>İspanya&#x27;da 2 hızlı treninin çarpıştığı kazada ölenlerin sayısı 69&#x27;a çıktı</h3>
+            <p>İspanya&#x27;nın Toledo kenti yakınlarında 2 hızlı yolcu treninin çarpıştığı kazada ölenlerin sayısı 69&#x27;a yükseldi.</p>
+            <div class="source">TRT Haber · 29.10.2026 13:51</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/ispanyada-2-hizli-treninin-carpistigi-kazada-olenlerin-sayisi-69a-cikti-961623.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="güney kore&#x27;de eski devlet başkani yoon&#x27;un idami talep edildi güney kore&#x27;de özel yetkili savcilar, &quot;ayaklanmaya liderlik etmekten&quot; suçlu bulunan ve müebbet hapse çarptirilan eski devlet başkani yoon suk yeol&#x27;a idam cezasi verilmesini talep etti. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Güney Kore&#x27;de eski devlet başkanı Yoon&#x27;un idamı talep edildi</h3>
+            <p>Güney Kore&#x27;de özel yetkili savcılar, &quot;ayaklanmaya liderlik etmekten&quot; suçlu bulunan ve müebbet hapse çarptırılan eski Devlet Başkanı Yoon Suk Yeol&#x27;a idam cezası verilmesini talep etti.</p>
+            <div class="source">TRT Haber · 29.10.2026 13:42</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/guney-korede-eski-devlet-baskani-yoonun-idami-talep-edildi-961622.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="nato&#x27;nun farkli komutanliklarindan türkiye&#x27;ye 29 ekim cumhuriyet bayrami kutlamasi brüksel&#x27;deki nato karargahi ve dünyanin çeşitli yerlerindeki nato komutanliklarinin resmi hesaplarindan paylaşilan mesajlarla, türkiye cumhuriyeti&#x27;nin kuruluşunun 103. yil dönümü kutlandi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>NATO&#x27;nun farklı komutanlıklarından Türkiye&#x27;ye 29 Ekim Cumhuriyet Bayramı kutlaması</h3>
+            <p>Brüksel&#x27;deki NATO Karargahı ve dünyanın çeşitli yerlerindeki NATO komutanlıklarının resmi hesaplarından paylaşılan mesajlarla, Türkiye Cumhuriyeti&#x27;nin kuruluşunun 103. yıl dönümü kutlandı.</p>
+            <div class="source">TRT Haber · 29.10.2026 13:33</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/natonun-farkli-komutanliklarindan-turkiyeye-29-ekim-cumhuriyet-bayrami-kutlamasi-961619.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Genel</h3><span class="category-count">10 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="sinem dedetaş için tahliye ve ev hapsi karari tutuklandiktan sonra üsküdar belediye başkanliği görevinden uzaklaştirilan sinem dedetaş hakkinda tahliye ve ev hapsi karari verildi. dedetaş 31 temmuz&#x27;dan bu yana tutuklu bulunuyordu. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Sinem Dedetaş için tahliye ve ev hapsi kararı</h3>
+            <p>Tutuklandıktan sonra Üsküdar Belediye Başkanlığı görevinden uzaklaştırılan Sinem Dedetaş hakkında tahliye ve ev hapsi kararı verildi. Dedetaş 31 Temmuz&#x27;dan bu yana tutuklu bulunuyordu.</p>
+            <div class="source">BBC Türkçe · 29.10.2026 14:07</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/ckq6nj1vpzjeo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="ispanya&#x27;daki tren kazasinda can kaybi 69&#x27;a yükseldi ispanya&#x27;da en az 69 kişinin hayatini kaybettiği hizli tren kazasi sonrasi madrid&#x27;deki protestoda polis göstericilere müdahale etti. başkentteki protestoda aşiri sağci gruplar ispanyol polisiyle çatişti. oscar puente santiago&#x27;nun istifasi istendi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>İspanya&#x27;daki tren kazasında can kaybı 69&#x27;a yükseldi</h3>
+            <p>İspanya&#x27;da en az 69 kişinin hayatını kaybettiği hızlı tren kazası sonrası Madrid&#x27;deki protestoda polis göstericilere müdahale etti. Başkentteki protestoda aşırı sağcı gruplar İspanyol polisiyle çatıştı. Oscar Puente Santiago&#x27;nun istifası istendi.</p>
+            <div class="source">BBC Türkçe · 29.10.2026 12:59</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cmx23v6nx3n2o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="yeni parti&#x27;den sarigül açiklamasi: &#x27;hakkinda yoğun iddialar var, şu anda parti ile ilişkisi yok&#x27; erzincan milletvekili mustafa sarigül, kendisi ve ailesine yönelik 16 ekim&#x27;de başlatilan soruşturma tamamlanincaya kadar yeni parti üyeliğinin askiya alinmasi için başvuru yapti. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Yeni Parti&#x27;den Sarıgül açıklaması: &#x27;Hakkında yoğun iddialar var, şu anda parti ile ilişkisi yok&#x27;</h3>
+            <p>Erzincan Milletvekili Mustafa Sarıgül, kendisi ve ailesine yönelik 16 Ekim&#x27;de başlatılan soruşturma tamamlanıncaya kadar Yeni Parti üyeliğinin askıya alınması için başvuru yaptı.</p>
+            <div class="source">BBC Türkçe · 28.10.2026 22:22</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cxdd8q9ejvglo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="cumhurbaşkani erdoğan, tebrikleri kabul etti cumhurbaşkani recep tayyip erdoğan, 29 ekim cumhuriyet bayrami tebriklerini kabul etti. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Cumhurbaşkanı Erdoğan, tebrikleri kabul etti</h3>
+            <p>Cumhurbaşkanı Recep Tayyip Erdoğan, 29 Ekim Cumhuriyet Bayramı tebriklerini kabul etti.</p>
+            <div class="source">TRT Haber · 29.10.2026 13:43</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/cumhurbaskani-erdogan-tebrikleri-kabul-etti-961621.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="cumhurbaşkani erdoğan&#x27;in kirmizi kravatinda kaan detayi cumhurbaşkani recep tayyip erdoğan, 29 ekim cumhuriyet bayrami dolayisiyla anitkabir&#x27;de düzenlenen törende, milli muharip uçak kaan figürlerinin yer aldiği kirmizi kravati tercih etti. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Cumhurbaşkanı Erdoğan&#x27;ın kırmızı kravatında KAAN detayı</h3>
+            <p>Cumhurbaşkanı Recep Tayyip Erdoğan, 29 Ekim Cumhuriyet Bayramı dolayısıyla Anıtkabir&#x27;de düzenlenen törende, milli muharip uçak KAAN figürlerinin yer aldığı kırmızı kravatı tercih etti.</p>
+            <div class="source">TRT Haber · 29.10.2026 13:33</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/cumhurbaskani-erdoganin-kirmizi-kravatinda-kaan-detayi-961620.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="bebekken çantalara konularak terk edilen kardeşler yillar sonra biraraya geldi david mcbride, bebekken terk edildikten sonra on yillarca annesini aradi. ancak bunun yerine bir kiz kardeşi ve bir erkek kardeşi buldu. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Bebekken çantalara konularak terk edilen kardeşler yıllar sonra biraraya geldi</h3>
+            <p>David McBride, bebekken terk edildikten sonra on yıllarca annesini aradı. Ancak bunun yerine bir kız kardeşi ve bir erkek kardeşi buldu.</p>
+            <div class="source">BBC Türkçe · 29.10.2026 09:07</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cq77pm63373mo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="istanbul&#x27;da kaçak sigara operasyonu: 3 şüpheli gözaltina alindi istanbul çekmeköy&#x27;de bir eve düzenlenen operasyonda kaçak sigara, makaron ve sigara üretiminde kullanilan malzemeler ele geçirildi, 3 şüpheli gözaltina alindi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>İstanbul&#x27;da kaçak sigara operasyonu: 3 şüpheli gözaltına alındı</h3>
+            <p>İstanbul Çekmeköy&#x27;de bir eve düzenlenen operasyonda kaçak sigara, makaron ve sigara üretiminde kullanılan malzemeler ele geçirildi, 3 şüpheli gözaltına alındı.</p>
+            <div class="source">TRT Haber · 29.10.2026 14:21</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/istanbulda-kacak-sigara-operasyonu-3-supheli-gozaltina-alindi-961625.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="şehit olan polis memuruna veda van&#x27;in gürpinar ilçesinde dün meydana gelen trafik kazasinda şehit olan polis memuru tayfun akalan&#x27;in naaşi, düzenlenen törenin ardindan ankara&#x27;ya uğurlandi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Şehit olan polis memuruna veda</h3>
+            <p>Van&#x27;ın Gürpınar ilçesinde dün meydana gelen trafik kazasında şehit olan polis memuru Tayfun Akalan&#x27;ın naaşı, düzenlenen törenin ardından Ankara&#x27;ya uğurlandı.</p>
+            <div class="source">TRT Haber · 29.10.2026 14:08</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/sehit-olan-polis-memuruna-veda-961624.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="çankiri&#x27;da otomobil devrildi: 1 ölü, 2 yarali çankiri&#x27;nin çerkeş ilçesinde otomobilin devrilmesi sonucu 1 kişi öldü, 2 kişi yaralandi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Çankırı&#x27;da otomobil devrildi: 1 ölü, 2 yaralı</h3>
+            <p>Çankırı&#x27;nın Çerkeş ilçesinde otomobilin devrilmesi sonucu 1 kişi öldü, 2 kişi yaralandı.</p>
+            <div class="source">TRT Haber · 29.10.2026 13:15</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/cankirida-otomobil-devrildi-1-olu-2-yarali-961617.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="cumhuriyet&#x27;in 103. yili coşkuyla kutlaniyor 29 ekim cumhuriyet bayrami ve cumhuriyet&#x27;in ilaninin 103. yil dönümü, yurdun dört bir yaninda coşkuyla kutlaniyor. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Cumhuriyet&#x27;in 103. yılı coşkuyla kutlanıyor</h3>
+            <p>29 Ekim Cumhuriyet Bayramı ve Cumhuriyet&#x27;in ilanının 103. yıl dönümü, yurdun dört bir yanında coşkuyla kutlanıyor.</p>
+            <div class="source">TRT Haber · 29.10.2026 13:05</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/cumhuriyetin-103-yili-coskuyla-kutlaniyor-961616.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section>
+</section>
+
+<section class="lang-panel" id="panel-en" data-lang="en" aria-label="İngilizce haberler" hidden>
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">7</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">1</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">6</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="millions in the us could face massive consequences unless mccarthy can navigate out of a debt trap he set for biden • desantis goes to washington, a place he once despised, looking for support to take on trump • opinion: for the gop to win, it must ditch trump • chris christie mulling 2024 white house bid • analysis: the fire next time has begun burning in tennessee ekonomi cnn "
+            data-category="ekonomi"
+            lang="en"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</h3>
+            <p>• DeSantis goes to Washington, a place he once despised, looking for support to take on Trump • Opinion: For the GOP to win, it must ditch Trump • Chris Christie mulling 2024 White House bid • Analysis: The fire next time has begun burning in Tennessee</p>
+            <div class="source">CNN  · 18.04.2023 23:34</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">6 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="newly released video shows scene of jeremy renner&#x27;s snowplow accident newly released body camera footage shows firefighters and sheriff&#x27;s deputies rushing to help actor jeremy renner after a near-fatal snowplow accident in january. the &quot;avengers&quot; actor broke more than 30 bones and suffered other severe injuries. cnn&#x27;s chloe melas has more. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Newly released video shows scene of Jeremy Renner&#x27;s snowplow accident</h3>
+            <p>Newly released body camera footage shows firefighters and sheriff&#x27;s deputies rushing to help actor Jeremy Renner after a near-fatal snowplow accident in January. The &quot;Avengers&quot; actor broke more than 30 bones and suffered other severe injuries. CNN&#x27;s Chloe Melas has more.</p>
+            <div class="source">CNN  · 18.04.2023 17:09</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="here are the 20 specific fox broadcasts and tweets dominion says were defamatory • fox-dominion trial delay &#x27;is not unusual,&#x27; judge says • fox news&#x27; defamation battle isn&#x27;t stopping trump&#x27;s election lies dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</h3>
+            <p>• Fox-Dominion trial delay &#x27;is not unusual,&#x27; judge says • Fox News&#x27; defamation battle isn&#x27;t stopping Trump&#x27;s election lies</p>
+            <div class="source">CNN  · 17.04.2023 19:01</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="judge in fox news-dominion defamation trial: &#x27;the parties have resolved their case&#x27; the judge just announced in court that a settlement has been reached in the historic defamation case between fox news and dominion voting systems. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Judge in Fox News-Dominion defamation trial: &#x27;The parties have resolved their case&#x27;</h3>
+            <p>The judge just announced in court that a settlement has been reached in the historic defamation case between Fox News and Dominion Voting Systems.</p>
+            <div class="source">CNN  · 19.04.2023 11:28</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="white homeowner accused of shooting a black teen who rang his doorbell turns himself in to face criminal charges • &#x27;a major part of ralph died&#x27;: aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate new york, officials say dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>White homeowner accused of shooting a Black teen who rang his doorbell turns himself in to face criminal charges</h3>
+            <p>• &#x27;A major part of Ralph died&#x27;: Aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate New York, officials say</p>
+            <div class="source">CNN  · 19.04.2023 07:29</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/us/kansas-city-ralph-yarl-shooting-tuesday/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="jake gyllenhaal and jamie lee curtis spent the covid-19 lockdown together it&#x27;s sourdough bread and handstands for jake gyllenhaal and jamie lee curtis. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Jake Gyllenhaal and Jamie Lee Curtis spent the Covid-19 lockdown together</h3>
+            <p>It&#x27;s sourdough bread and handstands for Jake Gyllenhaal and Jamie Lee Curtis.</p>
+            <div class="source">CNN  · 18.04.2023 17:40</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/entertainment/jake-gyllenhaal-jamie-lee-curtis-pandemic-living/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="toddler crawls through white house fence, prompts secret service response a tiny intruder infiltrated white house grounds tuesday, prompting a swift response from the us secret service. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Toddler crawls through White House fence, prompts Secret Service response</h3>
+            <p>A tiny intruder infiltrated White House grounds Tuesday, prompting a swift response from the US Secret Service.</p>
+            <div class="source">CNN  · 18.04.2023 20:38</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/politics/white-house-toddler/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+</div></section>
+</section>
+
+    </section>
+    
+    <section id="bulten" class="subscribe-box">
+        <h2>Günlük bülten</h2>
+        <p>Günün öne çıkan haberleri e-postana gelsin.</p>
+        <form class="subscribe-form" action="https://buttondown.com/api/emails/embed-subscribe/korhan" method="post" target="_blank">
+            <label class="sr-only" for="bd-email">E-posta adresin</label>
+            <input id="bd-email" type="email" name="email" placeholder="ornek@mail.com" autocomplete="email" required>
+            <button type="submit">Abone ol</button>
+        </form>
+        <p class="subscribe-note">Aboneliği e-postadan onaylayabilir, istediğin zaman iptal edebilirsin.</p>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>AI Haber · RSS kaynaklarından otomatik derlenir</div>
+            <div class="footer-links"><a href="https://github.com/mithdreamer/ai-news-system">GitHub</a> · Korhan ÖRS</div>
+        </div>
+    </footer>
+
+<div id="ios-install-hint" class="ios-hint" hidden>
+    Ana ekrana eklemek için Paylaş <span aria-hidden="true">⎋</span> menüsünden
+    <strong>“Ana Ekrana Ekle”</strong>yi seçin.
+    <button type="button" class="ios-hint-close" aria-label="Kapat">✕</button>
+</div>
+
+</main>
+
+</body>
+</html>

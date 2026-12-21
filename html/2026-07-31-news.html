@@ -1,585 +1,381 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Günün Haberleri</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 1000px;
-            margin: 40px auto;
-            line-height: 1.6;
-        }
-
-        .stats-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            border: 1px solid #ddd;
-            padding: 12px 20px;
-            border-radius: 8px;
-            min-width: 140px;
-            background: #f7f7f7;
-        }
-
-        .stat-card strong {
-            display: block;
-            color: #444;
-        }
-
-        .stat-card span {
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .featured-list {
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 16px 24px;
-            background: #fafafa;
-            margin-bottom: 35px;
-        }
-
-        .featured-list li {
-            margin-bottom: 8px;
-        }
-
-        .category-title {
-            margin-top: 40px;
-            border-bottom: 2px solid #222;
-            padding-bottom: 6px;
-        }
-
-        .news-card {
-            border: 1px solid #ddd;
-            padding: 16px;
-            margin-bottom: 16px;
-            border-radius: 8px;
-        }
-
-        .news-card h3 {
-            margin-top: 0;
-        }
-
-        .source {
-            font-size: 13px;
-            color: #777;
-            margin-bottom: 8px;
-        }
-
-        a {
-            color: #0066cc;
-        }
-        .search-box {
-    margin: 25px 0;
-    }
-
-        .search-box input {
-            width: 100%;
-            padding: 12px 14px;
-            font-size: 16px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-        }
-
-            .category-filters {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-                margin: 20px 0 30px;
-            }
-
-            .category-filter-btn {
-                padding: 8px 14px;
-                border: 1px solid #ddd;
-                border-radius: 999px;
-                background: #f7f7f7;
-                cursor: pointer;
-            }
-
-            .category-filter-btn.active {
-                background: #222;
-                color: white;
-            }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#215541">
+    <meta name="description" content="Türkçe ve İngilizce haber bülteni. Gelişmeleri ve orijinal kaynakları tek yerde okuyun.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="AI Haber">
+    <title>Günün bülteni | AI Haber</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icons/favicon-32.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/news.css">
+    <script src="assets/js/news.js" defer></script>
 </head>
 <body>
 
-        <nav>
-            <a href="index.html">Güncel Haberler</a> |
-            <a href="archive.html">Arşiv</a> |
-            <a href="search.html">Arama</a>
-        </nav>
-    <h1>Günün Haberleri</h1>
-    <div class="search-box">
-    <input
-        type="text"
-        id="home-search-input"
-        placeholder="Güncel haberlerde ara..."
-    >
-</div>
-
-<div class="category-filters">
-    <button class="category-filter-btn active" data-category="all">Tümü</button>
-    <button class="category-filter-btn" data-category="ekonomi">Ekonomi</button>
-    <button class="category-filter-btn" data-category="teknoloji">Teknoloji</button>
-    <button class="category-filter-btn" data-category="dünya">Dünya</button>
-    <button class="category-filter-btn" data-category="gümrük">Gümrük</button>
-    <button class="category-filter-btn" data-category="genel">Genel</button>
-</div>
-
-
-    <div class="stats-grid">
-
-        <div class="stat-card">
-            <strong>toplam_haber</strong>
-            <span>20</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>dünya</strong>
-            <span>4</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>teknoloji</strong>
-            <span>1</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>genel</strong>
-            <span>11</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>ekonomi</strong>
-            <span>3</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>gümrük</strong>
-            <span>1</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>generated_at</strong>
-            <span>2026-07-31 07:52</span>
-        </div>
-
+<a class="skip-link" href="#content">İçeriğe geç</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AI Haber</a>
+        <nav class="nav-links" aria-label="Ana menü"><a href="index.html" class="active" aria-current="page">Güncel</a><a href="archive.html">Arşiv</a><a href="search.html">Arama</a></nav>
+        <button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button>
     </div>
+</header>
 
-    <h2>🔥 Öne Çıkan Haberler</h2>
-    <ul class="featured-list">
+<nav class="tab-bar" aria-label="Alt menü"><a href="index.html" class="active" aria-current="page"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Güncel</span></a><a href="archive.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M10 12.5h4"/></svg><span>Arşiv</span></a><a href="search.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span>Arama</span></a></nav>
 
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/c3v0d2enw02o?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Mısır, ABD-İran savaşının başından beri ilk kez saldırıya uğradı</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/gundem/kizilelmadan-tarihi-atis-ic-istasyonlar-surpriz-etkisi-yaratacak-952695.html" target="_blank">
-                <strong>KIZILELMAdan tarihi atış: İç istasyonlar sürpriz etkisi yaratacak</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/c70gx2gke5ro?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Hamas, Gazze'de Barış Kurulu ile silah bırakma konusunda anlaştı, planın detayları neler?</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/clyqlqyrvn6o?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Suudi Arabistan öncülüğünde Kızıldeniz için koalisyon hazırlığı: 'Türkiye de destekledi'</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cq897xvyjnzo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Gelecek Partisi kapanıyor: 'Derin hayal kırıklığı Davutoğlu'nu fesih kararına götürdü'</strong>
-            </a>
-        </li>
-
-    </ul>
-
-    <h2 class="category-title">DÜNYA</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            mısır, abd-i̇ran savaşının başından beri ilk kez saldırıya uğradı
-            mısır hükümeti, akdeniz'deki dimyat limanı'nda iki gaz depolama gemisinde 29 temmuz çarşamba günü çıkan yangının bir insansız hava aracı saldırısından kaynaklandığını doğruladı. bu, mısır'ın beş aydır süren abd-i̇srail-i̇ran savaşında ilk kez hedef alınması anlamına geliyor.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Mısır, ABD-İran savaşının başından beri ilk kez saldırıya uğradı</h3>
-                    <p>Mısır hükümeti, Akdeniz'deki Dimyat Limanı'nda iki gaz depolama gemisinde 29 Temmuz Çarşamba günü çıkan yangının bir insansız hava aracı saldırısından kaynaklandığını doğruladı. Bu, Mısır'ın beş aydır süren ABD-İsrail-İran savaşında ilk kez hedef alınması anlamına geliyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c3v0d2enw02o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            hamas, gazze'de barış kurulu ile silah bırakma konusunda anlaştı, planın detayları neler?
-            abd başkanı donald trump, barış kurulu'nun hamas ve gazze'deki diğer silahlı grupların "tamamen silah bırakması" konusunda anlaşmaya vardığını açıkladı. hamas'tan üst düzey bir yetkili bbc'ye, planı kabul ettiklerini söyledi. yetkiliye göre örgüt, kısa süre içinde resmi bir açıklama yayımlayacak. konuyla ilgili i̇srail'den henüz bir açıklama gelmedi.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Hamas, Gazze'de Barış Kurulu ile silah bırakma konusunda anlaştı, planın detayları neler?</h3>
-                    <p>ABD Başkanı Donald Trump, Barış Kurulu'nun Hamas ve Gazze'deki diğer silahlı grupların "tamamen silah bırakması" konusunda anlaşmaya vardığını açıkladı. Hamas'tan üst düzey bir yetkili BBC'ye, planı kabul ettiklerini söyledi. Yetkiliye göre örgüt, kısa süre içinde resmi bir açıklama yayımlayacak. Konuyla ilgili İsrail'den henüz bir açıklama gelmedi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c70gx2gke5ro?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            suudi arabistan öncülüğünde kızıldeniz için koalisyon hazırlığı: 'türkiye de destekledi'
-            suudi arabistan, türkiye'nin de aralarında bulunduğu 14 ülkenin, kızıldeniz'deki ticari güzergahları korumak için bir deniz savunma koalisyonu kurulması önerisine destek veren bir açıklama yayımladığını bildirdi.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Suudi Arabistan öncülüğünde Kızıldeniz için koalisyon hazırlığı: 'Türkiye de destekledi'</h3>
-                    <p>Suudi Arabistan, Türkiye'nin de aralarında bulunduğu 14 ülkenin, Kızıldeniz'deki ticari güzergahları korumak için bir deniz savunma koalisyonu kurulması önerisine destek veren bir açıklama yayımladığını bildirdi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/clyqlqyrvn6o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            binek otomobiller için asgari maktu vergi uygulaması getirildi
-            binek otomobiller ve insan taşımak üzere imal edilmiş diğer motorlu taşıtların vergilendirilmesinde asgari maktu vergi uygulaması devreye alınıyor.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Binek otomobiller için asgari maktu vergi uygulaması getirildi</h3>
-                    <p>Binek otomobiller ve insan taşımak üzere imal edilmiş diğer motorlu taşıtların vergilendirilmesinde asgari maktu vergi uygulaması devreye alınıyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/binek-otomobiller-icin-asgari-maktu-vergi-uygulamasi-getirildi-952690.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">TEKNOLOJI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            kizilelmadan tarihi atış: i̇ç istasyonlar sürpriz etkisi yaratacak
-            türkiye’nin ilk insansız savaş uçağı projesi olan kizilelma’da tarihi bir viraj daha dönüldü. platformun iç istasyonların mühimmat atış testleri başarıyla gerçekleşti. taktik ve operasyonel anlamda çok stratejik bir kabiliyete daha erişen türkiye, anka-3 ve kaan’ı da benzer teknolojilerle donatacak.
-            teknoloji
-            trt haber
-            "
-                    data-category="teknoloji"
-                >
-                    <h3>KIZILELMAdan tarihi atış: İç istasyonlar sürpriz etkisi yaratacak</h3>
-                    <p>Türkiye’nin ilk insansız savaş uçağı projesi olan KIZILELMA’da tarihi bir viraj daha dönüldü. Platformun iç istasyonların mühimmat atış testleri başarıyla gerçekleşti. Taktik ve operasyonel anlamda çok stratejik bir kabiliyete daha erişen Türkiye, ANKA-3 ve KAAN’ı da benzer teknolojilerle donatacak.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/kizilelmadan-tarihi-atis-ic-istasyonlar-surpriz-etkisi-yaratacak-952695.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">GENEL</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            gelecek partisi kapanıyor: 'derin hayal kırıklığı davutoğlu'nu fesih kararına götürdü'
-            yakın çevresine göre davutoğlu'nun kararının arkasında sonuçsuz kalan ittifak arayışlarının yanı sıra yıllardır inşa etmeye çalıştığı "muhafazakâr reformcu yeni merkez" projesinin hayata geçirilemeyeceğini görmesinden kaynaklı "derin hayal kırıklığı" yatıyor.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Gelecek Partisi kapanıyor: 'Derin hayal kırıklığı Davutoğlu'nu fesih kararına götürdü'</h3>
-                    <p>Yakın çevresine göre Davutoğlu'nun kararının arkasında sonuçsuz kalan ittifak arayışlarının yanı sıra yıllardır inşa etmeye çalıştığı "muhafazakâr reformcu yeni merkez" projesinin hayata geçirilemeyeceğini görmesinden kaynaklı "derin hayal kırıklığı" yatıyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cq897xvyjnzo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            cem küçük gözaltına alındı
-            tv yorumcusu cem küçük, i̇stanbul cumhuriyet başsavcılığı tarafından yürütülen soruşturma kapsamında, i̇stanbul i̇l jandarma komutanlığı güçleri tarafından gözaltına alındı. soruşturmada küçük'e, "halkı yanıltıcı bilgiyi alenen yayma" ve "şantaj" suçlamaları yöneltiliyor.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Cem Küçük gözaltına alındı</h3>
-                    <p>TV yorumcusu Cem Küçük, İstanbul Cumhuriyet Başsavcılığı tarafından yürütülen soruşturma kapsamında, İstanbul İl Jandarma Komutanlığı güçleri tarafından gözaltına alındı. Soruşturmada Küçük'e, "halkı yanıltıcı bilgiyi alenen yayma" ve "şantaj" suçlamaları yöneltiliyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cwyqe433j9no?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            öğrenci affı düzenlemesi meclis'ten geçti: kimleri kapsıyor, üniversitelerde neler değişecek?
-            öğrenci affına ve yükseköğretime ilişkin düzenlemeleri içeren teklifin ilk 13 maddesi tbmm genel kurulu'nda kabul edildi. yasa teklifinin yasalaşması halinde, yükseköğretim kurumlarıyla ilişiği kesilen öğrenciler, yeniden üniversitelerine dönebilecek.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Öğrenci affı düzenlemesi Meclis'ten geçti: Kimleri kapsıyor, üniversitelerde neler değişecek?</h3>
-                    <p>Öğrenci affına ve yükseköğretime ilişkin düzenlemeleri içeren teklifin ilk 13 maddesi TBMM Genel Kurulu'nda kabul edildi. Yasa teklifinin yasalaşması halinde, yükseköğretim kurumlarıyla ilişiği kesilen öğrenciler, yeniden üniversitelerine dönebilecek.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cn5nkg0276qo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            hava sıcaklıkları ülke genelinde etkisini artıracak
-            ağustos ayının ilk tam haftasında türkiye genelinde yaz sıcakları etkisini artırarak hissettirmeye devam edecek. hafta boyunca yurdun büyük bölümünde güneşli bir gökyüzü hakim olurken, bazı bölgelerde gök gürültülü sağanak geçişleri bekleniyor.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Hava sıcaklıkları ülke genelinde etkisini artıracak</h3>
-                    <p>Ağustos ayının ilk tam haftasında Türkiye genelinde yaz sıcakları etkisini artırarak hissettirmeye devam edecek. Hafta boyunca yurdun büyük bölümünde güneşli bir gökyüzü hakim olurken, bazı bölgelerde gök gürültülü sağanak geçişleri bekleniyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/hava-sicakliklari-ulke-genelinde-etkisini-artiracak-952697.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            üsküdar belediyesi'ne yolsuzluk operasyonunda 6 kişi adliyede
-            üsküdar belediyesi'nde yapı ve iskan ruhsatı işlemlerinde usulsüzlük yapılarak "rüşvet" ve "irtikap" suçu işlendiği iddiasına ilişkin yürütülen soruşturma kapsamında gözaltına alınan aralarında belediye başkanı sinem dedetaş'ın da bulunduğu 6 şüpheli adliyeye sevk edildi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Üsküdar Belediyesi'ne yolsuzluk operasyonunda 6 kişi adliyede</h3>
-                    <p>Üsküdar Belediyesi'nde yapı ve iskan ruhsatı işlemlerinde usulsüzlük yapılarak "rüşvet" ve "irtikap" suçu işlendiği iddiasına ilişkin yürütülen soruşturma kapsamında gözaltına alınan aralarında Belediye Başkanı Sinem Dedetaş'ın da bulunduğu 6 şüpheli adliyeye sevk edildi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/uskudar-belediyesine-yolsuzluk-operasyonunda-6-kisi-adliyede-952692.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            'binlerce göçmen girdi': i̇spanya, afrika'daki topraklarına asker konuşlandıracak
-            i̇spanya'nın afrika'daki kenti ceuta'ya sınır komşusu fas üzerinden binlerce kişi girdi.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>'Binlerce göçmen girdi': İspanya, Afrika'daki topraklarına asker konuşlandıracak</h3>
-                    <p>İspanya'nın Afrika'daki kenti Ceuta'ya sınır komşusu Fas üzerinden binlerce kişi girdi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cz97klj5x98o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            kitap seçimleriniz sizinle ilgili neler söylüyor?
-            tatil kitabınızı mı seçtiniz? araştırmalar gösteriyor ki, seçimlerimiz bilinçaltımızda kişiliğimizin önemli yönlerini ortaya çıkarabiliyor.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Kitap seçimleriniz sizinle ilgili neler söylüyor?</h3>
-                    <p>Tatil kitabınızı mı seçtiniz? Araştırmalar gösteriyor ki, seçimlerimiz bilinçaltımızda kişiliğimizin önemli yönlerini ortaya çıkarabiliyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c20417z5ezpo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            üsküdar belediye başkanı sinem dedetaş adliyeye sevk edildi
-            i̇stanbul anadolu cumhuriyet başsavcılığı'nca yürütülen soruşturma kapsamında üsküdar belediyesi'ne yönelik operasyonda gözaltına alınan sinem dedetaş dahil altı kişi adliyeye sevk edildi.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Üsküdar Belediye Başkanı Sinem Dedetaş adliyeye sevk edildi</h3>
-                    <p>İstanbul Anadolu Cumhuriyet Başsavcılığı'nca yürütülen soruşturma kapsamında Üsküdar Belediyesi'ne yönelik operasyonda gözaltına alınan Sinem Dedetaş dahil altı kişi adliyeye sevk edildi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/ckg4rdn5ydgo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            etimesgut belediye başkanı erdal beşikçioğlu dahil 52 kişi gözaltına alındı
-            ankara cumhuriyet başsavcılığı tarafından yürütülen soruşturma kapsamında etimesgut belediye başkanı erdal beşikçioğlu'nun da yer aldığı 55 kişi hakkında gözaltı kararı verildi.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Etimesgut Belediye Başkanı Erdal Beşikçioğlu dahil 52 kişi gözaltına alındı</h3>
-                    <p>Ankara Cumhuriyet Başsavcılığı tarafından yürütülen soruşturma kapsamında Etimesgut Belediye Başkanı Erdal Beşikçioğlu'nun da yer aldığı 55 kişi hakkında gözaltı kararı verildi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cq5630yz169o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            suç örgütlerinin sosyal medya ağı çökertildi: 216 gözaltı
-            sosyal medya platformları üzerinden eleman temin etme ve suç örgütlerini övme amacıyla paylaşım yapanlara yönelik 52 ilde düzenlenen operasyonlarda 216 şüpheli yakalandı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Suç örgütlerinin sosyal medya ağı çökertildi: 216 gözaltı</h3>
-                    <p>Sosyal medya platformları üzerinden eleman temin etme ve suç örgütlerini övme amacıyla paylaşım yapanlara yönelik 52 ilde düzenlenen operasyonlarda 216 şüpheli yakalandı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/suc-orgutlerinin-sosyal-medya-agi-cokertildi-216-gozalti-952696.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            hafta sonu hava nasıl olacak?
-            ağustos ayının ilk hafta sonunda türkiye genelinde yüksek sıcaklıklar etkisini sürdürürken, batı kesimlerde şiddetli rüzgar, kuzeydoğuda ise yerel gök gürültülü sağanak yağışlar bekleniyor.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Hafta sonu hava nasıl olacak?</h3>
-                    <p>Ağustos ayının ilk hafta sonunda Türkiye genelinde yüksek sıcaklıklar etkisini sürdürürken, batı kesimlerde şiddetli rüzgar, kuzeydoğuda ise yerel gök gürültülü sağanak yağışlar bekleniyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/hafta-sonu-hava-nasil-olacak-952691.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">EKONOMI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            türkiye'nin ihracatı haziranda 24,9 milyar dolar oldu
-            türkiye'nin ihracatı, haziranda geçen yılın aynı ayına kıyasla yüzde 21,7 artarak 24 milyar 915 milyon dolar, ithalatı yüzde 23 yükselişle 35 milyar 285 milyon dolar oldu.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Türkiye'nin ihracatı haziranda 24,9 milyar dolar oldu</h3>
-                    <p>Türkiye'nin ihracatı, haziranda geçen yılın aynı ayına kıyasla yüzde 21,7 artarak 24 milyar 915 milyon dolar, ithalatı yüzde 23 yükselişle 35 milyar 285 milyon dolar oldu.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/turkiyenin-ihracati-haziranda-249-milyar-dolar-oldu-952699.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            turizm geliri yılın ikinci çeyreğinde 15,9 milyar dolar oldu
-            türkiye'nin turizm geliri, yılın ikinci çeyreğinde geçen yılın aynı dönemine göre yüzde 2,6 azalarak 15 milyar 865 milyon 339 bin dolar oldu.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Turizm geliri yılın ikinci çeyreğinde 15,9 milyar dolar oldu</h3>
-                    <p>Türkiye'nin turizm geliri, yılın ikinci çeyreğinde geçen yılın aynı dönemine göre yüzde 2,6 azalarak 15 milyar 865 milyon 339 bin dolar oldu.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/turizm-geliri-yilin-ikinci-ceyreginde-159-milyar-dolar-oldu-952698.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            brent petrolün varili 84,86 dolardan işlem görüyor
-            brent petrolün varili uluslararası vadeli piyasalarda 84,86 dolardan işlem görüyor.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Brent petrolün varili 84,86 dolardan işlem görüyor</h3>
-                    <p>Brent petrolün varili uluslararası vadeli piyasalarda 84,86 dolardan işlem görüyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/brent-petrolun-varili-8486-dolardan-islem-goruyor-952694.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">GÜMRÜK</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            gi̇b'den yeni düzenleme: riskli mükelleflerden 5 kat teminat alınacak
-            vergi teminat uygulaması kapsamında "riskli mükellefler" 5 katı kadar teminat verecek.
-            gümrük
-            trt haber
-            "
-                    data-category="gümrük"
-                >
-                    <h3>GİB'den yeni düzenleme: Riskli mükelleflerden 5 kat teminat alınacak</h3>
-                    <p>Vergi teminat uygulaması kapsamında "riskli mükellefler" 5 katı kadar teminat verecek.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/gibden-yeni-duzenleme-riskli-mukelleflerden-5-kat-teminat-alinacak-952693.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-        <script>
-            const homeSearchInput = document.querySelector("#home-search-input");
-            const newsCards = document.querySelectorAll(".news-card");
-            const categoryButtons = document.querySelectorAll(".category-filter-btn");
-
-            let selectedCategory = "all";
-
-            function filterNews() {
-                const query = homeSearchInput.value.toLowerCase();
-
-                newsCards.forEach(function (card) {
-                    const text = card.dataset.search || "";
-                    const category = card.dataset.category || "genel";
-
-                    const matchesSearch = text.includes(query);
-                    const matchesCategory =
-                        selectedCategory === "all" || category === selectedCategory;
-
-                    if (matchesSearch && matchesCategory) {
-                        card.style.display = "block";
-                    } else {
-                        card.style.display = "none";
-                    }
-                });
-            }
-
-            homeSearchInput.addEventListener("input", filterNews);
-
-            categoryButtons.forEach(function (button) {
-                button.addEventListener("click", function () {
-                    categoryButtons.forEach(function (btn) {
-                        btn.classList.remove("active");
-                    });
-
-                    button.classList.add("active");
-                    selectedCategory = button.dataset.category;
-
-                    filterNews();
-                });
-            });
-        </script>
-
-    </body>
-    </html>
+<main id="content" class="site-wrapper" tabindex="-1">
+    <header class="hero">
+        <div><p class="hero-date">HABER BÜLTENİ</p><h1>Günün bülteni</h1></div>
+        <div class="edition-meta"><time datetime="2026-07-31">31 Temmuz 2026</time><span>20 haber</span><a class="edition-subscribe" href="#bulten">Bültene abone ol</a></div>
+    </header>
     
+    
+<section class="edition-stories" data-brief-lang="tr" aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Dünya</p>
+            <h2 lang="tr">Mısır, ABD-İran savaşının başından beri ilk kez saldırıya uğradı</h2>
+            <p lang="tr">Mısır hükümeti, Akdeniz&#x27;deki Dimyat Limanı&#x27;nda iki gaz depolama gemisinde 29 Temmuz Çarşamba günü çıkan yangının bir insansız hava aracı saldırısından kaynaklandığını doğruladı. Bu, Mısır&#x27;ın beş aydır süren ABD-İsrail-İran savaşında ilk kez hedef alınması anlamına geliyor.</p>
+            <div class="card-footer"><span class="source">BBC Türkçe · 31.07.2026 09:59</span>
+            <a class="read-link" href="https://www.bbc.com/turkce/articles/c3v0d2enw02o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/gundem/kizilelmadan-tarihi-atis-ic-istasyonlar-surpriz-etkisi-yaratacak-952695.html" target="_blank" rel="noopener">KIZILELMAdan tarihi atış: İç istasyonlar sürpriz etkisi yaratacak</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/c70gx2gke5ro?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Hamas, Gazze&#x27;de Barış Kurulu ile silah bırakma konusunda anlaştı, planın detayları neler?</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/clyqlqyrvn6o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Suudi Arabistan öncülüğünde Kızıldeniz için koalisyon hazırlığı: &#x27;Türkiye de destekledi&#x27;</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/cq897xvyjnzo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Gelecek Partisi kapanıyor: &#x27;Derin hayal kırıklığı Davutoğlu&#x27;nu fesih kararına götürdü&#x27;</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+    <section class="feed-tools" aria-labelledby="feed-title">
+        <h2 id="feed-title">Haber akışı</h2>
+        <div class="search-box">
+            <span class="search-icon" aria-hidden="true">Ara</span>
+            <label class="sr-only" for="home-search-input">Bu bültende ara</label>
+            <input type="search" id="home-search-input" placeholder="Bu bültende ara">
+        </div>
+        
+<section class="lang-panel" id="panel-tr" data-lang="tr" aria-label="Türkçe haberler">
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">19</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="teknoloji">Teknoloji <span class="count">2</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">2</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="genel">Genel <span class="count">10</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="gümrük">Gümrük <span class="count">1</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">4</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Teknoloji</h3><span class="category-count">2 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="kizilelmadan tarihi atiş: iç istasyonlar sürpriz etkisi yaratacak türkiye’nin ilk insansiz savaş uçaği projesi olan kizilelma’da tarihi bir viraj daha dönüldü. platformun iç istasyonlarin mühimmat atiş testleri başariyla gerçekleşti. taktik ve operasyonel anlamda çok stratejik bir kabiliyete daha erişen türkiye, anka-3 ve kaan’i da benzer teknolojilerle donatacak. teknoloji trt haber"
+            data-category="teknoloji"
+            lang="tr"
+        >
+            
+            <p class="category-label">Teknoloji</p>
+            <h3>KIZILELMAdan tarihi atış: İç istasyonlar sürpriz etkisi yaratacak</h3>
+            <p>Türkiye’nin ilk insansız savaş uçağı projesi olan KIZILELMA’da tarihi bir viraj daha dönüldü. Platformun iç istasyonların mühimmat atış testleri başarıyla gerçekleşti. Taktik ve operasyonel anlamda çok stratejik bir kabiliyete daha erişen Türkiye, ANKA-3 ve KAAN’ı da benzer teknolojilerle donatacak.</p>
+            <div class="source">TRT Haber · 31.07.2026 10:30</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/kizilelmadan-tarihi-atis-ic-istasyonlar-surpriz-etkisi-yaratacak-952695.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="suç örgütlerinin sosyal medya aği çökertildi: 216 gözalti sosyal medya platformlari üzerinden eleman temin etme ve suç örgütlerini övme amaciyla paylaşim yapanlara yönelik 52 ilde düzenlenen operasyonlarda 216 şüpheli yakalandi. teknoloji trt haber"
+            data-category="teknoloji"
+            lang="tr"
+        >
+            
+            <p class="category-label">Teknoloji</p>
+            <h3>Suç örgütlerinin sosyal medya ağı çökertildi: 216 gözaltı</h3>
+            <p>Sosyal medya platformları üzerinden eleman temin etme ve suç örgütlerini övme amacıyla paylaşım yapanlara yönelik 52 ilde düzenlenen operasyonlarda 216 şüpheli yakalandı.</p>
+            <div class="source">TRT Haber · 31.07.2026 10:18</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/suc-orgutlerinin-sosyal-medya-agi-cokertildi-216-gozalti-952696.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">2 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="hamas, gazze&#x27;de bariş kurulu ile silah birakma konusunda anlaşti, planin detaylari neler? abd başkani donald trump, bariş kurulu&#x27;nun hamas ve gazze&#x27;deki diğer silahli gruplarin &quot;tamamen silah birakmasi&quot; konusunda anlaşmaya vardiğini açikladi. hamas&#x27;tan üst düzey bir yetkili bbc&#x27;ye, plani kabul ettiklerini söyledi. yetkiliye göre örgüt, kisa süre içinde resmi bir açiklama yayimlayacak. konuyla ilgili israil&#x27;den henüz bir açiklama gelmedi. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Hamas, Gazze&#x27;de Barış Kurulu ile silah bırakma konusunda anlaştı, planın detayları neler?</h3>
+            <p>ABD Başkanı Donald Trump, Barış Kurulu&#x27;nun Hamas ve Gazze&#x27;deki diğer silahlı grupların &quot;tamamen silah bırakması&quot; konusunda anlaşmaya vardığını açıkladı. Hamas&#x27;tan üst düzey bir yetkili BBC&#x27;ye, planı kabul ettiklerini söyledi. Yetkiliye göre örgüt, kısa süre içinde resmi bir açıklama yayımlayacak. Konuyla ilgili İsrail&#x27;den henüz bir açıklama gelmedi.</p>
+            <div class="source">BBC Türkçe · 31.07.2026 06:44</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c70gx2gke5ro?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="suudi arabistan öncülüğünde kizildeniz için koalisyon hazirliği: &#x27;türkiye de destekledi&#x27; suudi arabistan, türkiye&#x27;nin de aralarinda bulunduğu 14 ülkenin, kizildeniz&#x27;deki ticari güzergahlari korumak için bir deniz savunma koalisyonu kurulmasi önerisine destek veren bir açiklama yayimladiğini bildirdi. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Suudi Arabistan öncülüğünde Kızıldeniz için koalisyon hazırlığı: &#x27;Türkiye de destekledi&#x27;</h3>
+            <p>Suudi Arabistan, Türkiye&#x27;nin de aralarında bulunduğu 14 ülkenin, Kızıldeniz&#x27;deki ticari güzergahları korumak için bir deniz savunma koalisyonu kurulması önerisine destek veren bir açıklama yayımladığını bildirdi.</p>
+            <div class="source">BBC Türkçe · 30.07.2026 21:16</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/clyqlqyrvn6o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Genel</h3><span class="category-count">10 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="gelecek partisi kapaniyor: &#x27;derin hayal kirikliği davutoğlu&#x27;nu fesih kararina götürdü&#x27; yakin çevresine göre davutoğlu&#x27;nun kararinin arkasinda sonuçsuz kalan ittifak arayişlarinin yani sira yillardir inşa etmeye çaliştiği &quot;muhafazakâr reformcu yeni merkez&quot; projesinin hayata geçirilemeyeceğini görmesinden kaynakli &quot;derin hayal kirikliği&quot; yatiyor. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Gelecek Partisi kapanıyor: &#x27;Derin hayal kırıklığı Davutoğlu&#x27;nu fesih kararına götürdü&#x27;</h3>
+            <p>Yakın çevresine göre Davutoğlu&#x27;nun kararının arkasında sonuçsuz kalan ittifak arayışlarının yanı sıra yıllardır inşa etmeye çalıştığı &quot;muhafazakâr reformcu yeni merkez&quot; projesinin hayata geçirilemeyeceğini görmesinden kaynaklı &quot;derin hayal kırıklığı&quot; yatıyor.</p>
+            <div class="source">BBC Türkçe · 31.07.2026 06:33</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cq897xvyjnzo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="cem küçük gözaltina alindi tv yorumcusu cem küçük, istanbul cumhuriyet başsavciliği tarafindan yürütülen soruşturma kapsaminda, istanbul il jandarma komutanliği güçleri tarafindan gözaltina alindi. soruşturmada küçük&#x27;e, &quot;halki yaniltici bilgiyi alenen yayma&quot; ve &quot;şantaj&quot; suçlamalari yöneltiliyor. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Cem Küçük gözaltına alındı</h3>
+            <p>TV yorumcusu Cem Küçük, İstanbul Cumhuriyet Başsavcılığı tarafından yürütülen soruşturma kapsamında, İstanbul İl Jandarma Komutanlığı güçleri tarafından gözaltına alındı. Soruşturmada Küçük&#x27;e, &quot;halkı yanıltıcı bilgiyi alenen yayma&quot; ve &quot;şantaj&quot; suçlamaları yöneltiliyor.</p>
+            <div class="source">BBC Türkçe · 31.07.2026 06:17</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cwyqe433j9no?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="öğrenci affi düzenlemesi meclis&#x27;ten geçti: kimleri kapsiyor, üniversitelerde neler değişecek? öğrenci affina ve yükseköğretime ilişkin düzenlemeleri içeren teklifin ilk 13 maddesi tbmm genel kurulu&#x27;nda kabul edildi. yasa teklifinin yasalaşmasi halinde, yükseköğretim kurumlariyla ilişiği kesilen öğrenciler, yeniden üniversitelerine dönebilecek. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Öğrenci affı düzenlemesi Meclis&#x27;ten geçti: Kimleri kapsıyor, üniversitelerde neler değişecek?</h3>
+            <p>Öğrenci affına ve yükseköğretime ilişkin düzenlemeleri içeren teklifin ilk 13 maddesi TBMM Genel Kurulu&#x27;nda kabul edildi. Yasa teklifinin yasalaşması halinde, yükseköğretim kurumlarıyla ilişiği kesilen öğrenciler, yeniden üniversitelerine dönebilecek.</p>
+            <div class="source">BBC Türkçe · 31.07.2026 00:22</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cn5nkg0276qo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="hava sicakliklari ülke genelinde etkisini artiracak ağustos ayinin ilk tam haftasinda türkiye genelinde yaz sicaklari etkisini artirarak hissettirmeye devam edecek. hafta boyunca yurdun büyük bölümünde güneşli bir gökyüzü hakim olurken, bazi bölgelerde gök gürültülü sağanak geçişleri bekleniyor. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Hava sıcaklıkları ülke genelinde etkisini artıracak</h3>
+            <p>Ağustos ayının ilk tam haftasında Türkiye genelinde yaz sıcakları etkisini artırarak hissettirmeye devam edecek. Hafta boyunca yurdun büyük bölümünde güneşli bir gökyüzü hakim olurken, bazı bölgelerde gök gürültülü sağanak geçişleri bekleniyor.</p>
+            <div class="source">TRT Haber · 31.07.2026 10:21</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/hava-sicakliklari-ulke-genelinde-etkisini-artiracak-952697.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="üsküdar belediyesi&#x27;ne yolsuzluk operasyonunda 6 kişi adliyede üsküdar belediyesi&#x27;nde yapi ve iskan ruhsati işlemlerinde usulsüzlük yapilarak &quot;rüşvet&quot; ve &quot;irtikap&quot; suçu işlendiği iddiasina ilişkin yürütülen soruşturma kapsaminda gözaltina alinan aralarinda belediye başkani sinem dedetaş&#x27;in da bulunduğu 6 şüpheli adliyeye sevk edildi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Üsküdar Belediyesi&#x27;ne yolsuzluk operasyonunda 6 kişi adliyede</h3>
+            <p>Üsküdar Belediyesi&#x27;nde yapı ve iskan ruhsatı işlemlerinde usulsüzlük yapılarak &quot;rüşvet&quot; ve &quot;irtikap&quot; suçu işlendiği iddiasına ilişkin yürütülen soruşturma kapsamında gözaltına alınan aralarında Belediye Başkanı Sinem Dedetaş&#x27;ın da bulunduğu 6 şüpheli adliyeye sevk edildi.</p>
+            <div class="source">TRT Haber · 31.07.2026 09:59</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/uskudar-belediyesine-yolsuzluk-operasyonunda-6-kisi-adliyede-952692.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="&#x27;binlerce göçmen girdi&#x27;: ispanya, afrika&#x27;daki topraklarina asker konuşlandiracak ispanya&#x27;nin afrika&#x27;daki kenti ceuta&#x27;ya sinir komşusu fas üzerinden binlerce kişi girdi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>&#x27;Binlerce göçmen girdi&#x27;: İspanya, Afrika&#x27;daki topraklarına asker konuşlandıracak</h3>
+            <p>İspanya&#x27;nın Afrika&#x27;daki kenti Ceuta&#x27;ya sınır komşusu Fas üzerinden binlerce kişi girdi.</p>
+            <div class="source">BBC Türkçe · 31.07.2026 07:15</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cz97klj5x98o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="kitap seçimleriniz sizinle ilgili neler söylüyor? tatil kitabinizi mi seçtiniz? araştirmalar gösteriyor ki, seçimlerimiz bilinçaltimizda kişiliğimizin önemli yönlerini ortaya çikarabiliyor. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Kitap seçimleriniz sizinle ilgili neler söylüyor?</h3>
+            <p>Tatil kitabınızı mı seçtiniz? Araştırmalar gösteriyor ki, seçimlerimiz bilinçaltımızda kişiliğimizin önemli yönlerini ortaya çıkarabiliyor.</p>
+            <div class="source">BBC Türkçe · 31.07.2026 07:45</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c20417z5ezpo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="üsküdar belediye başkani sinem dedetaş adliyeye sevk edildi istanbul anadolu cumhuriyet başsavciliği&#x27;nca yürütülen soruşturma kapsaminda üsküdar belediyesi&#x27;ne yönelik operasyonda gözaltina alinan sinem dedetaş dahil alti kişi adliyeye sevk edildi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Üsküdar Belediye Başkanı Sinem Dedetaş adliyeye sevk edildi</h3>
+            <p>İstanbul Anadolu Cumhuriyet Başsavcılığı&#x27;nca yürütülen soruşturma kapsamında Üsküdar Belediyesi&#x27;ne yönelik operasyonda gözaltına alınan Sinem Dedetaş dahil altı kişi adliyeye sevk edildi.</p>
+            <div class="source">BBC Türkçe · 31.07.2026 10:31</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/ckg4rdn5ydgo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="etimesgut belediye başkani erdal beşikçioğlu dahil 52 kişi gözaltina alindi ankara cumhuriyet başsavciliği tarafindan yürütülen soruşturma kapsaminda etimesgut belediye başkani erdal beşikçioğlu&#x27;nun da yer aldiği 55 kişi hakkinda gözalti karari verildi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Etimesgut Belediye Başkanı Erdal Beşikçioğlu dahil 52 kişi gözaltına alındı</h3>
+            <p>Ankara Cumhuriyet Başsavcılığı tarafından yürütülen soruşturma kapsamında Etimesgut Belediye Başkanı Erdal Beşikçioğlu&#x27;nun da yer aldığı 55 kişi hakkında gözaltı kararı verildi.</p>
+            <div class="source">BBC Türkçe · 30.07.2026 09:29</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cq5630yz169o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="hafta sonu hava nasil olacak? ağustos ayinin ilk hafta sonunda türkiye genelinde yüksek sicakliklar etkisini sürdürürken, bati kesimlerde şiddetli rüzgar, kuzeydoğuda ise yerel gök gürültülü sağanak yağişlar bekleniyor. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Hafta sonu hava nasıl olacak?</h3>
+            <p>Ağustos ayının ilk hafta sonunda Türkiye genelinde yüksek sıcaklıklar etkisini sürdürürken, batı kesimlerde şiddetli rüzgar, kuzeydoğuda ise yerel gök gürültülü sağanak yağışlar bekleniyor.</p>
+            <div class="source">TRT Haber · 31.07.2026 09:48</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/hafta-sonu-hava-nasil-olacak-952691.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Gümrük</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="türkiye&#x27;nin ihracati haziranda 24,9 milyar dolar oldu türkiye&#x27;nin ihracati, haziranda geçen yilin ayni ayina kiyasla yüzde 21,7 artarak 24 milyar 915 milyon dolar, ithalati yüzde 23 yükselişle 35 milyar 285 milyon dolar oldu. gümrük trt haber"
+            data-category="gümrük"
+            lang="tr"
+        >
+            
+            <p class="category-label">Gümrük</p>
+            <h3>Türkiye&#x27;nin ihracatı haziranda 24,9 milyar dolar oldu</h3>
+            <p>Türkiye&#x27;nin ihracatı, haziranda geçen yılın aynı ayına kıyasla yüzde 21,7 artarak 24 milyar 915 milyon dolar, ithalatı yüzde 23 yükselişle 35 milyar 285 milyon dolar oldu.</p>
+            <div class="source">TRT Haber · 31.07.2026 10:35</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/turkiyenin-ihracati-haziranda-249-milyar-dolar-oldu-952699.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">4 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="turizm geliri yilin ikinci çeyreğinde 15,9 milyar dolar oldu türkiye&#x27;nin turizm geliri, yilin ikinci çeyreğinde geçen yilin ayni dönemine göre yüzde 2,6 azalarak 15 milyar 865 milyon 339 bin dolar oldu. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Turizm geliri yılın ikinci çeyreğinde 15,9 milyar dolar oldu</h3>
+            <p>Türkiye&#x27;nin turizm geliri, yılın ikinci çeyreğinde geçen yılın aynı dönemine göre yüzde 2,6 azalarak 15 milyar 865 milyon 339 bin dolar oldu.</p>
+            <div class="source">TRT Haber · 31.07.2026 10:32</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/turizm-geliri-yilin-ikinci-ceyreginde-159-milyar-dolar-oldu-952698.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="brent petrolün varili 84,86 dolardan işlem görüyor brent petrolün varili uluslararasi vadeli piyasalarda 84,86 dolardan işlem görüyor. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Brent petrolün varili 84,86 dolardan işlem görüyor</h3>
+            <p>Brent petrolün varili uluslararası vadeli piyasalarda 84,86 dolardan işlem görüyor.</p>
+            <div class="source">TRT Haber · 31.07.2026 10:06</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/brent-petrolun-varili-8486-dolardan-islem-goruyor-952694.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="binek otomobiller için asgari maktu vergi uygulamasi getirildi binek otomobiller ve insan taşimak üzere imal edilmiş diğer motorlu taşitlarin vergilendirilmesinde asgari maktu vergi uygulamasi devreye aliniyor. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Binek otomobiller için asgari maktu vergi uygulaması getirildi</h3>
+            <p>Binek otomobiller ve insan taşımak üzere imal edilmiş diğer motorlu taşıtların vergilendirilmesinde asgari maktu vergi uygulaması devreye alınıyor.</p>
+            <div class="source">TRT Haber · 31.07.2026 09:49</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/binek-otomobiller-icin-asgari-maktu-vergi-uygulamasi-getirildi-952690.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="gib&#x27;den yeni düzenleme: riskli mükelleflerden 5 kat teminat alinacak vergi teminat uygulamasi kapsaminda &quot;riskli mükellefler&quot; 5 kati kadar teminat verecek. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>GİB&#x27;den yeni düzenleme: Riskli mükelleflerden 5 kat teminat alınacak</h3>
+            <p>Vergi teminat uygulaması kapsamında &quot;riskli mükellefler&quot; 5 katı kadar teminat verecek.</p>
+            <div class="source">TRT Haber · 31.07.2026 10:05</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/gibden-yeni-duzenleme-riskli-mukelleflerden-5-kat-teminat-alinacak-952693.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section>
+</section>
+
+    </section>
+    
+    <section id="bulten" class="subscribe-box">
+        <h2>Günlük bülten</h2>
+        <p>Günün öne çıkan haberleri e-postana gelsin.</p>
+        <form class="subscribe-form" action="https://buttondown.com/api/emails/embed-subscribe/korhan" method="post" target="_blank">
+            <label class="sr-only" for="bd-email">E-posta adresin</label>
+            <input id="bd-email" type="email" name="email" placeholder="ornek@mail.com" autocomplete="email" required>
+            <button type="submit">Abone ol</button>
+        </form>
+        <p class="subscribe-note">Aboneliği e-postadan onaylayabilir, istediğin zaman iptal edebilirsin.</p>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>AI Haber · RSS kaynaklarından otomatik derlenir</div>
+            <div class="footer-links"><a href="https://github.com/mithdreamer/ai-news-system">GitHub</a> · Korhan ÖRS</div>
+        </div>
+    </footer>
+
+<div id="ios-install-hint" class="ios-hint" hidden>
+    Ana ekrana eklemek için Paylaş <span aria-hidden="true">⎋</span> menüsünden
+    <strong>“Ana Ekrana Ekle”</strong>yi seçin.
+    <button type="button" class="ios-hint-close" aria-label="Kapat">✕</button>
+</div>
+
+</main>
+
+</body>
+</html>

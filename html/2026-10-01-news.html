@@ -1,706 +1,506 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Günün Haberleri</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 1000px;
-            margin: 40px auto;
-            line-height: 1.6;
-        }
-
-        .stats-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            border: 1px solid #ddd;
-            padding: 12px 20px;
-            border-radius: 8px;
-            min-width: 140px;
-            background: #f7f7f7;
-        }
-
-        .stat-card strong {
-            display: block;
-            color: #444;
-        }
-
-        .stat-card span {
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .featured-list {
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 16px 24px;
-            background: #fafafa;
-            margin-bottom: 35px;
-        }
-
-        .featured-list li {
-            margin-bottom: 8px;
-        }
-
-        .category-title {
-            margin-top: 40px;
-            border-bottom: 2px solid #222;
-            padding-bottom: 6px;
-        }
-
-        .news-card {
-            border: 1px solid #ddd;
-            padding: 16px;
-            margin-bottom: 16px;
-            border-radius: 8px;
-        }
-
-        .news-card h3 {
-            margin-top: 0;
-        }
-
-        .source {
-            font-size: 13px;
-            color: #777;
-            margin-bottom: 8px;
-        }
-
-        a {
-            color: #0066cc;
-        }
-        .search-box {
-    margin: 25px 0;
-    }
-
-        .search-box input {
-            width: 100%;
-            padding: 12px 14px;
-            font-size: 16px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-        }
-
-            .category-filters {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-                margin: 20px 0 30px;
-            }
-
-            .category-filter-btn {
-                padding: 8px 14px;
-                border: 1px solid #ddd;
-                border-radius: 999px;
-                background: #f7f7f7;
-                cursor: pointer;
-            }
-
-            .category-filter-btn.active {
-                background: #222;
-                color: white;
-            }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#215541">
+    <meta name="description" content="Türkçe ve İngilizce haber bülteni. Gelişmeleri ve orijinal kaynakları tek yerde okuyun.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="AI Haber">
+    <title>Günün bülteni | AI Haber</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icons/favicon-32.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/news.css">
+    <script src="assets/js/news.js" defer></script>
 </head>
 <body>
 
-        <nav>
-            <a href="index.html">Güncel Haberler</a> |
-            <a href="archive.html">Arşiv</a> |
-            <a href="search.html">Arama</a>
-        </nav>
-    <h1>Günün Haberleri</h1>
-    <div class="search-box">
-    <input
-        type="text"
-        id="home-search-input"
-        placeholder="Güncel haberlerde ara..."
-    >
-</div>
-
-<div class="category-filters">
-    <button class="category-filter-btn active" data-category="all">Tümü</button>
-    <button class="category-filter-btn" data-category="ekonomi">Ekonomi</button>
-    <button class="category-filter-btn" data-category="teknoloji">Teknoloji</button>
-    <button class="category-filter-btn" data-category="dünya">Dünya</button>
-    <button class="category-filter-btn" data-category="gümrük">Gümrük</button>
-    <button class="category-filter-btn" data-category="genel">Genel</button>
-</div>
-
-
-    <div class="stats-grid">
-
-        <div class="stat-card">
-            <strong>toplam_haber</strong>
-            <span>28</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>genel</strong>
-            <span>20</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>dünya</strong>
-            <span>3</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>ekonomi</strong>
-            <span>4</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>teknoloji</strong>
-            <span>1</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>generated_at</strong>
-            <span>2026-10-01 11:38</span>
-        </div>
-
+<a class="skip-link" href="#content">İçeriğe geç</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AI Haber</a>
+        <nav class="nav-links" aria-label="Ana menü"><a href="index.html" class="active" aria-current="page">Güncel</a><a href="archive.html">Arşiv</a><a href="search.html">Arama</a></nav>
+        <button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button>
     </div>
+</header>
 
-    <h2>🔥 Öne Çıkan Haberler</h2>
-    <ul class="featured-list">
+<nav class="tab-bar" aria-label="Alt menü"><a href="index.html" class="active" aria-current="page"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Güncel</span></a><a href="archive.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M10 12.5h4"/></svg><span>Arşiv</span></a><a href="search.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span>Arama</span></a></nav>
 
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cqm2mjxn2dvvo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Özel: 'Asrın soygununu yapanları teker teker atayandan cumhurbaşkanı olmaz'</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/gundem/bakan-simsek-yatirimcilara-en-kisa-surede-en-yuksek-duzeyde-odeme-icin-adimlar-atiliyor-958786.html" target="_blank">
-                <strong>Bakan Şimşek: Yatırımcılara en kısa sürede en yüksek düzeyde ödeme için adımlar atılıyor</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/c893vr235lg2o?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>SPK: Yüksek kazanç sağlayanlar için gönüllü iade hesapları açıldı</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/dunya/bill-gates-yapay-zeka-riskleri-icin-yakin-zamani-isaret-etti-958789.html" target="_blank">
-                <strong>Bill Gates yapay zeka riskleri için yakın zamanı işaret etti</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/bilim-teknoloji/daglioglu-teknofest-bir-seyler-uretmek-icin-bircok-insana-ilham-kaynagi-oluyor-958785.html" target="_blank">
-                <strong>Dağlıoğlu: TEKNOFEST, bir şeyler üretmek için birçok insana ilham kaynağı oluyor</strong>
-            </a>
-        </li>
-
-    </ul>
-
-    <h2 class="category-title">GENEL</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            özel: 'asrın soygununu yapanları teker teker atayandan cumhurbaşkanı olmaz'
-            yeni parti genel başkanı özgür özel, fon kriziyle ilgili olarak cumhurbaşkanı recep tayyip erdoğan'a yaptığı istifa çağrısına benzer bir şekilde "bu kumpas çetesini, bu kirli çeteyi, asrın soygununu yapanları teker teker atayandan cumhurbaşkanı olmaz" dedi
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Özel: 'Asrın soygununu yapanları teker teker atayandan cumhurbaşkanı olmaz'</h3>
-                    <p>Yeni Parti Genel Başkanı Özgür Özel, fon kriziyle ilgili olarak Cumhurbaşkanı Recep Tayyip Erdoğan'a yaptığı istifa çağrısına benzer bir şekilde "Bu kumpas çetesini, bu kirli çeteyi, asrın soygununu yapanları teker teker atayandan cumhurbaşkanı olmaz" dedi</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cqm2mjxn2dvvo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            kurtulmuş tbmm açılışında konuştu: 'haksız kazanç iddiaları araştırılmalı'
-            türkiye büyük millet meclisi, yaklaşık iki aylık aranın ardından düzenlenen oturumla yeniden toplandı. açılışta konuşan kurtulmuş, "haksız kazanç iddiaları araştırılmalı, kime kadar gidiyorsa mutlaka hesap sorulmalı" dedi.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Kurtulmuş TBMM açılışında konuştu: 'Haksız kazanç iddiaları araştırılmalı'</h3>
-                    <p>Türkiye Büyük Millet Meclisi, yaklaşık iki aylık aranın ardından düzenlenen oturumla yeniden toplandı. Açılışta konuşan Kurtulmuş, "Haksız kazanç iddiaları araştırılmalı, kime kadar gidiyorsa mutlaka hesap sorulmalı" dedi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cx24je1232leo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            fon krizinden etkilenenler anlatıyor: 'tazminatımı yatırdım, yılların emeği var'
-            türkiye'de yaşanan fon krizi, tasfiye sürecine alınan fonlarda birikimi bulunan yüz binlerce kişiyi kaygılandırıyor. bir grup fon mağduru, bbc türkçe'ye yaşadıklarını anlattı.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Fon krizinden etkilenenler anlatıyor: 'Tazminatımı yatırdım, yılların emeği var'</h3>
-                    <p>Türkiye'de yaşanan fon krizi, tasfiye sürecine alınan fonlarda birikimi bulunan yüz binlerce kişiyi kaygılandırıyor. Bir grup fon mağduru, BBC Türkçe'ye yaşadıklarını anlattı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cmd79qqj3155o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            fon soruşturmasında melis sandal'a yakalama kararı
-            fon soruşturması kapsamında şüpheli sıfatıyla dosyada yer alan şarkıcı mustafa sandal'ın eşi melis sandal ve babası cihan sütşurup'un tüm taşınır ve taşınmaz mal varlıklarına el konulmasına hükmedildi. ardından her iki isim hakkında da yakalama kararı çıkarıldı.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Fon soruşturmasında Melis Sandal'a yakalama kararı</h3>
-                    <p>Fon soruşturması kapsamında şüpheli sıfatıyla dosyada yer alan şarkıcı Mustafa Sandal'ın eşi Melis Sandal ve babası Cihan Sütşurup'un tüm taşınır ve taşınmaz mal varlıklarına el konulmasına hükmedildi. Ardından her iki isim hakkında da yakalama kararı çıkarıldı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cm1j4614jppko?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            kurtulmuş: terörsüz türkiye sürecinde kabul edilen yasanın uygulanması aşamasına geçildi
-            tbmm başkanı kurtulmuş, "terörsüz türkiye sürecini akamete uğratmak isteyenlerin tahriklerine karşı sağduyumuzu koruyacağız. milletimizin ümidini hedef alan aceleci hükümlerden ısrarla ve dikkatle kaçınacağız. silahın bütünüyle devreden çıktığı ve siyasetin meseleleri serbestçe konuşabileceği zemine emin adımlarla ilerleyeceğiz" açıklamasını yaptı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Kurtulmuş: Terörsüz Türkiye sürecinde kabul edilen yasanın uygulanması aşamasına geçildi</h3>
-                    <p>TBMM Başkanı Kurtulmuş, "Terörsüz Türkiye sürecini akamete uğratmak isteyenlerin tahriklerine karşı sağduyumuzu koruyacağız. Milletimizin ümidini hedef alan aceleci hükümlerden ısrarla ve dikkatle kaçınacağız. Silahın bütünüyle devreden çıktığı ve siyasetin meseleleri serbestçe konuşabileceği zemine emin adımlarla ilerleyeceğiz" açıklamasını yaptı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/kurtulmus-terorsuz-turkiye-surecinde-kabul-edilen-yasanin-uygulanmasi-asamasina-gecildi-958793.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            fransa'daki lise öğrencilerinin eylemleri belçika'ya sıçradı
-            fransa'da lise öğrencilerinin eğitim koşullarına ilişkin taleplerle başlattığı protesto ve okul blokajlarının ardından belçika'nın liege kentinde de öğrenciler çok sayıda okulun önünde eylem düzenledi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Fransa'daki lise öğrencilerinin eylemleri Belçika'ya sıçradı</h3>
-                    <p>Fransa'da lise öğrencilerinin eğitim koşullarına ilişkin taleplerle başlattığı protesto ve okul blokajlarının ardından Belçika'nın Liege kentinde de öğrenciler çok sayıda okulun önünde eylem düzenledi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/fransadaki-lise-ogrencilerinin-eylemleri-belcikaya-sicradi-958788.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            cumhurbaşkanı erdoğan konuşuyor
-            cumhurbaşkanı recep tayyip erdoğan, tbmm'de 28. dönem 5. yasama yılı açılış programı'nda konuşuyor.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Cumhurbaşkanı Erdoğan konuşuyor</h3>
-                    <p>Cumhurbaşkanı Recep Tayyip Erdoğan, TBMM'de 28. Dönem 5. Yasama Yılı Açılış Programı'nda konuşuyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/cumhurbaskani-erdogan-konusuyor-958787.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            'difficult to say with a straight face': tapper reacts to fox news' statement on settlement
-            a settlement has been reached in dominion voting systems' defamation case against fox news, the judge for the case announced. the network will pay more than $787 million to dominion, a lawyer for the company said.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>'Difficult to say with a straight face': Tapper reacts to Fox News' statement on settlement</h3>
-                    <p>A settlement has been reached in Dominion Voting Systems' defamation case against Fox News, the judge for the case announced. The network will pay more than $787 million to Dominion, a lawyer for the company said.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            millions in the us could face massive consequences unless mccarthy can navigate out of a debt trap he set for biden
-            • desantis goes to washington, a place he once despised, looking for support to take on trump • opinion: for the gop to win, it must ditch trump • chris christie mulling 2024 white house bid • analysis: the fire next time has begun burning in tennessee
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</h3>
-                    <p>• DeSantis goes to Washington, a place he once despised, looking for support to take on Trump • Opinion: For the GOP to win, it must ditch Trump • Chris Christie mulling 2024 White House bid • Analysis: The fire next time has begun burning in Tennessee</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            newly released video shows scene of jeremy renner's snowplow accident
-            newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor jeremy renner after a near-fatal snowplow accident in january. the "avengers" actor broke more than 30 bones and suffered other severe injuries. cnn's chloe melas has more.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Newly released video shows scene of Jeremy Renner's snowplow accident</h3>
-                    <p>Newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor Jeremy Renner after a near-fatal snowplow accident in January. The "Avengers" actor broke more than 30 bones and suffered other severe injuries. CNN's Chloe Melas has more.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            can atalay süreli açlık grevine başladı: 'bıçak kemiğe dayanmıştır'
-            gezi parkı davası kapsamında 2022'de tutuklanan ve 14 mayıs 2023 seçimlerinde türkiye i̇şçi partisi'nden hatay milletvekili seçilen can atalay açlık grevine başladığını duyurdu
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Can Atalay süreli açlık grevine başladı: 'Bıçak kemiğe dayanmıştır'</h3>
-                    <p>Gezi Parkı Davası kapsamında 2022'de tutuklanan ve 14 Mayıs 2023 seçimlerinde Türkiye İşçi Partisi'nden Hatay milletvekili seçilen Can Atalay açlık grevine başladığını duyurdu</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cqm272k7lpzjo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            mabel matiz'in 'ha leylim' klibine müstehcenlik iddianamesi
-            müzisyen mabel matiz hakkında "ha leylim" isimli şarkısının klibine yönelik "müstehcenlik" gerekçesiyle başlatılan soruşturma tamamlandı.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Mabel Matiz'in 'Ha Leylim' klibine müstehcenlik iddianamesi</h3>
-                    <p>Müzisyen Mabel Matiz hakkında "Ha Leylim" isimli şarkısının klibine yönelik "müstehcenlik" gerekçesiyle başlatılan soruşturma tamamlandı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cdx8p8ldvg2o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            mersin büyükşehir belediye başkanı vahap seçer ve 58 kişi gözaltına alındı
-            mersin'de yapılan operasyonda mersin büyükşehir belediye başkanı vahap seçer dahil 59 kişi gözaltına alındı.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Mersin Büyükşehir Belediye Başkanı Vahap Seçer ve 58 kişi gözaltına alındı</h3>
-                    <p>Mersin'de yapılan operasyonda Mersin Büyükşehir Belediye Başkanı Vahap Seçer dahil 59 kişi gözaltına alındı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c8zxzx1nnl6wo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            düzce'de 25 işçi zehirlenme nedeniyle hastaneye başvurdu
-            düzce'de fabrikada çalışan 25 işçi, gıda zehirlenmesi şüphesiyle hastanede tedavi altına alındı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Düzce'de 25 işçi zehirlenme nedeniyle hastaneye başvurdu</h3>
-                    <p>Düzce'de fabrikada çalışan 25 işçi, gıda zehirlenmesi şüphesiyle hastanede tedavi altına alındı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/duzcede-25-isci-zehirlenme-nedeniyle-hastaneye-basvurdu-958791.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            yemen ordusu, taiz ve lahic'te geniş çaplı husi saldırılarının püskürtüldüğünü açıkladı
-            yemen ordusu, perşembe günü ülkenin güneybatısındaki taiz ve lahic illerinde husilerin geniş çaplı saldırısının püskürtüldüğünü, husilerin mevzi ve araçlarına hava saldırıları düzenlendiğini duyurdu.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Yemen ordusu, Taiz ve Lahic'te geniş çaplı Husi saldırılarının püskürtüldüğünü açıkladı</h3>
-                    <p>Yemen ordusu, perşembe günü ülkenin güneybatısındaki Taiz ve Lahic illerinde Husilerin geniş çaplı saldırısının püskürtüldüğünü, Husilerin mevzi ve araçlarına hava saldırıları düzenlendiğini duyurdu.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/yemen-ordusu-taiz-ve-lahicte-genis-capli-husi-saldirilarinin-puskurtuldugunu-acikladi-958790.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            here are the 20 specific fox broadcasts and tweets dominion says were defamatory
-            • fox-dominion trial delay 'is not unusual,' judge says • fox news' defamation battle isn't stopping trump's election lies
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</h3>
-                    <p>• Fox-Dominion trial delay 'is not unusual,' judge says • Fox News' defamation battle isn't stopping Trump's election lies</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            judge in fox news-dominion defamation trial: 'the parties have resolved their case'
-            the judge just announced in court that a settlement has been reached in the historic defamation case between fox news and dominion voting systems.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Judge in Fox News-Dominion defamation trial: 'The parties have resolved their case'</h3>
-                    <p>The judge just announced in court that a settlement has been reached in the historic defamation case between Fox News and Dominion Voting Systems.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            white homeowner accused of shooting a black teen who rang his doorbell turns himself in to face criminal charges
-            • 'a major part of ralph died': aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate new york, officials say
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>White homeowner accused of shooting a Black teen who rang his doorbell turns himself in to face criminal charges</h3>
-                    <p>• 'A major part of Ralph died': Aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate New York, officials say</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/us/kansas-city-ralph-yarl-shooting-tuesday/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            jake gyllenhaal and jamie lee curtis spent the covid-19 lockdown together
-            it's sourdough bread and handstands for jake gyllenhaal and jamie lee curtis.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Jake Gyllenhaal and Jamie Lee Curtis spent the Covid-19 lockdown together</h3>
-                    <p>It's sourdough bread and handstands for Jake Gyllenhaal and Jamie Lee Curtis.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/entertainment/jake-gyllenhaal-jamie-lee-curtis-pandemic-living/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            toddler crawls through white house fence, prompts secret service response
-            a tiny intruder infiltrated white house grounds tuesday, prompting a swift response from the us secret service.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Toddler crawls through White House fence, prompts Secret Service response</h3>
-                    <p>A tiny intruder infiltrated White House grounds Tuesday, prompting a swift response from the US Secret Service.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/politics/white-house-toddler/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">DÜNYA</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            bakan şimşek: yatırımcılara en kısa sürede en yüksek düzeyde ödeme için adımlar atılıyor
-            hazine ve maliye bakanı mehmet şimşek, yürütülen fon soruşturmalarıyla ilgili olarak, "kurumlarımız, sorunlu fonlarla ilgili çalışmalarını koordinasyon içinde titizlikle sürdürüyor. yatırımcılara mümkün olan en kısa sürede ve en yüksek düzeyde ödeme yapılabilmesi için gerekli adımlar atılıyor" dedi.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Bakan Şimşek: Yatırımcılara en kısa sürede en yüksek düzeyde ödeme için adımlar atılıyor</h3>
-                    <p>Hazine ve Maliye Bakanı Mehmet Şimşek, yürütülen fon soruşturmalarıyla ilgili olarak, "Kurumlarımız, sorunlu fonlarla ilgili çalışmalarını koordinasyon içinde titizlikle sürdürüyor. Yatırımcılara mümkün olan en kısa sürede ve en yüksek düzeyde ödeme yapılabilmesi için gerekli adımlar atılıyor" dedi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/bakan-simsek-yatirimcilara-en-kisa-surede-en-yuksek-duzeyde-odeme-icin-adimlar-atiliyor-958786.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            batı karadeniz ve marmara denizleri için fırtına uyarısı
-            meteoroloji, batı karadeniz ve marmara denizleri için fırtına uyarısında bulundu.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Batı Karadeniz ve Marmara denizleri için fırtına uyarısı</h3>
-                    <p>Meteoroloji, Batı Karadeniz ve Marmara denizleri için fırtına uyarısında bulundu.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/bati-karadeniz-ve-marmara-denizleri-icin-firtina-uyarisi-958783.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            christa pike'ın idam girişimi neden ölümle sonuçlanmadı?
-            abd'nin tennessee eyaletinde infazı gerçekleştirilen idam mahkumu christa pike'ın hayatta kalmasıyla ilgili inceleme başlatılıyor.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Christa Pike'ın idam girişimi neden ölümle sonuçlanmadı?</h3>
-                    <p>ABD'nin Tennessee eyaletinde infazı gerçekleştirilen idam mahkumu Christa Pike'ın hayatta kalmasıyla ilgili inceleme başlatılıyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c5wyzykre0wno?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">EKONOMI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            spk: yüksek kazanç sağlayanlar için gönüllü iade hesapları açıldı
-            sermaye piyasası kurulu (spk) yatırım fonlarında tasfiye kararından önce katılma paylarını satarak yüksek kazanç elde edenlerin, bu kazançları gönüllü olarak iade edebilmeleri için her fon adına ayrı ayrı "isteğe bağlı iade hesapları" açıldığını duyurdu.
-            ekonomi
-            bbc türkçe
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>SPK: Yüksek kazanç sağlayanlar için gönüllü iade hesapları açıldı</h3>
-                    <p>Sermaye Piyasası Kurulu (SPK) yatırım fonlarında tasfiye kararından önce katılma paylarını satarak yüksek kazanç elde edenlerin, bu kazançları gönüllü olarak iade edebilmeleri için her fon adına ayrı ayrı "isteğe bağlı iade hesapları" açıldığını duyurdu.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c893vr235lg2o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            dağlıoğlu: teknofest, bir şeyler üretmek için birçok insana ilham kaynağı oluyor
-            cumhurbaşkanlığı yatırım ve finans ofisi başkanı ahmet burak dağlıoğlu, teknofest'in, insanlığa faydalı teknoloji alanında üretimde bulunmak isteyen birçok kişiye ilham kaynağı olduğunu belirtti.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Dağlıoğlu: TEKNOFEST, bir şeyler üretmek için birçok insana ilham kaynağı oluyor</h3>
-                    <p>Cumhurbaşkanlığı Yatırım ve Finans Ofisi Başkanı Ahmet Burak Dağlıoğlu, TEKNOFEST'in, insanlığa faydalı teknoloji alanında üretimde bulunmak isteyen birçok kişiye ilham kaynağı olduğunu belirtti.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/bilim-teknoloji/daglioglu-teknofest-bir-seyler-uretmek-icin-bircok-insana-ilham-kaynagi-oluyor-958785.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            japonya yabancılardan alınan süresiz oturum izni ücretini 20 kat artırdı
-            japonya, ülkede süresiz oturum izni almak isteyen yabancılardan alınan ücreti 20 katına çıkararak 200 bin yene (bin 270 dolar; 61 bin 915 tl) yükseltti
-            ekonomi
-            bbc türkçe
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Japonya yabancılardan alınan süresiz oturum izni ücretini 20 kat artırdı</h3>
-                    <p>Japonya, ülkede süresiz oturum izni almak isteyen yabancılardan alınan ücreti 20 katına çıkararak 200 bin yene (bin 270 dolar; 61 bin 915 TL) yükseltti</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/ckvgyg89znzzo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            milli motorlar gökbey ve kizilelma ile buluşacak
-            tusaş motor sanayii (tei), gökbey genel maksat helikopteri'nin seri üretim ve kizilelma için geliştirdiği prototip motorları platform üreticilerine teslim etmeye hazırlanıyor.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Milli motorlar GÖKBEY ve KIZILELMA ile buluşacak</h3>
-                    <p>TUSAŞ Motor Sanayii (TEI), GÖKBEY Genel Maksat Helikopteri'nin seri üretim ve KIZILELMA için geliştirdiği prototip motorları platform üreticilerine teslim etmeye hazırlanıyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/savunma/milli-motorlar-gokbey-ve-kizilelma-ile-bulusacak-958784.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">TEKNOLOJI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            bill gates yapay zeka riskleri için yakın zamanı işaret etti
-            bill gates'e göre, yapay zekanın riskleri faydalarından daha hızlı şekilde ortaya çıkabilir.
-            teknoloji
-            trt haber
-            "
-                    data-category="teknoloji"
-                >
-                    <h3>Bill Gates yapay zeka riskleri için yakın zamanı işaret etti</h3>
-                    <p>Bill Gates'e göre, yapay zekanın riskleri faydalarından daha hızlı şekilde ortaya çıkabilir.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/bill-gates-yapay-zeka-riskleri-icin-yakin-zamani-isaret-etti-958789.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-        <script>
-            const homeSearchInput = document.querySelector("#home-search-input");
-            const newsCards = document.querySelectorAll(".news-card");
-            const categoryButtons = document.querySelectorAll(".category-filter-btn");
-
-            let selectedCategory = "all";
-
-            function filterNews() {
-                const query = homeSearchInput.value.toLowerCase();
-
-                newsCards.forEach(function (card) {
-                    const text = card.dataset.search || "";
-                    const category = card.dataset.category || "genel";
-
-                    const matchesSearch = text.includes(query);
-                    const matchesCategory =
-                        selectedCategory === "all" || category === selectedCategory;
-
-                    if (matchesSearch && matchesCategory) {
-                        card.style.display = "block";
-                    } else {
-                        card.style.display = "none";
-                    }
-                });
-            }
-
-            homeSearchInput.addEventListener("input", filterNews);
-
-            categoryButtons.forEach(function (button) {
-                button.addEventListener("click", function () {
-                    categoryButtons.forEach(function (btn) {
-                        btn.classList.remove("active");
-                    });
-
-                    button.classList.add("active");
-                    selectedCategory = button.dataset.category;
-
-                    filterNews();
-                });
-            });
-        </script>
-
-    </body>
-    </html>
+<main id="content" class="site-wrapper" tabindex="-1">
+    <header class="hero">
+        <div><p class="hero-date">HABER BÜLTENİ</p><h1>Günün bülteni</h1></div>
+        <div class="edition-meta"><time datetime="2026-10-01">1 Ekim 2026</time><span>28 haber</span><a class="edition-subscribe" href="#bulten">Bültene abone ol</a></div>
+    </header>
+    <div class="lang-tabs" role="group" aria-label="Haber dili"><button type="button" class="lang-tab" data-lang="tr" aria-pressed="true">Türkçe <span class="count">20</span></button><button type="button" class="lang-tab" data-lang="en" aria-pressed="false">İngilizce <span class="count">8</span></button></div>
     
+<section class="edition-stories" data-brief-lang="tr" aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Genel</p>
+            <h2 lang="tr">Özel: &#x27;Asrın soygununu yapanları teker teker atayandan cumhurbaşkanı olmaz&#x27;</h2>
+            <p lang="tr">Yeni Parti Genel Başkanı Özgür Özel, fon kriziyle ilgili olarak Cumhurbaşkanı Recep Tayyip Erdoğan&#x27;a yaptığı istifa çağrısına benzer bir şekilde &quot;Bu kumpas çetesini, bu kirli çeteyi, asrın soygununu yapanları teker teker atayandan cumhurbaşkanı olmaz&quot; dedi</p>
+            <div class="card-footer"><span class="source">BBC Türkçe · 30.09.2026 14:41</span>
+            <a class="read-link" href="https://www.bbc.com/turkce/articles/cqm2mjxn2dvvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/gundem/bakan-simsek-yatirimcilara-en-kisa-surede-en-yuksek-duzeyde-odeme-icin-adimlar-atiliyor-958786.html" target="_blank" rel="noopener">Bakan Şimşek: Yatırımcılara en kısa sürede en yüksek düzeyde ödeme için adımlar atılıyor</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/c893vr235lg2o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">SPK: Yüksek kazanç sağlayanlar için gönüllü iade hesapları açıldı</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/dunya/bill-gates-yapay-zeka-riskleri-icin-yakin-zamani-isaret-etti-958789.html" target="_blank" rel="noopener">Bill Gates yapay zeka riskleri için yakın zamanı işaret etti</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/bilim-teknoloji/daglioglu-teknofest-bir-seyler-uretmek-icin-bircok-insana-ilham-kaynagi-oluyor-958785.html" target="_blank" rel="noopener">Dağlıoğlu: TEKNOFEST, bir şeyler üretmek için birçok insana ilham kaynağı oluyor</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+<section class="edition-stories" data-brief-lang="en" hidden aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Ekonomi</p>
+            <h2 lang="en">&#x27;Difficult to say with a straight face&#x27;: Tapper reacts to Fox News&#x27; statement on settlement</h2>
+            <p lang="en">A settlement has been reached in Dominion Voting Systems&#x27; defamation case against Fox News, the judge for the case announced. The network will pay more than $787 million to Dominion, a lawyer for the company said.</p>
+            <div class="card-footer"><span class="source">CNN  · 19.04.2023 00:17</span>
+            <a class="read-link" href="https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank" rel="noopener">Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank" rel="noopener">Newly released video shows scene of Jeremy Renner&#x27;s snowplow accident</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank" rel="noopener">Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank" rel="noopener">Judge in Fox News-Dominion defamation trial: &#x27;The parties have resolved their case&#x27;</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+    <section class="feed-tools" aria-labelledby="feed-title">
+        <h2 id="feed-title">Haber akışı</h2>
+        <div class="search-box">
+            <span class="search-icon" aria-hidden="true">Ara</span>
+            <label class="sr-only" for="home-search-input">Bu bültende ara</label>
+            <input type="search" id="home-search-input" placeholder="Bu bültende ara">
+        </div>
+        
+<section class="lang-panel" id="panel-tr" data-lang="tr" aria-label="Türkçe haberler">
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">19</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">3</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">5</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="teknoloji">Teknoloji <span class="count">1</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="genel">Genel <span class="count">10</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">3 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="bakan şimşek: yatirimcilara en kisa sürede en yüksek düzeyde ödeme için adimlar atiliyor hazine ve maliye bakani mehmet şimşek, yürütülen fon soruşturmalariyla ilgili olarak, &quot;kurumlarimiz, sorunlu fonlarla ilgili çalişmalarini koordinasyon içinde titizlikle sürdürüyor. yatirimcilara mümkün olan en kisa sürede ve en yüksek düzeyde ödeme yapilabilmesi için gerekli adimlar atiliyor&quot; dedi. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Bakan Şimşek: Yatırımcılara en kısa sürede en yüksek düzeyde ödeme için adımlar atılıyor</h3>
+            <p>Hazine ve Maliye Bakanı Mehmet Şimşek, yürütülen fon soruşturmalarıyla ilgili olarak, &quot;Kurumlarımız, sorunlu fonlarla ilgili çalışmalarını koordinasyon içinde titizlikle sürdürüyor. Yatırımcılara mümkün olan en kısa sürede ve en yüksek düzeyde ödeme yapılabilmesi için gerekli adımlar atılıyor&quot; dedi.</p>
+            <div class="source">TRT Haber · 01.10.2026 13:45</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/bakan-simsek-yatirimcilara-en-kisa-surede-en-yuksek-duzeyde-odeme-icin-adimlar-atiliyor-958786.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="spk: yüksek kazanç sağlayanlar için gönüllü iade hesaplari açildi sermaye piyasasi kurulu (spk) yatirim fonlarinda tasfiye kararindan önce katilma paylarini satarak yüksek kazanç elde edenlerin, bu kazançlari gönüllü olarak iade edebilmeleri için her fon adina ayri ayri &quot;isteğe bağli iade hesaplari&quot; açildiğini duyurdu. ekonomi bbc türkçe"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>SPK: Yüksek kazanç sağlayanlar için gönüllü iade hesapları açıldı</h3>
+            <p>Sermaye Piyasası Kurulu (SPK) yatırım fonlarında tasfiye kararından önce katılma paylarını satarak yüksek kazanç elde edenlerin, bu kazançları gönüllü olarak iade edebilmeleri için her fon adına ayrı ayrı &quot;isteğe bağlı iade hesapları&quot; açıldığını duyurdu.</p>
+            <div class="source">BBC Türkçe · 01.10.2026 13:57</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c893vr235lg2o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="milli motorlar gökbey ve kizilelma ile buluşacak tusaş motor sanayii (tei), gökbey genel maksat helikopteri&#x27;nin seri üretim ve kizilelma için geliştirdiği prototip motorlari platform üreticilerine teslim etmeye hazirlaniyor. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Milli motorlar GÖKBEY ve KIZILELMA ile buluşacak</h3>
+            <p>TUSAŞ Motor Sanayii (TEI), GÖKBEY Genel Maksat Helikopteri&#x27;nin seri üretim ve KIZILELMA için geliştirdiği prototip motorları platform üreticilerine teslim etmeye hazırlanıyor.</p>
+            <div class="source">TRT Haber · 01.10.2026 13:40</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/savunma/milli-motorlar-gokbey-ve-kizilelma-ile-bulusacak-958784.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">5 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="bill gates yapay zeka riskleri için yakin zamani işaret etti bill gates&#x27;e göre, yapay zekanin riskleri faydalarindan daha hizli şekilde ortaya çikabilir. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Bill Gates yapay zeka riskleri için yakın zamanı işaret etti</h3>
+            <p>Bill Gates&#x27;e göre, yapay zekanın riskleri faydalarından daha hızlı şekilde ortaya çıkabilir.</p>
+            <div class="source">TRT Haber · 01.10.2026 13:59</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/bill-gates-yapay-zeka-riskleri-icin-yakin-zamani-isaret-etti-958789.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="japonya yabancilardan alinan süresiz oturum izni ücretini 20 kat artirdi japonya, ülkede süresiz oturum izni almak isteyen yabancilardan alinan ücreti 20 katina çikararak 200 bin yene (bin 270 dolar; 61 bin 915 tl) yükseltti dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Japonya yabancılardan alınan süresiz oturum izni ücretini 20 kat artırdı</h3>
+            <p>Japonya, ülkede süresiz oturum izni almak isteyen yabancılardan alınan ücreti 20 katına çıkararak 200 bin yene (bin 270 dolar; 61 bin 915 TL) yükseltti</p>
+            <div class="source">BBC Türkçe · 01.10.2026 14:06</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/ckvgyg89znzzo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="fransa&#x27;daki lise öğrencilerinin eylemleri belçika&#x27;ya siçradi fransa&#x27;da lise öğrencilerinin eğitim koşullarina ilişkin taleplerle başlattiği protesto ve okul blokajlarinin ardindan belçika&#x27;nin liege kentinde de öğrenciler çok sayida okulun önünde eylem düzenledi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Fransa&#x27;daki lise öğrencilerinin eylemleri Belçika&#x27;ya sıçradı</h3>
+            <p>Fransa&#x27;da lise öğrencilerinin eğitim koşullarına ilişkin taleplerle başlattığı protesto ve okul blokajlarının ardından Belçika&#x27;nın Liege kentinde de öğrenciler çok sayıda okulun önünde eylem düzenledi.</p>
+            <div class="source">TRT Haber · 01.10.2026 13:56</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/fransadaki-lise-ogrencilerinin-eylemleri-belcikaya-sicradi-958788.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="christa pike&#x27;in idam girişimi neden ölümle sonuçlanmadi? abd&#x27;nin tennessee eyaletinde infazi gerçekleştirilen idam mahkumu christa pike&#x27;in hayatta kalmasiyla ilgili inceleme başlatiliyor. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Christa Pike&#x27;ın idam girişimi neden ölümle sonuçlanmadı?</h3>
+            <p>ABD&#x27;nin Tennessee eyaletinde infazı gerçekleştirilen idam mahkumu Christa Pike&#x27;ın hayatta kalmasıyla ilgili inceleme başlatılıyor.</p>
+            <div class="source">BBC Türkçe · 01.10.2026 12:56</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c5wyzykre0wno?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="yemen ordusu, taiz ve lahic&#x27;te geniş çapli husi saldirilarinin püskürtüldüğünü açikladi yemen ordusu, perşembe günü ülkenin güneybatisindaki taiz ve lahic illerinde husilerin geniş çapli saldirisinin püskürtüldüğünü, husilerin mevzi ve araçlarina hava saldirilari düzenlendiğini duyurdu. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Yemen ordusu, Taiz ve Lahic&#x27;te geniş çaplı Husi saldırılarının püskürtüldüğünü açıkladı</h3>
+            <p>Yemen ordusu, perşembe günü ülkenin güneybatısındaki Taiz ve Lahic illerinde Husilerin geniş çaplı saldırısının püskürtüldüğünü, Husilerin mevzi ve araçlarına hava saldırıları düzenlendiğini duyurdu.</p>
+            <div class="source">TRT Haber · 01.10.2026 14:14</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/yemen-ordusu-taiz-ve-lahicte-genis-capli-husi-saldirilarinin-puskurtuldugunu-acikladi-958790.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Teknoloji</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="dağlioğlu: teknofest, bir şeyler üretmek için birçok insana ilham kaynaği oluyor cumhurbaşkanliği yatirim ve finans ofisi başkani ahmet burak dağlioğlu, teknofest&#x27;in, insanliğa faydali teknoloji alaninda üretimde bulunmak isteyen birçok kişiye ilham kaynaği olduğunu belirtti. teknoloji trt haber"
+            data-category="teknoloji"
+            lang="tr"
+        >
+            
+            <p class="category-label">Teknoloji</p>
+            <h3>Dağlıoğlu: TEKNOFEST, bir şeyler üretmek için birçok insana ilham kaynağı oluyor</h3>
+            <p>Cumhurbaşkanlığı Yatırım ve Finans Ofisi Başkanı Ahmet Burak Dağlıoğlu, TEKNOFEST&#x27;in, insanlığa faydalı teknoloji alanında üretimde bulunmak isteyen birçok kişiye ilham kaynağı olduğunu belirtti.</p>
+            <div class="source">TRT Haber · 01.10.2026 13:37</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/bilim-teknoloji/daglioglu-teknofest-bir-seyler-uretmek-icin-bircok-insana-ilham-kaynagi-oluyor-958785.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Genel</h3><span class="category-count">10 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="kurtulmuş tbmm açilişinda konuştu: &#x27;haksiz kazanç iddialari araştirilmali&#x27; türkiye büyük millet meclisi, yaklaşik iki aylik aranin ardindan düzenlenen oturumla yeniden toplandi. açilişta konuşan kurtulmuş, &quot;haksiz kazanç iddialari araştirilmali, kime kadar gidiyorsa mutlaka hesap sorulmali&quot; dedi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Kurtulmuş TBMM açılışında konuştu: &#x27;Haksız kazanç iddiaları araştırılmalı&#x27;</h3>
+            <p>Türkiye Büyük Millet Meclisi, yaklaşık iki aylık aranın ardından düzenlenen oturumla yeniden toplandı. Açılışta konuşan Kurtulmuş, &quot;Haksız kazanç iddiaları araştırılmalı, kime kadar gidiyorsa mutlaka hesap sorulmalı&quot; dedi.</p>
+            <div class="source">BBC Türkçe · 01.10.2026 14:33</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cx24je1232leo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="fon krizinden etkilenenler anlatiyor: &#x27;tazminatimi yatirdim, yillarin emeği var&#x27; türkiye&#x27;de yaşanan fon krizi, tasfiye sürecine alinan fonlarda birikimi bulunan yüz binlerce kişiyi kaygilandiriyor. bir grup fon mağduru, bbc türkçe&#x27;ye yaşadiklarini anlatti. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Fon krizinden etkilenenler anlatıyor: &#x27;Tazminatımı yatırdım, yılların emeği var&#x27;</h3>
+            <p>Türkiye&#x27;de yaşanan fon krizi, tasfiye sürecine alınan fonlarda birikimi bulunan yüz binlerce kişiyi kaygılandırıyor. Bir grup fon mağduru, BBC Türkçe&#x27;ye yaşadıklarını anlattı.</p>
+            <div class="source">BBC Türkçe · 30.09.2026 10:28</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cmd79qqj3155o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="fon soruşturmasinda melis sandal&#x27;a yakalama karari fon soruşturmasi kapsaminda şüpheli sifatiyla dosyada yer alan şarkici mustafa sandal&#x27;in eşi melis sandal ve babasi cihan sütşurup&#x27;un tüm taşinir ve taşinmaz mal varliklarina el konulmasina hükmedildi. ardindan her iki isim hakkinda da yakalama karari çikarildi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Fon soruşturmasında Melis Sandal&#x27;a yakalama kararı</h3>
+            <p>Fon soruşturması kapsamında şüpheli sıfatıyla dosyada yer alan şarkıcı Mustafa Sandal&#x27;ın eşi Melis Sandal ve babası Cihan Sütşurup&#x27;un tüm taşınır ve taşınmaz mal varlıklarına el konulmasına hükmedildi. Ardından her iki isim hakkında da yakalama kararı çıkarıldı.</p>
+            <div class="source">BBC Türkçe · 30.09.2026 14:31</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cm1j4614jppko?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="kurtulmuş: terörsüz türkiye sürecinde kabul edilen yasanin uygulanmasi aşamasina geçildi tbmm başkani kurtulmuş, &quot;terörsüz türkiye sürecini akamete uğratmak isteyenlerin tahriklerine karşi sağduyumuzu koruyacağiz. milletimizin ümidini hedef alan aceleci hükümlerden israrla ve dikkatle kaçinacağiz. silahin bütünüyle devreden çiktiği ve siyasetin meseleleri serbestçe konuşabileceği zemine emin adimlarla ilerleyeceğiz&quot; açiklamasini yapti. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Kurtulmuş: Terörsüz Türkiye sürecinde kabul edilen yasanın uygulanması aşamasına geçildi</h3>
+            <p>TBMM Başkanı Kurtulmuş, &quot;Terörsüz Türkiye sürecini akamete uğratmak isteyenlerin tahriklerine karşı sağduyumuzu koruyacağız. Milletimizin ümidini hedef alan aceleci hükümlerden ısrarla ve dikkatle kaçınacağız. Silahın bütünüyle devreden çıktığı ve siyasetin meseleleri serbestçe konuşabileceği zemine emin adımlarla ilerleyeceğiz&quot; açıklamasını yaptı.</p>
+            <div class="source">TRT Haber · 01.10.2026 14:20</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/kurtulmus-terorsuz-turkiye-surecinde-kabul-edilen-yasanin-uygulanmasi-asamasina-gecildi-958793.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="cumhurbaşkani erdoğan konuşuyor cumhurbaşkani recep tayyip erdoğan, tbmm&#x27;de 28. dönem 5. yasama yili açiliş programi&#x27;nda konuşuyor. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Cumhurbaşkanı Erdoğan konuşuyor</h3>
+            <p>Cumhurbaşkanı Recep Tayyip Erdoğan, TBMM&#x27;de 28. Dönem 5. Yasama Yılı Açılış Programı&#x27;nda konuşuyor.</p>
+            <div class="source">TRT Haber · 01.10.2026 14:22</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/cumhurbaskani-erdogan-konusuyor-958787.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="bati karadeniz ve marmara denizleri için firtina uyarisi meteoroloji, bati karadeniz ve marmara denizleri için firtina uyarisinda bulundu. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Batı Karadeniz ve Marmara denizleri için fırtına uyarısı</h3>
+            <p>Meteoroloji, Batı Karadeniz ve Marmara denizleri için fırtına uyarısında bulundu.</p>
+            <div class="source">TRT Haber · 01.10.2026 13:35</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/bati-karadeniz-ve-marmara-denizleri-icin-firtina-uyarisi-958783.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="can atalay süreli açlik grevine başladi: &#x27;biçak kemiğe dayanmiştir&#x27; gezi parki davasi kapsaminda 2022&#x27;de tutuklanan ve 14 mayis 2023 seçimlerinde türkiye işçi partisi&#x27;nden hatay milletvekili seçilen can atalay açlik grevine başladiğini duyurdu genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Can Atalay süreli açlık grevine başladı: &#x27;Bıçak kemiğe dayanmıştır&#x27;</h3>
+            <p>Gezi Parkı Davası kapsamında 2022&#x27;de tutuklanan ve 14 Mayıs 2023 seçimlerinde Türkiye İşçi Partisi&#x27;nden Hatay milletvekili seçilen Can Atalay açlık grevine başladığını duyurdu</p>
+            <div class="source">BBC Türkçe · 01.10.2026 11:09</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cqm272k7lpzjo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="mabel matiz&#x27;in &#x27;ha leylim&#x27; klibine müstehcenlik iddianamesi müzisyen mabel matiz hakkinda &quot;ha leylim&quot; isimli şarkisinin klibine yönelik &quot;müstehcenlik&quot; gerekçesiyle başlatilan soruşturma tamamlandi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Mabel Matiz&#x27;in &#x27;Ha Leylim&#x27; klibine müstehcenlik iddianamesi</h3>
+            <p>Müzisyen Mabel Matiz hakkında &quot;Ha Leylim&quot; isimli şarkısının klibine yönelik &quot;müstehcenlik&quot; gerekçesiyle başlatılan soruşturma tamamlandı.</p>
+            <div class="source">BBC Türkçe · 01.10.2026 12:54</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cdx8p8ldvg2o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="mersin büyükşehir belediye başkani vahap seçer ve 58 kişi gözaltina alindi mersin&#x27;de yapilan operasyonda mersin büyükşehir belediye başkani vahap seçer dahil 59 kişi gözaltina alindi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Mersin Büyükşehir Belediye Başkanı Vahap Seçer ve 58 kişi gözaltına alındı</h3>
+            <p>Mersin&#x27;de yapılan operasyonda Mersin Büyükşehir Belediye Başkanı Vahap Seçer dahil 59 kişi gözaltına alındı.</p>
+            <div class="source">BBC Türkçe · 01.10.2026 13:40</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c8zxzx1nnl6wo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="düzce&#x27;de 25 işçi zehirlenme nedeniyle hastaneye başvurdu düzce&#x27;de fabrikada çalişan 25 işçi, gida zehirlenmesi şüphesiyle hastanede tedavi altina alindi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Düzce&#x27;de 25 işçi zehirlenme nedeniyle hastaneye başvurdu</h3>
+            <p>Düzce&#x27;de fabrikada çalışan 25 işçi, gıda zehirlenmesi şüphesiyle hastanede tedavi altına alındı.</p>
+            <div class="source">TRT Haber · 01.10.2026 14:14</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/duzcede-25-isci-zehirlenme-nedeniyle-hastaneye-basvurdu-958791.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section>
+</section>
+
+<section class="lang-panel" id="panel-en" data-lang="en" aria-label="İngilizce haberler" hidden>
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">7</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">1</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">6</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="millions in the us could face massive consequences unless mccarthy can navigate out of a debt trap he set for biden • desantis goes to washington, a place he once despised, looking for support to take on trump • opinion: for the gop to win, it must ditch trump • chris christie mulling 2024 white house bid • analysis: the fire next time has begun burning in tennessee ekonomi cnn "
+            data-category="ekonomi"
+            lang="en"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</h3>
+            <p>• DeSantis goes to Washington, a place he once despised, looking for support to take on Trump • Opinion: For the GOP to win, it must ditch Trump • Chris Christie mulling 2024 White House bid • Analysis: The fire next time has begun burning in Tennessee</p>
+            <div class="source">CNN  · 18.04.2023 23:34</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">6 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="newly released video shows scene of jeremy renner&#x27;s snowplow accident newly released body camera footage shows firefighters and sheriff&#x27;s deputies rushing to help actor jeremy renner after a near-fatal snowplow accident in january. the &quot;avengers&quot; actor broke more than 30 bones and suffered other severe injuries. cnn&#x27;s chloe melas has more. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Newly released video shows scene of Jeremy Renner&#x27;s snowplow accident</h3>
+            <p>Newly released body camera footage shows firefighters and sheriff&#x27;s deputies rushing to help actor Jeremy Renner after a near-fatal snowplow accident in January. The &quot;Avengers&quot; actor broke more than 30 bones and suffered other severe injuries. CNN&#x27;s Chloe Melas has more.</p>
+            <div class="source">CNN  · 18.04.2023 17:09</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="here are the 20 specific fox broadcasts and tweets dominion says were defamatory • fox-dominion trial delay &#x27;is not unusual,&#x27; judge says • fox news&#x27; defamation battle isn&#x27;t stopping trump&#x27;s election lies dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</h3>
+            <p>• Fox-Dominion trial delay &#x27;is not unusual,&#x27; judge says • Fox News&#x27; defamation battle isn&#x27;t stopping Trump&#x27;s election lies</p>
+            <div class="source">CNN  · 17.04.2023 19:01</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="judge in fox news-dominion defamation trial: &#x27;the parties have resolved their case&#x27; the judge just announced in court that a settlement has been reached in the historic defamation case between fox news and dominion voting systems. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Judge in Fox News-Dominion defamation trial: &#x27;The parties have resolved their case&#x27;</h3>
+            <p>The judge just announced in court that a settlement has been reached in the historic defamation case between Fox News and Dominion Voting Systems.</p>
+            <div class="source">CNN  · 19.04.2023 11:28</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="white homeowner accused of shooting a black teen who rang his doorbell turns himself in to face criminal charges • &#x27;a major part of ralph died&#x27;: aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate new york, officials say dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>White homeowner accused of shooting a Black teen who rang his doorbell turns himself in to face criminal charges</h3>
+            <p>• &#x27;A major part of Ralph died&#x27;: Aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate New York, officials say</p>
+            <div class="source">CNN  · 19.04.2023 07:29</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/us/kansas-city-ralph-yarl-shooting-tuesday/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="jake gyllenhaal and jamie lee curtis spent the covid-19 lockdown together it&#x27;s sourdough bread and handstands for jake gyllenhaal and jamie lee curtis. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Jake Gyllenhaal and Jamie Lee Curtis spent the Covid-19 lockdown together</h3>
+            <p>It&#x27;s sourdough bread and handstands for Jake Gyllenhaal and Jamie Lee Curtis.</p>
+            <div class="source">CNN  · 18.04.2023 17:40</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/entertainment/jake-gyllenhaal-jamie-lee-curtis-pandemic-living/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="toddler crawls through white house fence, prompts secret service response a tiny intruder infiltrated white house grounds tuesday, prompting a swift response from the us secret service. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Toddler crawls through White House fence, prompts Secret Service response</h3>
+            <p>A tiny intruder infiltrated White House grounds Tuesday, prompting a swift response from the US Secret Service.</p>
+            <div class="source">CNN  · 18.04.2023 20:38</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/politics/white-house-toddler/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+</div></section>
+</section>
+
+    </section>
+    
+    <section id="bulten" class="subscribe-box">
+        <h2>Günlük bülten</h2>
+        <p>Günün öne çıkan haberleri e-postana gelsin.</p>
+        <form class="subscribe-form" action="https://buttondown.com/api/emails/embed-subscribe/korhan" method="post" target="_blank">
+            <label class="sr-only" for="bd-email">E-posta adresin</label>
+            <input id="bd-email" type="email" name="email" placeholder="ornek@mail.com" autocomplete="email" required>
+            <button type="submit">Abone ol</button>
+        </form>
+        <p class="subscribe-note">Aboneliği e-postadan onaylayabilir, istediğin zaman iptal edebilirsin.</p>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>AI Haber · RSS kaynaklarından otomatik derlenir</div>
+            <div class="footer-links"><a href="https://github.com/mithdreamer/ai-news-system">GitHub</a> · Korhan ÖRS</div>
+        </div>
+    </footer>
+
+<div id="ios-install-hint" class="ios-hint" hidden>
+    Ana ekrana eklemek için Paylaş <span aria-hidden="true">⎋</span> menüsünden
+    <strong>“Ana Ekrana Ekle”</strong>yi seçin.
+    <button type="button" class="ios-hint-close" aria-label="Kapat">✕</button>
+</div>
+
+</main>
+
+</body>
+</html>

@@ -1,571 +1,381 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Günün Haberleri</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 1000px;
-            margin: 40px auto;
-            line-height: 1.6;
-        }
-
-        .stats-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            border: 1px solid #ddd;
-            padding: 12px 20px;
-            border-radius: 8px;
-            min-width: 140px;
-            background: #f7f7f7;
-        }
-
-        .stat-card strong {
-            display: block;
-            color: #444;
-        }
-
-        .stat-card span {
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .featured-list {
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 16px 24px;
-            background: #fafafa;
-            margin-bottom: 35px;
-        }
-
-        .featured-list li {
-            margin-bottom: 8px;
-        }
-
-        .category-title {
-            margin-top: 40px;
-            border-bottom: 2px solid #222;
-            padding-bottom: 6px;
-        }
-
-        .news-card {
-            border: 1px solid #ddd;
-            padding: 16px;
-            margin-bottom: 16px;
-            border-radius: 8px;
-        }
-
-        .news-card h3 {
-            margin-top: 0;
-        }
-
-        .source {
-            font-size: 13px;
-            color: #777;
-            margin-bottom: 8px;
-        }
-
-        a {
-            color: #0066cc;
-        }
-        .search-box {
-    margin: 25px 0;
-    }
-
-        .search-box input {
-            width: 100%;
-            padding: 12px 14px;
-            font-size: 16px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-        }
-
-            .category-filters {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-                margin: 20px 0 30px;
-            }
-
-            .category-filter-btn {
-                padding: 8px 14px;
-                border: 1px solid #ddd;
-                border-radius: 999px;
-                background: #f7f7f7;
-                cursor: pointer;
-            }
-
-            .category-filter-btn.active {
-                background: #222;
-                color: white;
-            }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#215541">
+    <meta name="description" content="Türkçe ve İngilizce haber bülteni. Gelişmeleri ve orijinal kaynakları tek yerde okuyun.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="AI Haber">
+    <title>Günün bülteni | AI Haber</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icons/favicon-32.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/news.css">
+    <script src="assets/js/news.js" defer></script>
 </head>
 <body>
 
-        <nav>
-            <a href="index.html">Güncel Haberler</a> |
-            <a href="archive.html">Arşiv</a> |
-            <a href="search.html">Arama</a>
-        </nav>
-    <h1>Günün Haberleri</h1>
-    <div class="search-box">
-    <input
-        type="text"
-        id="home-search-input"
-        placeholder="Güncel haberlerde ara..."
-    >
-</div>
-
-<div class="category-filters">
-    <button class="category-filter-btn active" data-category="all">Tümü</button>
-    <button class="category-filter-btn" data-category="ekonomi">Ekonomi</button>
-    <button class="category-filter-btn" data-category="teknoloji">Teknoloji</button>
-    <button class="category-filter-btn" data-category="dünya">Dünya</button>
-    <button class="category-filter-btn" data-category="gümrük">Gümrük</button>
-    <button class="category-filter-btn" data-category="genel">Genel</button>
-</div>
-
-
-    <div class="stats-grid">
-
-        <div class="stat-card">
-            <strong>toplam_haber</strong>
-            <span>20</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>dünya</strong>
-            <span>7</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>genel</strong>
-            <span>10</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>ekonomi</strong>
-            <span>3</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>generated_at</strong>
-            <span>2026-07-28 07:41</span>
-        </div>
-
+<a class="skip-link" href="#content">İçeriğe geç</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AI Haber</a>
+        <nav class="nav-links" aria-label="Ana menü"><a href="index.html" class="active" aria-current="page">Güncel</a><a href="archive.html">Arşiv</a><a href="search.html">Arama</a></nav>
+        <button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button>
     </div>
+</header>
 
-    <h2>🔥 Öne Çıkan Haberler</h2>
-    <ul class="featured-list">
+<nav class="tab-bar" aria-label="Alt menü"><a href="index.html" class="active" aria-current="page"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Güncel</span></a><a href="archive.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M10 12.5h4"/></svg><span>Arşiv</span></a><a href="search.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span>Arama</span></a></nav>
 
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/c4g6k35p34yo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>İran Savaşı'nda kaç ABD askeri öldü, kaçı yaralandı?</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/gundem/bakan-kurumdan-manavgat-paylasimi-milletimizin-yaralarini-sardik-952373.html" target="_blank">
-                <strong>Bakan Kurum'dan 'Manavgat' paylaşımı: Milletimizin yaralarını sardık</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cn8ng0d0q6wo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>AB süreci tıkanan Türkiye Avrupa ile ikili ilişkilere odaklanıyor</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/ekonomi/temmuzda-1588-milyon-liralik-dogal-gaz-destegi-952378.html" target="_blank">
-                <strong>Temmuzda 158,8 milyon liralık doğal gaz desteği</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/ekonomi/gibin-planli-bakim-calismasi-tum-beyannameleri-kapsamiyor-952375.html" target="_blank">
-                <strong>GİB'in planlı bakım çalışması tüm beyannameleri kapsamıyor</strong>
-            </a>
-        </li>
-
-    </ul>
-
-    <h2 class="category-title">DÜNYA</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            i̇ran savaşı'nda kaç abd askeri öldü, kaçı yaralandı?
-            abd savunma bakanlığı pentagon'un 25 temmuz'daki son güncellemesine göre, başkan donald trump'ın şubat ayında i̇ran'a yönelik saldırı emri vermesinden bu yana en az 624 abd askeri personeli yaralandı.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>İran Savaşı'nda kaç ABD askeri öldü, kaçı yaralandı?</h3>
-                    <p>ABD Savunma Bakanlığı Pentagon'un 25 Temmuz'daki son güncellemesine göre, Başkan Donald Trump'ın şubat ayında İran'a yönelik saldırı emri vermesinden bu yana en az 624 ABD askeri personeli yaralandı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c4g6k35p34yo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            ab süreci tıkanan türkiye avrupa ile ikili ilişkilere odaklanıyor
-            avrupa birliği'ne katılım süreci tıkanan ve birliğin yeni savunma girişimlerinin dışında bırakılan türkiye, avrupa ülkeleriyle ikili ilişkilerini derinleştirme stratejisine yönelmiş görünüyor. bbc'nin medya izleme servisi bbc monitoring, türkiye'nin avrupa ülkeleri ile son yıllarda yaptığı anlaşmaları inceledi, bu süreci uzmanlara yorumlattı.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>AB süreci tıkanan Türkiye Avrupa ile ikili ilişkilere odaklanıyor</h3>
-                    <p>Avrupa Birliği'ne katılım süreci tıkanan ve birliğin yeni savunma girişimlerinin dışında bırakılan Türkiye, Avrupa ülkeleriyle ikili ilişkilerini derinleştirme stratejisine yönelmiş görünüyor. BBC'nin medya izleme servisi BBC Monitoring, Türkiye'nin Avrupa ülkeleri ile son yıllarda yaptığı anlaşmaları inceledi, bu süreci uzmanlara yorumlattı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cn8ng0d0q6wo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            gi̇b'in planlı bakım çalışması tüm beyannameleri kapsamıyor
-            gelir i̇daresi başkanlığı (gi̇b), beyanname sisteminde 1-3 ağustos'ta sadece muhtasar ve prim hizmet beyannamesi için hizmet kesintisi yapılacağını, diğer tüm beyannameler için sistemin kesintisiz hizmet vermeye devam edeceğini belirtildi.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>GİB'in planlı bakım çalışması tüm beyannameleri kapsamıyor</h3>
-                    <p>Gelir İdaresi Başkanlığı (GİB), beyanname sisteminde 1-3 Ağustos'ta sadece muhtasar ve prim hizmet beyannamesi için hizmet kesintisi yapılacağını, diğer tüm beyannameler için sistemin kesintisiz hizmet vermeye devam edeceğini belirtildi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/gibin-planli-bakim-calismasi-tum-beyannameleri-kapsamiyor-952375.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            bağlanma kuramı flört dünyasını yeniden şekillendiriyor
-            bağlanma kuramı şu sıralar her yerde, peki bu kuram nedir ve ilişkilerinizi geliştirmek için nasıl kullanabilirsiniz?
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Bağlanma kuramı flört dünyasını yeniden şekillendiriyor</h3>
-                    <p>Bağlanma kuramı şu sıralar her yerde, peki bu kuram nedir ve ilişkilerinizi geliştirmek için nasıl kullanabilirsiniz?</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cdrv5g20lx5o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            trump'tan f-35 çıkışı: 'kimse bana ne satıp satmamamız gerektiğini söyleyemez'
-            abd başkanı donald trump, i̇srail başbakanı netanyahu'nun, abd'nin türkiye'ye f-35 satışına karşı çıkması konusunda, "kimse bana kime neyi satıp satmamamız gerektiğini söyleyemez" dedi.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Trump'tan F-35 çıkışı: 'Kimse bana ne satıp satmamamız gerektiğini söyleyemez'</h3>
-                    <p>ABD Başkanı Donald Trump, İsrail Başbakanı Netanyahu'nun, ABD'nin Türkiye'ye F-35 satışına karşı çıkması konusunda, "Kimse bana kime neyi satıp satmamamız gerektiğini söyleyemez" dedi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c33y078x83zo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            diyanet'ten hacı adaylarına uyarı
-            diyanet i̇şleri başkanlığı, hacı adaylarının vize alabilmeleri için pasaport geçerlilik süresinin en az 20 kasım 2027'ye kadar olması gerektiğini açıkladı.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Diyanet'ten hacı adaylarına uyarı</h3>
-                    <p>Diyanet İşleri Başkanlığı, hacı adaylarının vize alabilmeleri için pasaport geçerlilik süresinin en az 20 Kasım 2027'ye kadar olması gerektiğini açıkladı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/diyanetten-haci-adaylarina-uyari-952377.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            abd'nin wisconsin eyaletindeki kasırga nedeniyle 30 binden fazla ev elektriksiz kaldı
-            abd'nin wisconsin eyaletinde etkili olan kasırga, 30 binden fazla evde elektrik kesintisine yol açtı.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>ABD'nin Wisconsin eyaletindeki kasırga nedeniyle 30 binden fazla ev elektriksiz kaldı</h3>
-                    <p>ABD'nin Wisconsin eyaletinde etkili olan kasırga, 30 binden fazla evde elektrik kesintisine yol açtı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/abdnin-wisconsin-eyaletindeki-kasirga-nedeniyle-30-binden-fazla-ev-elektriksiz-kaldi-952380.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">GENEL</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            bakan kurum'dan 'manavgat' paylaşımı: milletimizin yaralarını sardık
-            çevre, şehircilik ve i̇klim değişikliği bakanı murat kurum, 2021 manavgat yangınının yıl dönümünde hayatını kaybedenleri anarak, "devlet olarak yaraları sardık. 1 yılda yaptığımız yuvalarda şimdi huzur var" dedi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Bakan Kurum'dan 'Manavgat' paylaşımı: Milletimizin yaralarını sardık</h3>
-                    <p>Çevre, Şehircilik ve İklim Değişikliği Bakanı Murat Kurum, 2021 Manavgat yangınının yıl dönümünde hayatını kaybedenleri anarak, "Devlet olarak yaraları sardık. 1 yılda yaptığımız yuvalarda şimdi huzur var" dedi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/bakan-kurumdan-manavgat-paylasimi-milletimizin-yaralarini-sardik-952373.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            temmuzda 158,8 milyon liralık doğal gaz desteği
-            aile ve sosyal hizmetler bakanı mahinur özdemir göktaş, düzenli doğal gaz tüketim desteği kapsamında 2026 yılı temmuz döneminde 504 bin 638 hak sahibine toplam 158 milyon 836 bin lira ödeme yapıldığını açıkladı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Temmuzda 158,8 milyon liralık doğal gaz desteği</h3>
-                    <p>Aile ve Sosyal Hizmetler Bakanı Mahinur Özdemir Göktaş, Düzenli Doğal Gaz Tüketim Desteği kapsamında 2026 yılı temmuz döneminde 504 bin 638 hak sahibine toplam 158 milyon 836 bin lira ödeme yapıldığını açıkladı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/temmuzda-1588-milyon-liralik-dogal-gaz-destegi-952378.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            'ateş bulutları' ve 'yangın fırtınaları': orman yangınları nasıl daha ölümcül hale geliyor?
-            bazı şiddetli orman yangınları, nasa'nın "ateş püsküren bulut ejderhası" olarak adlandırdığı pirokümülonimbus bulutlarının oluşmasına neden oluyor. bu da yangınlarla mücadeleyi daha da güçleştiriyor.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>'Ateş bulutları' ve 'yangın fırtınaları': Orman yangınları nasıl daha ölümcül hale geliyor?</h3>
-                    <p>Bazı şiddetli orman yangınları, NASA'nın "ateş püsküren bulut ejderhası" olarak adlandırdığı pirokümülonimbus bulutlarının oluşmasına neden oluyor. Bu da yangınlarla mücadeleyi daha da güçleştiriyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c07r1kndxjgo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            irak'ın yeni başbakanı türkiye'ye gidiyor: gündemdeki konular neler?
-            irak’ın yeni başbakanı ali zeydi, göreve gelmesinin ardından üçüncü yurt dışını ziyaretini türkiye’ye gerçekleştirecek. ziyarette öne çıkması beklenen konuları inceledik.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Irak'ın yeni başbakanı Türkiye'ye gidiyor: Gündemdeki konular neler?</h3>
-                    <p>Irak’ın yeni Başbakanı Ali Zeydi, göreve gelmesinin ardından üçüncü yurt dışını ziyaretini Türkiye’ye gerçekleştirecek. Ziyarette öne çıkması beklenen konuları inceledik.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cvgwn29yqjyo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            bahçeli'den kılıçdaroğlu ve özel'e çağrı: 'siyasi mücadele şahsi hesaplaşmanın dışına çıkarılmalı'
-            mhp lideri devlet bahçeli, cumhuriyet halk partisi lideri kemal kılıçdaroğlu ve yeni parti lideri özgür özel'e iki parti arasındaki tartışmaları "türkiye'nin ana gündem maddesi haline getirmeme" çağrısı yaptı.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Bahçeli'den Kılıçdaroğlu ve Özel'e çağrı: 'Siyasi mücadele şahsi hesaplaşmanın dışına çıkarılmalı'</h3>
-                    <p>MHP lideri Devlet Bahçeli, Cumhuriyet Halk Partisi lideri Kemal Kılıçdaroğlu ve Yeni Parti lideri Özgür Özel'e iki parti arasındaki tartışmaları "Türkiye'nin ana gündem maddesi haline getirmeme" çağrısı yaptı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c2dked68g93o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            fransa ve i̇spanya'da orman yangınları devam ediyor: 'söndürmek aylar sürebilir'
-            fransa ulusal i̇tfaiye federasyonu sözcüsü david annotel yangının haftalarca süreceğini tahmin ettiklerini, tam anlamıyla söndürülmesinin ise aylar alacağını söyledi.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Fransa ve İspanya'da orman yangınları devam ediyor: 'Söndürmek aylar sürebilir'</h3>
-                    <p>Fransa Ulusal İtfaiye Federasyonu Sözcüsü David Annotel yangının haftalarca süreceğini tahmin ettiklerini, tam anlamıyla söndürülmesinin ise aylar alacağını söyledi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cdx71e1g114o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            kamu kurumlarının kişisel veri paylaşımına kvkk düzenlemesi
-            kvkk, kamu tüzel kişiliğini haiz veri sorumlularının internet ortamında kişisel veri paylaşımına ilişkin ilke kararı aldı. kararda, internet ortamında yayımlanan belgelerde amacın gerektirmediği kişisel verilere yer verilmemesi, gerekli teknik ve idari tedbirlerin alınması gerektiği belirtildi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Kamu kurumlarının kişisel veri paylaşımına KVKK düzenlemesi</h3>
-                    <p>KVKK, kamu tüzel kişiliğini haiz veri sorumlularının internet ortamında kişisel veri paylaşımına ilişkin ilke kararı aldı. Kararda, internet ortamında yayımlanan belgelerde amacın gerektirmediği kişisel verilere yer verilmemesi, gerekli teknik ve idari tedbirlerin alınması gerektiği belirtildi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/kamu-kurumlarinin-kisisel-veri-paylasimina-kvkk-duzenlemesi-952381.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            ahbap derneği'ne kayyum atandı
-            i̇stanbul cumhuriyet başsavcılığı tarafından yürütülen soruşturma kapsamında ahbap derneği'ne kayyum atandı. derneğin tüm mal varlığının idare yetkisi kayyum yönetimine devredildi.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Ahbap Derneği'ne kayyum atandı</h3>
-                    <p>İstanbul Cumhuriyet Başsavcılığı tarafından yürütülen soruşturma kapsamında Ahbap Derneği'ne kayyum atandı. Derneğin tüm mal varlığının idare yetkisi kayyum yönetimine devredildi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c934g0n55p9o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            altın fiyatlarında son durum
-            gram altın, güne düşüşle başlamasının ardından 6 bin 169 liradan işlem görüyor.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Altın fiyatlarında son durum</h3>
-                    <p>Gram altın, güne düşüşle başlamasının ardından 6 bin 169 liradan işlem görüyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/altin-fiyatlarinda-son-durum-952376.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            14 ilde narko kapan operasyonu: 382 gözaltı
-            gaziantep merkezli 14 ilde düzenlenen “narko kapan" operasyonunda şu ana kadar 382 şüpheli gözaltına alınırken 4’ü yurt dışında firari olmak üzere kalan 91 şüpheliye yönelik işlemler sürüyor.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>14 ilde Narko Kapan operasyonu: 382 gözaltı</h3>
-                    <p>Gaziantep merkezli 14 ilde düzenlenen “Narko Kapan" operasyonunda şu ana kadar 382 şüpheli gözaltına alınırken 4’ü yurt dışında firari olmak üzere kalan 91 şüpheliye yönelik işlemler sürüyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/14-ilde-narko-kapan-operasyonu-382-gozalti-952372.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">EKONOMI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            bakanlıktan tüketicilere servis ücreti uyarısı
-            ticaret bakanlığı, vatandaşların alışveriş ve hizmet alma süreçlerinde sık karşılaşabilecekleri uygulamalara ilişkin temel hususlara yönelik hatırlatmada bulunarak, restoran, kafe ve benzeri işletmelerde servis, masa, kuver ücreti veya benzeri adlarla, fiyat listesinde yer almayan ilave ücretin talep edilemeyeceğini açıkladı.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Bakanlıktan tüketicilere servis ücreti uyarısı</h3>
-                    <p>Ticaret Bakanlığı, vatandaşların alışveriş ve hizmet alma süreçlerinde sık karşılaşabilecekleri uygulamalara ilişkin temel hususlara yönelik hatırlatmada bulunarak, restoran, kafe ve benzeri işletmelerde servis, masa, kuver ücreti veya benzeri adlarla, fiyat listesinde yer almayan ilave ücretin talep edilemeyeceğini açıkladı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/bakanliktan-tuketicilere-servis-ucreti-uyarisi-952374.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            johnson & johnson'dan bebek pudrası davalarına 5.5 milyar dolar tazminat teklifi
-            önerilen anlaşma, talk pudrası ürünlerinin kansere neden olduğu iddiaları üzerine yıllardır süren hukuki mücadeleyi sona erdirmeyi amaçlıyor.
-            ekonomi
-            bbc türkçe
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Johnson & Johnson'dan bebek pudrası davalarına 5.5 milyar dolar tazminat teklifi</h3>
-                    <p>Önerilen anlaşma, talk pudrası ürünlerinin kansere neden olduğu iddiaları üzerine yıllardır süren hukuki mücadeleyi sona erdirmeyi amaçlıyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/clyjgg8zvmro?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            borsa güne 13.786,47 puandan başladı
-            borsa i̇stanbul'da bist 100 endeksi, güne yüzde 0,08 yükselişle 13.786,47 puandan başladı.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Borsa güne 13.786,47 puandan başladı</h3>
-                    <p>Borsa İstanbul'da BIST 100 endeksi, güne yüzde 0,08 yükselişle 13.786,47 puandan başladı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/borsa-gune-1378647-puandan-basladi-952379.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-        <script>
-            const homeSearchInput = document.querySelector("#home-search-input");
-            const newsCards = document.querySelectorAll(".news-card");
-            const categoryButtons = document.querySelectorAll(".category-filter-btn");
-
-            let selectedCategory = "all";
-
-            function filterNews() {
-                const query = homeSearchInput.value.toLowerCase();
-
-                newsCards.forEach(function (card) {
-                    const text = card.dataset.search || "";
-                    const category = card.dataset.category || "genel";
-
-                    const matchesSearch = text.includes(query);
-                    const matchesCategory =
-                        selectedCategory === "all" || category === selectedCategory;
-
-                    if (matchesSearch && matchesCategory) {
-                        card.style.display = "block";
-                    } else {
-                        card.style.display = "none";
-                    }
-                });
-            }
-
-            homeSearchInput.addEventListener("input", filterNews);
-
-            categoryButtons.forEach(function (button) {
-                button.addEventListener("click", function () {
-                    categoryButtons.forEach(function (btn) {
-                        btn.classList.remove("active");
-                    });
-
-                    button.classList.add("active");
-                    selectedCategory = button.dataset.category;
-
-                    filterNews();
-                });
-            });
-        </script>
-
-    </body>
-    </html>
+<main id="content" class="site-wrapper" tabindex="-1">
+    <header class="hero">
+        <div><p class="hero-date">HABER BÜLTENİ</p><h1>Günün bülteni</h1></div>
+        <div class="edition-meta"><time datetime="2026-07-28">28 Temmuz 2026</time><span>20 haber</span><a class="edition-subscribe" href="#bulten">Bültene abone ol</a></div>
+    </header>
     
+    
+<section class="edition-stories" data-brief-lang="tr" aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Dünya</p>
+            <h2 lang="tr">İran Savaşı&#x27;nda kaç ABD askeri öldü, kaçı yaralandı?</h2>
+            <p lang="tr">ABD Savunma Bakanlığı Pentagon&#x27;un 25 Temmuz&#x27;daki son güncellemesine göre, Başkan Donald Trump&#x27;ın şubat ayında İran&#x27;a yönelik saldırı emri vermesinden bu yana en az 624 ABD askeri personeli yaralandı.</p>
+            <div class="card-footer"><span class="source">BBC Türkçe · 28.07.2026 05:49</span>
+            <a class="read-link" href="https://www.bbc.com/turkce/articles/c4g6k35p34yo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/gundem/bakan-kurumdan-manavgat-paylasimi-milletimizin-yaralarini-sardik-952373.html" target="_blank" rel="noopener">Bakan Kurum&#x27;dan &#x27;Manavgat&#x27; paylaşımı: Milletimizin yaralarını sardık</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/cn8ng0d0q6wo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">AB süreci tıkanan Türkiye Avrupa ile ikili ilişkilere odaklanıyor</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/ekonomi/temmuzda-1588-milyon-liralik-dogal-gaz-destegi-952378.html" target="_blank" rel="noopener">Temmuzda 158,8 milyon liralık doğal gaz desteği</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/ekonomi/gibin-planli-bakim-calismasi-tum-beyannameleri-kapsamiyor-952375.html" target="_blank" rel="noopener">GİB&#x27;in planlı bakım çalışması tüm beyannameleri kapsamıyor</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+    <section class="feed-tools" aria-labelledby="feed-title">
+        <h2 id="feed-title">Haber akışı</h2>
+        <div class="search-box">
+            <span class="search-icon" aria-hidden="true">Ara</span>
+            <label class="sr-only" for="home-search-input">Bu bültende ara</label>
+            <input type="search" id="home-search-input" placeholder="Bu bültende ara">
+        </div>
+        
+<section class="lang-panel" id="panel-tr" data-lang="tr" aria-label="Türkçe haberler">
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">19</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="genel">Genel <span class="count">6</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">5</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">7</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="teknoloji">Teknoloji <span class="count">1</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Genel</h3><span class="category-count">6 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="bakan kurum&#x27;dan &#x27;manavgat&#x27; paylaşimi: milletimizin yaralarini sardik çevre, şehircilik ve iklim değişikliği bakani murat kurum, 2021 manavgat yangininin yil dönümünde hayatini kaybedenleri anarak, &quot;devlet olarak yaralari sardik. 1 yilda yaptiğimiz yuvalarda şimdi huzur var&quot; dedi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Bakan Kurum&#x27;dan &#x27;Manavgat&#x27; paylaşımı: Milletimizin yaralarını sardık</h3>
+            <p>Çevre, Şehircilik ve İklim Değişikliği Bakanı Murat Kurum, 2021 Manavgat yangınının yıl dönümünde hayatını kaybedenleri anarak, &quot;Devlet olarak yaraları sardık. 1 yılda yaptığımız yuvalarda şimdi huzur var&quot; dedi.</p>
+            <div class="source">TRT Haber · 28.07.2026 09:06</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/bakan-kurumdan-manavgat-paylasimi-milletimizin-yaralarini-sardik-952373.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="bağlanma kurami flört dünyasini yeniden şekillendiriyor bağlanma kurami şu siralar her yerde, peki bu kuram nedir ve ilişkilerinizi geliştirmek için nasil kullanabilirsiniz? genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Bağlanma kuramı flört dünyasını yeniden şekillendiriyor</h3>
+            <p>Bağlanma kuramı şu sıralar her yerde, peki bu kuram nedir ve ilişkilerinizi geliştirmek için nasıl kullanabilirsiniz?</p>
+            <div class="source">BBC Türkçe · 28.07.2026 06:44</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cdrv5g20lx5o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="bahçeli&#x27;den kiliçdaroğlu ve özel&#x27;e çağri: &#x27;siyasi mücadele şahsi hesaplaşmanin dişina çikarilmali&#x27; mhp lideri devlet bahçeli, cumhuriyet halk partisi lideri kemal kiliçdaroğlu ve yeni parti lideri özgür özel&#x27;e iki parti arasindaki tartişmalari &quot;türkiye&#x27;nin ana gündem maddesi haline getirmeme&quot; çağrisi yapti. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Bahçeli&#x27;den Kılıçdaroğlu ve Özel&#x27;e çağrı: &#x27;Siyasi mücadele şahsi hesaplaşmanın dışına çıkarılmalı&#x27;</h3>
+            <p>MHP lideri Devlet Bahçeli, Cumhuriyet Halk Partisi lideri Kemal Kılıçdaroğlu ve Yeni Parti lideri Özgür Özel&#x27;e iki parti arasındaki tartışmaları &quot;Türkiye&#x27;nin ana gündem maddesi haline getirmeme&quot; çağrısı yaptı.</p>
+            <div class="source">BBC Türkçe · 27.07.2026 18:10</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c2dked68g93o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="diyanet&#x27;ten haci adaylarina uyari diyanet işleri başkanliği, haci adaylarinin vize alabilmeleri için pasaport geçerlilik süresinin en az 20 kasim 2027&#x27;ye kadar olmasi gerektiğini açikladi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Diyanet&#x27;ten hacı adaylarına uyarı</h3>
+            <p>Diyanet İşleri Başkanlığı, hacı adaylarının vize alabilmeleri için pasaport geçerlilik süresinin en az 20 Kasım 2027&#x27;ye kadar olması gerektiğini açıkladı.</p>
+            <div class="source">TRT Haber · 28.07.2026 10:06</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/diyanetten-haci-adaylarina-uyari-952377.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="ahbap derneği&#x27;ne kayyum atandi istanbul cumhuriyet başsavciliği tarafindan yürütülen soruşturma kapsaminda ahbap derneği&#x27;ne kayyum atandi. derneğin tüm mal varliğinin idare yetkisi kayyum yönetimine devredildi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Ahbap Derneği&#x27;ne kayyum atandı</h3>
+            <p>İstanbul Cumhuriyet Başsavcılığı tarafından yürütülen soruşturma kapsamında Ahbap Derneği&#x27;ne kayyum atandı. Derneğin tüm mal varlığının idare yetkisi kayyum yönetimine devredildi.</p>
+            <div class="source">BBC Türkçe · 27.07.2026 20:45</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c934g0n55p9o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="14 ilde narko kapan operasyonu: 382 gözalti gaziantep merkezli 14 ilde düzenlenen “narko kapan&quot; operasyonunda şu ana kadar 382 şüpheli gözaltina alinirken 4’ü yurt dişinda firari olmak üzere kalan 91 şüpheliye yönelik işlemler sürüyor. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>14 ilde Narko Kapan operasyonu: 382 gözaltı</h3>
+            <p>Gaziantep merkezli 14 ilde düzenlenen “Narko Kapan&quot; operasyonunda şu ana kadar 382 şüpheli gözaltına alınırken 4’ü yurt dışında firari olmak üzere kalan 91 şüpheliye yönelik işlemler sürüyor.</p>
+            <div class="source">TRT Haber · 28.07.2026 09:00</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/14-ilde-narko-kapan-operasyonu-382-gozalti-952372.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">5 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="ab süreci tikanan türkiye avrupa ile ikili ilişkilere odaklaniyor avrupa birliği&#x27;ne katilim süreci tikanan ve birliğin yeni savunma girişimlerinin dişinda birakilan türkiye, avrupa ülkeleriyle ikili ilişkilerini derinleştirme stratejisine yönelmiş görünüyor. bbc&#x27;nin medya izleme servisi bbc monitoring, türkiye&#x27;nin avrupa ülkeleri ile son yillarda yaptiği anlaşmalari inceledi, bu süreci uzmanlara yorumlatti. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>AB süreci tıkanan Türkiye Avrupa ile ikili ilişkilere odaklanıyor</h3>
+            <p>Avrupa Birliği&#x27;ne katılım süreci tıkanan ve birliğin yeni savunma girişimlerinin dışında bırakılan Türkiye, Avrupa ülkeleriyle ikili ilişkilerini derinleştirme stratejisine yönelmiş görünüyor. BBC&#x27;nin medya izleme servisi BBC Monitoring, Türkiye&#x27;nin Avrupa ülkeleri ile son yıllarda yaptığı anlaşmaları inceledi, bu süreci uzmanlara yorumlattı.</p>
+            <div class="source">BBC Türkçe · 28.07.2026 05:46</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cn8ng0d0q6wo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="trump&#x27;tan f-35 çikişi: &#x27;kimse bana ne satip satmamamiz gerektiğini söyleyemez&#x27; abd başkani donald trump, israil başbakani netanyahu&#x27;nun, abd&#x27;nin türkiye&#x27;ye f-35 satişina karşi çikmasi konusunda, &quot;kimse bana kime neyi satip satmamamiz gerektiğini söyleyemez&quot; dedi. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Trump&#x27;tan F-35 çıkışı: &#x27;Kimse bana ne satıp satmamamız gerektiğini söyleyemez&#x27;</h3>
+            <p>ABD Başkanı Donald Trump, İsrail Başbakanı Netanyahu&#x27;nun, ABD&#x27;nin Türkiye&#x27;ye F-35 satışına karşı çıkması konusunda, &quot;Kimse bana kime neyi satıp satmamamız gerektiğini söyleyemez&quot; dedi.</p>
+            <div class="source">BBC Türkçe · 27.07.2026 21:21</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c33y078x83zo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="irak&#x27;in yeni başbakani türkiye&#x27;ye gidiyor: gündemdeki konular neler? irak’in yeni başbakani ali zeydi, göreve gelmesinin ardindan üçüncü yurt dişini ziyaretini türkiye’ye gerçekleştirecek. ziyarette öne çikmasi beklenen konulari inceledik. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Irak&#x27;ın yeni başbakanı Türkiye&#x27;ye gidiyor: Gündemdeki konular neler?</h3>
+            <p>Irak’ın yeni Başbakanı Ali Zeydi, göreve gelmesinin ardından üçüncü yurt dışını ziyaretini Türkiye’ye gerçekleştirecek. Ziyarette öne çıkması beklenen konuları inceledik.</p>
+            <div class="source">BBC Türkçe · 28.07.2026 06:37</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cvgwn29yqjyo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="fransa ve ispanya&#x27;da orman yanginlari devam ediyor: &#x27;söndürmek aylar sürebilir&#x27; fransa ulusal itfaiye federasyonu sözcüsü david annotel yanginin haftalarca süreceğini tahmin ettiklerini, tam anlamiyla söndürülmesinin ise aylar alacağini söyledi. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Fransa ve İspanya&#x27;da orman yangınları devam ediyor: &#x27;Söndürmek aylar sürebilir&#x27;</h3>
+            <p>Fransa Ulusal İtfaiye Federasyonu Sözcüsü David Annotel yangının haftalarca süreceğini tahmin ettiklerini, tam anlamıyla söndürülmesinin ise aylar alacağını söyledi.</p>
+            <div class="source">BBC Türkçe · 27.07.2026 15:05</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cdx71e1g114o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="abd&#x27;nin wisconsin eyaletindeki kasirga nedeniyle 30 binden fazla ev elektriksiz kaldi abd&#x27;nin wisconsin eyaletinde etkili olan kasirga, 30 binden fazla evde elektrik kesintisine yol açti. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>ABD&#x27;nin Wisconsin eyaletindeki kasırga nedeniyle 30 binden fazla ev elektriksiz kaldı</h3>
+            <p>ABD&#x27;nin Wisconsin eyaletinde etkili olan kasırga, 30 binden fazla evde elektrik kesintisine yol açtı.</p>
+            <div class="source">TRT Haber · 28.07.2026 10:31</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/abdnin-wisconsin-eyaletindeki-kasirga-nedeniyle-30-binden-fazla-ev-elektriksiz-kaldi-952380.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">7 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="temmuzda 158,8 milyon liralik doğal gaz desteği aile ve sosyal hizmetler bakani mahinur özdemir göktaş, düzenli doğal gaz tüketim desteği kapsaminda 2026 yili temmuz döneminde 504 bin 638 hak sahibine toplam 158 milyon 836 bin lira ödeme yapildiğini açikladi. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Temmuzda 158,8 milyon liralık doğal gaz desteği</h3>
+            <p>Aile ve Sosyal Hizmetler Bakanı Mahinur Özdemir Göktaş, Düzenli Doğal Gaz Tüketim Desteği kapsamında 2026 yılı temmuz döneminde 504 bin 638 hak sahibine toplam 158 milyon 836 bin lira ödeme yapıldığını açıkladı.</p>
+            <div class="source">TRT Haber · 28.07.2026 10:08</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/temmuzda-1588-milyon-liralik-dogal-gaz-destegi-952378.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="gib&#x27;in planli bakim çalişmasi tüm beyannameleri kapsamiyor gelir idaresi başkanliği (gib), beyanname sisteminde 1-3 ağustos&#x27;ta sadece muhtasar ve prim hizmet beyannamesi için hizmet kesintisi yapilacağini, diğer tüm beyannameler için sistemin kesintisiz hizmet vermeye devam edeceğini belirtildi. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>GİB&#x27;in planlı bakım çalışması tüm beyannameleri kapsamıyor</h3>
+            <p>Gelir İdaresi Başkanlığı (GİB), beyanname sisteminde 1-3 Ağustos&#x27;ta sadece muhtasar ve prim hizmet beyannamesi için hizmet kesintisi yapılacağını, diğer tüm beyannameler için sistemin kesintisiz hizmet vermeye devam edeceğini belirtildi.</p>
+            <div class="source">TRT Haber · 28.07.2026 09:50</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/gibin-planli-bakim-calismasi-tum-beyannameleri-kapsamiyor-952375.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="bakanliktan tüketicilere servis ücreti uyarisi ticaret bakanliği, vatandaşlarin alişveriş ve hizmet alma süreçlerinde sik karşilaşabilecekleri uygulamalara ilişkin temel hususlara yönelik hatirlatmada bulunarak, restoran, kafe ve benzeri işletmelerde servis, masa, kuver ücreti veya benzeri adlarla, fiyat listesinde yer almayan ilave ücretin talep edilemeyeceğini açikladi. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Bakanlıktan tüketicilere servis ücreti uyarısı</h3>
+            <p>Ticaret Bakanlığı, vatandaşların alışveriş ve hizmet alma süreçlerinde sık karşılaşabilecekleri uygulamalara ilişkin temel hususlara yönelik hatırlatmada bulunarak, restoran, kafe ve benzeri işletmelerde servis, masa, kuver ücreti veya benzeri adlarla, fiyat listesinde yer almayan ilave ücretin talep edilemeyeceğini açıkladı.</p>
+            <div class="source">TRT Haber · 28.07.2026 09:37</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/bakanliktan-tuketicilere-servis-ucreti-uyarisi-952374.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="johnson &amp; johnson&#x27;dan bebek pudrasi davalarina 5.5 milyar dolar tazminat teklifi önerilen anlaşma, talk pudrasi ürünlerinin kansere neden olduğu iddialari üzerine yillardir süren hukuki mücadeleyi sona erdirmeyi amaçliyor. ekonomi bbc türkçe"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Johnson &amp; Johnson&#x27;dan bebek pudrası davalarına 5.5 milyar dolar tazminat teklifi</h3>
+            <p>Önerilen anlaşma, talk pudrası ürünlerinin kansere neden olduğu iddiaları üzerine yıllardır süren hukuki mücadeleyi sona erdirmeyi amaçlıyor.</p>
+            <div class="source">BBC Türkçe · 28.07.2026 07:21</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/clyjgg8zvmro?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="kamu kurumlarinin kişisel veri paylaşimina kvkk düzenlemesi kvkk, kamu tüzel kişiliğini haiz veri sorumlularinin internet ortaminda kişisel veri paylaşimina ilişkin ilke karari aldi. kararda, internet ortaminda yayimlanan belgelerde amacin gerektirmediği kişisel verilere yer verilmemesi, gerekli teknik ve idari tedbirlerin alinmasi gerektiği belirtildi. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Kamu kurumlarının kişisel veri paylaşımına KVKK düzenlemesi</h3>
+            <p>KVKK, kamu tüzel kişiliğini haiz veri sorumlularının internet ortamında kişisel veri paylaşımına ilişkin ilke kararı aldı. Kararda, internet ortamında yayımlanan belgelerde amacın gerektirmediği kişisel verilere yer verilmemesi, gerekli teknik ve idari tedbirlerin alınması gerektiği belirtildi.</p>
+            <div class="source">TRT Haber · 28.07.2026 10:32</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/kamu-kurumlarinin-kisisel-veri-paylasimina-kvkk-duzenlemesi-952381.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="borsa güne 13.786,47 puandan başladi borsa istanbul&#x27;da bist 100 endeksi, güne yüzde 0,08 yükselişle 13.786,47 puandan başladi. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Borsa güne 13.786,47 puandan başladı</h3>
+            <p>Borsa İstanbul&#x27;da BIST 100 endeksi, güne yüzde 0,08 yükselişle 13.786,47 puandan başladı.</p>
+            <div class="source">TRT Haber · 28.07.2026 10:12</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/borsa-gune-1378647-puandan-basladi-952379.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="altin fiyatlarinda son durum gram altin, güne düşüşle başlamasinin ardindan 6 bin 169 liradan işlem görüyor. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Altın fiyatlarında son durum</h3>
+            <p>Gram altın, güne düşüşle başlamasının ardından 6 bin 169 liradan işlem görüyor.</p>
+            <div class="source">TRT Haber · 28.07.2026 09:55</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/altin-fiyatlarinda-son-durum-952376.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Teknoloji</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="&#x27;ateş bulutlari&#x27; ve &#x27;yangin firtinalari&#x27;: orman yanginlari nasil daha ölümcül hale geliyor? bazi şiddetli orman yanginlari, nasa&#x27;nin &quot;ateş püsküren bulut ejderhasi&quot; olarak adlandirdiği pirokümülonimbus bulutlarinin oluşmasina neden oluyor. bu da yanginlarla mücadeleyi daha da güçleştiriyor. teknoloji bbc türkçe"
+            data-category="teknoloji"
+            lang="tr"
+        >
+            
+            <p class="category-label">Teknoloji</p>
+            <h3>&#x27;Ateş bulutları&#x27; ve &#x27;yangın fırtınaları&#x27;: Orman yangınları nasıl daha ölümcül hale geliyor?</h3>
+            <p>Bazı şiddetli orman yangınları, NASA&#x27;nın &quot;ateş püsküren bulut ejderhası&quot; olarak adlandırdığı pirokümülonimbus bulutlarının oluşmasına neden oluyor. Bu da yangınlarla mücadeleyi daha da güçleştiriyor.</p>
+            <div class="source">BBC Türkçe · 28.07.2026 05:53</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c07r1kndxjgo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section>
+</section>
+
+    </section>
+    
+    <section id="bulten" class="subscribe-box">
+        <h2>Günlük bülten</h2>
+        <p>Günün öne çıkan haberleri e-postana gelsin.</p>
+        <form class="subscribe-form" action="https://buttondown.com/api/emails/embed-subscribe/korhan" method="post" target="_blank">
+            <label class="sr-only" for="bd-email">E-posta adresin</label>
+            <input id="bd-email" type="email" name="email" placeholder="ornek@mail.com" autocomplete="email" required>
+            <button type="submit">Abone ol</button>
+        </form>
+        <p class="subscribe-note">Aboneliği e-postadan onaylayabilir, istediğin zaman iptal edebilirsin.</p>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>AI Haber · RSS kaynaklarından otomatik derlenir</div>
+            <div class="footer-links"><a href="https://github.com/mithdreamer/ai-news-system">GitHub</a> · Korhan ÖRS</div>
+        </div>
+    </footer>
+
+<div id="ios-install-hint" class="ios-hint" hidden>
+    Ana ekrana eklemek için Paylaş <span aria-hidden="true">⎋</span> menüsünden
+    <strong>“Ana Ekrana Ekle”</strong>yi seçin.
+    <button type="button" class="ios-hint-close" aria-label="Kapat">✕</button>
+</div>
+
+</main>
+
+</body>
+</html>

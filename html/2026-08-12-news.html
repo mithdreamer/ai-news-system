@@ -1,585 +1,381 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Günün Haberleri</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 1000px;
-            margin: 40px auto;
-            line-height: 1.6;
-        }
-
-        .stats-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            border: 1px solid #ddd;
-            padding: 12px 20px;
-            border-radius: 8px;
-            min-width: 140px;
-            background: #f7f7f7;
-        }
-
-        .stat-card strong {
-            display: block;
-            color: #444;
-        }
-
-        .stat-card span {
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .featured-list {
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 16px 24px;
-            background: #fafafa;
-            margin-bottom: 35px;
-        }
-
-        .featured-list li {
-            margin-bottom: 8px;
-        }
-
-        .category-title {
-            margin-top: 40px;
-            border-bottom: 2px solid #222;
-            padding-bottom: 6px;
-        }
-
-        .news-card {
-            border: 1px solid #ddd;
-            padding: 16px;
-            margin-bottom: 16px;
-            border-radius: 8px;
-        }
-
-        .news-card h3 {
-            margin-top: 0;
-        }
-
-        .source {
-            font-size: 13px;
-            color: #777;
-            margin-bottom: 8px;
-        }
-
-        a {
-            color: #0066cc;
-        }
-        .search-box {
-    margin: 25px 0;
-    }
-
-        .search-box input {
-            width: 100%;
-            padding: 12px 14px;
-            font-size: 16px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-        }
-
-            .category-filters {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-                margin: 20px 0 30px;
-            }
-
-            .category-filter-btn {
-                padding: 8px 14px;
-                border: 1px solid #ddd;
-                border-radius: 999px;
-                background: #f7f7f7;
-                cursor: pointer;
-            }
-
-            .category-filter-btn.active {
-                background: #222;
-                color: white;
-            }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#215541">
+    <meta name="description" content="Türkçe ve İngilizce haber bülteni. Gelişmeleri ve orijinal kaynakları tek yerde okuyun.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="AI Haber">
+    <title>Günün bülteni | AI Haber</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icons/favicon-32.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/news.css">
+    <script src="assets/js/news.js" defer></script>
 </head>
 <body>
 
-        <nav>
-            <a href="index.html">Güncel Haberler</a> |
-            <a href="archive.html">Arşiv</a> |
-            <a href="search.html">Arama</a>
-        </nav>
-    <h1>Günün Haberleri</h1>
-    <div class="search-box">
-    <input
-        type="text"
-        id="home-search-input"
-        placeholder="Güncel haberlerde ara..."
-    >
-</div>
-
-<div class="category-filters">
-    <button class="category-filter-btn active" data-category="all">Tümü</button>
-    <button class="category-filter-btn" data-category="ekonomi">Ekonomi</button>
-    <button class="category-filter-btn" data-category="teknoloji">Teknoloji</button>
-    <button class="category-filter-btn" data-category="dünya">Dünya</button>
-    <button class="category-filter-btn" data-category="gümrük">Gümrük</button>
-    <button class="category-filter-btn" data-category="genel">Genel</button>
-</div>
-
-
-    <div class="stats-grid">
-
-        <div class="stat-card">
-            <strong>toplam_haber</strong>
-            <span>20</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>ekonomi</strong>
-            <span>3</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>teknoloji</strong>
-            <span>2</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>genel</strong>
-            <span>12</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>spor</strong>
-            <span>2</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>dünya</strong>
-            <span>1</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>generated_at</strong>
-            <span>2026-08-12 06:17</span>
-        </div>
-
+<a class="skip-link" href="#content">İçeriğe geç</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AI Haber</a>
+        <nav class="nav-links" aria-label="Ana menü"><a href="index.html" class="active" aria-current="page">Güncel</a><a href="archive.html">Arşiv</a><a href="search.html">Arama</a></nav>
+        <button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button>
     </div>
+</header>
 
-    <h2>🔥 Öne Çıkan Haberler</h2>
-    <ul class="featured-list">
+<nav class="tab-bar" aria-label="Alt menü"><a href="index.html" class="active" aria-current="page"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Güncel</span></a><a href="archive.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M10 12.5h4"/></svg><span>Arşiv</span></a><a href="search.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span>Arama</span></a></nav>
 
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/c2359xg13z9o?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>İran, ABD ve İsrail ile savaşı ne kadar sürdürebilir?</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/dunya/ilo-kuresel-genc-issizligi-son-bir-yilda-artti-sebebi-yapay-zeka-953711.html" target="_blank">
-                <strong>ILO: Küresel genç işsizliği son bir yılda arttı, sebebi yapay zeka</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/dunya/spotify-muzisyen-profillerine-yapay-zeka-rozeti-getiriyor-953709.html" target="_blank">
-                <strong>Spotify müzisyen profillerine Yapay Zeka rozeti getiriyor</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/dunya/yapay-zekaya-guvenen-ciftci-25-donumluk-urununu-kaybetti-953708.html" target="_blank">
-                <strong>Yapay zekaya güvenen çiftçi 25 dönümlük ürününü kaybetti</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/gundem/11-anadolu-medya-odullerinden-trtye-3-odul-953706.html" target="_blank">
-                <strong>11. Anadolu Medya Ödülleri'nden TRT'ye 3 ödül</strong>
-            </a>
-        </li>
-
-    </ul>
-
-    <h2 class="category-title">EKONOMI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            i̇ran, abd ve i̇srail ile savaşı ne kadar sürdürebilir?
-            i̇ran savaşının başlamasının üzerinden yedi ay geçmiş olmasına ve ülke ekonomisi ile altyapısı üzerindeki büyük baskıya rağmen, karar vericiler savaşı sona erdirmek için hâlâ acele etmiyor gibi görünüyor. peki savaş daha ne kadar devam edebilir?
-            ekonomi
-            bbc türkçe
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>İran, ABD ve İsrail ile savaşı ne kadar sürdürebilir?</h3>
-                    <p>İran savaşının başlamasının üzerinden yedi ay geçmiş olmasına ve ülke ekonomisi ile altyapısı üzerindeki büyük baskıya rağmen, karar vericiler savaşı sona erdirmek için hâlâ acele etmiyor gibi görünüyor. Peki savaş daha ne kadar devam edebilir?</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c2359xg13z9o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            ilo: küresel genç işsizliği son bir yılda arttı, sebebi yapay zeka
-            uluslararası çalışma örgütü (ilo), küresel genç işsizliğinin geçtiğimiz yıl artış gösterdiğini ve en büyük yükselişin yüksek gelirli ekonomilerde kaydedildiğini duyurdu. birleşmiş milletler bünyesinde faaliyet gösteren örgüt, bu gelişmede yapay zekanın yaygınlaşmasının önemli bir rol oynadığına dikkat çekti.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>ILO: Küresel genç işsizliği son bir yılda arttı, sebebi yapay zeka</h3>
-                    <p>Uluslararası Çalışma Örgütü (ILO), küresel genç işsizliğinin geçtiğimiz yıl artış gösterdiğini ve en büyük yükselişin yüksek gelirli ekonomilerde kaydedildiğini duyurdu. Birleşmiş Milletler bünyesinde faaliyet gösteren örgüt, bu gelişmede yapay zekanın yaygınlaşmasının önemli bir rol oynadığına dikkat çekti.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/ilo-kuresel-genc-issizligi-son-bir-yilda-artti-sebebi-yapay-zeka-953711.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            ankara'da dev sahte para operasyonu: 80 bin dolar ele geçirildi
-            ankara'nın mamak ilçesinde 80 bin 50 dolarlık sahte banknot ele geçirildi, 2 şüpheli gözaltına alındı.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Ankara'da dev sahte para operasyonu: 80 bin dolar ele geçirildi</h3>
-                    <p>Ankara'nın Mamak ilçesinde 80 bin 50 dolarlık sahte banknot ele geçirildi, 2 şüpheli gözaltına alındı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/ankarada-dev-sahte-para-operasyonu-80-bin-dolar-ele-gecirildi-953705.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">TEKNOLOJI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            spotify müzisyen profillerine yapay zeka rozeti getiriyor
-            spotify, dinleyicilere müziklerin arkasındaki isimlerin gerçek kişiler olup olmadığı konusunda şeffaflık sağlamak amacıyla eylül ortasından itibaren bazı profillere "yapay zeka personası" rozeti eklemeye başlayacağını duyurdu.
-            teknoloji
-            trt haber
-            "
-                    data-category="teknoloji"
-                >
-                    <h3>Spotify müzisyen profillerine Yapay Zeka rozeti getiriyor</h3>
-                    <p>Spotify, dinleyicilere müziklerin arkasındaki isimlerin gerçek kişiler olup olmadığı konusunda şeffaflık sağlamak amacıyla eylül ortasından itibaren bazı profillere "Yapay Zeka Personası" rozeti eklemeye başlayacağını duyurdu.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/spotify-muzisyen-profillerine-yapay-zeka-rozeti-getiriyor-953709.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            yapay zekaya güvenen çiftçi 25 dönümlük ürününü kaybetti
-            çin'de bir çiftçi, yapay zeka uygulamasının verdiği tarım ilacı tavsiyesine uyması sonucu 25 dönümlük tarlasındaki mahsulün kuruduğunu açıkladı.
-            teknoloji
-            trt haber
-            "
-                    data-category="teknoloji"
-                >
-                    <h3>Yapay zekaya güvenen çiftçi 25 dönümlük ürününü kaybetti</h3>
-                    <p>Çin'de bir çiftçi, yapay zeka uygulamasının verdiği tarım ilacı tavsiyesine uyması sonucu 25 dönümlük tarlasındaki mahsulün kuruduğunu açıkladı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/yapay-zekaya-guvenen-ciftci-25-donumluk-urununu-kaybetti-953708.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">GENEL</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            11. anadolu medya ödülleri'nden trt'ye 3 ödül
-            terörsüz türkiye'nin milletin geleceği ve kardeşliğini doğrudan ilgilendiren son derece önemli bir süreç olduğunu belirten cumhurbaşkanı yardımcısı cevdet yılmaz, "provokasyonlara karşı ortak sorumluluk bilinci ile hareket edilmeli" dedi. cevdet yılmaz, trt'nin 3 ayrı ödüle layık görüldüğü 11. anadolu medya ödülleri töreni'nde konuştu.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>11. Anadolu Medya Ödülleri'nden TRT'ye 3 ödül</h3>
-                    <p>Terörsüz Türkiye'nin milletin geleceği ve kardeşliğini doğrudan ilgilendiren son derece önemli bir süreç olduğunu belirten Cumhurbaşkanı Yardımcısı Cevdet Yılmaz, "Provokasyonlara karşı ortak sorumluluk bilinci ile hareket edilmeli" dedi. Cevdet Yılmaz, TRT'nin 3 ayrı ödüle layık görüldüğü 11. Anadolu Medya Ödülleri Töreni'nde konuştu.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/11-anadolu-medya-odullerinden-trtye-3-odul-953706.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            yüksek binaların yıkımıyla ilgili yeni kurallar geldi
-            bina yıkımlarıyla ilgili yeni teknik ve idari kuralları içeren düzenleme resmi gazete'de yayımlandı. çevre, şehircilik ve i̇klim değişikliği bakanlığı bina yıkım kurallarında kapsamlı değişikliğe gitti. patlayıcı kullanılarak yapılan yıkımlarda önce meteorolojik şartlar değerlendirilecek. patlatma anı sırasında yüksek hızlı kameralar kayıtta olacak.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Yüksek binaların yıkımıyla ilgili yeni kurallar geldi</h3>
-                    <p>Bina yıkımlarıyla ilgili yeni teknik ve idari kuralları içeren düzenleme Resmi Gazete'de yayımlandı. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı bina yıkım kurallarında kapsamlı değişikliğe gitti. Patlayıcı kullanılarak yapılan yıkımlarda önce meteorolojik şartlar değerlendirilecek. Patlatma anı sırasında yüksek hızlı kameralar kayıtta olacak.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/yuksek-binalarin-yikimiyla-ilgili-yeni-kurallar-geldi-953704.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            kolombiya'da 7,4 büyüklüğündeki depremde en az 180 kişi hayatını kaybetti
-            kolombiya'da 10 ağustos'ta meydana gelen 7,4 büyüklüğündeki depremde en az 180 kişinin hayatını kaybettiği, 2.500'den fazla kişinin de yaralandığı bildirildi.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Kolombiya'da 7,4 büyüklüğündeki depremde en az 180 kişi hayatını kaybetti</h3>
-                    <p>Kolombiya'da 10 Ağustos'ta meydana gelen 7,4 büyüklüğündeki depremde en az 180 kişinin hayatını kaybettiği, 2.500'den fazla kişinin de yaralandığı bildirildi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c78grxg3xnko?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            yeni partili vekillerden özgür özel'e destek açıklaması: 'genel başkanımızın arkasındayız'
-            özgür özel'in 'çerçeve yasa' konusunda yeni parti milletvekillerinin tabanlarından gelen sese göre oy vereceklerini açıklamasından sonra, 'hayır' oyu verecek milletvekilleri nedenlerini açıklamaya başladı.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Yeni Partili vekillerden Özgür Özel'e destek açıklaması: 'Genel Başkanımızın arkasındayız'</h3>
-                    <p>Özgür Özel'in 'çerçeve yasa' konusunda Yeni Parti milletvekillerinin tabanlarından gelen sese göre oy vereceklerini açıklamasından sonra, 'Hayır' oyu verecek milletvekilleri nedenlerini açıklamaya başladı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cqx7l9e5q7yo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            yılın en görkemli gök taşı yağmuru perseid zirve noktasına bu gece ulaşıyor
-            yılın en parlak ve en popüler gök taşı yağmurlarından biri olan perseid, bugün zirve noktasına ulaşıyor. yeni ay evresi sayesinde geceleri ay ışığının olmaması, gök taşlarının çok daha net izlenmesine imkan tanıyor.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Yılın en görkemli gök taşı yağmuru Perseid zirve noktasına bu gece ulaşıyor</h3>
-                    <p>Yılın en parlak ve en popüler gök taşı yağmurlarından biri olan Perseid, bugün zirve noktasına ulaşıyor. Yeni ay evresi sayesinde geceleri ay ışığının olmaması, gök taşlarının çok daha net izlenmesine imkan tanıyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/yilin-en-gorkemli-gok-tasi-yagmuru-perseid-zirve-noktasina-bu-gece-ulasiyor-953710.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            trump'ın ankara'daki dramatik uçak değişikliği, kişisel risklerine dair bir ipucu
-            trump'ın güvenliğine dair kaygılar geçen ay türkiye'deki nato zirvesinden dönerken, dönüş uçuşunda gizlice farklı bir uçağa geçtiğinin bu hafta ortaya çıkmasıyla çarpıcı biçimde gözler önüne serildi.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Trump'ın Ankara'daki dramatik uçak değişikliği, kişisel risklerine dair bir ipucu</h3>
-                    <p>Trump'ın güvenliğine dair kaygılar geçen ay Türkiye'deki NATO zirvesinden dönerken, dönüş uçuşunda gizlice farklı bir uçağa geçtiğinin bu hafta ortaya çıkmasıyla çarpıcı biçimde gözler önüne serildi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cn9nplv5g48o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            fransa istenmeyen pazarlama aramalarını yasakladı
-            fransa, istenmeyen pazarlama aramalarını yasakladı. fransız bir tüketici grubu bunu satış sektörü açısından "küçük bir devrim" olarak nitelendiriyor.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Fransa istenmeyen pazarlama aramalarını yasakladı</h3>
-                    <p>Fransa, istenmeyen pazarlama aramalarını yasakladı. Fransız bir tüketici grubu bunu satış sektörü açısından "küçük bir devrim" olarak nitelendiriyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/ckgvrgpx2xwo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            evlenen kadınların nüfus kaydına dair aym kararı ne anlama geliyor?
-            anayasa mahkemesi (aym), evlenen kadının nüfus kaydının kocasının hanesine taşınmasını öngören düzenlemenin anayasa'ya aykırı olmadığına karar verdi.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Evlenen kadınların nüfus kaydına dair AYM kararı ne anlama geliyor?</h3>
-                    <p>Anayasa Mahkemesi (AYM), evlenen kadının nüfus kaydının kocasının hanesine taşınmasını öngören düzenlemenin Anayasa'ya aykırı olmadığına karar verdi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c3d3llr8d2do?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            güneş tutulması ne zaman olacak?
-            dünyanın bazı bölgelerinde yakında tam veya kısmi güneş tutulması yaşanacak. peki, güneş tutulmasını nasıl izleyebilirsiniz?
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Güneş tutulması ne zaman olacak?</h3>
-                    <p>Dünyanın bazı bölgelerinde yakında tam veya kısmi güneş tutulması yaşanacak. Peki, güneş tutulmasını nasıl izleyebilirsiniz?</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cgq5ev1ze2ko?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            halı yüklü tır dereye devrildi
-            i̇stanbul'un esenler ilçesinde halı ve kilim yüklü tır dereye devrildi. kaza sonucu yaralanan tır şoförü hastaneye kaldırıldı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Halı yüklü tır dereye devrildi</h3>
-                    <p>İstanbul'un Esenler ilçesinde halı ve kilim yüklü tır dereye devrildi. Kaza sonucu yaralanan tır şoförü hastaneye kaldırıldı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/hali-yuklu-tir-dereye-devrildi-953712.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            ebola salgınında can kaybı 2 bini aştı: virüs aylarca fark edilmeden yayıldı
-            dünya sağlık örgütü, tarihin en hızlı yayılan ve en ölümcül ikinci ebola salgınının resmi açıklamadan aylar önce, şubat ayında başladığını duyurdu.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Ebola salgınında can kaybı 2 bini aştı: Virüs aylarca fark edilmeden yayıldı</h3>
-                    <p>Dünya Sağlık Örgütü, tarihin en hızlı yayılan ve en ölümcül ikinci Ebola salgınının resmi açıklamadan aylar önce, şubat ayında başladığını duyurdu.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/ebola-salgininda-can-kaybi-2-bini-asti-virus-aylarca-fark-edilmeden-yayildi-953707.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            gazze'de katil i̇srail saldırısında yıkılan evin enkazından 13 filistinlinin cenazesi çıkarılıyor
-            gazze şeridi'nde sivil savunma ekipleri, i̇srail saldırılarında yıkılan bir evin enkazı altında kalan 13 filistinlinin cenazesini çıkarma çalışmalarına başladı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Gazze'de katil İsrail saldırısında yıkılan evin enkazından 13 Filistinlinin cenazesi çıkarılıyor</h3>
-                    <p>Gazze Şeridi'nde sivil savunma ekipleri, İsrail saldırılarında yıkılan bir evin enkazı altında kalan 13 Filistinlinin cenazesini çıkarma çalışmalarına başladı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/gazzede-katil-israil-saldirisinda-yikilan-evin-enkazindan-13-filistinlinin-cenazesi-cikariliyor-953703.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">SPOR</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            galatasaray'ın taraftar grubu ultraslan'ın lideri sebahattin şirin adli kontrolle serbest bırakıldı
-            gözaltına alınan galatasaray'ın taraftar gruplarından ultraslan'ın tribün lideri sebahattin şirin adıyla bilinen muzaffer şirin ev hapsi ve yurt dışına çıkış yasağı şeklinde adli kontrol şartıyla serbest bırakıldı.
-            spor
-            bbc türkçe
-            "
-                    data-category="spor"
-                >
-                    <h3>Galatasaray'ın taraftar grubu UltrAslan'ın lideri Sebahattin Şirin adli kontrolle serbest bırakıldı</h3>
-                    <p>Gözaltına alınan Galatasaray'ın taraftar gruplarından UltrAslan'ın tribün lideri Sebahattin Şirin adıyla bilinen Muzaffer Şirin ev hapsi ve yurt dışına çıkış yasağı şeklinde adli kontrol şartıyla serbest bırakıldı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cy74186zknjo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            fenerbahçe şampiyonlar ligi'nde play-off'a kaldı, rakip olimpik lyon
-            fenerbahçe, ilk maçı 2-0 kazandığı uefa şampiyonlar ligi üçüncü ön eleme turu rövanşında avusturya'nın sturm graz takımını deplasmanda 1-0 yendi ve tur atladı.
-            spor
-            bbc türkçe
-            "
-                    data-category="spor"
-                >
-                    <h3>Fenerbahçe Şampiyonlar Ligi'nde play-off'a kaldı, rakip Olimpik Lyon</h3>
-                    <p>Fenerbahçe, ilk maçı 2-0 kazandığı UEFA Şampiyonlar Ligi üçüncü ön eleme turu rövanşında Avusturya'nın Sturm Graz takımını deplasmanda 1-0 yendi ve tur atladı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cn7nreynp3yo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">DÜNYA</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            trump: ankara'da güvenlik nedeniyle uçak değiştirdim
-            abd medyası, donald trump'ın, türkiye'deki nato zirvesinden ayrılırken olası bir i̇ran tehdidine karşılık uçağını gizlilik içerisinde değiştirdiğine dair yeni detayları haber yaptı.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Trump: Ankara'da güvenlik nedeniyle uçak değiştirdim</h3>
-                    <p>ABD medyası, Donald Trump'ın, Türkiye'deki NATO zirvesinden ayrılırken olası bir İran tehdidine karşılık uçağını gizlilik içerisinde değiştirdiğine dair yeni detayları haber yaptı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/ceqewvj141eo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-        <script>
-            const homeSearchInput = document.querySelector("#home-search-input");
-            const newsCards = document.querySelectorAll(".news-card");
-            const categoryButtons = document.querySelectorAll(".category-filter-btn");
-
-            let selectedCategory = "all";
-
-            function filterNews() {
-                const query = homeSearchInput.value.toLowerCase();
-
-                newsCards.forEach(function (card) {
-                    const text = card.dataset.search || "";
-                    const category = card.dataset.category || "genel";
-
-                    const matchesSearch = text.includes(query);
-                    const matchesCategory =
-                        selectedCategory === "all" || category === selectedCategory;
-
-                    if (matchesSearch && matchesCategory) {
-                        card.style.display = "block";
-                    } else {
-                        card.style.display = "none";
-                    }
-                });
-            }
-
-            homeSearchInput.addEventListener("input", filterNews);
-
-            categoryButtons.forEach(function (button) {
-                button.addEventListener("click", function () {
-                    categoryButtons.forEach(function (btn) {
-                        btn.classList.remove("active");
-                    });
-
-                    button.classList.add("active");
-                    selectedCategory = button.dataset.category;
-
-                    filterNews();
-                });
-            });
-        </script>
-
-    </body>
-    </html>
+<main id="content" class="site-wrapper" tabindex="-1">
+    <header class="hero">
+        <div><p class="hero-date">HABER BÜLTENİ</p><h1>Günün bülteni</h1></div>
+        <div class="edition-meta"><time datetime="2026-08-12">12 Ağustos 2026</time><span>20 haber</span><a class="edition-subscribe" href="#bulten">Bültene abone ol</a></div>
+    </header>
     
+    
+<section class="edition-stories" data-brief-lang="tr" aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Dünya</p>
+            <h2 lang="tr">İran, ABD ve İsrail ile savaşı ne kadar sürdürebilir?</h2>
+            <p lang="tr">İran savaşının başlamasının üzerinden yedi ay geçmiş olmasına ve ülke ekonomisi ile altyapısı üzerindeki büyük baskıya rağmen, karar vericiler savaşı sona erdirmek için hâlâ acele etmiyor gibi görünüyor. Peki savaş daha ne kadar devam edebilir?</p>
+            <div class="card-footer"><span class="source">BBC Türkçe · 12.08.2026 06:06</span>
+            <a class="read-link" href="https://www.bbc.com/turkce/articles/c2359xg13z9o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/dunya/ilo-kuresel-genc-issizligi-son-bir-yilda-artti-sebebi-yapay-zeka-953711.html" target="_blank" rel="noopener">ILO: Küresel genç işsizliği son bir yılda arttı, sebebi yapay zeka</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/dunya/spotify-muzisyen-profillerine-yapay-zeka-rozeti-getiriyor-953709.html" target="_blank" rel="noopener">Spotify müzisyen profillerine Yapay Zeka rozeti getiriyor</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/dunya/yapay-zekaya-guvenen-ciftci-25-donumluk-urununu-kaybetti-953708.html" target="_blank" rel="noopener">Yapay zekaya güvenen çiftçi 25 dönümlük ürününü kaybetti</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/gundem/11-anadolu-medya-odullerinden-trtye-3-odul-953706.html" target="_blank" rel="noopener">11. Anadolu Medya Ödülleri&#x27;nden TRT&#x27;ye 3 ödül</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+    <section class="feed-tools" aria-labelledby="feed-title">
+        <h2 id="feed-title">Haber akışı</h2>
+        <div class="search-box">
+            <span class="search-icon" aria-hidden="true">Ara</span>
+            <label class="sr-only" for="home-search-input">Bu bültende ara</label>
+            <input type="search" id="home-search-input" placeholder="Bu bültende ara">
+        </div>
+        
+<section class="lang-panel" id="panel-tr" data-lang="tr" aria-label="Türkçe haberler">
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">19</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">9</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="genel">Genel <span class="count">7</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="spor">Spor <span class="count">2</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">1</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">9 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="ilo: küresel genç işsizliği son bir yilda artti, sebebi yapay zeka uluslararasi çalişma örgütü (ilo), küresel genç işsizliğinin geçtiğimiz yil artiş gösterdiğini ve en büyük yükselişin yüksek gelirli ekonomilerde kaydedildiğini duyurdu. birleşmiş milletler bünyesinde faaliyet gösteren örgüt, bu gelişmede yapay zekanin yayginlaşmasinin önemli bir rol oynadiğina dikkat çekti. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>ILO: Küresel genç işsizliği son bir yılda arttı, sebebi yapay zeka</h3>
+            <p>Uluslararası Çalışma Örgütü (ILO), küresel genç işsizliğinin geçtiğimiz yıl artış gösterdiğini ve en büyük yükselişin yüksek gelirli ekonomilerde kaydedildiğini duyurdu. Birleşmiş Milletler bünyesinde faaliyet gösteren örgüt, bu gelişmede yapay zekanın yaygınlaşmasının önemli bir rol oynadığına dikkat çekti.</p>
+            <div class="source">TRT Haber · 12.08.2026 08:42</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/ilo-kuresel-genc-issizligi-son-bir-yilda-artti-sebebi-yapay-zeka-953711.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="spotify müzisyen profillerine yapay zeka rozeti getiriyor spotify, dinleyicilere müziklerin arkasindaki isimlerin gerçek kişiler olup olmadiği konusunda şeffaflik sağlamak amaciyla eylül ortasindan itibaren bazi profillere &quot;yapay zeka personasi&quot; rozeti eklemeye başlayacağini duyurdu. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Spotify müzisyen profillerine Yapay Zeka rozeti getiriyor</h3>
+            <p>Spotify, dinleyicilere müziklerin arkasındaki isimlerin gerçek kişiler olup olmadığı konusunda şeffaflık sağlamak amacıyla eylül ortasından itibaren bazı profillere &quot;Yapay Zeka Personası&quot; rozeti eklemeye başlayacağını duyurdu.</p>
+            <div class="source">TRT Haber · 12.08.2026 08:32</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/spotify-muzisyen-profillerine-yapay-zeka-rozeti-getiriyor-953709.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="yapay zekaya güvenen çiftçi 25 dönümlük ürününü kaybetti çin&#x27;de bir çiftçi, yapay zeka uygulamasinin verdiği tarim ilaci tavsiyesine uymasi sonucu 25 dönümlük tarlasindaki mahsulün kuruduğunu açikladi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Yapay zekaya güvenen çiftçi 25 dönümlük ürününü kaybetti</h3>
+            <p>Çin&#x27;de bir çiftçi, yapay zeka uygulamasının verdiği tarım ilacı tavsiyesine uyması sonucu 25 dönümlük tarlasındaki mahsulün kuruduğunu açıkladı.</p>
+            <div class="source">TRT Haber · 12.08.2026 08:23</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/yapay-zekaya-guvenen-ciftci-25-donumluk-urununu-kaybetti-953708.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="yilin en görkemli gök taşi yağmuru perseid zirve noktasina bu gece ulaşiyor yilin en parlak ve en popüler gök taşi yağmurlarindan biri olan perseid, bugün zirve noktasina ulaşiyor. yeni ay evresi sayesinde geceleri ay işiğinin olmamasi, gök taşlarinin çok daha net izlenmesine imkan taniyor. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Yılın en görkemli gök taşı yağmuru Perseid zirve noktasına bu gece ulaşıyor</h3>
+            <p>Yılın en parlak ve en popüler gök taşı yağmurlarından biri olan Perseid, bugün zirve noktasına ulaşıyor. Yeni ay evresi sayesinde geceleri ay ışığının olmaması, gök taşlarının çok daha net izlenmesine imkan tanıyor.</p>
+            <div class="source">TRT Haber · 12.08.2026 08:34</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/yilin-en-gorkemli-gok-tasi-yagmuru-perseid-zirve-noktasina-bu-gece-ulasiyor-953710.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="trump: ankara&#x27;da güvenlik nedeniyle uçak değiştirdim abd medyasi, donald trump&#x27;in, türkiye&#x27;deki nato zirvesinden ayrilirken olasi bir iran tehdidine karşilik uçağini gizlilik içerisinde değiştirdiğine dair yeni detaylari haber yapti. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Trump: Ankara&#x27;da güvenlik nedeniyle uçak değiştirdim</h3>
+            <p>ABD medyası, Donald Trump&#x27;ın, Türkiye&#x27;deki NATO zirvesinden ayrılırken olası bir İran tehdidine karşılık uçağını gizlilik içerisinde değiştirdiğine dair yeni detayları haber yaptı.</p>
+            <div class="source">BBC Türkçe · 12.08.2026 06:21</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/ceqewvj141eo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="trump&#x27;in ankara&#x27;daki dramatik uçak değişikliği, kişisel risklerine dair bir ipucu trump&#x27;in güvenliğine dair kaygilar geçen ay türkiye&#x27;deki nato zirvesinden dönerken, dönüş uçuşunda gizlice farkli bir uçağa geçtiğinin bu hafta ortaya çikmasiyla çarpici biçimde gözler önüne serildi. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Trump&#x27;ın Ankara&#x27;daki dramatik uçak değişikliği, kişisel risklerine dair bir ipucu</h3>
+            <p>Trump&#x27;ın güvenliğine dair kaygılar geçen ay Türkiye&#x27;deki NATO zirvesinden dönerken, dönüş uçuşunda gizlice farklı bir uçağa geçtiğinin bu hafta ortaya çıkmasıyla çarpıcı biçimde gözler önüne serildi.</p>
+            <div class="source">BBC Türkçe · 12.08.2026 06:21</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cn9nplv5g48o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="fransa istenmeyen pazarlama aramalarini yasakladi fransa, istenmeyen pazarlama aramalarini yasakladi. fransiz bir tüketici grubu bunu satiş sektörü açisindan &quot;küçük bir devrim&quot; olarak nitelendiriyor. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Fransa istenmeyen pazarlama aramalarını yasakladı</h3>
+            <p>Fransa, istenmeyen pazarlama aramalarını yasakladı. Fransız bir tüketici grubu bunu satış sektörü açısından &quot;küçük bir devrim&quot; olarak nitelendiriyor.</p>
+            <div class="source">BBC Türkçe · 12.08.2026 07:22</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/ckgvrgpx2xwo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="ebola salgininda can kaybi 2 bini aşti: virüs aylarca fark edilmeden yayildi dünya sağlik örgütü, tarihin en hizli yayilan ve en ölümcül ikinci ebola salgininin resmi açiklamadan aylar önce, şubat ayinda başladiğini duyurdu. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Ebola salgınında can kaybı 2 bini aştı: Virüs aylarca fark edilmeden yayıldı</h3>
+            <p>Dünya Sağlık Örgütü, tarihin en hızlı yayılan ve en ölümcül ikinci Ebola salgınının resmi açıklamadan aylar önce, şubat ayında başladığını duyurdu.</p>
+            <div class="source">TRT Haber · 12.08.2026 08:21</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/ebola-salgininda-can-kaybi-2-bini-asti-virus-aylarca-fark-edilmeden-yayildi-953707.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="gazze&#x27;de katil israil saldirisinda yikilan evin enkazindan 13 filistinlinin cenazesi çikariliyor gazze şeridi&#x27;nde sivil savunma ekipleri, israil saldirilarinda yikilan bir evin enkazi altinda kalan 13 filistinlinin cenazesini çikarma çalişmalarina başladi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Gazze&#x27;de katil İsrail saldırısında yıkılan evin enkazından 13 Filistinlinin cenazesi çıkarılıyor</h3>
+            <p>Gazze Şeridi&#x27;nde sivil savunma ekipleri, İsrail saldırılarında yıkılan bir evin enkazı altında kalan 13 Filistinlinin cenazesini çıkarma çalışmalarına başladı.</p>
+            <div class="source">TRT Haber · 12.08.2026 06:59</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/gazzede-katil-israil-saldirisinda-yikilan-evin-enkazindan-13-filistinlinin-cenazesi-cikariliyor-953703.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Genel</h3><span class="category-count">7 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="11. anadolu medya ödülleri&#x27;nden trt&#x27;ye 3 ödül terörsüz türkiye&#x27;nin milletin geleceği ve kardeşliğini doğrudan ilgilendiren son derece önemli bir süreç olduğunu belirten cumhurbaşkani yardimcisi cevdet yilmaz, &quot;provokasyonlara karşi ortak sorumluluk bilinci ile hareket edilmeli&quot; dedi. cevdet yilmaz, trt&#x27;nin 3 ayri ödüle layik görüldüğü 11. anadolu medya ödülleri töreni&#x27;nde konuştu. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>11. Anadolu Medya Ödülleri&#x27;nden TRT&#x27;ye 3 ödül</h3>
+            <p>Terörsüz Türkiye&#x27;nin milletin geleceği ve kardeşliğini doğrudan ilgilendiren son derece önemli bir süreç olduğunu belirten Cumhurbaşkanı Yardımcısı Cevdet Yılmaz, &quot;Provokasyonlara karşı ortak sorumluluk bilinci ile hareket edilmeli&quot; dedi. Cevdet Yılmaz, TRT&#x27;nin 3 ayrı ödüle layık görüldüğü 11. Anadolu Medya Ödülleri Töreni&#x27;nde konuştu.</p>
+            <div class="source">TRT Haber · 12.08.2026 07:54</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/11-anadolu-medya-odullerinden-trtye-3-odul-953706.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="yüksek binalarin yikimiyla ilgili yeni kurallar geldi bina yikimlariyla ilgili yeni teknik ve idari kurallari içeren düzenleme resmi gazete&#x27;de yayimlandi. çevre, şehircilik ve iklim değişikliği bakanliği bina yikim kurallarinda kapsamli değişikliğe gitti. patlayici kullanilarak yapilan yikimlarda önce meteorolojik şartlar değerlendirilecek. patlatma ani sirasinda yüksek hizli kameralar kayitta olacak. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Yüksek binaların yıkımıyla ilgili yeni kurallar geldi</h3>
+            <p>Bina yıkımlarıyla ilgili yeni teknik ve idari kuralları içeren düzenleme Resmi Gazete&#x27;de yayımlandı. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı bina yıkım kurallarında kapsamlı değişikliğe gitti. Patlayıcı kullanılarak yapılan yıkımlarda önce meteorolojik şartlar değerlendirilecek. Patlatma anı sırasında yüksek hızlı kameralar kayıtta olacak.</p>
+            <div class="source">TRT Haber · 12.08.2026 07:21</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/yuksek-binalarin-yikimiyla-ilgili-yeni-kurallar-geldi-953704.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="kolombiya&#x27;da 7,4 büyüklüğündeki depremde en az 180 kişi hayatini kaybetti kolombiya&#x27;da 10 ağustos&#x27;ta meydana gelen 7,4 büyüklüğündeki depremde en az 180 kişinin hayatini kaybettiği, 2.500&#x27;den fazla kişinin de yaralandiği bildirildi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Kolombiya&#x27;da 7,4 büyüklüğündeki depremde en az 180 kişi hayatını kaybetti</h3>
+            <p>Kolombiya&#x27;da 10 Ağustos&#x27;ta meydana gelen 7,4 büyüklüğündeki depremde en az 180 kişinin hayatını kaybettiği, 2.500&#x27;den fazla kişinin de yaralandığı bildirildi.</p>
+            <div class="source">BBC Türkçe · 12.08.2026 04:06</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c78grxg3xnko?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="yeni partili vekillerden özgür özel&#x27;e destek açiklamasi: &#x27;genel başkanimizin arkasindayiz&#x27; özgür özel&#x27;in &#x27;çerçeve yasa&#x27; konusunda yeni parti milletvekillerinin tabanlarindan gelen sese göre oy vereceklerini açiklamasindan sonra, &#x27;hayir&#x27; oyu verecek milletvekilleri nedenlerini açiklamaya başladi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Yeni Partili vekillerden Özgür Özel&#x27;e destek açıklaması: &#x27;Genel Başkanımızın arkasındayız&#x27;</h3>
+            <p>Özgür Özel&#x27;in &#x27;çerçeve yasa&#x27; konusunda Yeni Parti milletvekillerinin tabanlarından gelen sese göre oy vereceklerini açıklamasından sonra, &#x27;Hayır&#x27; oyu verecek milletvekilleri nedenlerini açıklamaya başladı.</p>
+            <div class="source">BBC Türkçe · 11.08.2026 21:11</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cqx7l9e5q7yo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="evlenen kadinlarin nüfus kaydina dair aym karari ne anlama geliyor? anayasa mahkemesi (aym), evlenen kadinin nüfus kaydinin kocasinin hanesine taşinmasini öngören düzenlemenin anayasa&#x27;ya aykiri olmadiğina karar verdi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Evlenen kadınların nüfus kaydına dair AYM kararı ne anlama geliyor?</h3>
+            <p>Anayasa Mahkemesi (AYM), evlenen kadının nüfus kaydının kocasının hanesine taşınmasını öngören düzenlemenin Anayasa&#x27;ya aykırı olmadığına karar verdi.</p>
+            <div class="source">BBC Türkçe · 11.08.2026 15:57</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c3d3llr8d2do?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="güneş tutulmasi ne zaman olacak? dünyanin bazi bölgelerinde yakinda tam veya kismi güneş tutulmasi yaşanacak. peki, güneş tutulmasini nasil izleyebilirsiniz? genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Güneş tutulması ne zaman olacak?</h3>
+            <p>Dünyanın bazı bölgelerinde yakında tam veya kısmi güneş tutulması yaşanacak. Peki, güneş tutulmasını nasıl izleyebilirsiniz?</p>
+            <div class="source">BBC Türkçe · 12.08.2026 00:48</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cgq5ev1ze2ko?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="hali yüklü tir dereye devrildi istanbul&#x27;un esenler ilçesinde hali ve kilim yüklü tir dereye devrildi. kaza sonucu yaralanan tir şoförü hastaneye kaldirildi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Halı yüklü tır dereye devrildi</h3>
+            <p>İstanbul&#x27;un Esenler ilçesinde halı ve kilim yüklü tır dereye devrildi. Kaza sonucu yaralanan tır şoförü hastaneye kaldırıldı.</p>
+            <div class="source">TRT Haber · 12.08.2026 08:43</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/hali-yuklu-tir-dereye-devrildi-953712.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Spor</h3><span class="category-count">2 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="galatasaray&#x27;in taraftar grubu ultraslan&#x27;in lideri sebahattin şirin adli kontrolle serbest birakildi gözaltina alinan galatasaray&#x27;in taraftar gruplarindan ultraslan&#x27;in tribün lideri sebahattin şirin adiyla bilinen muzaffer şirin ev hapsi ve yurt dişina çikiş yasaği şeklinde adli kontrol şartiyla serbest birakildi. spor bbc türkçe"
+            data-category="spor"
+            lang="tr"
+        >
+            
+            <p class="category-label">Spor</p>
+            <h3>Galatasaray&#x27;ın taraftar grubu UltrAslan&#x27;ın lideri Sebahattin Şirin adli kontrolle serbest bırakıldı</h3>
+            <p>Gözaltına alınan Galatasaray&#x27;ın taraftar gruplarından UltrAslan&#x27;ın tribün lideri Sebahattin Şirin adıyla bilinen Muzaffer Şirin ev hapsi ve yurt dışına çıkış yasağı şeklinde adli kontrol şartıyla serbest bırakıldı.</p>
+            <div class="source">BBC Türkçe · 11.08.2026 22:51</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cy74186zknjo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="fenerbahçe şampiyonlar ligi&#x27;nde play-off&#x27;a kaldi, rakip olimpik lyon fenerbahçe, ilk maçi 2-0 kazandiği uefa şampiyonlar ligi üçüncü ön eleme turu rövanşinda avusturya&#x27;nin sturm graz takimini deplasmanda 1-0 yendi ve tur atladi. spor bbc türkçe"
+            data-category="spor"
+            lang="tr"
+        >
+            
+            <p class="category-label">Spor</p>
+            <h3>Fenerbahçe Şampiyonlar Ligi&#x27;nde play-off&#x27;a kaldı, rakip Olimpik Lyon</h3>
+            <p>Fenerbahçe, ilk maçı 2-0 kazandığı UEFA Şampiyonlar Ligi üçüncü ön eleme turu rövanşında Avusturya&#x27;nın Sturm Graz takımını deplasmanda 1-0 yendi ve tur atladı.</p>
+            <div class="source">BBC Türkçe · 12.08.2026 03:35</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cn7nreynp3yo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="ankara&#x27;da dev sahte para operasyonu: 80 bin dolar ele geçirildi ankara&#x27;nin mamak ilçesinde 80 bin 50 dolarlik sahte banknot ele geçirildi, 2 şüpheli gözaltina alindi. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Ankara&#x27;da dev sahte para operasyonu: 80 bin dolar ele geçirildi</h3>
+            <p>Ankara&#x27;nın Mamak ilçesinde 80 bin 50 dolarlık sahte banknot ele geçirildi, 2 şüpheli gözaltına alındı.</p>
+            <div class="source">TRT Haber · 12.08.2026 07:38</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/ankarada-dev-sahte-para-operasyonu-80-bin-dolar-ele-gecirildi-953705.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section>
+</section>
+
+    </section>
+    
+    <section id="bulten" class="subscribe-box">
+        <h2>Günlük bülten</h2>
+        <p>Günün öne çıkan haberleri e-postana gelsin.</p>
+        <form class="subscribe-form" action="https://buttondown.com/api/emails/embed-subscribe/korhan" method="post" target="_blank">
+            <label class="sr-only" for="bd-email">E-posta adresin</label>
+            <input id="bd-email" type="email" name="email" placeholder="ornek@mail.com" autocomplete="email" required>
+            <button type="submit">Abone ol</button>
+        </form>
+        <p class="subscribe-note">Aboneliği e-postadan onaylayabilir, istediğin zaman iptal edebilirsin.</p>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>AI Haber · RSS kaynaklarından otomatik derlenir</div>
+            <div class="footer-links"><a href="https://github.com/mithdreamer/ai-news-system">GitHub</a> · Korhan ÖRS</div>
+        </div>
+    </footer>
+
+<div id="ios-install-hint" class="ios-hint" hidden>
+    Ana ekrana eklemek için Paylaş <span aria-hidden="true">⎋</span> menüsünden
+    <strong>“Ana Ekrana Ekle”</strong>yi seçin.
+    <button type="button" class="ios-hint-close" aria-label="Kapat">✕</button>
+</div>
+
+</main>
+
+</body>
+</html>

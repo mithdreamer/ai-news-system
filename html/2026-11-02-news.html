@@ -1,706 +1,506 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Günün Haberleri</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 1000px;
-            margin: 40px auto;
-            line-height: 1.6;
-        }
-
-        .stats-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            border: 1px solid #ddd;
-            padding: 12px 20px;
-            border-radius: 8px;
-            min-width: 140px;
-            background: #f7f7f7;
-        }
-
-        .stat-card strong {
-            display: block;
-            color: #444;
-        }
-
-        .stat-card span {
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .featured-list {
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 16px 24px;
-            background: #fafafa;
-            margin-bottom: 35px;
-        }
-
-        .featured-list li {
-            margin-bottom: 8px;
-        }
-
-        .category-title {
-            margin-top: 40px;
-            border-bottom: 2px solid #222;
-            padding-bottom: 6px;
-        }
-
-        .news-card {
-            border: 1px solid #ddd;
-            padding: 16px;
-            margin-bottom: 16px;
-            border-radius: 8px;
-        }
-
-        .news-card h3 {
-            margin-top: 0;
-        }
-
-        .source {
-            font-size: 13px;
-            color: #777;
-            margin-bottom: 8px;
-        }
-
-        a {
-            color: #0066cc;
-        }
-        .search-box {
-    margin: 25px 0;
-    }
-
-        .search-box input {
-            width: 100%;
-            padding: 12px 14px;
-            font-size: 16px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-        }
-
-            .category-filters {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-                margin: 20px 0 30px;
-            }
-
-            .category-filter-btn {
-                padding: 8px 14px;
-                border: 1px solid #ddd;
-                border-radius: 999px;
-                background: #f7f7f7;
-                cursor: pointer;
-            }
-
-            .category-filter-btn.active {
-                background: #222;
-                color: white;
-            }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#215541">
+    <meta name="description" content="Türkçe ve İngilizce haber bülteni. Gelişmeleri ve orijinal kaynakları tek yerde okuyun.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="AI Haber">
+    <title>Günün bülteni | AI Haber</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icons/favicon-32.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/news.css">
+    <script src="assets/js/news.js" defer></script>
 </head>
 <body>
 
-        <nav>
-            <a href="index.html">Güncel Haberler</a> |
-            <a href="archive.html">Arşiv</a> |
-            <a href="search.html">Arama</a>
-        </nav>
-    <h1>Günün Haberleri</h1>
-    <div class="search-box">
-    <input
-        type="text"
-        id="home-search-input"
-        placeholder="Güncel haberlerde ara..."
-    >
-</div>
-
-<div class="category-filters">
-    <button class="category-filter-btn active" data-category="all">Tümü</button>
-    <button class="category-filter-btn" data-category="ekonomi">Ekonomi</button>
-    <button class="category-filter-btn" data-category="teknoloji">Teknoloji</button>
-    <button class="category-filter-btn" data-category="dünya">Dünya</button>
-    <button class="category-filter-btn" data-category="gümrük">Gümrük</button>
-    <button class="category-filter-btn" data-category="genel">Genel</button>
-</div>
-
-
-    <div class="stats-grid">
-
-        <div class="stat-card">
-            <strong>toplam_haber</strong>
-            <span>28</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>ekonomi</strong>
-            <span>2</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>dünya</strong>
-            <span>8</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>genel</strong>
-            <span>16</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>teknoloji</strong>
-            <span>2</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>generated_at</strong>
-            <span>2026-11-02 13:32</span>
-        </div>
-
+<a class="skip-link" href="#content">İçeriğe geç</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AI Haber</a>
+        <nav class="nav-links" aria-label="Ana menü"><a href="index.html" class="active" aria-current="page">Güncel</a><a href="archive.html">Arşiv</a><a href="search.html">Arama</a></nav>
+        <button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button>
     </div>
+</header>
 
-    <h2>🔥 Öne Çıkan Haberler</h2>
-    <ul class="featured-list">
+<nav class="tab-bar" aria-label="Alt menü"><a href="index.html" class="active" aria-current="page"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Güncel</span></a><a href="archive.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M10 12.5h4"/></svg><span>Arşiv</span></a><a href="search.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span>Arama</span></a></nav>
 
-        <li>
-            <a href="https://www.trthaber.com/haber/ekonomi/yeka-res-2026-yarismalarindan-755-milyon-euroluk-katki-961971.html" target="_blank">
-                <strong>YEKA RES2026 yarışmalarından 75,5 milyon euroluk katkı</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/dunya/iran-savasi-sona-erdirmek-icin-7-sartta-israr-ediyor-961969.html" target="_blank">
-                <strong>İran, savaşı sona erdirmek için 7 şartta ısrar ediyor</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/c9146ym5302eo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Öcalan'ın İmralı'daki yeni konumu hakkında neler biliniyor?</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/ekonomi/merkez-bankasi-rezervleri-1622-milyar-dolar-oldu-961970.html" target="_blank">
-                <strong>Merkez Bankası rezervleri 162,2 milyar dolar oldu</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/dunya/ab-ingilterenin-olasi-yeniden-uyeligine-iliskin-muzakereler-kolay-olmayacak-961966.html" target="_blank">
-                <strong>AB: İngiltere'nin olası yeniden üyeliğine ilişkin müzakereler kolay olmayacak</strong>
-            </a>
-        </li>
-
-    </ul>
-
-    <h2 class="category-title">EKONOMI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            yeka res2026 yarışmalarından 75,5 milyon euroluk katkı
-            enerji ve tabii kaynaklar bakanı alparslan bayraktar, 1500 megavatlık rüzgar enerjisine dayalı yenilenebilir enerji kaynak alanları (yeka res-2026) yarışmaları sonucunda kdv dahil toplam 75,5 milyon euro katkı bedeli ortaya çıktığını bildirdi.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>YEKA RES2026 yarışmalarından 75,5 milyon euroluk katkı</h3>
-                    <p>Enerji ve Tabii Kaynaklar Bakanı Alparslan Bayraktar, 1500 megavatlık rüzgar enerjisine dayalı Yenilenebilir Enerji Kaynak Alanları (YEKA RES-2026) yarışmaları sonucunda KDV dahil toplam 75,5 milyon euro katkı bedeli ortaya çıktığını bildirdi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/yeka-res-2026-yarismalarindan-755-milyon-euroluk-katki-961971.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            merkez bankası rezervleri 162,2 milyar dolar oldu
-            türkiye cumhuriyet merkez bankasının (tcmb) toplam rezervleri, 23 ekim haftasında bir önceki haftaya göre 6 milyar 906 milyon dolar azalarak 162 milyar 191 milyon dolar oldu.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Merkez Bankası rezervleri 162,2 milyar dolar oldu</h3>
-                    <p>Türkiye Cumhuriyet Merkez Bankasının (TCMB) toplam rezervleri, 23 Ekim haftasında bir önceki haftaya göre 6 milyar 906 milyon dolar azalarak 162 milyar 191 milyon dolar oldu.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/merkez-bankasi-rezervleri-1622-milyar-dolar-oldu-961970.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">DÜNYA</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            i̇ran, savaşı sona erdirmek için 7 şartta ısrar ediyor
-            abd ve i̇srail’in i̇ran’a karşı yürüttüğü savaşı sona erdirmeye yönelik diplomatik çabalar hız kazanırken, tahran yönetimi barış görüşmelerinin başlayabilmesi için öne sürdüğü 7 şartın yerine getirilmesinde ısrar ediyor.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>İran, savaşı sona erdirmek için 7 şartta ısrar ediyor</h3>
-                    <p>ABD ve İsrail’in İran’a karşı yürüttüğü savaşı sona erdirmeye yönelik diplomatik çabalar hız kazanırken, Tahran yönetimi barış görüşmelerinin başlayabilmesi için öne sürdüğü 7 şartın yerine getirilmesinde ısrar ediyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/iran-savasi-sona-erdirmek-icin-7-sartta-israr-ediyor-961969.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            öcalan'ın i̇mralı'daki yeni konumu hakkında neler biliniyor?
-            dem parti i̇mralı heyeti üyesi mithat sancar, pkk lideri abdullah öcalan'ın i̇mralı'da kendisi için hazırlanan yeni bir yere geçtiğini açıkladı. sancar, bu gelişmenin yürütülen sürecin hızlandırılmasını gerektirdiğini savundu.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Öcalan'ın İmralı'daki yeni konumu hakkında neler biliniyor?</h3>
-                    <p>DEM Parti İmralı Heyeti üyesi Mithat Sancar, PKK lideri Abdullah Öcalan'ın İmralı'da kendisi için hazırlanan yeni bir yere geçtiğini açıkladı. Sancar, bu gelişmenin yürütülen sürecin hızlandırılmasını gerektirdiğini savundu.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c9146ym5302eo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            ab: i̇ngiltere'nin olası yeniden üyeliğine ilişkin müzakereler kolay olmayacak
-            avrupa birliği (ab) dış i̇lişkiler ve güvenlik politikası yüksek temsilcisi kaja kallas, "ab'de brexit sürecinden dolayı ciddi hayal kırıklığı yaşayan ve bu süreçten olumsuz etkilenen çok sayıda insanın bulunduğunu da belirtmeliyim. bu nedenle müzakereler kolay olmayacak." dedi.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>AB: İngiltere'nin olası yeniden üyeliğine ilişkin müzakereler kolay olmayacak</h3>
-                    <p>Avrupa Birliği (AB) Dış İlişkiler ve Güvenlik Politikası Yüksek Temsilcisi Kaja Kallas, "AB'de Brexit sürecinden dolayı ciddi hayal kırıklığı yaşayan ve bu süreçten olumsuz etkilenen çok sayıda insanın bulunduğunu da belirtmeliyim. Bu nedenle müzakereler kolay olmayacak." dedi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/ab-ingilterenin-olasi-yeniden-uyeligine-iliskin-muzakereler-kolay-olmayacak-961966.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            trafikte can kayıplarını azaltmak için yeni yol güvenliği
-            trafik kazalarından kaynaklanan can kayıplarının azaltılması amacıyla yol kullanıcılarının hata yapabileceğini esas alan "güvenli sistem yaklaşımı" benimsenecek. kara yollarında "kendini ifade eden yollar" ve "affedici yol kenarları" uygulamalarıyla güvenlik standartları yükseltilecek.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Trafikte can kayıplarını azaltmak için yeni yol güvenliği</h3>
-                    <p>Trafik kazalarından kaynaklanan can kayıplarının azaltılması amacıyla yol kullanıcılarının hata yapabileceğini esas alan "güvenli sistem yaklaşımı" benimsenecek. Kara yollarında "kendini ifade eden yollar" ve "affedici yol kenarları" uygulamalarıyla güvenlik standartları yükseltilecek.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/trafikte-can-kayiplarini-azaltmak-icin-yeni-yol-guvenligi-961965.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            türk üniversiteleri çin eğitim fuarı'na katıldı
-            türk üniversiteleri, türkiye ulusal ajansı organizasyonuyla çin'in başkenti pekin'de düzenlenen çin eğitim fuarı'na (cee) katıldı.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Türk Üniversiteleri Çin Eğitim Fuarı'na katıldı</h3>
-                    <p>Türk üniversiteleri, Türkiye Ulusal Ajansı organizasyonuyla Çin'in başkenti Pekin'de düzenlenen Çin Eğitim Fuarı'na (CEE) katıldı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/turk-universiteleri-cin-egitim-fuarina-katildi-961973.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            mekke anlaşması tbmm genel kurulu'na geliyor
-            türkiye, pakistan ve suudi arabistan arasında ortak savunma i̇çin mekke anlaşması'nın onaylanmasının uygun bulunduğuna dair kanun teklifi çarşamba günü tbmm genel kurulu'nda görüşülecek.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Mekke Anlaşması TBMM Genel Kurulu'na geliyor</h3>
-                    <p>Türkiye, Pakistan ve Suudi Arabistan Arasında Ortak Savunma İçin Mekke Anlaşması'nın onaylanmasının uygun bulunduğuna dair kanun teklifi Çarşamba günü TBMM Genel Kurulu'nda görüşülecek.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/mekke-anlasmasi-tbmm-genel-kuruluna-geliyor-961968.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            abd ara seçimleri: kim, nasıl kazanabilir ya da kaybedebilir?
-            trump'ın başkanlığının son iki yılını belirleyecek olan seçim öncesinde, önemli anketlere, yarışlara ve meselelere derinlemesine bir analiz.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>ABD ara seçimleri: Kim, nasıl kazanabilir ya da kaybedebilir?</h3>
-                    <p>Trump'ın başkanlığının son iki yılını belirleyecek olan seçim öncesinde, önemli anketlere, yarışlara ve meselelere derinlemesine bir analiz.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cj5ynrx0dgego?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            florida'da özel uçak şehre düştü, 9 kişi hayatını kaybetti
-            abd’nin florida eyaletinde, teksas’tan bahamalar’a giden özel uçağın yerleşim bölgesine düşmesi sonucu uçaktaki dokuz kişinin tamamı hayatını kaybetti
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Florida'da özel uçak şehre düştü, 9 kişi hayatını kaybetti</h3>
-                    <p>ABD’nin Florida eyaletinde, Teksas’tan Bahamalar’a giden özel uçağın yerleşim bölgesine düşmesi sonucu uçaktaki dokuz kişinin tamamı hayatını kaybetti</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/crz65v4wxxljo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">GENEL</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            bakan memişoğlu: tütün her yıl 100 binden fazla insanımızın hayatına mal oluyor
-            sağlık bakanı kemal memişoğlu, "tütün her yıl 100 binden fazla insanımızın hayatına mal oluyor. bugün türkiye ne yazık ki sigara içme oranında dünya genelinde ikinci sırada yer alıyor. ülkemizde maalesef her 3 kişiden 1'i, nüfusumuzun yüzde 33'ü tütün kullanıyor." dedi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Bakan Memişoğlu: Tütün her yıl 100 binden fazla insanımızın hayatına mal oluyor</h3>
-                    <p>Sağlık Bakanı Kemal Memişoğlu, "Tütün her yıl 100 binden fazla insanımızın hayatına mal oluyor. Bugün Türkiye ne yazık ki sigara içme oranında dünya genelinde ikinci sırada yer alıyor. Ülkemizde maalesef her 3 kişiden 1'i, nüfusumuzun yüzde 33'ü tütün kullanıyor." dedi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/bakan-memisoglu-tutun-her-yil-100-binden-fazla-insanimizin-hayatina-mal-oluyor-961964.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇bb davasında üçüncü celse: gizli tanıklar dinleniyor
-            görevden uzaklaştırılan i̇bb başkanı ekrem i̇mamoğlu'nun da aralarında bulunduğu 46'sı tutuklu 436 sanığın yargılandığı i̇bb davasının üçüncü celsesi bugün silivri'deki marmara kapalı cezaevi'nde başladı.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>İBB davasında üçüncü celse: Gizli tanıklar dinleniyor</h3>
-                    <p>Görevden uzaklaştırılan İBB Başkanı Ekrem İmamoğlu'nun da aralarında bulunduğu 46'sı tutuklu 436 sanığın yargılandığı İBB davasının üçüncü celsesi bugün Silivri'deki Marmara Kapalı Cezaevi'nde başladı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cm87zngy4y5no?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇liyana yotova bulgaristan'ın ilk kadın cumhurbaşkanı oldu
-            bulgaristan'da iliana iotova, çok düşük katılımla yapılan cumhurbaşkanlığı seçimleri sonrası ülkenin ilk seçilmiş kadın devlet başkanı oldu.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>İliyana Yotova Bulgaristan'ın ilk kadın cumhurbaşkanı oldu</h3>
-                    <p>Bulgaristan'da Iliana Iotova, çok düşük katılımla yapılan cumhurbaşkanlığı seçimleri sonrası ülkenin ilk seçilmiş kadın devlet başkanı oldu.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c60e0yyyy9d3o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            yargıtay'dan doğum izni sonrası görev değişikliğine ayrımcılık kararı
-            yargıtay, doğum izninden döndükten sonra uzmanlık alanı dışındaki bir göreve verildiğini, primlerinin ödenmediğini ve emsallerine göre düşük zam aldığını öne süren kadın çalışanın açtığı davada, ayrımcılık tazminatı talebinin kabul edilmesi gerektiğine hükmetti.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Yargıtay'dan doğum izni sonrası görev değişikliğine ayrımcılık kararı</h3>
-                    <p>Yargıtay, doğum izninden döndükten sonra uzmanlık alanı dışındaki bir göreve verildiğini, primlerinin ödenmediğini ve emsallerine göre düşük zam aldığını öne süren kadın çalışanın açtığı davada, ayrımcılık tazminatı talebinin kabul edilmesi gerektiğine hükmetti.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/yargitaydan-dogum-izni-sonrasi-gorev-degisikligine-ayrimcilik-karari-961967.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            'difficult to say with a straight face': tapper reacts to fox news' statement on settlement
-            a settlement has been reached in dominion voting systems' defamation case against fox news, the judge for the case announced. the network will pay more than $787 million to dominion, a lawyer for the company said.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>'Difficult to say with a straight face': Tapper reacts to Fox News' statement on settlement</h3>
-                    <p>A settlement has been reached in Dominion Voting Systems' defamation case against Fox News, the judge for the case announced. The network will pay more than $787 million to Dominion, a lawyer for the company said.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            millions in the us could face massive consequences unless mccarthy can navigate out of a debt trap he set for biden
-            • desantis goes to washington, a place he once despised, looking for support to take on trump • opinion: for the gop to win, it must ditch trump • chris christie mulling 2024 white house bid • analysis: the fire next time has begun burning in tennessee
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</h3>
-                    <p>• DeSantis goes to Washington, a place he once despised, looking for support to take on Trump • Opinion: For the GOP to win, it must ditch Trump • Chris Christie mulling 2024 White House bid • Analysis: The fire next time has begun burning in Tennessee</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            newly released video shows scene of jeremy renner's snowplow accident
-            newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor jeremy renner after a near-fatal snowplow accident in january. the "avengers" actor broke more than 30 bones and suffered other severe injuries. cnn's chloe melas has more.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Newly released video shows scene of Jeremy Renner's snowplow accident</h3>
-                    <p>Newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor Jeremy Renner after a near-fatal snowplow accident in January. The "Avengers" actor broke more than 30 bones and suffered other severe injuries. CNN's Chloe Melas has more.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            yerel seçimlerde 'kent uzlaşısı' ile seçilen meclis üyeleri dem parti'ye katılıyor
-            dem parti, 31 mart 2024 yerel seçimlerindeki kent uzlaşısı stratejisi kampasında seçilen belediye meclis üyelerinin partiye katılacağını açıkladı.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Yerel seçimlerde 'kent uzlaşısı' ile seçilen meclis üyeleri DEM Parti'ye katılıyor</h3>
-                    <p>DEM Parti, 31 Mart 2024 yerel seçimlerindeki kent uzlaşısı stratejisi kampasında seçilen belediye meclis üyelerinin partiye katılacağını açıkladı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/ck0j0lw68749o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            bahçeli'den 19 yeni il önerisi: bir ilçenin il olması ne anlama geliyor?
-            mhp lideri devlet bahçeli türkiye'de 19 yeni il ve 78 yeni ilçe kurulmasını önerdi. bir ilçenin il olması ne anlama geliyor? i̇l olan bir ilçede neler değişiyor?
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Bahçeli'den 19 yeni il önerisi: Bir ilçenin il olması ne anlama geliyor?</h3>
-                    <p>MHP lideri Devlet Bahçeli Türkiye'de 19 yeni il ve 78 yeni ilçe kurulmasını önerdi. Bir ilçenin il olması ne anlama geliyor? İl olan bir ilçede neler değişiyor?</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cwe9l7g8z9d7o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            kimi antonelli: 'garajda doğan' en genç f1 dünya şampiyonu
-            babasına göre kimi antonelli, daha üç yaşında doğuştan yetenekli bir sürücüydü. i̇şte 20 yaşında formula 1 şampiyonluğuna uzanan antonelli'nin yaşam hikayesi.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Kimi Antonelli: 'Garajda doğan' en genç F1 dünya şampiyonu</h3>
-                    <p>Babasına göre Kimi Antonelli, daha üç yaşında doğuştan yetenekli bir sürücüydü. İşte 20 yaşında Formula 1 şampiyonluğuna uzanan Antonelli'nin yaşam hikayesi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cmkgev0g9kkxo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            bir zamanlar gökyüzüne hükmeden, insan avlayan dev kartallar
-            dinozorların sonunu getiren asteroit çarptıktan sonra, dev kuşlar onlarca milyon yıl boyunca en üst düzey yırtıcılar haline geldi ve insanlar da avları arasındaydı.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Bir zamanlar gökyüzüne hükmeden, insan avlayan dev kartallar</h3>
-                    <p>Dinozorların sonunu getiren asteroit çarptıktan sonra, dev kuşlar onlarca milyon yıl boyunca en üst düzey yırtıcılar haline geldi ve insanlar da avları arasındaydı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c679p4qlr359o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            here are the 20 specific fox broadcasts and tweets dominion says were defamatory
-            • fox-dominion trial delay 'is not unusual,' judge says • fox news' defamation battle isn't stopping trump's election lies
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</h3>
-                    <p>• Fox-Dominion trial delay 'is not unusual,' judge says • Fox News' defamation battle isn't stopping Trump's election lies</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            judge in fox news-dominion defamation trial: 'the parties have resolved their case'
-            the judge just announced in court that a settlement has been reached in the historic defamation case between fox news and dominion voting systems.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Judge in Fox News-Dominion defamation trial: 'The parties have resolved their case'</h3>
-                    <p>The judge just announced in court that a settlement has been reached in the historic defamation case between Fox News and Dominion Voting Systems.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            white homeowner accused of shooting a black teen who rang his doorbell turns himself in to face criminal charges
-            • 'a major part of ralph died': aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate new york, officials say
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>White homeowner accused of shooting a Black teen who rang his doorbell turns himself in to face criminal charges</h3>
-                    <p>• 'A major part of Ralph died': Aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate New York, officials say</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/us/kansas-city-ralph-yarl-shooting-tuesday/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            jake gyllenhaal and jamie lee curtis spent the covid-19 lockdown together
-            it's sourdough bread and handstands for jake gyllenhaal and jamie lee curtis.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Jake Gyllenhaal and Jamie Lee Curtis spent the Covid-19 lockdown together</h3>
-                    <p>It's sourdough bread and handstands for Jake Gyllenhaal and Jamie Lee Curtis.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/entertainment/jake-gyllenhaal-jamie-lee-curtis-pandemic-living/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            toddler crawls through white house fence, prompts secret service response
-            a tiny intruder infiltrated white house grounds tuesday, prompting a swift response from the us secret service.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Toddler crawls through White House fence, prompts Secret Service response</h3>
-                    <p>A tiny intruder infiltrated White House grounds Tuesday, prompting a swift response from the US Secret Service.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/politics/white-house-toddler/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">TEKNOLOJI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            ukrayna'nın başkenti kiev'de sahte radyasyon alarmı uyarısıyla korku
-            ukrayna'da hava saldırılarına karşı uyarı amacıyla telefonlarda bulunan uygulama dün gece saatlerinde radyasyon alarmı uyarısı yaptı. moskova da acil durum uyarı uygulamasının "büyük çaplı bir siber saldırı"dan etkilendiğini açıkladı.
-            teknoloji
-            bbc türkçe
-            "
-                    data-category="teknoloji"
-                >
-                    <h3>Ukrayna'nın başkenti Kiev'de sahte radyasyon alarmı uyarısıyla korku</h3>
-                    <p>Ukrayna'da hava saldırılarına karşı uyarı amacıyla telefonlarda bulunan uygulama dün gece saatlerinde radyasyon alarmı uyarısı yaptı. Moskova da acil durum uyarı uygulamasının "büyük çaplı bir siber saldırı"dan etkilendiğini açıkladı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c5vgj0dgerm1o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            siber suçlarla mücadelede 11 ilde operasyon: 86 tutuklama
-            5 günde 11 ilde düzenlenen operasyonlarda yasa dışı bahis, nitelikli dolandırıcılık ve çevrim içi çocuk istismarı suçlarına karıştığı belirlenen 120 şüpheli yakalandı. şüphelilerden 86'sı tutuklandı.
-            teknoloji
-            trt haber
-            "
-                    data-category="teknoloji"
-                >
-                    <h3>Siber suçlarla mücadelede 11 ilde operasyon: 86 tutuklama</h3>
-                    <p>5 günde 11 ilde düzenlenen operasyonlarda yasa dışı bahis, nitelikli dolandırıcılık ve çevrim içi çocuk istismarı suçlarına karıştığı belirlenen 120 şüpheli yakalandı. Şüphelilerden 86'sı tutuklandı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/siber-suclarla-mucadelede-11-ilde-operasyon-86-tutuklama-961972.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-        <script>
-            const homeSearchInput = document.querySelector("#home-search-input");
-            const newsCards = document.querySelectorAll(".news-card");
-            const categoryButtons = document.querySelectorAll(".category-filter-btn");
-
-            let selectedCategory = "all";
-
-            function filterNews() {
-                const query = homeSearchInput.value.toLowerCase();
-
-                newsCards.forEach(function (card) {
-                    const text = card.dataset.search || "";
-                    const category = card.dataset.category || "genel";
-
-                    const matchesSearch = text.includes(query);
-                    const matchesCategory =
-                        selectedCategory === "all" || category === selectedCategory;
-
-                    if (matchesSearch && matchesCategory) {
-                        card.style.display = "block";
-                    } else {
-                        card.style.display = "none";
-                    }
-                });
-            }
-
-            homeSearchInput.addEventListener("input", filterNews);
-
-            categoryButtons.forEach(function (button) {
-                button.addEventListener("click", function () {
-                    categoryButtons.forEach(function (btn) {
-                        btn.classList.remove("active");
-                    });
-
-                    button.classList.add("active");
-                    selectedCategory = button.dataset.category;
-
-                    filterNews();
-                });
-            });
-        </script>
-
-    </body>
-    </html>
+<main id="content" class="site-wrapper" tabindex="-1">
+    <header class="hero">
+        <div><p class="hero-date">HABER BÜLTENİ</p><h1>Günün bülteni</h1></div>
+        <div class="edition-meta"><time datetime="2026-11-02">2 Kasım 2026</time><span>28 haber</span><a class="edition-subscribe" href="#bulten">Bültene abone ol</a></div>
+    </header>
+    <div class="lang-tabs" role="group" aria-label="Haber dili"><button type="button" class="lang-tab" data-lang="tr" aria-pressed="true">Türkçe <span class="count">20</span></button><button type="button" class="lang-tab" data-lang="en" aria-pressed="false">İngilizce <span class="count">8</span></button></div>
     
+<section class="edition-stories" data-brief-lang="tr" aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Ekonomi</p>
+            <h2 lang="tr">YEKA RES2026 yarışmalarından 75,5 milyon euroluk katkı</h2>
+            <p lang="tr">Enerji ve Tabii Kaynaklar Bakanı Alparslan Bayraktar, 1500 megavatlık rüzgar enerjisine dayalı Yenilenebilir Enerji Kaynak Alanları (YEKA RES-2026) yarışmaları sonucunda KDV dahil toplam 75,5 milyon euro katkı bedeli ortaya çıktığını bildirdi.</p>
+            <div class="card-footer"><span class="source">TRT Haber · 02.11.2026 15:32</span>
+            <a class="read-link" href="https://www.trthaber.com/haber/ekonomi/yeka-res-2026-yarismalarindan-755-milyon-euroluk-katki-961971.html" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/dunya/iran-savasi-sona-erdirmek-icin-7-sartta-israr-ediyor-961969.html" target="_blank" rel="noopener">İran, savaşı sona erdirmek için 7 şartta ısrar ediyor</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/c9146ym5302eo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Öcalan&#x27;ın İmralı&#x27;daki yeni konumu hakkında neler biliniyor?</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/ekonomi/merkez-bankasi-rezervleri-1622-milyar-dolar-oldu-961970.html" target="_blank" rel="noopener">Merkez Bankası rezervleri 162,2 milyar dolar oldu</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/dunya/ab-ingilterenin-olasi-yeniden-uyeligine-iliskin-muzakereler-kolay-olmayacak-961966.html" target="_blank" rel="noopener">AB: İngiltere&#x27;nin olası yeniden üyeliğine ilişkin müzakereler kolay olmayacak</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+<section class="edition-stories" data-brief-lang="en" hidden aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Ekonomi</p>
+            <h2 lang="en">&#x27;Difficult to say with a straight face&#x27;: Tapper reacts to Fox News&#x27; statement on settlement</h2>
+            <p lang="en">A settlement has been reached in Dominion Voting Systems&#x27; defamation case against Fox News, the judge for the case announced. The network will pay more than $787 million to Dominion, a lawyer for the company said.</p>
+            <div class="card-footer"><span class="source">CNN  · 19.04.2023 00:17</span>
+            <a class="read-link" href="https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank" rel="noopener">Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank" rel="noopener">Newly released video shows scene of Jeremy Renner&#x27;s snowplow accident</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank" rel="noopener">Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank" rel="noopener">Judge in Fox News-Dominion defamation trial: &#x27;The parties have resolved their case&#x27;</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+    <section class="feed-tools" aria-labelledby="feed-title">
+        <h2 id="feed-title">Haber akışı</h2>
+        <div class="search-box">
+            <span class="search-icon" aria-hidden="true">Ara</span>
+            <label class="sr-only" for="home-search-input">Bu bültende ara</label>
+            <input type="search" id="home-search-input" placeholder="Bu bültende ara">
+        </div>
+        
+<section class="lang-panel" id="panel-tr" data-lang="tr" aria-label="Türkçe haberler">
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">19</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">7</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="genel">Genel <span class="count">8</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">2</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="spor">Spor <span class="count">1</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="teknoloji">Teknoloji <span class="count">1</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">7 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="iran, savaşi sona erdirmek için 7 şartta israr ediyor abd ve israil’in iran’a karşi yürüttüğü savaşi sona erdirmeye yönelik diplomatik çabalar hiz kazanirken, tahran yönetimi bariş görüşmelerinin başlayabilmesi için öne sürdüğü 7 şartin yerine getirilmesinde israr ediyor. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>İran, savaşı sona erdirmek için 7 şartta ısrar ediyor</h3>
+            <p>ABD ve İsrail’in İran’a karşı yürüttüğü savaşı sona erdirmeye yönelik diplomatik çabalar hız kazanırken, Tahran yönetimi barış görüşmelerinin başlayabilmesi için öne sürdüğü 7 şartın yerine getirilmesinde ısrar ediyor.</p>
+            <div class="source">TRT Haber · 02.11.2026 15:27</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/iran-savasi-sona-erdirmek-icin-7-sartta-israr-ediyor-961969.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="ab: ingiltere&#x27;nin olasi yeniden üyeliğine ilişkin müzakereler kolay olmayacak avrupa birliği (ab) diş ilişkiler ve güvenlik politikasi yüksek temsilcisi kaja kallas, &quot;ab&#x27;de brexit sürecinden dolayi ciddi hayal kirikliği yaşayan ve bu süreçten olumsuz etkilenen çok sayida insanin bulunduğunu da belirtmeliyim. bu nedenle müzakereler kolay olmayacak.&quot; dedi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>AB: İngiltere&#x27;nin olası yeniden üyeliğine ilişkin müzakereler kolay olmayacak</h3>
+            <p>Avrupa Birliği (AB) Dış İlişkiler ve Güvenlik Politikası Yüksek Temsilcisi Kaja Kallas, &quot;AB&#x27;de Brexit sürecinden dolayı ciddi hayal kırıklığı yaşayan ve bu süreçten olumsuz etkilenen çok sayıda insanın bulunduğunu da belirtmeliyim. Bu nedenle müzakereler kolay olmayacak.&quot; dedi.</p>
+            <div class="source">TRT Haber · 02.11.2026 15:13</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/ab-ingilterenin-olasi-yeniden-uyeligine-iliskin-muzakereler-kolay-olmayacak-961966.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="ukrayna&#x27;nin başkenti kiev&#x27;de sahte radyasyon alarmi uyarisiyla korku ukrayna&#x27;da hava saldirilarina karşi uyari amaciyla telefonlarda bulunan uygulama dün gece saatlerinde radyasyon alarmi uyarisi yapti. moskova da acil durum uyari uygulamasinin &quot;büyük çapli bir siber saldiri&quot;dan etkilendiğini açikladi. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Ukrayna&#x27;nın başkenti Kiev&#x27;de sahte radyasyon alarmı uyarısıyla korku</h3>
+            <p>Ukrayna&#x27;da hava saldırılarına karşı uyarı amacıyla telefonlarda bulunan uygulama dün gece saatlerinde radyasyon alarmı uyarısı yaptı. Moskova da acil durum uyarı uygulamasının &quot;büyük çaplı bir siber saldırı&quot;dan etkilendiğini açıkladı.</p>
+            <div class="source">BBC Türkçe · 02.11.2026 14:46</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c5vgj0dgerm1o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="türk üniversiteleri çin eğitim fuari&#x27;na katildi türk üniversiteleri, türkiye ulusal ajansi organizasyonuyla çin&#x27;in başkenti pekin&#x27;de düzenlenen çin eğitim fuari&#x27;na (cee) katildi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Türk Üniversiteleri Çin Eğitim Fuarı&#x27;na katıldı</h3>
+            <p>Türk üniversiteleri, Türkiye Ulusal Ajansı organizasyonuyla Çin&#x27;in başkenti Pekin&#x27;de düzenlenen Çin Eğitim Fuarı&#x27;na (CEE) katıldı.</p>
+            <div class="source">TRT Haber · 02.11.2026 16:11</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/turk-universiteleri-cin-egitim-fuarina-katildi-961973.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="mekke anlaşmasi tbmm genel kurulu&#x27;na geliyor türkiye, pakistan ve suudi arabistan arasinda ortak savunma için mekke anlaşmasi&#x27;nin onaylanmasinin uygun bulunduğuna dair kanun teklifi çarşamba günü tbmm genel kurulu&#x27;nda görüşülecek. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Mekke Anlaşması TBMM Genel Kurulu&#x27;na geliyor</h3>
+            <p>Türkiye, Pakistan ve Suudi Arabistan Arasında Ortak Savunma İçin Mekke Anlaşması&#x27;nın onaylanmasının uygun bulunduğuna dair kanun teklifi Çarşamba günü TBMM Genel Kurulu&#x27;nda görüşülecek.</p>
+            <div class="source">TRT Haber · 02.11.2026 15:25</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/mekke-anlasmasi-tbmm-genel-kuruluna-geliyor-961968.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="abd ara seçimleri: kim, nasil kazanabilir ya da kaybedebilir? trump&#x27;in başkanliğinin son iki yilini belirleyecek olan seçim öncesinde, önemli anketlere, yarişlara ve meselelere derinlemesine bir analiz. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>ABD ara seçimleri: Kim, nasıl kazanabilir ya da kaybedebilir?</h3>
+            <p>Trump&#x27;ın başkanlığının son iki yılını belirleyecek olan seçim öncesinde, önemli anketlere, yarışlara ve meselelere derinlemesine bir analiz.</p>
+            <div class="source">BBC Türkçe · 02.11.2026 03:00</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cj5ynrx0dgego?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="florida&#x27;da özel uçak şehre düştü, 9 kişi hayatini kaybetti abd’nin florida eyaletinde, teksas’tan bahamalar’a giden özel uçağin yerleşim bölgesine düşmesi sonucu uçaktaki dokuz kişinin tamami hayatini kaybetti dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Florida&#x27;da özel uçak şehre düştü, 9 kişi hayatını kaybetti</h3>
+            <p>ABD’nin Florida eyaletinde, Teksas’tan Bahamalar’a giden özel uçağın yerleşim bölgesine düşmesi sonucu uçaktaki dokuz kişinin tamamı hayatını kaybetti</p>
+            <div class="source">BBC Türkçe · 02.11.2026 15:38</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/crz65v4wxxljo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Genel</h3><span class="category-count">8 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="öcalan&#x27;in imrali&#x27;daki yeni konumu hakkinda neler biliniyor? dem parti imrali heyeti üyesi mithat sancar, pkk lideri abdullah öcalan&#x27;in imrali&#x27;da kendisi için hazirlanan yeni bir yere geçtiğini açikladi. sancar, bu gelişmenin yürütülen sürecin hizlandirilmasini gerektirdiğini savundu. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Öcalan&#x27;ın İmralı&#x27;daki yeni konumu hakkında neler biliniyor?</h3>
+            <p>DEM Parti İmralı Heyeti üyesi Mithat Sancar, PKK lideri Abdullah Öcalan&#x27;ın İmralı&#x27;da kendisi için hazırlanan yeni bir yere geçtiğini açıkladı. Sancar, bu gelişmenin yürütülen sürecin hızlandırılmasını gerektirdiğini savundu.</p>
+            <div class="source">BBC Türkçe · 02.11.2026 10:17</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c9146ym5302eo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="trafikte can kayiplarini azaltmak için yeni yol güvenliği trafik kazalarindan kaynaklanan can kayiplarinin azaltilmasi amaciyla yol kullanicilarinin hata yapabileceğini esas alan &quot;güvenli sistem yaklaşimi&quot; benimsenecek. kara yollarinda &quot;kendini ifade eden yollar&quot; ve &quot;affedici yol kenarlari&quot; uygulamalariyla güvenlik standartlari yükseltilecek. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Trafikte can kayıplarını azaltmak için yeni yol güvenliği</h3>
+            <p>Trafik kazalarından kaynaklanan can kayıplarının azaltılması amacıyla yol kullanıcılarının hata yapabileceğini esas alan &quot;güvenli sistem yaklaşımı&quot; benimsenecek. Kara yollarında &quot;kendini ifade eden yollar&quot; ve &quot;affedici yol kenarları&quot; uygulamalarıyla güvenlik standartları yükseltilecek.</p>
+            <div class="source">TRT Haber · 02.11.2026 15:10</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/trafikte-can-kayiplarini-azaltmak-icin-yeni-yol-guvenligi-961965.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="bakan memişoğlu: tütün her yil 100 binden fazla insanimizin hayatina mal oluyor sağlik bakani kemal memişoğlu, &quot;tütün her yil 100 binden fazla insanimizin hayatina mal oluyor. bugün türkiye ne yazik ki sigara içme oraninda dünya genelinde ikinci sirada yer aliyor. ülkemizde maalesef her 3 kişiden 1&#x27;i, nüfusumuzun yüzde 33&#x27;ü tütün kullaniyor.&quot; dedi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Bakan Memişoğlu: Tütün her yıl 100 binden fazla insanımızın hayatına mal oluyor</h3>
+            <p>Sağlık Bakanı Kemal Memişoğlu, &quot;Tütün her yıl 100 binden fazla insanımızın hayatına mal oluyor. Bugün Türkiye ne yazık ki sigara içme oranında dünya genelinde ikinci sırada yer alıyor. Ülkemizde maalesef her 3 kişiden 1&#x27;i, nüfusumuzun yüzde 33&#x27;ü tütün kullanıyor.&quot; dedi.</p>
+            <div class="source">TRT Haber · 02.11.2026 15:03</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/bakan-memisoglu-tutun-her-yil-100-binden-fazla-insanimizin-hayatina-mal-oluyor-961964.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="ibb davasinda üçüncü celse: gizli taniklar dinleniyor görevden uzaklaştirilan ibb başkani ekrem imamoğlu&#x27;nun da aralarinda bulunduğu 46&#x27;si tutuklu 436 saniğin yargilandiği ibb davasinin üçüncü celsesi bugün silivri&#x27;deki marmara kapali cezaevi&#x27;nde başladi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>İBB davasında üçüncü celse: Gizli tanıklar dinleniyor</h3>
+            <p>Görevden uzaklaştırılan İBB Başkanı Ekrem İmamoğlu&#x27;nun da aralarında bulunduğu 46&#x27;sı tutuklu 436 sanığın yargılandığı İBB davasının üçüncü celsesi bugün Silivri&#x27;deki Marmara Kapalı Cezaevi&#x27;nde başladı.</p>
+            <div class="source">BBC Türkçe · 02.11.2026 13:23</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cm87zngy4y5no?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="iliyana yotova bulgaristan&#x27;in ilk kadin cumhurbaşkani oldu bulgaristan&#x27;da iliana iotova, çok düşük katilimla yapilan cumhurbaşkanliği seçimleri sonrasi ülkenin ilk seçilmiş kadin devlet başkani oldu. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>İliyana Yotova Bulgaristan&#x27;ın ilk kadın cumhurbaşkanı oldu</h3>
+            <p>Bulgaristan&#x27;da Iliana Iotova, çok düşük katılımla yapılan cumhurbaşkanlığı seçimleri sonrası ülkenin ilk seçilmiş kadın devlet başkanı oldu.</p>
+            <div class="source">BBC Türkçe · 02.11.2026 13:15</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c60e0yyyy9d3o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="yerel seçimlerde &#x27;kent uzlaşisi&#x27; ile seçilen meclis üyeleri dem parti&#x27;ye katiliyor dem parti, 31 mart 2024 yerel seçimlerindeki kent uzlaşisi stratejisi kampasinda seçilen belediye meclis üyelerinin partiye katilacağini açikladi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Yerel seçimlerde &#x27;kent uzlaşısı&#x27; ile seçilen meclis üyeleri DEM Parti&#x27;ye katılıyor</h3>
+            <p>DEM Parti, 31 Mart 2024 yerel seçimlerindeki kent uzlaşısı stratejisi kampasında seçilen belediye meclis üyelerinin partiye katılacağını açıkladı.</p>
+            <div class="source">BBC Türkçe · 02.11.2026 13:56</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/ck0j0lw68749o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="bahçeli&#x27;den 19 yeni il önerisi: bir ilçenin il olmasi ne anlama geliyor? mhp lideri devlet bahçeli türkiye&#x27;de 19 yeni il ve 78 yeni ilçe kurulmasini önerdi. bir ilçenin il olmasi ne anlama geliyor? il olan bir ilçede neler değişiyor? genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Bahçeli&#x27;den 19 yeni il önerisi: Bir ilçenin il olması ne anlama geliyor?</h3>
+            <p>MHP lideri Devlet Bahçeli Türkiye&#x27;de 19 yeni il ve 78 yeni ilçe kurulmasını önerdi. Bir ilçenin il olması ne anlama geliyor? İl olan bir ilçede neler değişiyor?</p>
+            <div class="source">BBC Türkçe · 02.11.2026 16:15</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cwe9l7g8z9d7o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="bir zamanlar gökyüzüne hükmeden, insan avlayan dev kartallar dinozorlarin sonunu getiren asteroit çarptiktan sonra, dev kuşlar onlarca milyon yil boyunca en üst düzey yirticilar haline geldi ve insanlar da avlari arasindaydi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Bir zamanlar gökyüzüne hükmeden, insan avlayan dev kartallar</h3>
+            <p>Dinozorların sonunu getiren asteroit çarptıktan sonra, dev kuşlar onlarca milyon yıl boyunca en üst düzey yırtıcılar haline geldi ve insanlar da avları arasındaydı.</p>
+            <div class="source">BBC Türkçe · 02.11.2026 03:18</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c679p4qlr359o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">2 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="merkez bankasi rezervleri 162,2 milyar dolar oldu türkiye cumhuriyet merkez bankasinin (tcmb) toplam rezervleri, 23 ekim haftasinda bir önceki haftaya göre 6 milyar 906 milyon dolar azalarak 162 milyar 191 milyon dolar oldu. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Merkez Bankası rezervleri 162,2 milyar dolar oldu</h3>
+            <p>Türkiye Cumhuriyet Merkez Bankasının (TCMB) toplam rezervleri, 23 Ekim haftasında bir önceki haftaya göre 6 milyar 906 milyon dolar azalarak 162 milyar 191 milyon dolar oldu.</p>
+            <div class="source">TRT Haber · 02.11.2026 15:27</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/merkez-bankasi-rezervleri-1622-milyar-dolar-oldu-961970.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="yargitay&#x27;dan doğum izni sonrasi görev değişikliğine ayrimcilik karari yargitay, doğum izninden döndükten sonra uzmanlik alani dişindaki bir göreve verildiğini, primlerinin ödenmediğini ve emsallerine göre düşük zam aldiğini öne süren kadin çalişanin açtiği davada, ayrimcilik tazminati talebinin kabul edilmesi gerektiğine hükmetti. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Yargıtay&#x27;dan doğum izni sonrası görev değişikliğine ayrımcılık kararı</h3>
+            <p>Yargıtay, doğum izninden döndükten sonra uzmanlık alanı dışındaki bir göreve verildiğini, primlerinin ödenmediğini ve emsallerine göre düşük zam aldığını öne süren kadın çalışanın açtığı davada, ayrımcılık tazminatı talebinin kabul edilmesi gerektiğine hükmetti.</p>
+            <div class="source">TRT Haber · 02.11.2026 15:14</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/yargitaydan-dogum-izni-sonrasi-gorev-degisikligine-ayrimcilik-karari-961967.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Spor</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="kimi antonelli: &#x27;garajda doğan&#x27; en genç f1 dünya şampiyonu babasina göre kimi antonelli, daha üç yaşinda doğuştan yetenekli bir sürücüydü. işte 20 yaşinda formula 1 şampiyonluğuna uzanan antonelli&#x27;nin yaşam hikayesi. spor bbc türkçe"
+            data-category="spor"
+            lang="tr"
+        >
+            
+            <p class="category-label">Spor</p>
+            <h3>Kimi Antonelli: &#x27;Garajda doğan&#x27; en genç F1 dünya şampiyonu</h3>
+            <p>Babasına göre Kimi Antonelli, daha üç yaşında doğuştan yetenekli bir sürücüydü. İşte 20 yaşında Formula 1 şampiyonluğuna uzanan Antonelli&#x27;nin yaşam hikayesi.</p>
+            <div class="source">BBC Türkçe · 02.11.2026 15:14</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cmkgev0g9kkxo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Teknoloji</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="siber suçlarla mücadelede 11 ilde operasyon: 86 tutuklama 5 günde 11 ilde düzenlenen operasyonlarda yasa dişi bahis, nitelikli dolandiricilik ve çevrim içi çocuk istismari suçlarina kariştiği belirlenen 120 şüpheli yakalandi. şüphelilerden 86&#x27;si tutuklandi. teknoloji trt haber"
+            data-category="teknoloji"
+            lang="tr"
+        >
+            
+            <p class="category-label">Teknoloji</p>
+            <h3>Siber suçlarla mücadelede 11 ilde operasyon: 86 tutuklama</h3>
+            <p>5 günde 11 ilde düzenlenen operasyonlarda yasa dışı bahis, nitelikli dolandırıcılık ve çevrim içi çocuk istismarı suçlarına karıştığı belirlenen 120 şüpheli yakalandı. Şüphelilerden 86&#x27;sı tutuklandı.</p>
+            <div class="source">TRT Haber · 02.11.2026 16:02</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/siber-suclarla-mucadelede-11-ilde-operasyon-86-tutuklama-961972.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section>
+</section>
+
+<section class="lang-panel" id="panel-en" data-lang="en" aria-label="İngilizce haberler" hidden>
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">7</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">1</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">6</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="millions in the us could face massive consequences unless mccarthy can navigate out of a debt trap he set for biden • desantis goes to washington, a place he once despised, looking for support to take on trump • opinion: for the gop to win, it must ditch trump • chris christie mulling 2024 white house bid • analysis: the fire next time has begun burning in tennessee ekonomi cnn "
+            data-category="ekonomi"
+            lang="en"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</h3>
+            <p>• DeSantis goes to Washington, a place he once despised, looking for support to take on Trump • Opinion: For the GOP to win, it must ditch Trump • Chris Christie mulling 2024 White House bid • Analysis: The fire next time has begun burning in Tennessee</p>
+            <div class="source">CNN  · 18.04.2023 23:34</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">6 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="newly released video shows scene of jeremy renner&#x27;s snowplow accident newly released body camera footage shows firefighters and sheriff&#x27;s deputies rushing to help actor jeremy renner after a near-fatal snowplow accident in january. the &quot;avengers&quot; actor broke more than 30 bones and suffered other severe injuries. cnn&#x27;s chloe melas has more. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Newly released video shows scene of Jeremy Renner&#x27;s snowplow accident</h3>
+            <p>Newly released body camera footage shows firefighters and sheriff&#x27;s deputies rushing to help actor Jeremy Renner after a near-fatal snowplow accident in January. The &quot;Avengers&quot; actor broke more than 30 bones and suffered other severe injuries. CNN&#x27;s Chloe Melas has more.</p>
+            <div class="source">CNN  · 18.04.2023 17:09</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="here are the 20 specific fox broadcasts and tweets dominion says were defamatory • fox-dominion trial delay &#x27;is not unusual,&#x27; judge says • fox news&#x27; defamation battle isn&#x27;t stopping trump&#x27;s election lies dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</h3>
+            <p>• Fox-Dominion trial delay &#x27;is not unusual,&#x27; judge says • Fox News&#x27; defamation battle isn&#x27;t stopping Trump&#x27;s election lies</p>
+            <div class="source">CNN  · 17.04.2023 19:01</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="judge in fox news-dominion defamation trial: &#x27;the parties have resolved their case&#x27; the judge just announced in court that a settlement has been reached in the historic defamation case between fox news and dominion voting systems. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Judge in Fox News-Dominion defamation trial: &#x27;The parties have resolved their case&#x27;</h3>
+            <p>The judge just announced in court that a settlement has been reached in the historic defamation case between Fox News and Dominion Voting Systems.</p>
+            <div class="source">CNN  · 19.04.2023 11:28</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="white homeowner accused of shooting a black teen who rang his doorbell turns himself in to face criminal charges • &#x27;a major part of ralph died&#x27;: aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate new york, officials say dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>White homeowner accused of shooting a Black teen who rang his doorbell turns himself in to face criminal charges</h3>
+            <p>• &#x27;A major part of Ralph died&#x27;: Aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate New York, officials say</p>
+            <div class="source">CNN  · 19.04.2023 07:29</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/us/kansas-city-ralph-yarl-shooting-tuesday/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="jake gyllenhaal and jamie lee curtis spent the covid-19 lockdown together it&#x27;s sourdough bread and handstands for jake gyllenhaal and jamie lee curtis. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Jake Gyllenhaal and Jamie Lee Curtis spent the Covid-19 lockdown together</h3>
+            <p>It&#x27;s sourdough bread and handstands for Jake Gyllenhaal and Jamie Lee Curtis.</p>
+            <div class="source">CNN  · 18.04.2023 17:40</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/entertainment/jake-gyllenhaal-jamie-lee-curtis-pandemic-living/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="toddler crawls through white house fence, prompts secret service response a tiny intruder infiltrated white house grounds tuesday, prompting a swift response from the us secret service. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Toddler crawls through White House fence, prompts Secret Service response</h3>
+            <p>A tiny intruder infiltrated White House grounds Tuesday, prompting a swift response from the US Secret Service.</p>
+            <div class="source">CNN  · 18.04.2023 20:38</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/politics/white-house-toddler/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+</div></section>
+</section>
+
+    </section>
+    
+    <section id="bulten" class="subscribe-box">
+        <h2>Günlük bülten</h2>
+        <p>Günün öne çıkan haberleri e-postana gelsin.</p>
+        <form class="subscribe-form" action="https://buttondown.com/api/emails/embed-subscribe/korhan" method="post" target="_blank">
+            <label class="sr-only" for="bd-email">E-posta adresin</label>
+            <input id="bd-email" type="email" name="email" placeholder="ornek@mail.com" autocomplete="email" required>
+            <button type="submit">Abone ol</button>
+        </form>
+        <p class="subscribe-note">Aboneliği e-postadan onaylayabilir, istediğin zaman iptal edebilirsin.</p>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>AI Haber · RSS kaynaklarından otomatik derlenir</div>
+            <div class="footer-links"><a href="https://github.com/mithdreamer/ai-news-system">GitHub</a> · Korhan ÖRS</div>
+        </div>
+    </footer>
+
+<div id="ios-install-hint" class="ios-hint" hidden>
+    Ana ekrana eklemek için Paylaş <span aria-hidden="true">⎋</span> menüsünden
+    <strong>“Ana Ekrana Ekle”</strong>yi seçin.
+    <button type="button" class="ios-hint-close" aria-label="Kapat">✕</button>
+</div>
+
+</main>
+
+</body>
+</html>

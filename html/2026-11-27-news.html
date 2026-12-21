@@ -1,706 +1,506 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Günün Haberleri</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 1000px;
-            margin: 40px auto;
-            line-height: 1.6;
-        }
-
-        .stats-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            border: 1px solid #ddd;
-            padding: 12px 20px;
-            border-radius: 8px;
-            min-width: 140px;
-            background: #f7f7f7;
-        }
-
-        .stat-card strong {
-            display: block;
-            color: #444;
-        }
-
-        .stat-card span {
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .featured-list {
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 16px 24px;
-            background: #fafafa;
-            margin-bottom: 35px;
-        }
-
-        .featured-list li {
-            margin-bottom: 8px;
-        }
-
-        .category-title {
-            margin-top: 40px;
-            border-bottom: 2px solid #222;
-            padding-bottom: 6px;
-        }
-
-        .news-card {
-            border: 1px solid #ddd;
-            padding: 16px;
-            margin-bottom: 16px;
-            border-radius: 8px;
-        }
-
-        .news-card h3 {
-            margin-top: 0;
-        }
-
-        .source {
-            font-size: 13px;
-            color: #777;
-            margin-bottom: 8px;
-        }
-
-        a {
-            color: #0066cc;
-        }
-        .search-box {
-    margin: 25px 0;
-    }
-
-        .search-box input {
-            width: 100%;
-            padding: 12px 14px;
-            font-size: 16px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-        }
-
-            .category-filters {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-                margin: 20px 0 30px;
-            }
-
-            .category-filter-btn {
-                padding: 8px 14px;
-                border: 1px solid #ddd;
-                border-radius: 999px;
-                background: #f7f7f7;
-                cursor: pointer;
-            }
-
-            .category-filter-btn.active {
-                background: #222;
-                color: white;
-            }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#215541">
+    <meta name="description" content="Türkçe ve İngilizce haber bülteni. Gelişmeleri ve orijinal kaynakları tek yerde okuyun.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="AI Haber">
+    <title>Günün bülteni | AI Haber</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icons/favicon-32.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/news.css">
+    <script src="assets/js/news.js" defer></script>
 </head>
 <body>
 
-        <nav>
-            <a href="index.html">Güncel Haberler</a> |
-            <a href="archive.html">Arşiv</a> |
-            <a href="search.html">Arama</a>
-        </nav>
-    <h1>Günün Haberleri</h1>
-    <div class="search-box">
-    <input
-        type="text"
-        id="home-search-input"
-        placeholder="Güncel haberlerde ara..."
-    >
-</div>
-
-<div class="category-filters">
-    <button class="category-filter-btn active" data-category="all">Tümü</button>
-    <button class="category-filter-btn" data-category="ekonomi">Ekonomi</button>
-    <button class="category-filter-btn" data-category="teknoloji">Teknoloji</button>
-    <button class="category-filter-btn" data-category="dünya">Dünya</button>
-    <button class="category-filter-btn" data-category="gümrük">Gümrük</button>
-    <button class="category-filter-btn" data-category="genel">Genel</button>
-</div>
-
-
-    <div class="stats-grid">
-
-        <div class="stat-card">
-            <strong>toplam_haber</strong>
-            <span>28</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>teknoloji</strong>
-            <span>4</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>dünya</strong>
-            <span>5</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>ekonomi</strong>
-            <span>3</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>genel</strong>
-            <span>16</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>generated_at</strong>
-            <span>2026-11-27 15:08</span>
-        </div>
-
+<a class="skip-link" href="#content">İçeriğe geç</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AI Haber</a>
+        <nav class="nav-links" aria-label="Ana menü"><a href="index.html" class="active" aria-current="page">Güncel</a><a href="archive.html">Arşiv</a><a href="search.html">Arama</a></nav>
+        <button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button>
     </div>
+</header>
 
-    <h2>🔥 Öne Çıkan Haberler</h2>
-    <ul class="featured-list">
+<nav class="tab-bar" aria-label="Alt menü"><a href="index.html" class="active" aria-current="page"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Güncel</span></a><a href="archive.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M10 12.5h4"/></svg><span>Arşiv</span></a><a href="search.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span>Arama</span></a></nav>
 
-        <li>
-            <a href="https://www.trthaber.com/haber/dunya/ingilterede-yargiya-yapay-zeka-uyarisi-uydurma-yasalar-ve-ifadeler-davalara-girdi-964668.html" target="_blank">
-                <strong>İngiltere'de yargıya yapay zeka uyarısı: Uydurma yasalar ve ifadeler davalara girdi</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cq39gdkr8knzo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>DEM Parti: 'Teyit-tespit raporu süreç için bir engele dönüşmemeli'</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/dunya/belcikada-yayincilar-kitaplara-yapay-zekasiz-etiketi-basilmasini-istiyor-964676.html" target="_blank">
-                <strong>Belçika'da yayıncılar kitaplara yapay zekasız etiketi basılmasını istiyor</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/gundem/gurcistanin-ankara-buyukelcisi-disislerine-cagrildi-964675.html" target="_blank">
-                <strong>Gürcistan'ın Ankara Büyükelçisi Dışişleri'ne çağrıldı</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/ekonomi/helal-pazari-gunluk-hayatin-her-alanina-yayiliyor-964673.html" target="_blank">
-                <strong>Helal pazarı günlük hayatın her alanına yayılıyor</strong>
-            </a>
-        </li>
-
-    </ul>
-
-    <h2 class="category-title">TEKNOLOJI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            i̇ngiltere'de yargıya yapay zeka uyarısı: uydurma yasalar ve ifadeler davalara girdi
-            i̇ngiltere ve galler'de 2026 yılı içinde görülen en az 25 davada, beyanların ve hukuki dayanakların bildirilmeden yapay zekaya hazırlatıldığı ortaya çıktı. uydurma emsal kararlar, var olmayan yasalar ve yapay zeka destekli tanık ifadeleri belirlendi.
-            teknoloji
-            trt haber
-            "
-                    data-category="teknoloji"
-                >
-                    <h3>İngiltere'de yargıya yapay zeka uyarısı: Uydurma yasalar ve ifadeler davalara girdi</h3>
-                    <p>İngiltere ve Galler'de 2026 yılı içinde görülen en az 25 davada, beyanların ve hukuki dayanakların bildirilmeden yapay zekaya hazırlatıldığı ortaya çıktı. Uydurma emsal kararlar, var olmayan yasalar ve yapay zeka destekli tanık ifadeleri belirlendi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/ingilterede-yargiya-yapay-zeka-uyarisi-uydurma-yasalar-ve-ifadeler-davalara-girdi-964668.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            belçika'da yayıncılar kitaplara yapay zekasız etiketi basılmasını istiyor
-            belçika'da fransızca yayın yapan yayınevleri, yapay zekanın yayıncılık sektöründe kullanımının yaygınlaşması nedeniyle insan emeğiyle hazırlanan kitapların özel bir etiketle belgelendirilmesini talep ediyor.
-            teknoloji
-            trt haber
-            "
-                    data-category="teknoloji"
-                >
-                    <h3>Belçika'da yayıncılar kitaplara yapay zekasız etiketi basılmasını istiyor</h3>
-                    <p>Belçika'da Fransızca yayın yapan yayınevleri, yapay zekanın yayıncılık sektöründe kullanımının yaygınlaşması nedeniyle insan emeğiyle hazırlanan kitapların özel bir etiketle belgelendirilmesini talep ediyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/belcikada-yayincilar-kitaplara-yapay-zekasiz-etiketi-basilmasini-istiyor-964676.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇ngiltere'de yapay zeka ilk kez kartsız ödeme yaptı
-            i̇ngiltere'de bir yapay zeka asistanı, kart kullanmadan ve banka şifresi paylaşmadan gerçek bir yemek siparişi verdi. deneme amaçlı yapılan bu alışveriş, gelecekte yapay zekanın insanlar adına alışveriş yapabileceği yeni dönemin ilk adımı olarak görülüyor.
-            teknoloji
-            trt haber
-            "
-                    data-category="teknoloji"
-                >
-                    <h3>İngiltere'de yapay zeka ilk kez kartsız ödeme yaptı</h3>
-                    <p>İngiltere'de bir yapay zeka asistanı, kart kullanmadan ve banka şifresi paylaşmadan gerçek bir yemek siparişi verdi. Deneme amaçlı yapılan bu alışveriş, gelecekte yapay zekanın insanlar adına alışveriş yapabileceği yeni dönemin ilk adımı olarak görülüyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/ingilterede-yapay-zeka-ilk-kez-kartsiz-odeme-yapti-964669.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            abd hava kuvvetleri'nin ana bulut platformu cloud one siber saldırıya uğradı
-            abd hava kuvvetleri'nin temel bulut bilişim platformu cloud one'a siber saldırı düzenlendiği ve hassas taktik, personel ile lojistik verilerin risk altına girmiş olabileceği bildirildi.
-            teknoloji
-            trt haber
-            "
-                    data-category="teknoloji"
-                >
-                    <h3>ABD Hava Kuvvetleri'nin ana bulut platformu Cloud One siber saldırıya uğradı</h3>
-                    <p>ABD Hava Kuvvetleri'nin temel bulut bilişim platformu Cloud One'a siber saldırı düzenlendiği ve hassas taktik, personel ile lojistik verilerin risk altına girmiş olabileceği bildirildi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/abd-hava-kuvvetlerinin-ana-bulut-platformu-cloud-one-siber-saldiriya-ugradi-964670.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">DÜNYA</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            dem parti: 'teyit-tespit raporu süreç için bir engele dönüşmemeli'
-            dem parti'den, iktidarın "terörsüz türkiye" şeklinde nitelendirdiği son çözüm süreci konusunda, "teyit-tespit raporu süreç için bir engele dönüşmemeli, karar geciktirilmeden bir an önce açıklanmalı, sürecin adımları hızlanarak atılmalı" açıklaması geldi.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>DEM Parti: 'Teyit-tespit raporu süreç için bir engele dönüşmemeli'</h3>
-                    <p>DEM Parti'den, iktidarın "Terörsüz Türkiye" şeklinde nitelendirdiği son çözüm süreci konusunda, "Teyit-tespit raporu süreç için bir engele dönüşmemeli, karar geciktirilmeden bir an önce açıklanmalı, sürecin adımları hızlanarak atılmalı" açıklaması geldi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cq39gdkr8knzo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            gürcistan'ın ankara büyükelçisi dışişleri'ne çağrıldı
-            gürcistan'ın ankara büyükelçisi kalandia, beşiktaş'ın batum'da oynadığı uefa avrupa ligi maçında yaşanan vahim olaylara ilişkin dışişleri bakanlığına çağrıldı.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Gürcistan'ın Ankara Büyükelçisi Dışişleri'ne çağrıldı</h3>
-                    <p>Gürcistan'ın Ankara Büyükelçisi Kalandia, Beşiktaş'ın Batum'da oynadığı UEFA Avrupa Ligi maçında yaşanan vahim olaylara ilişkin Dışişleri Bakanlığına çağrıldı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/gurcistanin-ankara-buyukelcisi-disislerine-cagrildi-964675.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            zelenskiy bbc'ye konuştu: trump-putin dostluğu 'tuhaf'
-            volodimir zelenskiy bbc'ye verdiği röportajda donald trump'ı vladimir putin'e "dostum" demesi nedeniyle eleştirdi ve füze savunma sistemlerinin teslimatındaki gecikmelerin ukraynalıların hayatına mâl olduğunu söyledi.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Zelenskiy BBC'ye konuştu: Trump-Putin dostluğu 'tuhaf'</h3>
-                    <p>Volodimir Zelenskiy BBC'ye verdiği röportajda Donald Trump'ı Vladimir Putin'e "dostum" demesi nedeniyle eleştirdi ve füze savunma sistemlerinin teslimatındaki gecikmelerin Ukraynalıların hayatına mâl olduğunu söyledi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cv8e01jp24kno?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            gazeteciler şaban sevinç ve mustafa balcı'ya tahliye kararı
-            fon soruşturmasına ilişkin haber ve paylaşımları gerekçesiyle 9 ekim'den bu yana tutuklu bulunan gazeteciler şaban sevinç ve mustafa balcı için tahliye kararı çıktı.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Gazeteciler Şaban Sevinç ve Mustafa Balcı'ya tahliye kararı</h3>
-                    <p>Fon soruşturmasına ilişkin haber ve paylaşımları gerekçesiyle 9 Ekim'den bu yana tutuklu bulunan gazeteciler Şaban Sevinç ve Mustafa Balcı için tahliye kararı çıktı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cwvg0e409xp3o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            trump yönetiminde kabine üyeleri askeri üslere taşınıyor
-            artan güvenlik tehditleri ve siyasi şiddet endişeleri nedeniyle abd başkanı donald trump yönetiminin üst düzey isimleri washington'daki askeri üslerde yer alan konutlara yerleşiyor.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Trump yönetiminde kabine üyeleri askeri üslere taşınıyor</h3>
-                    <p>Artan güvenlik tehditleri ve siyasi şiddet endişeleri nedeniyle ABD Başkanı Donald Trump yönetiminin üst düzey isimleri Washington'daki askeri üslerde yer alan konutlara yerleşiyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/trump-yonetiminde-kabine-uyeleri-askeri-uslere-tasiniyor-964667.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">EKONOMI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            helal pazarı günlük hayatın her alanına yayılıyor
-            12. dünya helal zirvesi ve helal expo 2026, i̇stanbul fuar merkezi’nde uluslararası katılımla devam ediyor. smiic genel sekreteri i̇hsan övüt, helal ekonomisinin gıda dışındaki sektörlere de yayıldığını belirterek tüketicilerin ürünlerin içeriğini ve üretim süreçlerini sorgulamasının önemine dikkati çekti.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Helal pazarı günlük hayatın her alanına yayılıyor</h3>
-                    <p>12. Dünya Helal Zirvesi ve Helal Expo 2026, İstanbul Fuar Merkezi’nde uluslararası katılımla devam ediyor. SMIIC Genel Sekreteri İhsan Övüt, helal ekonomisinin gıda dışındaki sektörlere de yayıldığını belirterek tüketicilerin ürünlerin içeriğini ve üretim süreçlerini sorgulamasının önemine dikkati çekti.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/helal-pazari-gunluk-hayatin-her-alanina-yayiliyor-964673.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            dei̇k, helal expo 2026da türkiyeyemen i̇ş forumu düzenledi
-            türkiye ile yemen arasındaki ticari ve ekonomik ilişkilerin geliştirilmesi, karşılıklı yatırımların artırılması ve yeni iş birliklerinin kurulması amacıyla 12. dünya helal zirvesi ve helal expo 2026 kapsamında türkiye-yemen i̇ş forumu düzenlendi.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>DEİK, Helal Expo 2026da TürkiyeYemen İş Forumu düzenledi</h3>
-                    <p>Türkiye ile Yemen arasındaki ticari ve ekonomik ilişkilerin geliştirilmesi, karşılıklı yatırımların artırılması ve yeni iş birliklerinin kurulması amacıyla 12. Dünya Helal Zirvesi ve Helal Expo 2026 kapsamında Türkiye-Yemen İş Forumu düzenlendi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/deik-helal-expo-2026da-turkiye-yemen-is-forumu-duzenledi-964672.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            altın günü artışla kapattı
-            borsa i̇stanbul kıymetli madenler ve kıymetli taşlar piyasası'nda (kmktp) standart altının kilogram fiyatı, günün sonunda 6 milyon 85 bin liraya çıktı.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Altın günü artışla kapattı</h3>
-                    <p>Borsa İstanbul Kıymetli Madenler ve Kıymetli Taşlar Piyasası'nda (KMKTP) standart altının kilogram fiyatı, günün sonunda 6 milyon 85 bin liraya çıktı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/altin-gunu-artisla-kapatti-964674.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">GENEL</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            türkiye'deki suriyelilerle ilgili tablo nasıl değişti? bundan sonra ne olabilir?
-            suriye'de yönetim değişikliğinin ikinci yıl dönümü yaklaşırken türkiye'deki suriyelilerin sayısı düşmeye devam ediyor. bir yandansa çalışma izni muafiyeti gibi adımlar atılıyor. türkiye'deki suriyelilerin son durumuyla ilgili gelişmeleri inceledik.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Türkiye'deki Suriyelilerle ilgili tablo nasıl değişti? Bundan sonra ne olabilir?</h3>
-                    <p>Suriye'de yönetim değişikliğinin ikinci yıl dönümü yaklaşırken Türkiye'deki Suriyelilerin sayısı düşmeye devam ediyor. Bir yandansa çalışma izni muafiyeti gibi adımlar atılıyor. Türkiye'deki Suriyelilerin son durumuyla ilgili gelişmeleri inceledik.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cmwy0wpr9xyzo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇mamoğlu: adaylığım engellense bile milletin iktidarı değiştirme iradesi engellenemeyecek
-            23 mart 2025'te tutuklanarak i̇bb başkanlığı görevinden uzaklaştırılan ekrem i̇mamoğlu, hakkında verilen son siyasi yasak kararını ve danıştay'ın diplomasının iptaline ilişkin kararı onamasını değerlendirdi. cumhuriyet gazetesine konuşan i̇mamoğlu, "bu mücadele bir kişinin adaylığına da indirgenemez" dedi.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>İmamoğlu: Adaylığım engellense bile milletin iktidarı değiştirme iradesi engellenemeyecek</h3>
-                    <p>23 Mart 2025'te tutuklanarak İBB Başkanlığı görevinden uzaklaştırılan Ekrem İmamoğlu, hakkında verilen son siyasi yasak kararını ve Danıştay'ın diplomasının iptaline ilişkin kararı onamasını değerlendirdi. Cumhuriyet gazetesine konuşan İmamoğlu, "Bu mücadele bir kişinin adaylığına da indirgenemez" dedi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cq0l36egyn30o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            husilerin saldırıları suudi arabistan'ın güvenlik imajını sınıyor
-            riyad gibi suudi şehirleri, husilerin düzenlediği insansız hava aracı ve füze saldırılarına son dönemde düzenli olarak maruz kalıyor. saldırılara rağmen, riyad'daki pazarlar ve restoranlar hareketliliğini koruyor; şehrin sakinleri hükümetin kendilerini koruyacağına güvendiklerini söylüyor.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Husilerin saldırıları Suudi Arabistan'ın güvenlik imajını sınıyor</h3>
-                    <p>Riyad gibi Suudi şehirleri, Husilerin düzenlediği insansız hava aracı ve füze saldırılarına son dönemde düzenli olarak maruz kalıyor. Saldırılara rağmen, Riyad'daki pazarlar ve restoranlar hareketliliğini koruyor; şehrin sakinleri hükümetin kendilerini koruyacağına güvendiklerini söylüyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/crjwj6nlx3peo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            dehb ve otizm teşhisinden memnun olmayanlar: yeniden muayene talep edenlerin sayısı artıyor
-            pek çok insan dehb veya otizm teşhisini kendilerini doğrulayan ve onlara yardımcı bir süreç olarak görürken i̇sveç'te devlet destekli bir klinik, bu teşhisin kendilerini yansıtmadığını düşünen kişileri yeniden muayene ediyor.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>DEHB ve otizm teşhisinden memnun olmayanlar: Yeniden muayene talep edenlerin sayısı artıyor</h3>
-                    <p>Pek çok insan DEHB veya otizm teşhisini kendilerini doğrulayan ve onlara yardımcı bir süreç olarak görürken İsveç'te devlet destekli bir klinik, bu teşhisin kendilerini yansıtmadığını düşünen kişileri yeniden muayene ediyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cm8940051ddwo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            cumhurbaşkanı erdoğan, unesco genel direktörü elenany'yi kabul etti
-            cumhurbaşkanı recep tayyip erdoğan, unesco genel direktörü halid el-enany'yi kabul etti.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Cumhurbaşkanı Erdoğan, UNESCO Genel Direktörü ElEnany'yi kabul etti</h3>
-                    <p>Cumhurbaşkanı Recep Tayyip Erdoğan, UNESCO Genel Direktörü Halid El-Enany'yi kabul etti.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/cumhurbaskani-erdogan-unesco-genel-direktoru-el-enanyyi-kabul-etti-964671.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            'difficult to say with a straight face': tapper reacts to fox news' statement on settlement
-            a settlement has been reached in dominion voting systems' defamation case against fox news, the judge for the case announced. the network will pay more than $787 million to dominion, a lawyer for the company said.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>'Difficult to say with a straight face': Tapper reacts to Fox News' statement on settlement</h3>
-                    <p>A settlement has been reached in Dominion Voting Systems' defamation case against Fox News, the judge for the case announced. The network will pay more than $787 million to Dominion, a lawyer for the company said.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            millions in the us could face massive consequences unless mccarthy can navigate out of a debt trap he set for biden
-            • desantis goes to washington, a place he once despised, looking for support to take on trump • opinion: for the gop to win, it must ditch trump • chris christie mulling 2024 white house bid • analysis: the fire next time has begun burning in tennessee
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</h3>
-                    <p>• DeSantis goes to Washington, a place he once despised, looking for support to take on Trump • Opinion: For the GOP to win, it must ditch Trump • Chris Christie mulling 2024 White House bid • Analysis: The fire next time has begun burning in Tennessee</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            newly released video shows scene of jeremy renner's snowplow accident
-            newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor jeremy renner after a near-fatal snowplow accident in january. the "avengers" actor broke more than 30 bones and suffered other severe injuries. cnn's chloe melas has more.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Newly released video shows scene of Jeremy Renner's snowplow accident</h3>
-                    <p>Newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor Jeremy Renner after a near-fatal snowplow accident in January. The "Avengers" actor broke more than 30 bones and suffered other severe injuries. CNN's Chloe Melas has more.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            tutuklu gazeteci selahattin günday'a yönelik suçlamalar neler, avukatı ne diyor?
-            gazeteci selahattin günday, eski mi̇t görevlisi kaşif kozinoğlu'nun cezaevinde yaşamını yitirmesine ilişkin 15 yıl sonra yeniden açılan soruşturma kapsamında iki ayı aşkın süredir tutuklu.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Tutuklu gazeteci Selahattin Günday'a yönelik suçlamalar neler, avukatı ne diyor?</h3>
-                    <p>Gazeteci Selahattin Günday, eski MİT görevlisi Kaşif Kozinoğlu'nun cezaevinde yaşamını yitirmesine ilişkin 15 yıl sonra yeniden açılan soruşturma kapsamında iki ayı aşkın süredir tutuklu.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cq8r7kjyl6leo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            halk tv soruşturmasında üçüncü dalga: 9 kişi gözaltına alındı
-            soruşturma kapsamında 12 kişi hakkında gözaltı kararı verildi, dokuz kişi gözaltına alındı. gözaltına alınanlar arasında gazeteciler ece üner ve deniz bayramoğlu da var.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Halk TV soruşturmasında üçüncü dalga: 9 kişi gözaltına alındı</h3>
-                    <p>Soruşturma kapsamında 12 kişi hakkında gözaltı kararı verildi, dokuz kişi gözaltına alındı. Gözaltına alınanlar arasında gazeteciler Ece Üner ve Deniz Bayramoğlu da var.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cmge3r8983wno?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            küresel cihatçılık başarısız mı oldu, yoksa sadece şekil mi değiştiriyor?
-            cihatçı gruplar küresel emelleri yerine yerel sorunlara odaklanıyor gibi görünüyor. peki, bu gerçek bir değişimin işareti mi?
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Küresel cihatçılık başarısız mı oldu, yoksa sadece şekil mi değiştiriyor?</h3>
-                    <p>Cihatçı gruplar küresel emelleri yerine yerel sorunlara odaklanıyor gibi görünüyor. Peki, bu gerçek bir değişimin işareti mi?</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c51k9z72nlrdo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            here are the 20 specific fox broadcasts and tweets dominion says were defamatory
-            • fox-dominion trial delay 'is not unusual,' judge says • fox news' defamation battle isn't stopping trump's election lies
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</h3>
-                    <p>• Fox-Dominion trial delay 'is not unusual,' judge says • Fox News' defamation battle isn't stopping Trump's election lies</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            judge in fox news-dominion defamation trial: 'the parties have resolved their case'
-            the judge just announced in court that a settlement has been reached in the historic defamation case between fox news and dominion voting systems.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Judge in Fox News-Dominion defamation trial: 'The parties have resolved their case'</h3>
-                    <p>The judge just announced in court that a settlement has been reached in the historic defamation case between Fox News and Dominion Voting Systems.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            white homeowner accused of shooting a black teen who rang his doorbell turns himself in to face criminal charges
-            • 'a major part of ralph died': aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate new york, officials say
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>White homeowner accused of shooting a Black teen who rang his doorbell turns himself in to face criminal charges</h3>
-                    <p>• 'A major part of Ralph died': Aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate New York, officials say</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/us/kansas-city-ralph-yarl-shooting-tuesday/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            jake gyllenhaal and jamie lee curtis spent the covid-19 lockdown together
-            it's sourdough bread and handstands for jake gyllenhaal and jamie lee curtis.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Jake Gyllenhaal and Jamie Lee Curtis spent the Covid-19 lockdown together</h3>
-                    <p>It's sourdough bread and handstands for Jake Gyllenhaal and Jamie Lee Curtis.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/entertainment/jake-gyllenhaal-jamie-lee-curtis-pandemic-living/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            toddler crawls through white house fence, prompts secret service response
-            a tiny intruder infiltrated white house grounds tuesday, prompting a swift response from the us secret service.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Toddler crawls through White House fence, prompts Secret Service response</h3>
-                    <p>A tiny intruder infiltrated White House grounds Tuesday, prompting a swift response from the US Secret Service.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/politics/white-house-toddler/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-        <script>
-            const homeSearchInput = document.querySelector("#home-search-input");
-            const newsCards = document.querySelectorAll(".news-card");
-            const categoryButtons = document.querySelectorAll(".category-filter-btn");
-
-            let selectedCategory = "all";
-
-            function filterNews() {
-                const query = homeSearchInput.value.toLowerCase();
-
-                newsCards.forEach(function (card) {
-                    const text = card.dataset.search || "";
-                    const category = card.dataset.category || "genel";
-
-                    const matchesSearch = text.includes(query);
-                    const matchesCategory =
-                        selectedCategory === "all" || category === selectedCategory;
-
-                    if (matchesSearch && matchesCategory) {
-                        card.style.display = "block";
-                    } else {
-                        card.style.display = "none";
-                    }
-                });
-            }
-
-            homeSearchInput.addEventListener("input", filterNews);
-
-            categoryButtons.forEach(function (button) {
-                button.addEventListener("click", function () {
-                    categoryButtons.forEach(function (btn) {
-                        btn.classList.remove("active");
-                    });
-
-                    button.classList.add("active");
-                    selectedCategory = button.dataset.category;
-
-                    filterNews();
-                });
-            });
-        </script>
-
-    </body>
-    </html>
+<main id="content" class="site-wrapper" tabindex="-1">
+    <header class="hero">
+        <div><p class="hero-date">HABER BÜLTENİ</p><h1>Günün bülteni</h1></div>
+        <div class="edition-meta"><time datetime="2026-11-27">27 Kasım 2026</time><span>28 haber</span><a class="edition-subscribe" href="#bulten">Bültene abone ol</a></div>
+    </header>
+    <div class="lang-tabs" role="group" aria-label="Haber dili"><button type="button" class="lang-tab" data-lang="tr" aria-pressed="true">Türkçe <span class="count">20</span></button><button type="button" class="lang-tab" data-lang="en" aria-pressed="false">İngilizce <span class="count">8</span></button></div>
     
+<section class="edition-stories" data-brief-lang="tr" aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Dünya</p>
+            <h2 lang="tr">İngiltere&#x27;de yargıya yapay zeka uyarısı: Uydurma yasalar ve ifadeler davalara girdi</h2>
+            <p lang="tr">İngiltere ve Galler&#x27;de 2026 yılı içinde görülen en az 25 davada, beyanların ve hukuki dayanakların bildirilmeden yapay zekaya hazırlatıldığı ortaya çıktı. Uydurma emsal kararlar, var olmayan yasalar ve yapay zeka destekli tanık ifadeleri belirlendi.</p>
+            <div class="card-footer"><span class="source">TRT Haber · 27.11.2026 15:59</span>
+            <a class="read-link" href="https://www.trthaber.com/haber/dunya/ingilterede-yargiya-yapay-zeka-uyarisi-uydurma-yasalar-ve-ifadeler-davalara-girdi-964668.html" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/cq39gdkr8knzo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">DEM Parti: &#x27;Teyit-tespit raporu süreç için bir engele dönüşmemeli&#x27;</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/dunya/belcikada-yayincilar-kitaplara-yapay-zekasiz-etiketi-basilmasini-istiyor-964676.html" target="_blank" rel="noopener">Belçika&#x27;da yayıncılar kitaplara yapay zekasız etiketi basılmasını istiyor</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/gundem/gurcistanin-ankara-buyukelcisi-disislerine-cagrildi-964675.html" target="_blank" rel="noopener">Gürcistan&#x27;ın Ankara Büyükelçisi Dışişleri&#x27;ne çağrıldı</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/ekonomi/helal-pazari-gunluk-hayatin-her-alanina-yayiliyor-964673.html" target="_blank" rel="noopener">Helal pazarı günlük hayatın her alanına yayılıyor</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+<section class="edition-stories" data-brief-lang="en" hidden aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Ekonomi</p>
+            <h2 lang="en">&#x27;Difficult to say with a straight face&#x27;: Tapper reacts to Fox News&#x27; statement on settlement</h2>
+            <p lang="en">A settlement has been reached in Dominion Voting Systems&#x27; defamation case against Fox News, the judge for the case announced. The network will pay more than $787 million to Dominion, a lawyer for the company said.</p>
+            <div class="card-footer"><span class="source">CNN  · 19.04.2023 00:17</span>
+            <a class="read-link" href="https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank" rel="noopener">Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank" rel="noopener">Newly released video shows scene of Jeremy Renner&#x27;s snowplow accident</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank" rel="noopener">Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank" rel="noopener">Judge in Fox News-Dominion defamation trial: &#x27;The parties have resolved their case&#x27;</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+    <section class="feed-tools" aria-labelledby="feed-title">
+        <h2 id="feed-title">Haber akışı</h2>
+        <div class="search-box">
+            <span class="search-icon" aria-hidden="true">Ara</span>
+            <label class="sr-only" for="home-search-input">Bu bültende ara</label>
+            <input type="search" id="home-search-input" placeholder="Bu bültende ara">
+        </div>
+        
+<section class="lang-panel" id="panel-tr" data-lang="tr" aria-label="Türkçe haberler">
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">19</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="genel">Genel <span class="count">8</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">8</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">3</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Genel</h3><span class="category-count">8 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="dem parti: &#x27;teyit-tespit raporu süreç için bir engele dönüşmemeli&#x27; dem parti&#x27;den, iktidarin &quot;terörsüz türkiye&quot; şeklinde nitelendirdiği son çözüm süreci konusunda, &quot;teyit-tespit raporu süreç için bir engele dönüşmemeli, karar geciktirilmeden bir an önce açiklanmali, sürecin adimlari hizlanarak atilmali&quot; açiklamasi geldi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>DEM Parti: &#x27;Teyit-tespit raporu süreç için bir engele dönüşmemeli&#x27;</h3>
+            <p>DEM Parti&#x27;den, iktidarın &quot;Terörsüz Türkiye&quot; şeklinde nitelendirdiği son çözüm süreci konusunda, &quot;Teyit-tespit raporu süreç için bir engele dönüşmemeli, karar geciktirilmeden bir an önce açıklanmalı, sürecin adımları hızlanarak atılmalı&quot; açıklaması geldi.</p>
+            <div class="source">BBC Türkçe · 27.11.2026 16:50</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cq39gdkr8knzo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="imamoğlu: adayliğim engellense bile milletin iktidari değiştirme iradesi engellenemeyecek 23 mart 2025&#x27;te tutuklanarak ibb başkanliği görevinden uzaklaştirilan ekrem imamoğlu, hakkinda verilen son siyasi yasak kararini ve daniştay&#x27;in diplomasinin iptaline ilişkin karari onamasini değerlendirdi. cumhuriyet gazetesine konuşan imamoğlu, &quot;bu mücadele bir kişinin adayliğina da indirgenemez&quot; dedi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>İmamoğlu: Adaylığım engellense bile milletin iktidarı değiştirme iradesi engellenemeyecek</h3>
+            <p>23 Mart 2025&#x27;te tutuklanarak İBB Başkanlığı görevinden uzaklaştırılan Ekrem İmamoğlu, hakkında verilen son siyasi yasak kararını ve Danıştay&#x27;ın diplomasının iptaline ilişkin kararı onamasını değerlendirdi. Cumhuriyet gazetesine konuşan İmamoğlu, &quot;Bu mücadele bir kişinin adaylığına da indirgenemez&quot; dedi.</p>
+            <div class="source">BBC Türkçe · 27.11.2026 14:49</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cq0l36egyn30o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="gazeteciler şaban sevinç ve mustafa balci&#x27;ya tahliye karari fon soruşturmasina ilişkin haber ve paylaşimlari gerekçesiyle 9 ekim&#x27;den bu yana tutuklu bulunan gazeteciler şaban sevinç ve mustafa balci için tahliye karari çikti. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Gazeteciler Şaban Sevinç ve Mustafa Balcı&#x27;ya tahliye kararı</h3>
+            <p>Fon soruşturmasına ilişkin haber ve paylaşımları gerekçesiyle 9 Ekim&#x27;den bu yana tutuklu bulunan gazeteciler Şaban Sevinç ve Mustafa Balcı için tahliye kararı çıktı.</p>
+            <div class="source">BBC Türkçe · 27.11.2026 13:26</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cwvg0e409xp3o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="dehb ve otizm teşhisinden memnun olmayanlar: yeniden muayene talep edenlerin sayisi artiyor pek çok insan dehb veya otizm teşhisini kendilerini doğrulayan ve onlara yardimci bir süreç olarak görürken isveç&#x27;te devlet destekli bir klinik, bu teşhisin kendilerini yansitmadiğini düşünen kişileri yeniden muayene ediyor. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>DEHB ve otizm teşhisinden memnun olmayanlar: Yeniden muayene talep edenlerin sayısı artıyor</h3>
+            <p>Pek çok insan DEHB veya otizm teşhisini kendilerini doğrulayan ve onlara yardımcı bir süreç olarak görürken İsveç&#x27;te devlet destekli bir klinik, bu teşhisin kendilerini yansıtmadığını düşünen kişileri yeniden muayene ediyor.</p>
+            <div class="source">BBC Türkçe · 27.11.2026 03:46</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cm8940051ddwo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="cumhurbaşkani erdoğan, unesco genel direktörü elenany&#x27;yi kabul etti cumhurbaşkani recep tayyip erdoğan, unesco genel direktörü halid el-enany&#x27;yi kabul etti. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Cumhurbaşkanı Erdoğan, UNESCO Genel Direktörü ElEnany&#x27;yi kabul etti</h3>
+            <p>Cumhurbaşkanı Recep Tayyip Erdoğan, UNESCO Genel Direktörü Halid El-Enany&#x27;yi kabul etti.</p>
+            <div class="source">TRT Haber · 27.11.2026 16:23</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/cumhurbaskani-erdogan-unesco-genel-direktoru-el-enanyyi-kabul-etti-964671.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="tutuklu gazeteci selahattin günday&#x27;a yönelik suçlamalar neler, avukati ne diyor? gazeteci selahattin günday, eski mit görevlisi kaşif kozinoğlu&#x27;nun cezaevinde yaşamini yitirmesine ilişkin 15 yil sonra yeniden açilan soruşturma kapsaminda iki ayi aşkin süredir tutuklu. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Tutuklu gazeteci Selahattin Günday&#x27;a yönelik suçlamalar neler, avukatı ne diyor?</h3>
+            <p>Gazeteci Selahattin Günday, eski MİT görevlisi Kaşif Kozinoğlu&#x27;nun cezaevinde yaşamını yitirmesine ilişkin 15 yıl sonra yeniden açılan soruşturma kapsamında iki ayı aşkın süredir tutuklu.</p>
+            <div class="source">BBC Türkçe · 27.11.2026 13:56</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cq8r7kjyl6leo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="halk tv soruşturmasinda üçüncü dalga: 9 kişi gözaltina alindi soruşturma kapsaminda 12 kişi hakkinda gözalti karari verildi, dokuz kişi gözaltina alindi. gözaltina alinanlar arasinda gazeteciler ece üner ve deniz bayramoğlu da var. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Halk TV soruşturmasında üçüncü dalga: 9 kişi gözaltına alındı</h3>
+            <p>Soruşturma kapsamında 12 kişi hakkında gözaltı kararı verildi, dokuz kişi gözaltına alındı. Gözaltına alınanlar arasında gazeteciler Ece Üner ve Deniz Bayramoğlu da var.</p>
+            <div class="source">BBC Türkçe · 27.11.2026 16:43</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cmge3r8983wno?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="küresel cihatçilik başarisiz mi oldu, yoksa sadece şekil mi değiştiriyor? cihatçi gruplar küresel emelleri yerine yerel sorunlara odaklaniyor gibi görünüyor. peki, bu gerçek bir değişimin işareti mi? genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Küresel cihatçılık başarısız mı oldu, yoksa sadece şekil mi değiştiriyor?</h3>
+            <p>Cihatçı gruplar küresel emelleri yerine yerel sorunlara odaklanıyor gibi görünüyor. Peki, bu gerçek bir değişimin işareti mi?</p>
+            <div class="source">BBC Türkçe · 27.11.2026 04:02</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c51k9z72nlrdo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">8 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="belçika&#x27;da yayincilar kitaplara yapay zekasiz etiketi basilmasini istiyor belçika&#x27;da fransizca yayin yapan yayinevleri, yapay zekanin yayincilik sektöründe kullaniminin yayginlaşmasi nedeniyle insan emeğiyle hazirlanan kitaplarin özel bir etiketle belgelendirilmesini talep ediyor. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Belçika&#x27;da yayıncılar kitaplara yapay zekasız etiketi basılmasını istiyor</h3>
+            <p>Belçika&#x27;da Fransızca yayın yapan yayınevleri, yapay zekanın yayıncılık sektöründe kullanımının yaygınlaşması nedeniyle insan emeğiyle hazırlanan kitapların özel bir etiketle belgelendirilmesini talep ediyor.</p>
+            <div class="source">TRT Haber · 27.11.2026 17:44</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/belcikada-yayincilar-kitaplara-yapay-zekasiz-etiketi-basilmasini-istiyor-964676.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="gürcistan&#x27;in ankara büyükelçisi dişişleri&#x27;ne çağrildi gürcistan&#x27;in ankara büyükelçisi kalandia, beşiktaş&#x27;in batum&#x27;da oynadiği uefa avrupa ligi maçinda yaşanan vahim olaylara ilişkin dişişleri bakanliğina çağrildi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Gürcistan&#x27;ın Ankara Büyükelçisi Dışişleri&#x27;ne çağrıldı</h3>
+            <p>Gürcistan&#x27;ın Ankara Büyükelçisi Kalandia, Beşiktaş&#x27;ın Batum&#x27;da oynadığı UEFA Avrupa Ligi maçında yaşanan vahim olaylara ilişkin Dışişleri Bakanlığına çağrıldı.</p>
+            <div class="source">TRT Haber · 27.11.2026 17:33</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/gurcistanin-ankara-buyukelcisi-disislerine-cagrildi-964675.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="ingiltere&#x27;de yapay zeka ilk kez kartsiz ödeme yapti ingiltere&#x27;de bir yapay zeka asistani, kart kullanmadan ve banka şifresi paylaşmadan gerçek bir yemek siparişi verdi. deneme amaçli yapilan bu alişveriş, gelecekte yapay zekanin insanlar adina alişveriş yapabileceği yeni dönemin ilk adimi olarak görülüyor. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>İngiltere&#x27;de yapay zeka ilk kez kartsız ödeme yaptı</h3>
+            <p>İngiltere&#x27;de bir yapay zeka asistanı, kart kullanmadan ve banka şifresi paylaşmadan gerçek bir yemek siparişi verdi. Deneme amaçlı yapılan bu alışveriş, gelecekte yapay zekanın insanlar adına alışveriş yapabileceği yeni dönemin ilk adımı olarak görülüyor.</p>
+            <div class="source">TRT Haber · 27.11.2026 16:11</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/ingilterede-yapay-zeka-ilk-kez-kartsiz-odeme-yapti-964669.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="zelenskiy bbc&#x27;ye konuştu: trump-putin dostluğu &#x27;tuhaf&#x27; volodimir zelenskiy bbc&#x27;ye verdiği röportajda donald trump&#x27;i vladimir putin&#x27;e &quot;dostum&quot; demesi nedeniyle eleştirdi ve füze savunma sistemlerinin teslimatindaki gecikmelerin ukraynalilarin hayatina mâl olduğunu söyledi. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Zelenskiy BBC&#x27;ye konuştu: Trump-Putin dostluğu &#x27;tuhaf&#x27;</h3>
+            <p>Volodimir Zelenskiy BBC&#x27;ye verdiği röportajda Donald Trump&#x27;ı Vladimir Putin&#x27;e &quot;dostum&quot; demesi nedeniyle eleştirdi ve füze savunma sistemlerinin teslimatındaki gecikmelerin Ukraynalıların hayatına mâl olduğunu söyledi.</p>
+            <div class="source">BBC Türkçe · 27.11.2026 15:17</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cv8e01jp24kno?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="türkiye&#x27;deki suriyelilerle ilgili tablo nasil değişti? bundan sonra ne olabilir? suriye&#x27;de yönetim değişikliğinin ikinci yil dönümü yaklaşirken türkiye&#x27;deki suriyelilerin sayisi düşmeye devam ediyor. bir yandansa çalişma izni muafiyeti gibi adimlar atiliyor. türkiye&#x27;deki suriyelilerin son durumuyla ilgili gelişmeleri inceledik. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Türkiye&#x27;deki Suriyelilerle ilgili tablo nasıl değişti? Bundan sonra ne olabilir?</h3>
+            <p>Suriye&#x27;de yönetim değişikliğinin ikinci yıl dönümü yaklaşırken Türkiye&#x27;deki Suriyelilerin sayısı düşmeye devam ediyor. Bir yandansa çalışma izni muafiyeti gibi adımlar atılıyor. Türkiye&#x27;deki Suriyelilerin son durumuyla ilgili gelişmeleri inceledik.</p>
+            <div class="source">BBC Türkçe · 27.11.2026 09:38</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cmwy0wpr9xyzo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="husilerin saldirilari suudi arabistan&#x27;in güvenlik imajini siniyor riyad gibi suudi şehirleri, husilerin düzenlediği insansiz hava araci ve füze saldirilarina son dönemde düzenli olarak maruz kaliyor. saldirilara rağmen, riyad&#x27;daki pazarlar ve restoranlar hareketliliğini koruyor; şehrin sakinleri hükümetin kendilerini koruyacağina güvendiklerini söylüyor. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Husilerin saldırıları Suudi Arabistan&#x27;ın güvenlik imajını sınıyor</h3>
+            <p>Riyad gibi Suudi şehirleri, Husilerin düzenlediği insansız hava aracı ve füze saldırılarına son dönemde düzenli olarak maruz kalıyor. Saldırılara rağmen, Riyad&#x27;daki pazarlar ve restoranlar hareketliliğini koruyor; şehrin sakinleri hükümetin kendilerini koruyacağına güvendiklerini söylüyor.</p>
+            <div class="source">BBC Türkçe · 27.11.2026 03:31</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/crjwj6nlx3peo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="abd hava kuvvetleri&#x27;nin ana bulut platformu cloud one siber saldiriya uğradi abd hava kuvvetleri&#x27;nin temel bulut bilişim platformu cloud one&#x27;a siber saldiri düzenlendiği ve hassas taktik, personel ile lojistik verilerin risk altina girmiş olabileceği bildirildi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>ABD Hava Kuvvetleri&#x27;nin ana bulut platformu Cloud One siber saldırıya uğradı</h3>
+            <p>ABD Hava Kuvvetleri&#x27;nin temel bulut bilişim platformu Cloud One&#x27;a siber saldırı düzenlendiği ve hassas taktik, personel ile lojistik verilerin risk altına girmiş olabileceği bildirildi.</p>
+            <div class="source">TRT Haber · 27.11.2026 16:18</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/abd-hava-kuvvetlerinin-ana-bulut-platformu-cloud-one-siber-saldiriya-ugradi-964670.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="trump yönetiminde kabine üyeleri askeri üslere taşiniyor artan güvenlik tehditleri ve siyasi şiddet endişeleri nedeniyle abd başkani donald trump yönetiminin üst düzey isimleri washington&#x27;daki askeri üslerde yer alan konutlara yerleşiyor. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Trump yönetiminde kabine üyeleri askeri üslere taşınıyor</h3>
+            <p>Artan güvenlik tehditleri ve siyasi şiddet endişeleri nedeniyle ABD Başkanı Donald Trump yönetiminin üst düzey isimleri Washington&#x27;daki askeri üslerde yer alan konutlara yerleşiyor.</p>
+            <div class="source">TRT Haber · 27.11.2026 15:50</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/trump-yonetiminde-kabine-uyeleri-askeri-uslere-tasiniyor-964667.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">3 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="helal pazari günlük hayatin her alanina yayiliyor 12. dünya helal zirvesi ve helal expo 2026, istanbul fuar merkezi’nde uluslararasi katilimla devam ediyor. smiic genel sekreteri ihsan övüt, helal ekonomisinin gida dişindaki sektörlere de yayildiğini belirterek tüketicilerin ürünlerin içeriğini ve üretim süreçlerini sorgulamasinin önemine dikkati çekti. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Helal pazarı günlük hayatın her alanına yayılıyor</h3>
+            <p>12. Dünya Helal Zirvesi ve Helal Expo 2026, İstanbul Fuar Merkezi’nde uluslararası katılımla devam ediyor. SMIIC Genel Sekreteri İhsan Övüt, helal ekonomisinin gıda dışındaki sektörlere de yayıldığını belirterek tüketicilerin ürünlerin içeriğini ve üretim süreçlerini sorgulamasının önemine dikkati çekti.</p>
+            <div class="source">TRT Haber · 27.11.2026 16:54</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/helal-pazari-gunluk-hayatin-her-alanina-yayiliyor-964673.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="deik, helal expo 2026da türkiyeyemen iş forumu düzenledi türkiye ile yemen arasindaki ticari ve ekonomik ilişkilerin geliştirilmesi, karşilikli yatirimlarin artirilmasi ve yeni iş birliklerinin kurulmasi amaciyla 12. dünya helal zirvesi ve helal expo 2026 kapsaminda türkiye-yemen iş forumu düzenlendi. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>DEİK, Helal Expo 2026da TürkiyeYemen İş Forumu düzenledi</h3>
+            <p>Türkiye ile Yemen arasındaki ticari ve ekonomik ilişkilerin geliştirilmesi, karşılıklı yatırımların artırılması ve yeni iş birliklerinin kurulması amacıyla 12. Dünya Helal Zirvesi ve Helal Expo 2026 kapsamında Türkiye-Yemen İş Forumu düzenlendi.</p>
+            <div class="source">TRT Haber · 27.11.2026 16:50</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/deik-helal-expo-2026da-turkiye-yemen-is-forumu-duzenledi-964672.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="altin günü artişla kapatti borsa istanbul kiymetli madenler ve kiymetli taşlar piyasasi&#x27;nda (kmktp) standart altinin kilogram fiyati, günün sonunda 6 milyon 85 bin liraya çikti. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Altın günü artışla kapattı</h3>
+            <p>Borsa İstanbul Kıymetli Madenler ve Kıymetli Taşlar Piyasası&#x27;nda (KMKTP) standart altının kilogram fiyatı, günün sonunda 6 milyon 85 bin liraya çıktı.</p>
+            <div class="source">TRT Haber · 27.11.2026 17:24</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/altin-gunu-artisla-kapatti-964674.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section>
+</section>
+
+<section class="lang-panel" id="panel-en" data-lang="en" aria-label="İngilizce haberler" hidden>
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">7</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">1</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">6</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="millions in the us could face massive consequences unless mccarthy can navigate out of a debt trap he set for biden • desantis goes to washington, a place he once despised, looking for support to take on trump • opinion: for the gop to win, it must ditch trump • chris christie mulling 2024 white house bid • analysis: the fire next time has begun burning in tennessee ekonomi cnn "
+            data-category="ekonomi"
+            lang="en"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</h3>
+            <p>• DeSantis goes to Washington, a place he once despised, looking for support to take on Trump • Opinion: For the GOP to win, it must ditch Trump • Chris Christie mulling 2024 White House bid • Analysis: The fire next time has begun burning in Tennessee</p>
+            <div class="source">CNN  · 18.04.2023 23:34</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">6 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="newly released video shows scene of jeremy renner&#x27;s snowplow accident newly released body camera footage shows firefighters and sheriff&#x27;s deputies rushing to help actor jeremy renner after a near-fatal snowplow accident in january. the &quot;avengers&quot; actor broke more than 30 bones and suffered other severe injuries. cnn&#x27;s chloe melas has more. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Newly released video shows scene of Jeremy Renner&#x27;s snowplow accident</h3>
+            <p>Newly released body camera footage shows firefighters and sheriff&#x27;s deputies rushing to help actor Jeremy Renner after a near-fatal snowplow accident in January. The &quot;Avengers&quot; actor broke more than 30 bones and suffered other severe injuries. CNN&#x27;s Chloe Melas has more.</p>
+            <div class="source">CNN  · 18.04.2023 17:09</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="here are the 20 specific fox broadcasts and tweets dominion says were defamatory • fox-dominion trial delay &#x27;is not unusual,&#x27; judge says • fox news&#x27; defamation battle isn&#x27;t stopping trump&#x27;s election lies dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</h3>
+            <p>• Fox-Dominion trial delay &#x27;is not unusual,&#x27; judge says • Fox News&#x27; defamation battle isn&#x27;t stopping Trump&#x27;s election lies</p>
+            <div class="source">CNN  · 17.04.2023 19:01</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="judge in fox news-dominion defamation trial: &#x27;the parties have resolved their case&#x27; the judge just announced in court that a settlement has been reached in the historic defamation case between fox news and dominion voting systems. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Judge in Fox News-Dominion defamation trial: &#x27;The parties have resolved their case&#x27;</h3>
+            <p>The judge just announced in court that a settlement has been reached in the historic defamation case between Fox News and Dominion Voting Systems.</p>
+            <div class="source">CNN  · 19.04.2023 11:28</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="white homeowner accused of shooting a black teen who rang his doorbell turns himself in to face criminal charges • &#x27;a major part of ralph died&#x27;: aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate new york, officials say dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>White homeowner accused of shooting a Black teen who rang his doorbell turns himself in to face criminal charges</h3>
+            <p>• &#x27;A major part of Ralph died&#x27;: Aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate New York, officials say</p>
+            <div class="source">CNN  · 19.04.2023 07:29</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/us/kansas-city-ralph-yarl-shooting-tuesday/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="jake gyllenhaal and jamie lee curtis spent the covid-19 lockdown together it&#x27;s sourdough bread and handstands for jake gyllenhaal and jamie lee curtis. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Jake Gyllenhaal and Jamie Lee Curtis spent the Covid-19 lockdown together</h3>
+            <p>It&#x27;s sourdough bread and handstands for Jake Gyllenhaal and Jamie Lee Curtis.</p>
+            <div class="source">CNN  · 18.04.2023 17:40</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/entertainment/jake-gyllenhaal-jamie-lee-curtis-pandemic-living/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="toddler crawls through white house fence, prompts secret service response a tiny intruder infiltrated white house grounds tuesday, prompting a swift response from the us secret service. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Toddler crawls through White House fence, prompts Secret Service response</h3>
+            <p>A tiny intruder infiltrated White House grounds Tuesday, prompting a swift response from the US Secret Service.</p>
+            <div class="source">CNN  · 18.04.2023 20:38</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/politics/white-house-toddler/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+</div></section>
+</section>
+
+    </section>
+    
+    <section id="bulten" class="subscribe-box">
+        <h2>Günlük bülten</h2>
+        <p>Günün öne çıkan haberleri e-postana gelsin.</p>
+        <form class="subscribe-form" action="https://buttondown.com/api/emails/embed-subscribe/korhan" method="post" target="_blank">
+            <label class="sr-only" for="bd-email">E-posta adresin</label>
+            <input id="bd-email" type="email" name="email" placeholder="ornek@mail.com" autocomplete="email" required>
+            <button type="submit">Abone ol</button>
+        </form>
+        <p class="subscribe-note">Aboneliği e-postadan onaylayabilir, istediğin zaman iptal edebilirsin.</p>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>AI Haber · RSS kaynaklarından otomatik derlenir</div>
+            <div class="footer-links"><a href="https://github.com/mithdreamer/ai-news-system">GitHub</a> · Korhan ÖRS</div>
+        </div>
+    </footer>
+
+<div id="ios-install-hint" class="ios-hint" hidden>
+    Ana ekrana eklemek için Paylaş <span aria-hidden="true">⎋</span> menüsünden
+    <strong>“Ana Ekrana Ekle”</strong>yi seçin.
+    <button type="button" class="ios-hint-close" aria-label="Kapat">✕</button>
+</div>
+
+</main>
+
+</body>
+</html>

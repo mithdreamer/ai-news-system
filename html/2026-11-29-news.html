@@ -1,713 +1,506 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Günün Haberleri</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 1000px;
-            margin: 40px auto;
-            line-height: 1.6;
-        }
-
-        .stats-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            border: 1px solid #ddd;
-            padding: 12px 20px;
-            border-radius: 8px;
-            min-width: 140px;
-            background: #f7f7f7;
-        }
-
-        .stat-card strong {
-            display: block;
-            color: #444;
-        }
-
-        .stat-card span {
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .featured-list {
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 16px 24px;
-            background: #fafafa;
-            margin-bottom: 35px;
-        }
-
-        .featured-list li {
-            margin-bottom: 8px;
-        }
-
-        .category-title {
-            margin-top: 40px;
-            border-bottom: 2px solid #222;
-            padding-bottom: 6px;
-        }
-
-        .news-card {
-            border: 1px solid #ddd;
-            padding: 16px;
-            margin-bottom: 16px;
-            border-radius: 8px;
-        }
-
-        .news-card h3 {
-            margin-top: 0;
-        }
-
-        .source {
-            font-size: 13px;
-            color: #777;
-            margin-bottom: 8px;
-        }
-
-        a {
-            color: #0066cc;
-        }
-        .search-box {
-    margin: 25px 0;
-    }
-
-        .search-box input {
-            width: 100%;
-            padding: 12px 14px;
-            font-size: 16px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-        }
-
-            .category-filters {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-                margin: 20px 0 30px;
-            }
-
-            .category-filter-btn {
-                padding: 8px 14px;
-                border: 1px solid #ddd;
-                border-radius: 999px;
-                background: #f7f7f7;
-                cursor: pointer;
-            }
-
-            .category-filter-btn.active {
-                background: #222;
-                color: white;
-            }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#215541">
+    <meta name="description" content="Türkçe ve İngilizce haber bülteni. Gelişmeleri ve orijinal kaynakları tek yerde okuyun.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="AI Haber">
+    <title>Günün bülteni | AI Haber</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icons/favicon-32.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/news.css">
+    <script src="assets/js/news.js" defer></script>
 </head>
 <body>
 
-        <nav>
-            <a href="index.html">Güncel Haberler</a> |
-            <a href="archive.html">Arşiv</a> |
-            <a href="search.html">Arama</a>
-        </nav>
-    <h1>Günün Haberleri</h1>
-    <div class="search-box">
-    <input
-        type="text"
-        id="home-search-input"
-        placeholder="Güncel haberlerde ara..."
-    >
-</div>
-
-<div class="category-filters">
-    <button class="category-filter-btn active" data-category="all">Tümü</button>
-    <button class="category-filter-btn" data-category="ekonomi">Ekonomi</button>
-    <button class="category-filter-btn" data-category="teknoloji">Teknoloji</button>
-    <button class="category-filter-btn" data-category="dünya">Dünya</button>
-    <button class="category-filter-btn" data-category="gümrük">Gümrük</button>
-    <button class="category-filter-btn" data-category="genel">Genel</button>
-</div>
-
-
-    <div class="stats-grid">
-
-        <div class="stat-card">
-            <strong>toplam_haber</strong>
-            <span>28</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>teknoloji</strong>
-            <span>2</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>genel</strong>
-            <span>21</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>dünya</strong>
-            <span>3</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>ekonomi</strong>
-            <span>1</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>spor</strong>
-            <span>1</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>generated_at</strong>
-            <span>2026-11-29 14:17</span>
-        </div>
-
+<a class="skip-link" href="#content">İçeriğe geç</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AI Haber</a>
+        <nav class="nav-links" aria-label="Ana menü"><a href="index.html" class="active" aria-current="page">Güncel</a><a href="archive.html">Arşiv</a><a href="search.html">Arama</a></nav>
+        <button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button>
     </div>
+</header>
 
-    <h2>🔥 Öne Çıkan Haberler</h2>
-    <ul class="featured-list">
+<nav class="tab-bar" aria-label="Alt menü"><a href="index.html" class="active" aria-current="page"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Güncel</span></a><a href="archive.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M10 12.5h4"/></svg><span>Arşiv</span></a><a href="search.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span>Arama</span></a></nav>
 
-        <li>
-            <a href="https://www.trthaber.com/haber/gundem/yapay-zeka-ve-iletisim-forumu-duzenlenecek-964805.html" target="_blank">
-                <strong>Yapay Zeka ve İletişim Forumu düzenlenecek</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cmy5x0zx0ezvo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>İspanya'da genel seçim: İspanyollar kritik seçimde sandık başında</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cry49jezjy3go?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>İsrail'de rakip liderler seçim çıkmazını aşmak için görüştü</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/gundem/yemek-siparisi-alan-kadini-darbeden-kurye-tutuklandi-964810.html" target="_blank">
-                <strong>Yemek siparişi alan kadını darbeden kurye tutuklandı</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/ekonomi/tcmb-baskani-karahan-makroekonomik-temellerimiz-saglam-tl-talebi-guclu-sekilde-devam-ediyor-964803.html" target="_blank">
-                <strong>TCMB Başkanı Karahan: Makroekonomik temellerimiz sağlam, TL talebi güçlü şekilde devam ediyor</strong>
-            </a>
-        </li>
-
-    </ul>
-
-    <h2 class="category-title">TEKNOLOJI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            yapay zeka ve i̇letişim forumu düzenlenecek
-            i̇letişim başkanlığı yapay zekâ teknolojilerinin iletişim ve bilgi güvenliği üzerindeki etkilerini değerlendirmek,güvenilir bilgi kaynaklarının güçlendirilmesine katkı sunmak ve dijital dönüşüm sürecinin beraberinde getirdiği fırsatlar ile risklere yönelik bütüncül bir yaklaşım geliştirmek amacıyla “yapay zekâ ve i̇letişim forumu”nu gerçekleştirecek.
-            teknoloji
-            trt haber
-            "
-                    data-category="teknoloji"
-                >
-                    <h3>Yapay Zeka ve İletişim Forumu düzenlenecek</h3>
-                    <p>İletişim Başkanlığı yapay zekâ teknolojilerinin iletişim ve bilgi güvenliği üzerindeki etkilerini değerlendirmek,güvenilir bilgi kaynaklarının güçlendirilmesine katkı sunmak ve dijital dönüşüm sürecinin beraberinde getirdiği fırsatlar ile risklere yönelik bütüncül bir yaklaşım geliştirmek amacıyla “Yapay Zekâ ve İletişim Forumu”nu gerçekleştirecek.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/yapay-zeka-ve-iletisim-forumu-duzenlenecek-964805.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            yapay zeka destekli yerli insansız market kuruldu
-            erzurum teknik üniversitesi'nde (etü) yerli yazılım ve yapay zeka algoritmalarıyla geliştirilen insansız markette, kullanıcılar karekodla giriş yaparak 7 gün 24 saat kasiyersiz alışveriş yapabiliyor.
-            teknoloji
-            trt haber
-            "
-                    data-category="teknoloji"
-                >
-                    <h3>Yapay zeka destekli yerli insansız market kuruldu</h3>
-                    <p>Erzurum Teknik Üniversitesi'nde (ETÜ) yerli yazılım ve yapay zeka algoritmalarıyla geliştirilen insansız markette, kullanıcılar karekodla giriş yaparak 7 gün 24 saat kasiyersiz alışveriş yapabiliyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/bilim-teknoloji/yapay-zeka-destekli-yerli-insansiz-market-kuruldu-964809.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">GENEL</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            i̇spanya'da genel seçim: i̇spanyollar kritik seçimde sandık başında
-            i̇spanya'da sandıklar açıldı ve erken genel seçimde oy verme işlemi başladı. sosyalist başbakan pedro sanchez, milletvekillerinin ülkenin konut yasalarında planlanan değişiklikleri reddetmesinin ardından genel seçimin sekiz ay erken yapılmasına karar vermişti.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>İspanya'da genel seçim: İspanyollar kritik seçimde sandık başında</h3>
-                    <p>İspanya'da sandıklar açıldı ve erken genel seçimde oy verme işlemi başladı. Sosyalist Başbakan Pedro Sanchez, milletvekillerinin ülkenin konut yasalarında planlanan değişiklikleri reddetmesinin ardından genel seçimin sekiz ay erken yapılmasına karar vermişti.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cmy5x0zx0ezvo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            yemek siparişi alan kadını darbeden kurye tutuklandı
-            antalya muratpaşa'da siparişi teslim etmek üzere geldiği adreste bir kadına saldıran kurye, çıkarıldığı mahkemece tutuklanarak cezaevine gönderildi. gelişmeyi duyuran adalet bakanı akın gürlek, "kadına yönelik şiddetin hiçbir gerekçesi olamaz, müsamaha göstermeyeceğiz" dedi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Yemek siparişi alan kadını darbeden kurye tutuklandı</h3>
-                    <p>Antalya Muratpaşa'da siparişi teslim etmek üzere geldiği adreste bir kadına saldıran kurye, çıkarıldığı mahkemece tutuklanarak cezaevine gönderildi. Gelişmeyi duyuran Adalet Bakanı Akın Gürlek, "Kadına yönelik şiddetin hiçbir gerekçesi olamaz, müsamaha göstermeyeceğiz" dedi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/yemek-siparisi-alan-kadini-darbeden-kurye-tutuklandi-964810.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇ran'da idam cezasına çarptırılan genç kadınlar seslerini duyurmaya çalışıyor
-            i̇nsan hakları kuruluşları, i̇ran'da kadın protestocuların ve muhaliflerin onlarca yıldır görülmemiş sayılarda ölüm cezasına çarptırıldığını belirtiyor. çoğu vakada işkenceyle alınmış itiraflarla idam cezası verildiği söyleniyor.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>İran'da idam cezasına çarptırılan genç kadınlar seslerini duyurmaya çalışıyor</h3>
-                    <p>İnsan hakları kuruluşları, İran'da kadın protestocuların ve muhaliflerin onlarca yıldır görülmemiş sayılarda ölüm cezasına çarptırıldığını belirtiyor. Çoğu vakada işkenceyle alınmış itiraflarla idam cezası verildiği söyleniyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cr3wgn35yn38o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            binbir buse: kadın arzusuna odaklanan osmanlıca erotika neden unutuldu?
-            1922-23'te i̇stanbul'da yayımlanan binbir buse okurlarına bambaşka bir dünya sunuyordu: aşkların, flörtlerin, kıskançlıkların ve mizahın iç içe geçtiği hikayelerle siyasi çalkantılardan bir kaçış alanı.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Binbir Buse: Kadın arzusuna odaklanan Osmanlıca erotika neden unutuldu?</h3>
-                    <p>1922-23'te İstanbul'da yayımlanan Binbir Buse okurlarına bambaşka bir dünya sunuyordu: Aşkların, flörtlerin, kıskançlıkların ve mizahın iç içe geçtiği hikayelerle siyasi çalkantılardan bir kaçış alanı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cwrkg2z2re6lo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇spanya seçimleri: sanchez iktidarda kalabilecek mi, aşırı sağcı vox kilit parti mi olacak?
-            i̇spanya'da 29 kasım pazar günü erken seçim yapılacak. seçmenler, sosyalist yönetimin devamı veya aşırı sağcı vox'un muhtemel desteğiyle muhafazakarların liderliğinde kurulacak bir hükümet arasında tercih yapacak.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>İspanya seçimleri: Sanchez iktidarda kalabilecek mi, aşırı sağcı Vox kilit parti mi olacak?</h3>
-                    <p>İspanya'da 29 Kasım Pazar günü erken seçim yapılacak. Seçmenler, sosyalist yönetimin devamı veya aşırı sağcı Vox'un muhtemel desteğiyle muhafazakarların liderliğinde kurulacak bir hükümet arasında tercih yapacak.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c6lywr2w8lrzo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            mansur yavaş'tan adaylık açıklaması: 'bilgim yok'
-            yeni parti genel başkanı özgür özel'in cumhurbaşkanı adaylığı konusunda yakında bir açıklama yapacağını söylemesinin ardından ankara belediye başkanı mansur yavaş'a aday olma ihtimali soruldu.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Mansur Yavaş'tan adaylık açıklaması: 'Bilgim yok'</h3>
-                    <p>Yeni Parti Genel Başkanı Özgür Özel'in cumhurbaşkanı adaylığı konusunda yakında bir açıklama yapacağını söylemesinin ardından Ankara Belediye Başkanı Mansur Yavaş'a aday olma ihtimali soruldu.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cqrkgjz6k6x2o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            çatalca'da sel felaketi: araçlar suya gömüldü, çok sayıda kişi botlarla kurtarıldı
-            i̇stanbul çatalca'da etkili olan sel nedeniyle bölgede bulunan dere taştı. karamandere'de bulunan karatepe çıkmazı sokak ve çevresi su altında kaldı. taşkın nedeniyle dereye yakın bir noktada park halinde bulunan araçlar suya gömüldü. mahsur kalan çok sayıda kişi ekipler tarafından kurtarıldı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Çatalca'da sel felaketi: Araçlar suya gömüldü, çok sayıda kişi botlarla kurtarıldı</h3>
-                    <p>İstanbul Çatalca'da etkili olan sel nedeniyle bölgede bulunan dere taştı. Karamandere'de bulunan Karatepe Çıkmazı sokak ve çevresi su altında kaldı. Taşkın nedeniyle dereye yakın bir noktada park halinde bulunan araçlar suya gömüldü. Mahsur kalan çok sayıda kişi ekipler tarafından kurtarıldı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/catalcada-sel-felaketi-araclar-suya-gomuldu-cok-sayida-kisi-botlarla-kurtarildi-964807.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            gazze eğitim bakanlığı: i̇srail'in kasım ayındaki saldırılarında 17 öğrenci hayatını kaybetti
-            gazze şeridi'ndeki eğitim bakanlığı, i̇srail'in gazze şeridi'ne kasım ayı boyunca düzenlediği saldırılarda yaşamını yitiren öğrencilerin sayısının 17'ye yükseldiğini bildirdi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Gazze Eğitim Bakanlığı: İsrail'in kasım ayındaki saldırılarında 17 öğrenci hayatını kaybetti</h3>
-                    <p>Gazze Şeridi'ndeki Eğitim Bakanlığı, İsrail'in Gazze Şeridi'ne kasım ayı boyunca düzenlediği saldırılarda yaşamını yitiren öğrencilerin sayısının 17'ye yükseldiğini bildirdi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/gazze-egitim-bakanligi-israilin-kasim-ayindaki-saldirilarinda-17-ogrenci-hayatini-kaybetti-964806.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇letişim başkanı duran'dan filistin halkıyla uluslararası dayanışma günü mesajı
-            i̇letişim başkanı burhanettin duran, "filistin'de kalıcı barışın yolu; işgalin sona ermesinden, adaletin tesisinden ve filistin halkının meşru haklarının eksiksiz biçimde tanınmasından geçmektedir" ifadesini kullandı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>İletişim Başkanı Duran'dan Filistin Halkıyla Uluslararası Dayanışma Günü mesajı</h3>
-                    <p>İletişim Başkanı Burhanettin Duran, "Filistin'de kalıcı barışın yolu; işgalin sona ermesinden, adaletin tesisinden ve Filistin halkının meşru haklarının eksiksiz biçimde tanınmasından geçmektedir" ifadesini kullandı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/iletisim-baskani-durandan-filistin-halkiyla-uluslararasi-dayanisma-gunu-mesaji-964802.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            'difficult to say with a straight face': tapper reacts to fox news' statement on settlement
-            a settlement has been reached in dominion voting systems' defamation case against fox news, the judge for the case announced. the network will pay more than $787 million to dominion, a lawyer for the company said.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>'Difficult to say with a straight face': Tapper reacts to Fox News' statement on settlement</h3>
-                    <p>A settlement has been reached in Dominion Voting Systems' defamation case against Fox News, the judge for the case announced. The network will pay more than $787 million to Dominion, a lawyer for the company said.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            millions in the us could face massive consequences unless mccarthy can navigate out of a debt trap he set for biden
-            • desantis goes to washington, a place he once despised, looking for support to take on trump • opinion: for the gop to win, it must ditch trump • chris christie mulling 2024 white house bid • analysis: the fire next time has begun burning in tennessee
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</h3>
-                    <p>• DeSantis goes to Washington, a place he once despised, looking for support to take on Trump • Opinion: For the GOP to win, it must ditch Trump • Chris Christie mulling 2024 White House bid • Analysis: The fire next time has begun burning in Tennessee</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            newly released video shows scene of jeremy renner's snowplow accident
-            newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor jeremy renner after a near-fatal snowplow accident in january. the "avengers" actor broke more than 30 bones and suffered other severe injuries. cnn's chloe melas has more.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Newly released video shows scene of Jeremy Renner's snowplow accident</h3>
-                    <p>Newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor Jeremy Renner after a near-fatal snowplow accident in January. The "Avengers" actor broke more than 30 bones and suffered other severe injuries. CNN's Chloe Melas has more.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            hayatımdaki iki adam: trafik kazası bana sevmenin yeni yollarını nasıl öğretti?
-            brandon, kris'in gençlik aşkı ve 'beyaz atlı prensiydi' ancak geçirdiği feci bir trafik kazasından sonra kris onu sevmenin yeni bir yolunu bulmak zorunda kaldı.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Hayatımdaki iki adam: Trafik kazası bana sevmenin yeni yollarını nasıl öğretti?</h3>
-                    <p>Brandon, Kris'in gençlik aşkı ve 'Beyaz atlı prensiydi' ancak geçirdiği feci bir trafik kazasından sonra Kris onu sevmenin yeni bir yolunu bulmak zorunda kaldı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cqn70zl7z3xvo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            bolu'da çocukların kaybolmasıyla ilgili sosyal medya paylaşımlarına soruşturma
-            bolu'da devlet korumasındaki çocuklardan haber alınamamasıyla ilgili sosyal medyada yapılan paylaşımlar hakkında i̇stanbul cumhuriyet başsavcılığı tarafından soruşturma başlatıldı.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Bolu'da çocukların kaybolmasıyla ilgili sosyal medya paylaşımlarına soruşturma</h3>
-                    <p>Bolu'da devlet korumasındaki çocuklardan haber alınamamasıyla ilgili sosyal medyada yapılan paylaşımlar hakkında İstanbul Cumhuriyet Başsavcılığı tarafından soruşturma başlatıldı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cmx289847rl5o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            çanakkale'de fırtına sebebiyle feribot seferleri yapılamayacak
-            çanakkale'de yarın etkili olması beklenen fırtına nedeniyle kabatepe-gökçeada ve geyikli-bozcaada hatlarında planlanan karşılıklı feribot seferleri iptal edildi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Çanakkale'de fırtına sebebiyle feribot seferleri yapılamayacak</h3>
-                    <p>Çanakkale'de yarın etkili olması beklenen fırtına nedeniyle Kabatepe-Gökçeada ve Geyikli-Bozcaada hatlarında planlanan karşılıklı feribot seferleri iptal edildi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/canakkalede-firtina-sebebiyle-feribot-seferleri-yapilamayacak-964808.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇şgalci i̇srailliler, batı şeria'da i̇spanyol gazeteciye saldırdı
-            i̇şgalci i̇sraillilerin, batı şeria'da i̇spanyol gazeteci laura de chiclana'ya saldırdığı anların görüntüleri yayımlandı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>İşgalci İsrailliler, Batı Şeria'da İspanyol gazeteciye saldırdı</h3>
-                    <p>İşgalci İsraillilerin, Batı Şeria'da İspanyol gazeteci Laura de Chiclana'ya saldırdığı anların görüntüleri yayımlandı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/isgalci-israilliler-bati-seriada-ispanyol-gazeteciye-saldirdi-964804.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            here are the 20 specific fox broadcasts and tweets dominion says were defamatory
-            • fox-dominion trial delay 'is not unusual,' judge says • fox news' defamation battle isn't stopping trump's election lies
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</h3>
-                    <p>• Fox-Dominion trial delay 'is not unusual,' judge says • Fox News' defamation battle isn't stopping Trump's election lies</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            judge in fox news-dominion defamation trial: 'the parties have resolved their case'
-            the judge just announced in court that a settlement has been reached in the historic defamation case between fox news and dominion voting systems.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Judge in Fox News-Dominion defamation trial: 'The parties have resolved their case'</h3>
-                    <p>The judge just announced in court that a settlement has been reached in the historic defamation case between Fox News and Dominion Voting Systems.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            white homeowner accused of shooting a black teen who rang his doorbell turns himself in to face criminal charges
-            • 'a major part of ralph died': aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate new york, officials say
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>White homeowner accused of shooting a Black teen who rang his doorbell turns himself in to face criminal charges</h3>
-                    <p>• 'A major part of Ralph died': Aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate New York, officials say</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/us/kansas-city-ralph-yarl-shooting-tuesday/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            jake gyllenhaal and jamie lee curtis spent the covid-19 lockdown together
-            it's sourdough bread and handstands for jake gyllenhaal and jamie lee curtis.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Jake Gyllenhaal and Jamie Lee Curtis spent the Covid-19 lockdown together</h3>
-                    <p>It's sourdough bread and handstands for Jake Gyllenhaal and Jamie Lee Curtis.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/entertainment/jake-gyllenhaal-jamie-lee-curtis-pandemic-living/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            toddler crawls through white house fence, prompts secret service response
-            a tiny intruder infiltrated white house grounds tuesday, prompting a swift response from the us secret service.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Toddler crawls through White House fence, prompts Secret Service response</h3>
-                    <p>A tiny intruder infiltrated White House grounds Tuesday, prompting a swift response from the US Secret Service.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/politics/white-house-toddler/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">DÜNYA</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            i̇srail'de rakip liderler seçim çıkmazını aşmak için görüştü
-            geçici başbakan benjamin netanyahu, hükümeti kurmak için bir haftası olan gadi eisenkot ile görüşüyor.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>İsrail'de rakip liderler seçim çıkmazını aşmak için görüştü</h3>
-                    <p>Geçici Başbakan Benjamin Netanyahu, hükümeti kurmak için bir haftası olan Gadi Eisenkot ile görüşüyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cry49jezjy3go?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            irak'ın sınır kapıları kararına i̇ran'dan yanıt: 'trump'ın politikalarını uygulamanın aygıtına dönüşmeyin'
-            i̇ran dini liderinin danışmanı muhammed muhbir, irak'ın iki ülke arasındaki sınır geçişlerine yönelik kısıtlamalar getirmesinin ardından, bağdat yönetimini abd başkanı donald trump'ın politikalarını izlememesi konusunda uyardı.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Irak'ın sınır kapıları kararına İran'dan yanıt: 'Trump'ın politikalarını uygulamanın aygıtına dönüşmeyin'</h3>
-                    <p>İran dini liderinin danışmanı Muhammed Muhbir, Irak'ın iki ülke arasındaki sınır geçişlerine yönelik kısıtlamalar getirmesinin ardından, Bağdat yönetimini ABD Başkanı Donald Trump'ın politikalarını izlememesi konusunda uyardı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/ckvg2q1ql703o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            sıcaklıklar 6 ila 10 derece birden düşecek: 32 ile sarı kodlu uyarı
-            hava sıcaklığı yarından itibaren yurt genelinde hissedilir derecede düşecek. pazartesi günü 32 il için sarı kodlu uyarı yapılırken doğu anadolu bölgesi'nde kar yağışının etkili olacağı belirtildi.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Sıcaklıklar 6 ila 10 derece birden düşecek: 32 ile sarı kodlu uyarı</h3>
-                    <p>Hava sıcaklığı yarından itibaren yurt genelinde hissedilir derecede düşecek. Pazartesi günü 32 il için sarı kodlu uyarı yapılırken Doğu Anadolu Bölgesi'nde kar yağışının etkili olacağı belirtildi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/sicakliklar-6-ila-10-derece-birden-dusecek-32-ile-sari-kodlu-uyari-964811.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">EKONOMI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            tcmb başkanı karahan: makroekonomik temellerimiz sağlam, tl talebi güçlü şekilde devam ediyor
-            merkez bankası başkanı fatih karahan, makroekonomik temellerin sağlam olduğunu ve önümüzdeki sürecin de istikrarla yönetileceğini vurguladı.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>TCMB Başkanı Karahan: Makroekonomik temellerimiz sağlam, TL talebi güçlü şekilde devam ediyor</h3>
-                    <p>Merkez Bankası Başkanı Fatih Karahan, makroekonomik temellerin sağlam olduğunu ve önümüzdeki sürecin de istikrarla yönetileceğini vurguladı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/tcmb-baskani-karahan-makroekonomik-temellerimiz-saglam-tl-talebi-guclu-sekilde-devam-ediyor-964803.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">SPOR</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            bayern münih futbolcu fabrikası nasıl çalışıyor?
-            bayern münih öncelikle bavyera'dan yerel genç oyuncular bulmayı hedefliyor, daha sonra ise daha geniş bir yelpazeye yöneliyorlar.
-            spor
-            bbc türkçe
-            "
-                    data-category="spor"
-                >
-                    <h3>Bayern Münih futbolcu fabrikası nasıl çalışıyor?</h3>
-                    <p>Bayern Münih öncelikle Bavyera'dan yerel genç oyuncular bulmayı hedefliyor, daha sonra ise daha geniş bir yelpazeye yöneliyorlar.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c8g46rglpyd3o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-        <script>
-            const homeSearchInput = document.querySelector("#home-search-input");
-            const newsCards = document.querySelectorAll(".news-card");
-            const categoryButtons = document.querySelectorAll(".category-filter-btn");
-
-            let selectedCategory = "all";
-
-            function filterNews() {
-                const query = homeSearchInput.value.toLowerCase();
-
-                newsCards.forEach(function (card) {
-                    const text = card.dataset.search || "";
-                    const category = card.dataset.category || "genel";
-
-                    const matchesSearch = text.includes(query);
-                    const matchesCategory =
-                        selectedCategory === "all" || category === selectedCategory;
-
-                    if (matchesSearch && matchesCategory) {
-                        card.style.display = "block";
-                    } else {
-                        card.style.display = "none";
-                    }
-                });
-            }
-
-            homeSearchInput.addEventListener("input", filterNews);
-
-            categoryButtons.forEach(function (button) {
-                button.addEventListener("click", function () {
-                    categoryButtons.forEach(function (btn) {
-                        btn.classList.remove("active");
-                    });
-
-                    button.classList.add("active");
-                    selectedCategory = button.dataset.category;
-
-                    filterNews();
-                });
-            });
-        </script>
-
-    </body>
-    </html>
+<main id="content" class="site-wrapper" tabindex="-1">
+    <header class="hero">
+        <div><p class="hero-date">HABER BÜLTENİ</p><h1>Günün bülteni</h1></div>
+        <div class="edition-meta"><time datetime="2026-11-29">29 Kasım 2026</time><span>28 haber</span><a class="edition-subscribe" href="#bulten">Bültene abone ol</a></div>
+    </header>
+    <div class="lang-tabs" role="group" aria-label="Haber dili"><button type="button" class="lang-tab" data-lang="tr" aria-pressed="true">Türkçe <span class="count">20</span></button><button type="button" class="lang-tab" data-lang="en" aria-pressed="false">İngilizce <span class="count">8</span></button></div>
     
+<section class="edition-stories" data-brief-lang="tr" aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Teknoloji</p>
+            <h2 lang="tr">Yapay Zeka ve İletişim Forumu düzenlenecek</h2>
+            <p lang="tr">İletişim Başkanlığı yapay zekâ teknolojilerinin iletişim ve bilgi güvenliği üzerindeki etkilerini değerlendirmek,güvenilir bilgi kaynaklarının güçlendirilmesine katkı sunmak ve dijital dönüşüm sürecinin beraberinde getirdiği fırsatlar ile risklere yönelik bütüncül bir yaklaşım geliştirmek amacıyla “Yapay Zekâ ve İletişim Forumu”nu gerçekleştirecek.</p>
+            <div class="card-footer"><span class="source">TRT Haber · 29.11.2026 15:18</span>
+            <a class="read-link" href="https://www.trthaber.com/haber/gundem/yapay-zeka-ve-iletisim-forumu-duzenlenecek-964805.html" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/cmy5x0zx0ezvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">İspanya&#x27;da genel seçim: İspanyollar kritik seçimde sandık başında</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/cry49jezjy3go?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">İsrail&#x27;de rakip liderler seçim çıkmazını aşmak için görüştü</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/gundem/yemek-siparisi-alan-kadini-darbeden-kurye-tutuklandi-964810.html" target="_blank" rel="noopener">Yemek siparişi alan kadını darbeden kurye tutuklandı</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/ekonomi/tcmb-baskani-karahan-makroekonomik-temellerimiz-saglam-tl-talebi-guclu-sekilde-devam-ediyor-964803.html" target="_blank" rel="noopener">TCMB Başkanı Karahan: Makroekonomik temellerimiz sağlam, TL talebi güçlü şekilde devam ediyor</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+<section class="edition-stories" data-brief-lang="en" hidden aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Ekonomi</p>
+            <h2 lang="en">&#x27;Difficult to say with a straight face&#x27;: Tapper reacts to Fox News&#x27; statement on settlement</h2>
+            <p lang="en">A settlement has been reached in Dominion Voting Systems&#x27; defamation case against Fox News, the judge for the case announced. The network will pay more than $787 million to Dominion, a lawyer for the company said.</p>
+            <div class="card-footer"><span class="source">CNN  · 19.04.2023 00:17</span>
+            <a class="read-link" href="https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank" rel="noopener">Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank" rel="noopener">Newly released video shows scene of Jeremy Renner&#x27;s snowplow accident</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank" rel="noopener">Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank" rel="noopener">Judge in Fox News-Dominion defamation trial: &#x27;The parties have resolved their case&#x27;</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+    <section class="feed-tools" aria-labelledby="feed-title">
+        <h2 id="feed-title">Haber akışı</h2>
+        <div class="search-box">
+            <span class="search-icon" aria-hidden="true">Ara</span>
+            <label class="sr-only" for="home-search-input">Bu bültende ara</label>
+            <input type="search" id="home-search-input" placeholder="Bu bültende ara">
+        </div>
+        
+<section class="lang-panel" id="panel-tr" data-lang="tr" aria-label="Türkçe haberler">
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">19</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">2</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">6</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="genel">Genel <span class="count">8</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="teknoloji">Teknoloji <span class="count">2</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="spor">Spor <span class="count">1</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">2 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="ispanya&#x27;da genel seçim: ispanyollar kritik seçimde sandik başinda ispanya&#x27;da sandiklar açildi ve erken genel seçimde oy verme işlemi başladi. sosyalist başbakan pedro sanchez, milletvekillerinin ülkenin konut yasalarinda planlanan değişiklikleri reddetmesinin ardindan genel seçimin sekiz ay erken yapilmasina karar vermişti. ekonomi bbc türkçe"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>İspanya&#x27;da genel seçim: İspanyollar kritik seçimde sandık başında</h3>
+            <p>İspanya&#x27;da sandıklar açıldı ve erken genel seçimde oy verme işlemi başladı. Sosyalist Başbakan Pedro Sanchez, milletvekillerinin ülkenin konut yasalarında planlanan değişiklikleri reddetmesinin ardından genel seçimin sekiz ay erken yapılmasına karar vermişti.</p>
+            <div class="source">BBC Türkçe · 29.11.2026 14:37</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cmy5x0zx0ezvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="tcmb başkani karahan: makroekonomik temellerimiz sağlam, tl talebi güçlü şekilde devam ediyor merkez bankasi başkani fatih karahan, makroekonomik temellerin sağlam olduğunu ve önümüzdeki sürecin de istikrarla yönetileceğini vurguladi. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>TCMB Başkanı Karahan: Makroekonomik temellerimiz sağlam, TL talebi güçlü şekilde devam ediyor</h3>
+            <p>Merkez Bankası Başkanı Fatih Karahan, makroekonomik temellerin sağlam olduğunu ve önümüzdeki sürecin de istikrarla yönetileceğini vurguladı.</p>
+            <div class="source">TRT Haber · 29.11.2026 14:51</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/tcmb-baskani-karahan-makroekonomik-temellerimiz-saglam-tl-talebi-guclu-sekilde-devam-ediyor-964803.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">6 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="israil&#x27;de rakip liderler seçim çikmazini aşmak için görüştü geçici başbakan benjamin netanyahu, hükümeti kurmak için bir haftasi olan gadi eisenkot ile görüşüyor. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>İsrail&#x27;de rakip liderler seçim çıkmazını aşmak için görüştü</h3>
+            <p>Geçici Başbakan Benjamin Netanyahu, hükümeti kurmak için bir haftası olan Gadi Eisenkot ile görüşüyor.</p>
+            <div class="source">BBC Türkçe · 29.11.2026 16:38</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cry49jezjy3go?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="iran&#x27;da idam cezasina çarptirilan genç kadinlar seslerini duyurmaya çalişiyor insan haklari kuruluşlari, iran&#x27;da kadin protestocularin ve muhaliflerin onlarca yildir görülmemiş sayilarda ölüm cezasina çarptirildiğini belirtiyor. çoğu vakada işkenceyle alinmiş itiraflarla idam cezasi verildiği söyleniyor. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>İran&#x27;da idam cezasına çarptırılan genç kadınlar seslerini duyurmaya çalışıyor</h3>
+            <p>İnsan hakları kuruluşları, İran&#x27;da kadın protestocuların ve muhaliflerin onlarca yıldır görülmemiş sayılarda ölüm cezasına çarptırıldığını belirtiyor. Çoğu vakada işkenceyle alınmış itiraflarla idam cezası verildiği söyleniyor.</p>
+            <div class="source">BBC Türkçe · 29.11.2026 10:21</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cr3wgn35yn38o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="irak&#x27;in sinir kapilari kararina iran&#x27;dan yanit: &#x27;trump&#x27;in politikalarini uygulamanin aygitina dönüşmeyin&#x27; iran dini liderinin danişmani muhammed muhbir, irak&#x27;in iki ülke arasindaki sinir geçişlerine yönelik kisitlamalar getirmesinin ardindan, bağdat yönetimini abd başkani donald trump&#x27;in politikalarini izlememesi konusunda uyardi. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Irak&#x27;ın sınır kapıları kararına İran&#x27;dan yanıt: &#x27;Trump&#x27;ın politikalarını uygulamanın aygıtına dönüşmeyin&#x27;</h3>
+            <p>İran dini liderinin danışmanı Muhammed Muhbir, Irak&#x27;ın iki ülke arasındaki sınır geçişlerine yönelik kısıtlamalar getirmesinin ardından, Bağdat yönetimini ABD Başkanı Donald Trump&#x27;ın politikalarını izlememesi konusunda uyardı.</p>
+            <div class="source">BBC Türkçe · 28.11.2026 18:24</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/ckvg2q1ql703o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="gazze eğitim bakanliği: israil&#x27;in kasim ayindaki saldirilarinda 17 öğrenci hayatini kaybetti gazze şeridi&#x27;ndeki eğitim bakanliği, israil&#x27;in gazze şeridi&#x27;ne kasim ayi boyunca düzenlediği saldirilarda yaşamini yitiren öğrencilerin sayisinin 17&#x27;ye yükseldiğini bildirdi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Gazze Eğitim Bakanlığı: İsrail&#x27;in kasım ayındaki saldırılarında 17 öğrenci hayatını kaybetti</h3>
+            <p>Gazze Şeridi&#x27;ndeki Eğitim Bakanlığı, İsrail&#x27;in Gazze Şeridi&#x27;ne kasım ayı boyunca düzenlediği saldırılarda yaşamını yitiren öğrencilerin sayısının 17&#x27;ye yükseldiğini bildirdi.</p>
+            <div class="source">TRT Haber · 29.11.2026 15:23</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/gazze-egitim-bakanligi-israilin-kasim-ayindaki-saldirilarinda-17-ogrenci-hayatini-kaybetti-964806.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="iletişim başkani duran&#x27;dan filistin halkiyla uluslararasi dayanişma günü mesaji iletişim başkani burhanettin duran, &quot;filistin&#x27;de kalici barişin yolu; işgalin sona ermesinden, adaletin tesisinden ve filistin halkinin meşru haklarinin eksiksiz biçimde taninmasindan geçmektedir&quot; ifadesini kullandi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>İletişim Başkanı Duran&#x27;dan Filistin Halkıyla Uluslararası Dayanışma Günü mesajı</h3>
+            <p>İletişim Başkanı Burhanettin Duran, &quot;Filistin&#x27;de kalıcı barışın yolu; işgalin sona ermesinden, adaletin tesisinden ve Filistin halkının meşru haklarının eksiksiz biçimde tanınmasından geçmektedir&quot; ifadesini kullandı.</p>
+            <div class="source">TRT Haber · 29.11.2026 14:39</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/iletisim-baskani-durandan-filistin-halkiyla-uluslararasi-dayanisma-gunu-mesaji-964802.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="işgalci israilliler, bati şeria&#x27;da ispanyol gazeteciye saldirdi işgalci israillilerin, bati şeria&#x27;da ispanyol gazeteci laura de chiclana&#x27;ya saldirdiği anlarin görüntüleri yayimlandi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>İşgalci İsrailliler, Batı Şeria&#x27;da İspanyol gazeteciye saldırdı</h3>
+            <p>İşgalci İsraillilerin, Batı Şeria&#x27;da İspanyol gazeteci Laura de Chiclana&#x27;ya saldırdığı anların görüntüleri yayımlandı.</p>
+            <div class="source">TRT Haber · 29.11.2026 15:00</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/isgalci-israilliler-bati-seriada-ispanyol-gazeteciye-saldirdi-964804.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Genel</h3><span class="category-count">8 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="yemek siparişi alan kadini darbeden kurye tutuklandi antalya muratpaşa&#x27;da siparişi teslim etmek üzere geldiği adreste bir kadina saldiran kurye, çikarildiği mahkemece tutuklanarak cezaevine gönderildi. gelişmeyi duyuran adalet bakani akin gürlek, &quot;kadina yönelik şiddetin hiçbir gerekçesi olamaz, müsamaha göstermeyeceğiz&quot; dedi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Yemek siparişi alan kadını darbeden kurye tutuklandı</h3>
+            <p>Antalya Muratpaşa&#x27;da siparişi teslim etmek üzere geldiği adreste bir kadına saldıran kurye, çıkarıldığı mahkemece tutuklanarak cezaevine gönderildi. Gelişmeyi duyuran Adalet Bakanı Akın Gürlek, &quot;Kadına yönelik şiddetin hiçbir gerekçesi olamaz, müsamaha göstermeyeceğiz&quot; dedi.</p>
+            <div class="source">TRT Haber · 29.11.2026 16:05</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/yemek-siparisi-alan-kadini-darbeden-kurye-tutuklandi-964810.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="binbir buse: kadin arzusuna odaklanan osmanlica erotika neden unutuldu? 1922-23&#x27;te istanbul&#x27;da yayimlanan binbir buse okurlarina bambaşka bir dünya sunuyordu: aşklarin, flörtlerin, kiskançliklarin ve mizahin iç içe geçtiği hikayelerle siyasi çalkantilardan bir kaçiş alani. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Binbir Buse: Kadın arzusuna odaklanan Osmanlıca erotika neden unutuldu?</h3>
+            <p>1922-23&#x27;te İstanbul&#x27;da yayımlanan Binbir Buse okurlarına bambaşka bir dünya sunuyordu: Aşkların, flörtlerin, kıskançlıkların ve mizahın iç içe geçtiği hikayelerle siyasi çalkantılardan bir kaçış alanı.</p>
+            <div class="source">BBC Türkçe · 29.11.2026 10:21</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cwrkg2z2re6lo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="ispanya seçimleri: sanchez iktidarda kalabilecek mi, aşiri sağci vox kilit parti mi olacak? ispanya&#x27;da 29 kasim pazar günü erken seçim yapilacak. seçmenler, sosyalist yönetimin devami veya aşiri sağci vox&#x27;un muhtemel desteğiyle muhafazakarlarin liderliğinde kurulacak bir hükümet arasinda tercih yapacak. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>İspanya seçimleri: Sanchez iktidarda kalabilecek mi, aşırı sağcı Vox kilit parti mi olacak?</h3>
+            <p>İspanya&#x27;da 29 Kasım Pazar günü erken seçim yapılacak. Seçmenler, sosyalist yönetimin devamı veya aşırı sağcı Vox&#x27;un muhtemel desteğiyle muhafazakarların liderliğinde kurulacak bir hükümet arasında tercih yapacak.</p>
+            <div class="source">BBC Türkçe · 29.11.2026 11:17</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c6lywr2w8lrzo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="mansur yavaş&#x27;tan adaylik açiklamasi: &#x27;bilgim yok&#x27; yeni parti genel başkani özgür özel&#x27;in cumhurbaşkani adayliği konusunda yakinda bir açiklama yapacağini söylemesinin ardindan ankara belediye başkani mansur yavaş&#x27;a aday olma ihtimali soruldu. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Mansur Yavaş&#x27;tan adaylık açıklaması: &#x27;Bilgim yok&#x27;</h3>
+            <p>Yeni Parti Genel Başkanı Özgür Özel&#x27;in cumhurbaşkanı adaylığı konusunda yakında bir açıklama yapacağını söylemesinin ardından Ankara Belediye Başkanı Mansur Yavaş&#x27;a aday olma ihtimali soruldu.</p>
+            <div class="source">BBC Türkçe · 28.11.2026 19:42</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cqrkgjz6k6x2o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="sicakliklar 6 ila 10 derece birden düşecek: 32 ile sari kodlu uyari hava sicakliği yarindan itibaren yurt genelinde hissedilir derecede düşecek. pazartesi günü 32 il için sari kodlu uyari yapilirken doğu anadolu bölgesi&#x27;nde kar yağişinin etkili olacaği belirtildi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Sıcaklıklar 6 ila 10 derece birden düşecek: 32 ile sarı kodlu uyarı</h3>
+            <p>Hava sıcaklığı yarından itibaren yurt genelinde hissedilir derecede düşecek. Pazartesi günü 32 il için sarı kodlu uyarı yapılırken Doğu Anadolu Bölgesi&#x27;nde kar yağışının etkili olacağı belirtildi.</p>
+            <div class="source">TRT Haber · 29.11.2026 16:58</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/sicakliklar-6-ila-10-derece-birden-dusecek-32-ile-sari-kodlu-uyari-964811.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="çatalca&#x27;da sel felaketi: araçlar suya gömüldü, çok sayida kişi botlarla kurtarildi istanbul çatalca&#x27;da etkili olan sel nedeniyle bölgede bulunan dere taşti. karamandere&#x27;de bulunan karatepe çikmazi sokak ve çevresi su altinda kaldi. taşkin nedeniyle dereye yakin bir noktada park halinde bulunan araçlar suya gömüldü. mahsur kalan çok sayida kişi ekipler tarafindan kurtarildi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Çatalca&#x27;da sel felaketi: Araçlar suya gömüldü, çok sayıda kişi botlarla kurtarıldı</h3>
+            <p>İstanbul Çatalca&#x27;da etkili olan sel nedeniyle bölgede bulunan dere taştı. Karamandere&#x27;de bulunan Karatepe Çıkmazı sokak ve çevresi su altında kaldı. Taşkın nedeniyle dereye yakın bir noktada park halinde bulunan araçlar suya gömüldü. Mahsur kalan çok sayıda kişi ekipler tarafından kurtarıldı.</p>
+            <div class="source">TRT Haber · 29.11.2026 15:22</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/catalcada-sel-felaketi-araclar-suya-gomuldu-cok-sayida-kisi-botlarla-kurtarildi-964807.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="hayatimdaki iki adam: trafik kazasi bana sevmenin yeni yollarini nasil öğretti? brandon, kris&#x27;in gençlik aşki ve &#x27;beyaz atli prensiydi&#x27; ancak geçirdiği feci bir trafik kazasindan sonra kris onu sevmenin yeni bir yolunu bulmak zorunda kaldi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Hayatımdaki iki adam: Trafik kazası bana sevmenin yeni yollarını nasıl öğretti?</h3>
+            <p>Brandon, Kris&#x27;in gençlik aşkı ve &#x27;Beyaz atlı prensiydi&#x27; ancak geçirdiği feci bir trafik kazasından sonra Kris onu sevmenin yeni bir yolunu bulmak zorunda kaldı.</p>
+            <div class="source">BBC Türkçe · 29.11.2026 10:22</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cqn70zl7z3xvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="çanakkale&#x27;de firtina sebebiyle feribot seferleri yapilamayacak çanakkale&#x27;de yarin etkili olmasi beklenen firtina nedeniyle kabatepe-gökçeada ve geyikli-bozcaada hatlarinda planlanan karşilikli feribot seferleri iptal edildi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Çanakkale&#x27;de fırtına sebebiyle feribot seferleri yapılamayacak</h3>
+            <p>Çanakkale&#x27;de yarın etkili olması beklenen fırtına nedeniyle Kabatepe-Gökçeada ve Geyikli-Bozcaada hatlarında planlanan karşılıklı feribot seferleri iptal edildi.</p>
+            <div class="source">TRT Haber · 29.11.2026 15:27</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/canakkalede-firtina-sebebiyle-feribot-seferleri-yapilamayacak-964808.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Teknoloji</h3><span class="category-count">2 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="yapay zeka destekli yerli insansiz market kuruldu erzurum teknik üniversitesi&#x27;nde (etü) yerli yazilim ve yapay zeka algoritmalariyla geliştirilen insansiz markette, kullanicilar karekodla giriş yaparak 7 gün 24 saat kasiyersiz alişveriş yapabiliyor. teknoloji trt haber"
+            data-category="teknoloji"
+            lang="tr"
+        >
+            
+            <p class="category-label">Teknoloji</p>
+            <h3>Yapay zeka destekli yerli insansız market kuruldu</h3>
+            <p>Erzurum Teknik Üniversitesi&#x27;nde (ETÜ) yerli yazılım ve yapay zeka algoritmalarıyla geliştirilen insansız markette, kullanıcılar karekodla giriş yaparak 7 gün 24 saat kasiyersiz alışveriş yapabiliyor.</p>
+            <div class="source">TRT Haber · 29.11.2026 15:45</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/bilim-teknoloji/yapay-zeka-destekli-yerli-insansiz-market-kuruldu-964809.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="bolu&#x27;da çocuklarin kaybolmasiyla ilgili sosyal medya paylaşimlarina soruşturma bolu&#x27;da devlet korumasindaki çocuklardan haber alinamamasiyla ilgili sosyal medyada yapilan paylaşimlar hakkinda istanbul cumhuriyet başsavciliği tarafindan soruşturma başlatildi. teknoloji bbc türkçe"
+            data-category="teknoloji"
+            lang="tr"
+        >
+            
+            <p class="category-label">Teknoloji</p>
+            <h3>Bolu&#x27;da çocukların kaybolmasıyla ilgili sosyal medya paylaşımlarına soruşturma</h3>
+            <p>Bolu&#x27;da devlet korumasındaki çocuklardan haber alınamamasıyla ilgili sosyal medyada yapılan paylaşımlar hakkında İstanbul Cumhuriyet Başsavcılığı tarafından soruşturma başlatıldı.</p>
+            <div class="source">BBC Türkçe · 28.11.2026 20:14</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cmx289847rl5o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Spor</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="bayern münih futbolcu fabrikasi nasil çalişiyor? bayern münih öncelikle bavyera&#x27;dan yerel genç oyuncular bulmayi hedefliyor, daha sonra ise daha geniş bir yelpazeye yöneliyorlar. spor bbc türkçe"
+            data-category="spor"
+            lang="tr"
+        >
+            
+            <p class="category-label">Spor</p>
+            <h3>Bayern Münih futbolcu fabrikası nasıl çalışıyor?</h3>
+            <p>Bayern Münih öncelikle Bavyera&#x27;dan yerel genç oyuncular bulmayı hedefliyor, daha sonra ise daha geniş bir yelpazeye yöneliyorlar.</p>
+            <div class="source">BBC Türkçe · 29.11.2026 10:21</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c8g46rglpyd3o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section>
+</section>
+
+<section class="lang-panel" id="panel-en" data-lang="en" aria-label="İngilizce haberler" hidden>
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">7</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">1</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">6</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="millions in the us could face massive consequences unless mccarthy can navigate out of a debt trap he set for biden • desantis goes to washington, a place he once despised, looking for support to take on trump • opinion: for the gop to win, it must ditch trump • chris christie mulling 2024 white house bid • analysis: the fire next time has begun burning in tennessee ekonomi cnn "
+            data-category="ekonomi"
+            lang="en"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</h3>
+            <p>• DeSantis goes to Washington, a place he once despised, looking for support to take on Trump • Opinion: For the GOP to win, it must ditch Trump • Chris Christie mulling 2024 White House bid • Analysis: The fire next time has begun burning in Tennessee</p>
+            <div class="source">CNN  · 18.04.2023 23:34</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">6 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="newly released video shows scene of jeremy renner&#x27;s snowplow accident newly released body camera footage shows firefighters and sheriff&#x27;s deputies rushing to help actor jeremy renner after a near-fatal snowplow accident in january. the &quot;avengers&quot; actor broke more than 30 bones and suffered other severe injuries. cnn&#x27;s chloe melas has more. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Newly released video shows scene of Jeremy Renner&#x27;s snowplow accident</h3>
+            <p>Newly released body camera footage shows firefighters and sheriff&#x27;s deputies rushing to help actor Jeremy Renner after a near-fatal snowplow accident in January. The &quot;Avengers&quot; actor broke more than 30 bones and suffered other severe injuries. CNN&#x27;s Chloe Melas has more.</p>
+            <div class="source">CNN  · 18.04.2023 17:09</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="here are the 20 specific fox broadcasts and tweets dominion says were defamatory • fox-dominion trial delay &#x27;is not unusual,&#x27; judge says • fox news&#x27; defamation battle isn&#x27;t stopping trump&#x27;s election lies dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</h3>
+            <p>• Fox-Dominion trial delay &#x27;is not unusual,&#x27; judge says • Fox News&#x27; defamation battle isn&#x27;t stopping Trump&#x27;s election lies</p>
+            <div class="source">CNN  · 17.04.2023 19:01</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="judge in fox news-dominion defamation trial: &#x27;the parties have resolved their case&#x27; the judge just announced in court that a settlement has been reached in the historic defamation case between fox news and dominion voting systems. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Judge in Fox News-Dominion defamation trial: &#x27;The parties have resolved their case&#x27;</h3>
+            <p>The judge just announced in court that a settlement has been reached in the historic defamation case between Fox News and Dominion Voting Systems.</p>
+            <div class="source">CNN  · 19.04.2023 11:28</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="white homeowner accused of shooting a black teen who rang his doorbell turns himself in to face criminal charges • &#x27;a major part of ralph died&#x27;: aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate new york, officials say dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>White homeowner accused of shooting a Black teen who rang his doorbell turns himself in to face criminal charges</h3>
+            <p>• &#x27;A major part of Ralph died&#x27;: Aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate New York, officials say</p>
+            <div class="source">CNN  · 19.04.2023 07:29</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/us/kansas-city-ralph-yarl-shooting-tuesday/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="jake gyllenhaal and jamie lee curtis spent the covid-19 lockdown together it&#x27;s sourdough bread and handstands for jake gyllenhaal and jamie lee curtis. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Jake Gyllenhaal and Jamie Lee Curtis spent the Covid-19 lockdown together</h3>
+            <p>It&#x27;s sourdough bread and handstands for Jake Gyllenhaal and Jamie Lee Curtis.</p>
+            <div class="source">CNN  · 18.04.2023 17:40</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/entertainment/jake-gyllenhaal-jamie-lee-curtis-pandemic-living/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="toddler crawls through white house fence, prompts secret service response a tiny intruder infiltrated white house grounds tuesday, prompting a swift response from the us secret service. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Toddler crawls through White House fence, prompts Secret Service response</h3>
+            <p>A tiny intruder infiltrated White House grounds Tuesday, prompting a swift response from the US Secret Service.</p>
+            <div class="source">CNN  · 18.04.2023 20:38</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/politics/white-house-toddler/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+</div></section>
+</section>
+
+    </section>
+    
+    <section id="bulten" class="subscribe-box">
+        <h2>Günlük bülten</h2>
+        <p>Günün öne çıkan haberleri e-postana gelsin.</p>
+        <form class="subscribe-form" action="https://buttondown.com/api/emails/embed-subscribe/korhan" method="post" target="_blank">
+            <label class="sr-only" for="bd-email">E-posta adresin</label>
+            <input id="bd-email" type="email" name="email" placeholder="ornek@mail.com" autocomplete="email" required>
+            <button type="submit">Abone ol</button>
+        </form>
+        <p class="subscribe-note">Aboneliği e-postadan onaylayabilir, istediğin zaman iptal edebilirsin.</p>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>AI Haber · RSS kaynaklarından otomatik derlenir</div>
+            <div class="footer-links"><a href="https://github.com/mithdreamer/ai-news-system">GitHub</a> · Korhan ÖRS</div>
+        </div>
+    </footer>
+
+<div id="ios-install-hint" class="ios-hint" hidden>
+    Ana ekrana eklemek için Paylaş <span aria-hidden="true">⎋</span> menüsünden
+    <strong>“Ana Ekrana Ekle”</strong>yi seçin.
+    <button type="button" class="ios-hint-close" aria-label="Kapat">✕</button>
+</div>
+
+</main>
+
+</body>
+</html>

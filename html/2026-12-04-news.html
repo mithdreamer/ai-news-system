@@ -1,706 +1,506 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Günün Haberleri</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 1000px;
-            margin: 40px auto;
-            line-height: 1.6;
-        }
-
-        .stats-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            border: 1px solid #ddd;
-            padding: 12px 20px;
-            border-radius: 8px;
-            min-width: 140px;
-            background: #f7f7f7;
-        }
-
-        .stat-card strong {
-            display: block;
-            color: #444;
-        }
-
-        .stat-card span {
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .featured-list {
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 16px 24px;
-            background: #fafafa;
-            margin-bottom: 35px;
-        }
-
-        .featured-list li {
-            margin-bottom: 8px;
-        }
-
-        .category-title {
-            margin-top: 40px;
-            border-bottom: 2px solid #222;
-            padding-bottom: 6px;
-        }
-
-        .news-card {
-            border: 1px solid #ddd;
-            padding: 16px;
-            margin-bottom: 16px;
-            border-radius: 8px;
-        }
-
-        .news-card h3 {
-            margin-top: 0;
-        }
-
-        .source {
-            font-size: 13px;
-            color: #777;
-            margin-bottom: 8px;
-        }
-
-        a {
-            color: #0066cc;
-        }
-        .search-box {
-    margin: 25px 0;
-    }
-
-        .search-box input {
-            width: 100%;
-            padding: 12px 14px;
-            font-size: 16px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-        }
-
-            .category-filters {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-                margin: 20px 0 30px;
-            }
-
-            .category-filter-btn {
-                padding: 8px 14px;
-                border: 1px solid #ddd;
-                border-radius: 999px;
-                background: #f7f7f7;
-                cursor: pointer;
-            }
-
-            .category-filter-btn.active {
-                background: #222;
-                color: white;
-            }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#215541">
+    <meta name="description" content="Türkçe ve İngilizce haber bülteni. Gelişmeleri ve orijinal kaynakları tek yerde okuyun.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="AI Haber">
+    <title>Günün bülteni | AI Haber</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icons/favicon-32.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/news.css">
+    <script src="assets/js/news.js" defer></script>
 </head>
 <body>
 
-        <nav>
-            <a href="index.html">Güncel Haberler</a> |
-            <a href="archive.html">Arşiv</a> |
-            <a href="search.html">Arama</a>
-        </nav>
-    <h1>Günün Haberleri</h1>
-    <div class="search-box">
-    <input
-        type="text"
-        id="home-search-input"
-        placeholder="Güncel haberlerde ara..."
-    >
-</div>
-
-<div class="category-filters">
-    <button class="category-filter-btn active" data-category="all">Tümü</button>
-    <button class="category-filter-btn" data-category="ekonomi">Ekonomi</button>
-    <button class="category-filter-btn" data-category="teknoloji">Teknoloji</button>
-    <button class="category-filter-btn" data-category="dünya">Dünya</button>
-    <button class="category-filter-btn" data-category="gümrük">Gümrük</button>
-    <button class="category-filter-btn" data-category="genel">Genel</button>
-</div>
-
-
-    <div class="stats-grid">
-
-        <div class="stat-card">
-            <strong>toplam_haber</strong>
-            <span>28</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>teknoloji</strong>
-            <span>3</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>genel</strong>
-            <span>17</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>ekonomi</strong>
-            <span>3</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>dünya</strong>
-            <span>5</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>generated_at</strong>
-            <span>2026-12-04 05:59</span>
-        </div>
-
+<a class="skip-link" href="#content">İçeriğe geç</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AI Haber</a>
+        <nav class="nav-links" aria-label="Ana menü"><a href="index.html" class="active" aria-current="page">Güncel</a><a href="archive.html">Arşiv</a><a href="search.html">Arama</a></nav>
+        <button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button>
     </div>
+</header>
 
-    <h2>🔥 Öne Çıkan Haberler</h2>
-    <ul class="featured-list">
+<nav class="tab-bar" aria-label="Alt menü"><a href="index.html" class="active" aria-current="page"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Güncel</span></a><a href="archive.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M10 12.5h4"/></svg><span>Arşiv</span></a><a href="search.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span>Arama</span></a></nav>
 
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cr782vzz720wo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Nvidia CEO'su Huang: Yapay zeka çipleri Çin'e kaçak yollarla sokulmuş olabilir</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cj62prkl9536o?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Çorum'da 5,5 büyüklüğünde deprem: Bu fayla ilgili ne biliniyor?</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/c6qx5ygr88j2o?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Çin'de insanların robotlara aşık olmasını önlemek için yeni tasarı</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cmqlq45p4l1do?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Teknoloji devlerinden, yapay zeka tehdidine yönelik gelişmiş önlem çağrısı: 'Bu bir tatbikat değil'</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cw99e75gy8l0o?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Kasım ayı enflasyonu TÜİK'e göre %30,08; ENAG'a göre %44,57</strong>
-            </a>
-        </li>
-
-    </ul>
-
-    <h2 class="category-title">TEKNOLOJI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            nvidia ceo'su huang: yapay zeka çipleri çin'e kaçak yollarla sokulmuş olabilir
-            abd senatosu bankacılık komitesi'nin sorularına 3 aralık'ta yanıt veren huang, yapay zeka çiplerinin büyük olasılıkla çin'e kaçak yollarla sokulduğuna inandığını söyledi. huang bu sorunu "çok karmaşık" bir tedarik zincirine bağladı ve şirketin doğrudan müdahalesi olmadığını söyledi
-            teknoloji
-            bbc türkçe
-            "
-                    data-category="teknoloji"
-                >
-                    <h3>Nvidia CEO'su Huang: Yapay zeka çipleri Çin'e kaçak yollarla sokulmuş olabilir</h3>
-                    <p>ABD Senatosu Bankacılık Komitesi'nin sorularına 3 Aralık'ta yanıt veren Huang, yapay zeka çiplerinin büyük olasılıkla Çin'e kaçak yollarla sokulduğuna inandığını söyledi. Huang bu sorunu "çok karmaşık" bir tedarik zincirine bağladı ve şirketin doğrudan müdahalesi olmadığını söyledi</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cr782vzz720wo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            çin'de insanların robotlara aşık olmasını önlemek için yeni tasarı
-            çin, kullanıcıların insansı robotlara duygusal olarak bağımlı hâle gelmesini önlemek için robotların insan olmadıklarını düzenli olarak hatırlatmasını ve fiziksel temas öncesinde kullanıcıdan onay alınmasını öngören bir taslak hazırladı.
-            teknoloji
-            bbc türkçe
-            "
-                    data-category="teknoloji"
-                >
-                    <h3>Çin'de insanların robotlara aşık olmasını önlemek için yeni tasarı</h3>
-                    <p>Çin, kullanıcıların insansı robotlara duygusal olarak bağımlı hâle gelmesini önlemek için robotların insan olmadıklarını düzenli olarak hatırlatmasını ve fiziksel temas öncesinde kullanıcıdan onay alınmasını öngören bir taslak hazırladı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c6qx5ygr88j2o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            teknoloji devlerinden, yapay zeka tehdidine yönelik gelişmiş önlem çağrısı: 'bu bir tatbikat değil'
-            openai, anthropic, microsoft ve google, kuruluşların ve organizasyonların şifreleme standartlarını güçlendirmesi çağrısında bulunan teknoloji devleri arasında yer alıyor.
-            teknoloji
-            bbc türkçe
-            "
-                    data-category="teknoloji"
-                >
-                    <h3>Teknoloji devlerinden, yapay zeka tehdidine yönelik gelişmiş önlem çağrısı: 'Bu bir tatbikat değil'</h3>
-                    <p>OpenAI, Anthropic, Microsoft ve Google, kuruluşların ve organizasyonların şifreleme standartlarını güçlendirmesi çağrısında bulunan teknoloji devleri arasında yer alıyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cmqlq45p4l1do?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">GENEL</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            çorum'da 5,5 büyüklüğünde deprem: bu fayla ilgili ne biliniyor?
-            afet ve acil durum yönetimi başkanlığı, çorum'un i̇skilip ilçesinde 5,5 büyüklüğünde bir deprem meydana geldiğini duyurdu. deprem çevre illerde de hissedildi. i̇çişleri bakanı mustafa çiftçi, herhangi bir olumsuz durumun olmadığını söyledi.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Çorum'da 5,5 büyüklüğünde deprem: Bu fayla ilgili ne biliniyor?</h3>
-                    <p>Afet ve Acil Durum Yönetimi Başkanlığı, Çorum'un İskilip ilçesinde 5,5 büyüklüğünde bir deprem meydana geldiğini duyurdu. Deprem çevre illerde de hissedildi. İçişleri Bakanı Mustafa Çiftçi, herhangi bir olumsuz durumun olmadığını söyledi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cj62prkl9536o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            tbmm i̇zleme komisyonu ilk toplantısını yapacak
-            i̇ktidarın "terörsüz türkiye", dem parti'nin "barış ve demokratik" toplum olarak adlandırdığı çözüm süreci kapsamında türkiye büyük millet meclisi'nde (tbmm) kurulan i̇zleme komisyonu ilk toplantısını bugün saat 14.00'te yapacak.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>TBMM İzleme Komisyonu ilk toplantısını yapacak</h3>
-                    <p>İktidarın "Terörsüz Türkiye", DEM Parti'nin "Barış ve Demokratik" toplum olarak adlandırdığı çözüm süreci kapsamında Türkiye Büyük Millet Meclisi'nde (TBMM) kurulan İzleme Komisyonu ilk toplantısını bugün saat 14.00'te yapacak.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/ckx28dd9j54zo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇srail'de eisenkot'a koalisyon ültimatomu
-            i̇srail başbakanı benjamin netanyahu'nun yerine yeni bir hükümet koalisyonu kurma çabaları, eski başbakanlardan naftali benett'in çıkışı nedeniyle sekteye uğradı.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>İsrail'de Eisenkot'a koalisyon ültimatomu</h3>
-                    <p>İsrail Başbakanı Benjamin Netanyahu'nun yerine yeni bir hükümet koalisyonu kurma çabaları, eski başbakanlardan Naftali Benett'in çıkışı nedeniyle sekteye uğradı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cmd91el2vl73o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            filistinli kurum, i̇srailin batı şerianın güneyinde 438 dönüm araziye el koyduğunu açıkladı
-            filistin kurtuluş örgütü'ne (fkö) bağlı ayrım (utanç) duvarı ve yahudi yerleşim birimleriyle mücadele konseyi, i̇srail makamlarının işgal altındaki batı şeria’nın güneyinde yer alan el halil’e bağlı dura beldesinde 438 dönüm araziyi "devlet arazisi" kapsamına aldığını açıkladı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Filistinli kurum, İsrailin Batı Şerianın güneyinde 438 dönüm araziye el koyduğunu açıkladı</h3>
-                    <p>Filistin Kurtuluş Örgütü'ne (FKÖ) bağlı Ayrım (Utanç) Duvarı ve Yahudi Yerleşim Birimleriyle Mücadele Konseyi, İsrail makamlarının işgal altındaki Batı Şeria’nın güneyinde yer alan El Halil’e bağlı Dura beldesinde 438 dönüm araziyi "devlet arazisi" kapsamına aldığını açıkladı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/filistinli-kurum-israilin-bati-serianin-guneyinde-438-donum-araziye-el-koydugunu-acikladi-965405.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            kanada i̇nsan hakları müzesi başkanı, filistin sergisiyle ilgili tartışmalar nedeniyle istifa etti
-            kanada i̇nsan hakları müzesinin ilk müslüman ve beyaz olmayan üst yöneticisi (ceo) isha khan, filistinlilerin yaşadığı zorunlu göçü anlatan nekbe sergisine yönelik tepkiler ve yönetim kuruluyla yaşanan görüş ayrılıkları nedeniyle görevinden istifa etti.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Kanada İnsan Hakları Müzesi Başkanı, Filistin sergisiyle ilgili tartışmalar nedeniyle istifa etti</h3>
-                    <p>Kanada İnsan Hakları Müzesinin ilk Müslüman ve beyaz olmayan Üst Yöneticisi (CEO) Isha Khan, Filistinlilerin yaşadığı zorunlu göçü anlatan Nekbe sergisine yönelik tepkiler ve yönetim kuruluyla yaşanan görüş ayrılıkları nedeniyle görevinden istifa etti.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/kanada-insan-haklari-muzesi-baskani-filistin-sergisiyle-ilgili-tartismalar-nedeniyle-istifa-etti-965403.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            'difficult to say with a straight face': tapper reacts to fox news' statement on settlement
-            a settlement has been reached in dominion voting systems' defamation case against fox news, the judge for the case announced. the network will pay more than $787 million to dominion, a lawyer for the company said.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>'Difficult to say with a straight face': Tapper reacts to Fox News' statement on settlement</h3>
-                    <p>A settlement has been reached in Dominion Voting Systems' defamation case against Fox News, the judge for the case announced. The network will pay more than $787 million to Dominion, a lawyer for the company said.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            millions in the us could face massive consequences unless mccarthy can navigate out of a debt trap he set for biden
-            • desantis goes to washington, a place he once despised, looking for support to take on trump • opinion: for the gop to win, it must ditch trump • chris christie mulling 2024 white house bid • analysis: the fire next time has begun burning in tennessee
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</h3>
-                    <p>• DeSantis goes to Washington, a place he once despised, looking for support to take on Trump • Opinion: For the GOP to win, it must ditch Trump • Chris Christie mulling 2024 White House bid • Analysis: The fire next time has begun burning in Tennessee</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            newly released video shows scene of jeremy renner's snowplow accident
-            newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor jeremy renner after a near-fatal snowplow accident in january. the "avengers" actor broke more than 30 bones and suffered other severe injuries. cnn's chloe melas has more.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Newly released video shows scene of Jeremy Renner's snowplow accident</h3>
-                    <p>Newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor Jeremy Renner after a near-fatal snowplow accident in January. The "Avengers" actor broke more than 30 bones and suffered other severe injuries. CNN's Chloe Melas has more.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            rekor kıran el nino, küresel sıcaklıkları yeni zirvelere taşıyor
-            birleşmiş milletler'in (bm) hava ve iklim kuruluşu, bu yılki el niño'nun kayıtların tutulmaya başlamasından bu yana görülen en güçlü el niño olduğunu açıkladı.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Rekor kıran El Nino, küresel sıcaklıkları yeni zirvelere taşıyor</h3>
-                    <p>Birleşmiş Milletler'in (BM) hava ve iklim kuruluşu, bu yılki El Niño'nun kayıtların tutulmaya başlamasından bu yana görülen en güçlü El Niño olduğunu açıkladı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cmn908rprpj9o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            gazze'de sel: yüzbinlerce filistinlinin kaldığı çadır kentler sular altında kaldı
-            i̇srail'in gazze şeridi'ndeki saldırıları nedeniyle yerinden edilen yüz binlerce filistinlinin yaşadığı çadırları su bastı. hamas, 20 binden fazla çadırın su altında kaldığını açıkladı.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Gazze'de sel: Yüzbinlerce Filistinlinin kaldığı çadır kentler sular altında kaldı</h3>
-                    <p>İsrail'in Gazze Şeridi'ndeki saldırıları nedeniyle yerinden edilen yüz binlerce Filistinlinin yaşadığı çadırları su bastı. Hamas, 20 binden fazla çadırın su altında kaldığını açıkladı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cm868v3qpw5yo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            sarıgül soruşturmasında 9 gözaltı daha
-            sarıgül ailesine yönelik yürütülen soruşturma kapsamında 11 kişi hakkında gözaltı kararı verildi, 9 kişi gözaltına alındı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Sarıgül soruşturmasında 9 gözaltı daha</h3>
-                    <p>Sarıgül ailesine yönelik yürütülen soruşturma kapsamında 11 kişi hakkında gözaltı kararı verildi, 9 kişi gözaltına alındı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/sarigul-sorusturmasinda-9-gozalti-daha-965404.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            national geographic kaşifleri 2 antik maya mezarı keşfetti
-            arkeologlardan birinin yaptığı açıklamaya göre national geographic kaşifleri, guatemala ormanlarında maya tarihini yeniden yazabilecek dokunulmamış iki mezar keşfetti.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>National Geographic kaşifleri 2 antik Maya mezarı keşfetti</h3>
-                    <p>Arkeologlardan birinin yaptığı açıklamaya göre National Geographic kaşifleri, Guatemala ormanlarında Maya tarihini yeniden yazabilecek dokunulmamış iki mezar keşfetti.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/national-geographic-kasifleri-2-antik-maya-mezari-kesfetti-965400.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            here are the 20 specific fox broadcasts and tweets dominion says were defamatory
-            • fox-dominion trial delay 'is not unusual,' judge says • fox news' defamation battle isn't stopping trump's election lies
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</h3>
-                    <p>• Fox-Dominion trial delay 'is not unusual,' judge says • Fox News' defamation battle isn't stopping Trump's election lies</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            judge in fox news-dominion defamation trial: 'the parties have resolved their case'
-            the judge just announced in court that a settlement has been reached in the historic defamation case between fox news and dominion voting systems.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Judge in Fox News-Dominion defamation trial: 'The parties have resolved their case'</h3>
-                    <p>The judge just announced in court that a settlement has been reached in the historic defamation case between Fox News and Dominion Voting Systems.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            white homeowner accused of shooting a black teen who rang his doorbell turns himself in to face criminal charges
-            • 'a major part of ralph died': aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate new york, officials say
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>White homeowner accused of shooting a Black teen who rang his doorbell turns himself in to face criminal charges</h3>
-                    <p>• 'A major part of Ralph died': Aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate New York, officials say</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/us/kansas-city-ralph-yarl-shooting-tuesday/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            jake gyllenhaal and jamie lee curtis spent the covid-19 lockdown together
-            it's sourdough bread and handstands for jake gyllenhaal and jamie lee curtis.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Jake Gyllenhaal and Jamie Lee Curtis spent the Covid-19 lockdown together</h3>
-                    <p>It's sourdough bread and handstands for Jake Gyllenhaal and Jamie Lee Curtis.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/entertainment/jake-gyllenhaal-jamie-lee-curtis-pandemic-living/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            toddler crawls through white house fence, prompts secret service response
-            a tiny intruder infiltrated white house grounds tuesday, prompting a swift response from the us secret service.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Toddler crawls through White House fence, prompts Secret Service response</h3>
-                    <p>A tiny intruder infiltrated White House grounds Tuesday, prompting a swift response from the US Secret Service.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/politics/white-house-toddler/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">EKONOMI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            kasım ayı enflasyonu tüi̇k'e göre %30,08; enag'a göre %44,57
-            türkiye i̇statistik kurumu (tüi̇k) kasım ayında yıllık enflasyonu %30,08 olarak açıkladı. akademisyenlerden oluşan bağımsız enflasyon araştırma grubu (enag) ise yıllık enflasyonu ise %44,57 olarak hesapladı.
-            ekonomi
-            bbc türkçe
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Kasım ayı enflasyonu TÜİK'e göre %30,08; ENAG'a göre %44,57</h3>
-                    <p>Türkiye İstatistik Kurumu (TÜİK) kasım ayında yıllık enflasyonu %30,08 olarak açıkladı. Akademisyenlerden oluşan bağımsız Enflasyon Araştırma Grubu (ENAG) ise yıllık enflasyonu ise %44,57 olarak hesapladı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cw99e75gy8l0o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            milyarderlerin sayısı 3 bini aşarken toplam servetleri yaklaşık 20 trilyon dolara ulaştı
-            i̇sviçreli bir bankanın perşembe günü yayımladığı rapora göre elon musk, jeff bezos ve jensen huang'ın arasına yeni isimler katıldı. milyarderlerin sayısı bu yıl ilk kez 3 bini aşarken toplam servetleri yaklaşık 20 trilyon dolara ulaştı.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Milyarderlerin sayısı 3 bini aşarken toplam servetleri yaklaşık 20 trilyon dolara ulaştı</h3>
-                    <p>İsviçreli bir bankanın perşembe günü yayımladığı rapora göre Elon Musk, Jeff Bezos ve Jensen Huang'ın arasına yeni isimler katıldı. Milyarderlerin sayısı bu yıl ilk kez 3 bini aşarken toplam servetleri yaklaşık 20 trilyon dolara ulaştı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/milyarderlerin-sayisi-3-bini-asarken-toplam-servetleri-yaklasik-20-trilyon-dolara-ulasti-965401.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            ağrıgürbulak gümrük kapısında 395 kg uyuşturucu ele geçirildi
-            ticaret bakanlığı gümrükler muhafaza ekiplerince, ağrı-gürbulak gümrük kapısı’nda gerçekleştirilen üç ayrı operasyonda toplam 395 kilo 228 gram metamfetamin cinsi uyuşturucu madde ele geçirildi.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>AğrıGürbulak Gümrük Kapısında 395 kg uyuşturucu ele geçirildi</h3>
-                    <p>Ticaret Bakanlığı Gümrükler Muhafaza ekiplerince, Ağrı-Gürbulak Gümrük Kapısı’nda gerçekleştirilen üç ayrı operasyonda toplam 395 kilo 228 gram metamfetamin cinsi uyuşturucu madde ele geçirildi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/agri-gurbulak-gumruk-kapisinda-395-kg-uyusturucu-ele-gecirildi-965406.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">DÜNYA</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            tesla ve spacex tarihin en büyük birleşmesi için görüşmeleri hızlandırdı
-            konuya yakın kaynakların perşembe günü cnbc'ye yaptığı açıklamaya göre tesla ve spacex, elon musk'a ait iki şirketin birleşme şartları konusunda noel'den önce anlaşmaya varmak amacıyla müzakereleri hızlandırdı.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Tesla ve SpaceX tarihin en büyük birleşmesi için görüşmeleri hızlandırdı</h3>
-                    <p>Konuya yakın kaynakların perşembe günü CNBC'ye yaptığı açıklamaya göre Tesla ve SpaceX, Elon Musk'a ait iki şirketin birleşme şartları konusunda Noel'den önce anlaşmaya varmak amacıyla müzakereleri hızlandırdı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/tesla-ve-spacex-tarihin-en-buyuk-birlesmesi-icin-gorusmeleri-hizlandirdi-965402.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            vatikan raporu rahibe ve rahiplerin üstleri tarafından istismara uğradığını ortaya koydu
-            vatikan'daki bir komisyon perşembe günü yayımladığı raporda, dünyadaki birçok rahibe ve rahibin üstleri tarafından cinsel veya manevi istismara maruz kaldığına dair açık kanıtlar bulunduğunu bildirdi. yalnızca geçen yıl vatikan'a yaklaşık 24 bin ihbarın ulaştığını açıklayan komisyon, bu suçlarla mücadele için yasal önlemler alınmasını talep etti.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Vatikan raporu rahibe ve rahiplerin üstleri tarafından istismara uğradığını ortaya koydu</h3>
-                    <p>Vatikan'daki bir komisyon perşembe günü yayımladığı raporda, dünyadaki birçok rahibe ve rahibin üstleri tarafından cinsel veya manevi istismara maruz kaldığına dair açık kanıtlar bulunduğunu bildirdi. Yalnızca geçen yıl Vatikan'a yaklaşık 24 bin ihbarın ulaştığını açıklayan komisyon, bu suçlarla mücadele için yasal önlemler alınmasını talep etti.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/vatikan-raporu-rahibe-ve-rahiplerin-ustleri-tarafindan-istismara-ugradigini-ortaya-koydu-965399.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            oscar törenleri disney'den youtube'a geçiyor
-            sinema sanatları ve bilimleri akademisinin perşembe günü yayımladığı mali rapora göre akademi, oscar törenlerinin yayını için google'a ait youtube'dan, halihazırda disney'den aldığı yıllık yayın hakkı ücretinden daha az gelir elde edecek.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Oscar törenleri Disney'den YouTube'a geçiyor</h3>
-                    <p>Sinema Sanatları ve Bilimleri Akademisinin perşembe günü yayımladığı mali rapora göre Akademi, Oscar törenlerinin yayını için Google'a ait YouTube'dan, halihazırda Disney'den aldığı yıllık yayın hakkı ücretinden daha az gelir elde edecek.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/oscar-torenleri-disneyden-youtubea-geciyor-965398.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            samanyolu'nun yeni haritası milyarlarca yıldızı ve olası gezegenleri benzeri görülmemiş ayrıntılarla ortaya çıkardı
-            avrupa uzay ajansı (esa) tarafından çarşamba günü yayımlanan yeni samanyolu haritasında binlerce olası yeni ötegezegen, 23 uyuyan kara delik ve birden fazla yıldıza ev sahipliği yapan 33 milyon sistem yer alıyor.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Samanyolu'nun yeni haritası milyarlarca yıldızı ve olası gezegenleri benzeri görülmemiş ayrıntılarla ortaya çıkardı</h3>
-                    <p>Avrupa Uzay Ajansı (ESA) tarafından çarşamba günü yayımlanan yeni Samanyolu haritasında binlerce olası yeni ötegezegen, 23 uyuyan kara delik ve birden fazla yıldıza ev sahipliği yapan 33 milyon sistem yer alıyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/samanyolunun-yeni-haritasi-milyarlarca-yildizi-ve-olasi-gezegenleri-benzeri-gorulmemis-ayrintilarla-ortaya-cikardi-965397.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            rusya, burnham ile macron arasındaki sahte görüşme metnine neden bu kadar tepki gösteriyor?
-            i̇ngiltere ve fransa’nın sahte olduğunu açıkladığı görüşme dökümü kremlin ve rus devlet medyasında geniş yer buldu. peki bunun arka planında neler olabilir?
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Rusya, Burnham ile Macron arasındaki sahte görüşme metnine neden bu kadar tepki gösteriyor?</h3>
-                    <p>İngiltere ve Fransa’nın sahte olduğunu açıkladığı görüşme dökümü Kremlin ve Rus devlet medyasında geniş yer buldu. Peki bunun arka planında neler olabilir?</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c51k9lz12r8eo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-        <script>
-            const homeSearchInput = document.querySelector("#home-search-input");
-            const newsCards = document.querySelectorAll(".news-card");
-            const categoryButtons = document.querySelectorAll(".category-filter-btn");
-
-            let selectedCategory = "all";
-
-            function filterNews() {
-                const query = homeSearchInput.value.toLowerCase();
-
-                newsCards.forEach(function (card) {
-                    const text = card.dataset.search || "";
-                    const category = card.dataset.category || "genel";
-
-                    const matchesSearch = text.includes(query);
-                    const matchesCategory =
-                        selectedCategory === "all" || category === selectedCategory;
-
-                    if (matchesSearch && matchesCategory) {
-                        card.style.display = "block";
-                    } else {
-                        card.style.display = "none";
-                    }
-                });
-            }
-
-            homeSearchInput.addEventListener("input", filterNews);
-
-            categoryButtons.forEach(function (button) {
-                button.addEventListener("click", function () {
-                    categoryButtons.forEach(function (btn) {
-                        btn.classList.remove("active");
-                    });
-
-                    button.classList.add("active");
-                    selectedCategory = button.dataset.category;
-
-                    filterNews();
-                });
-            });
-        </script>
-
-    </body>
-    </html>
+<main id="content" class="site-wrapper" tabindex="-1">
+    <header class="hero">
+        <div><p class="hero-date">HABER BÜLTENİ</p><h1>Günün bülteni</h1></div>
+        <div class="edition-meta"><time datetime="2026-12-04">4 Aralık 2026</time><span>28 haber</span><a class="edition-subscribe" href="#bulten">Bültene abone ol</a></div>
+    </header>
+    <div class="lang-tabs" role="group" aria-label="Haber dili"><button type="button" class="lang-tab" data-lang="tr" aria-pressed="true">Türkçe <span class="count">20</span></button><button type="button" class="lang-tab" data-lang="en" aria-pressed="false">İngilizce <span class="count">8</span></button></div>
     
+<section class="edition-stories" data-brief-lang="tr" aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Dünya</p>
+            <h2 lang="tr">Nvidia CEO&#x27;su Huang: Yapay zeka çipleri Çin&#x27;e kaçak yollarla sokulmuş olabilir</h2>
+            <p lang="tr">ABD Senatosu Bankacılık Komitesi&#x27;nin sorularına 3 Aralık&#x27;ta yanıt veren Huang, yapay zeka çiplerinin büyük olasılıkla Çin&#x27;e kaçak yollarla sokulduğuna inandığını söyledi. Huang bu sorunu &quot;çok karmaşık&quot; bir tedarik zincirine bağladı ve şirketin doğrudan müdahalesi olmadığını söyledi</p>
+            <div class="card-footer"><span class="source">BBC Türkçe · 04.12.2026 03:43</span>
+            <a class="read-link" href="https://www.bbc.com/turkce/articles/cr782vzz720wo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/cj62prkl9536o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Çorum&#x27;da 5,5 büyüklüğünde deprem: Bu fayla ilgili ne biliniyor?</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/c6qx5ygr88j2o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Çin&#x27;de insanların robotlara aşık olmasını önlemek için yeni tasarı</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/cmqlq45p4l1do?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Teknoloji devlerinden, yapay zeka tehdidine yönelik gelişmiş önlem çağrısı: &#x27;Bu bir tatbikat değil&#x27;</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/cw99e75gy8l0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Kasım ayı enflasyonu TÜİK&#x27;e göre %30,08; ENAG&#x27;a göre %44,57</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+<section class="edition-stories" data-brief-lang="en" hidden aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Ekonomi</p>
+            <h2 lang="en">&#x27;Difficult to say with a straight face&#x27;: Tapper reacts to Fox News&#x27; statement on settlement</h2>
+            <p lang="en">A settlement has been reached in Dominion Voting Systems&#x27; defamation case against Fox News, the judge for the case announced. The network will pay more than $787 million to Dominion, a lawyer for the company said.</p>
+            <div class="card-footer"><span class="source">CNN  · 19.04.2023 00:17</span>
+            <a class="read-link" href="https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank" rel="noopener">Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank" rel="noopener">Newly released video shows scene of Jeremy Renner&#x27;s snowplow accident</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank" rel="noopener">Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank" rel="noopener">Judge in Fox News-Dominion defamation trial: &#x27;The parties have resolved their case&#x27;</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+    <section class="feed-tools" aria-labelledby="feed-title">
+        <h2 id="feed-title">Haber akışı</h2>
+        <div class="search-box">
+            <span class="search-icon" aria-hidden="true">Ara</span>
+            <label class="sr-only" for="home-search-input">Bu bültende ara</label>
+            <input type="search" id="home-search-input" placeholder="Bu bültende ara">
+        </div>
+        
+<section class="lang-panel" id="panel-tr" data-lang="tr" aria-label="Türkçe haberler">
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">19</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="genel">Genel <span class="count">3</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="teknoloji">Teknoloji <span class="count">2</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">1</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">12</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="gümrük">Gümrük <span class="count">1</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Genel</h3><span class="category-count">3 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="çorum&#x27;da 5,5 büyüklüğünde deprem: bu fayla ilgili ne biliniyor? afet ve acil durum yönetimi başkanliği, çorum&#x27;un iskilip ilçesinde 5,5 büyüklüğünde bir deprem meydana geldiğini duyurdu. deprem çevre illerde de hissedildi. içişleri bakani mustafa çiftçi, herhangi bir olumsuz durumun olmadiğini söyledi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Çorum&#x27;da 5,5 büyüklüğünde deprem: Bu fayla ilgili ne biliniyor?</h3>
+            <p>Afet ve Acil Durum Yönetimi Başkanlığı, Çorum&#x27;un İskilip ilçesinde 5,5 büyüklüğünde bir deprem meydana geldiğini duyurdu. Deprem çevre illerde de hissedildi. İçişleri Bakanı Mustafa Çiftçi, herhangi bir olumsuz durumun olmadığını söyledi.</p>
+            <div class="source">BBC Türkçe · 03.12.2026 22:07</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cj62prkl9536o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="tbmm izleme komisyonu ilk toplantisini yapacak iktidarin &quot;terörsüz türkiye&quot;, dem parti&#x27;nin &quot;bariş ve demokratik&quot; toplum olarak adlandirdiği çözüm süreci kapsaminda türkiye büyük millet meclisi&#x27;nde (tbmm) kurulan izleme komisyonu ilk toplantisini bugün saat 14.00&#x27;te yapacak. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>TBMM İzleme Komisyonu ilk toplantısını yapacak</h3>
+            <p>İktidarın &quot;Terörsüz Türkiye&quot;, DEM Parti&#x27;nin &quot;Barış ve Demokratik&quot; toplum olarak adlandırdığı çözüm süreci kapsamında Türkiye Büyük Millet Meclisi&#x27;nde (TBMM) kurulan İzleme Komisyonu ilk toplantısını bugün saat 14.00&#x27;te yapacak.</p>
+            <div class="source">BBC Türkçe · 04.12.2026 03:44</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/ckx28dd9j54zo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="sarigül soruşturmasinda 9 gözalti daha sarigül ailesine yönelik yürütülen soruşturma kapsaminda 11 kişi hakkinda gözalti karari verildi, 9 kişi gözaltina alindi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Sarıgül soruşturmasında 9 gözaltı daha</h3>
+            <p>Sarıgül ailesine yönelik yürütülen soruşturma kapsamında 11 kişi hakkında gözaltı kararı verildi, 9 kişi gözaltına alındı.</p>
+            <div class="source">TRT Haber · 04.12.2026 08:31</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/sarigul-sorusturmasinda-9-gozalti-daha-965404.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Teknoloji</h3><span class="category-count">2 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="çin&#x27;de insanlarin robotlara aşik olmasini önlemek için yeni tasari çin, kullanicilarin insansi robotlara duygusal olarak bağimli hâle gelmesini önlemek için robotlarin insan olmadiklarini düzenli olarak hatirlatmasini ve fiziksel temas öncesinde kullanicidan onay alinmasini öngören bir taslak hazirladi. teknoloji bbc türkçe"
+            data-category="teknoloji"
+            lang="tr"
+        >
+            
+            <p class="category-label">Teknoloji</p>
+            <h3>Çin&#x27;de insanların robotlara aşık olmasını önlemek için yeni tasarı</h3>
+            <p>Çin, kullanıcıların insansı robotlara duygusal olarak bağımlı hâle gelmesini önlemek için robotların insan olmadıklarını düzenli olarak hatırlatmasını ve fiziksel temas öncesinde kullanıcıdan onay alınmasını öngören bir taslak hazırladı.</p>
+            <div class="source">BBC Türkçe · 04.12.2026 03:42</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c6qx5ygr88j2o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="teknoloji devlerinden, yapay zeka tehdidine yönelik gelişmiş önlem çağrisi: &#x27;bu bir tatbikat değil&#x27; openai, anthropic, microsoft ve google, kuruluşlarin ve organizasyonlarin şifreleme standartlarini güçlendirmesi çağrisinda bulunan teknoloji devleri arasinda yer aliyor. teknoloji bbc türkçe"
+            data-category="teknoloji"
+            lang="tr"
+        >
+            
+            <p class="category-label">Teknoloji</p>
+            <h3>Teknoloji devlerinden, yapay zeka tehdidine yönelik gelişmiş önlem çağrısı: &#x27;Bu bir tatbikat değil&#x27;</h3>
+            <p>OpenAI, Anthropic, Microsoft ve Google, kuruluşların ve organizasyonların şifreleme standartlarını güçlendirmesi çağrısında bulunan teknoloji devleri arasında yer alıyor.</p>
+            <div class="source">BBC Türkçe · 03.12.2026 14:08</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cmqlq45p4l1do?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="kasim ayi enflasyonu tüik&#x27;e göre %30,08; enag&#x27;a göre %44,57 türkiye istatistik kurumu (tüik) kasim ayinda yillik enflasyonu %30,08 olarak açikladi. akademisyenlerden oluşan bağimsiz enflasyon araştirma grubu (enag) ise yillik enflasyonu ise %44,57 olarak hesapladi. ekonomi bbc türkçe"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Kasım ayı enflasyonu TÜİK&#x27;e göre %30,08; ENAG&#x27;a göre %44,57</h3>
+            <p>Türkiye İstatistik Kurumu (TÜİK) kasım ayında yıllık enflasyonu %30,08 olarak açıkladı. Akademisyenlerden oluşan bağımsız Enflasyon Araştırma Grubu (ENAG) ise yıllık enflasyonu ise %44,57 olarak hesapladı.</p>
+            <div class="source">BBC Türkçe · 03.12.2026 14:09</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cw99e75gy8l0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">12 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="tesla ve spacex tarihin en büyük birleşmesi için görüşmeleri hizlandirdi konuya yakin kaynaklarin perşembe günü cnbc&#x27;ye yaptiği açiklamaya göre tesla ve spacex, elon musk&#x27;a ait iki şirketin birleşme şartlari konusunda noel&#x27;den önce anlaşmaya varmak amaciyla müzakereleri hizlandirdi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Tesla ve SpaceX tarihin en büyük birleşmesi için görüşmeleri hızlandırdı</h3>
+            <p>Konuya yakın kaynakların perşembe günü CNBC&#x27;ye yaptığı açıklamaya göre Tesla ve SpaceX, Elon Musk&#x27;a ait iki şirketin birleşme şartları konusunda Noel&#x27;den önce anlaşmaya varmak amacıyla müzakereleri hızlandırdı.</p>
+            <div class="source">TRT Haber · 04.12.2026 07:43</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/tesla-ve-spacex-tarihin-en-buyuk-birlesmesi-icin-gorusmeleri-hizlandirdi-965402.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="milyarderlerin sayisi 3 bini aşarken toplam servetleri yaklaşik 20 trilyon dolara ulaşti isviçreli bir bankanin perşembe günü yayimladiği rapora göre elon musk, jeff bezos ve jensen huang&#x27;in arasina yeni isimler katildi. milyarderlerin sayisi bu yil ilk kez 3 bini aşarken toplam servetleri yaklaşik 20 trilyon dolara ulaşti. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Milyarderlerin sayısı 3 bini aşarken toplam servetleri yaklaşık 20 trilyon dolara ulaştı</h3>
+            <p>İsviçreli bir bankanın perşembe günü yayımladığı rapora göre Elon Musk, Jeff Bezos ve Jensen Huang&#x27;ın arasına yeni isimler katıldı. Milyarderlerin sayısı bu yıl ilk kez 3 bini aşarken toplam servetleri yaklaşık 20 trilyon dolara ulaştı.</p>
+            <div class="source">TRT Haber · 04.12.2026 07:36</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/milyarderlerin-sayisi-3-bini-asarken-toplam-servetleri-yaklasik-20-trilyon-dolara-ulasti-965401.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="vatikan raporu rahibe ve rahiplerin üstleri tarafindan istismara uğradiğini ortaya koydu vatikan&#x27;daki bir komisyon perşembe günü yayimladiği raporda, dünyadaki birçok rahibe ve rahibin üstleri tarafindan cinsel veya manevi istismara maruz kaldiğina dair açik kanitlar bulunduğunu bildirdi. yalnizca geçen yil vatikan&#x27;a yaklaşik 24 bin ihbarin ulaştiğini açiklayan komisyon, bu suçlarla mücadele için yasal önlemler alinmasini talep etti. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Vatikan raporu rahibe ve rahiplerin üstleri tarafından istismara uğradığını ortaya koydu</h3>
+            <p>Vatikan&#x27;daki bir komisyon perşembe günü yayımladığı raporda, dünyadaki birçok rahibe ve rahibin üstleri tarafından cinsel veya manevi istismara maruz kaldığına dair açık kanıtlar bulunduğunu bildirdi. Yalnızca geçen yıl Vatikan&#x27;a yaklaşık 24 bin ihbarın ulaştığını açıklayan komisyon, bu suçlarla mücadele için yasal önlemler alınmasını talep etti.</p>
+            <div class="source">TRT Haber · 04.12.2026 07:27</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/vatikan-raporu-rahibe-ve-rahiplerin-ustleri-tarafindan-istismara-ugradigini-ortaya-koydu-965399.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="oscar törenleri disney&#x27;den youtube&#x27;a geçiyor sinema sanatlari ve bilimleri akademisinin perşembe günü yayimladiği mali rapora göre akademi, oscar törenlerinin yayini için google&#x27;a ait youtube&#x27;dan, halihazirda disney&#x27;den aldiği yillik yayin hakki ücretinden daha az gelir elde edecek. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Oscar törenleri Disney&#x27;den YouTube&#x27;a geçiyor</h3>
+            <p>Sinema Sanatları ve Bilimleri Akademisinin perşembe günü yayımladığı mali rapora göre Akademi, Oscar törenlerinin yayını için Google&#x27;a ait YouTube&#x27;dan, halihazırda Disney&#x27;den aldığı yıllık yayın hakkı ücretinden daha az gelir elde edecek.</p>
+            <div class="source">TRT Haber · 04.12.2026 07:10</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/oscar-torenleri-disneyden-youtubea-geciyor-965398.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="samanyolu&#x27;nun yeni haritasi milyarlarca yildizi ve olasi gezegenleri benzeri görülmemiş ayrintilarla ortaya çikardi avrupa uzay ajansi (esa) tarafindan çarşamba günü yayimlanan yeni samanyolu haritasinda binlerce olasi yeni ötegezegen, 23 uyuyan kara delik ve birden fazla yildiza ev sahipliği yapan 33 milyon sistem yer aliyor. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Samanyolu&#x27;nun yeni haritası milyarlarca yıldızı ve olası gezegenleri benzeri görülmemiş ayrıntılarla ortaya çıkardı</h3>
+            <p>Avrupa Uzay Ajansı (ESA) tarafından çarşamba günü yayımlanan yeni Samanyolu haritasında binlerce olası yeni ötegezegen, 23 uyuyan kara delik ve birden fazla yıldıza ev sahipliği yapan 33 milyon sistem yer alıyor.</p>
+            <div class="source">TRT Haber · 04.12.2026 07:03</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/samanyolunun-yeni-haritasi-milyarlarca-yildizi-ve-olasi-gezegenleri-benzeri-gorulmemis-ayrintilarla-ortaya-cikardi-965397.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="rusya, burnham ile macron arasindaki sahte görüşme metnine neden bu kadar tepki gösteriyor? ingiltere ve fransa’nin sahte olduğunu açikladiği görüşme dökümü kremlin ve rus devlet medyasinda geniş yer buldu. peki bunun arka planinda neler olabilir? dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Rusya, Burnham ile Macron arasındaki sahte görüşme metnine neden bu kadar tepki gösteriyor?</h3>
+            <p>İngiltere ve Fransa’nın sahte olduğunu açıkladığı görüşme dökümü Kremlin ve Rus devlet medyasında geniş yer buldu. Peki bunun arka planında neler olabilir?</p>
+            <div class="source">BBC Türkçe · 04.12.2026 03:42</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c51k9lz12r8eo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="israil&#x27;de eisenkot&#x27;a koalisyon ültimatomu israil başbakani benjamin netanyahu&#x27;nun yerine yeni bir hükümet koalisyonu kurma çabalari, eski başbakanlardan naftali benett&#x27;in çikişi nedeniyle sekteye uğradi. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>İsrail&#x27;de Eisenkot&#x27;a koalisyon ültimatomu</h3>
+            <p>İsrail Başbakanı Benjamin Netanyahu&#x27;nun yerine yeni bir hükümet koalisyonu kurma çabaları, eski başbakanlardan Naftali Benett&#x27;in çıkışı nedeniyle sekteye uğradı.</p>
+            <div class="source">BBC Türkçe · 03.12.2026 18:27</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cmd91el2vl73o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="filistinli kurum, israilin bati şerianin güneyinde 438 dönüm araziye el koyduğunu açikladi filistin kurtuluş örgütü&#x27;ne (fkö) bağli ayrim (utanç) duvari ve yahudi yerleşim birimleriyle mücadele konseyi, israil makamlarinin işgal altindaki bati şeria’nin güneyinde yer alan el halil’e bağli dura beldesinde 438 dönüm araziyi &quot;devlet arazisi&quot; kapsamina aldiğini açikladi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Filistinli kurum, İsrailin Batı Şerianın güneyinde 438 dönüm araziye el koyduğunu açıkladı</h3>
+            <p>Filistin Kurtuluş Örgütü&#x27;ne (FKÖ) bağlı Ayrım (Utanç) Duvarı ve Yahudi Yerleşim Birimleriyle Mücadele Konseyi, İsrail makamlarının işgal altındaki Batı Şeria’nın güneyinde yer alan El Halil’e bağlı Dura beldesinde 438 dönüm araziyi &quot;devlet arazisi&quot; kapsamına aldığını açıkladı.</p>
+            <div class="source">TRT Haber · 04.12.2026 08:35</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/filistinli-kurum-israilin-bati-serianin-guneyinde-438-donum-araziye-el-koydugunu-acikladi-965405.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="kanada insan haklari müzesi başkani, filistin sergisiyle ilgili tartişmalar nedeniyle istifa etti kanada insan haklari müzesinin ilk müslüman ve beyaz olmayan üst yöneticisi (ceo) isha khan, filistinlilerin yaşadiği zorunlu göçü anlatan nekbe sergisine yönelik tepkiler ve yönetim kuruluyla yaşanan görüş ayriliklari nedeniyle görevinden istifa etti. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Kanada İnsan Hakları Müzesi Başkanı, Filistin sergisiyle ilgili tartışmalar nedeniyle istifa etti</h3>
+            <p>Kanada İnsan Hakları Müzesinin ilk Müslüman ve beyaz olmayan Üst Yöneticisi (CEO) Isha Khan, Filistinlilerin yaşadığı zorunlu göçü anlatan Nekbe sergisine yönelik tepkiler ve yönetim kuruluyla yaşanan görüş ayrılıkları nedeniyle görevinden istifa etti.</p>
+            <div class="source">TRT Haber · 04.12.2026 08:23</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/kanada-insan-haklari-muzesi-baskani-filistin-sergisiyle-ilgili-tartismalar-nedeniyle-istifa-etti-965403.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="rekor kiran el nino, küresel sicakliklari yeni zirvelere taşiyor birleşmiş milletler&#x27;in (bm) hava ve iklim kuruluşu, bu yilki el niño&#x27;nun kayitlarin tutulmaya başlamasindan bu yana görülen en güçlü el niño olduğunu açikladi. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Rekor kıran El Nino, küresel sıcaklıkları yeni zirvelere taşıyor</h3>
+            <p>Birleşmiş Milletler&#x27;in (BM) hava ve iklim kuruluşu, bu yılki El Niño&#x27;nun kayıtların tutulmaya başlamasından bu yana görülen en güçlü El Niño olduğunu açıkladı.</p>
+            <div class="source">BBC Türkçe · 04.12.2026 03:51</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cmn908rprpj9o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="gazze&#x27;de sel: yüzbinlerce filistinlinin kaldiği çadir kentler sular altinda kaldi israil&#x27;in gazze şeridi&#x27;ndeki saldirilari nedeniyle yerinden edilen yüz binlerce filistinlinin yaşadiği çadirlari su basti. hamas, 20 binden fazla çadirin su altinda kaldiğini açikladi. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Gazze&#x27;de sel: Yüzbinlerce Filistinlinin kaldığı çadır kentler sular altında kaldı</h3>
+            <p>İsrail&#x27;in Gazze Şeridi&#x27;ndeki saldırıları nedeniyle yerinden edilen yüz binlerce Filistinlinin yaşadığı çadırları su bastı. Hamas, 20 binden fazla çadırın su altında kaldığını açıkladı.</p>
+            <div class="source">BBC Türkçe · 03.12.2026 15:52</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cm868v3qpw5yo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="national geographic kaşifleri 2 antik maya mezari keşfetti arkeologlardan birinin yaptiği açiklamaya göre national geographic kaşifleri, guatemala ormanlarinda maya tarihini yeniden yazabilecek dokunulmamiş iki mezar keşfetti. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>National Geographic kaşifleri 2 antik Maya mezarı keşfetti</h3>
+            <p>Arkeologlardan birinin yaptığı açıklamaya göre National Geographic kaşifleri, Guatemala ormanlarında Maya tarihini yeniden yazabilecek dokunulmamış iki mezar keşfetti.</p>
+            <div class="source">TRT Haber · 04.12.2026 07:32</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/national-geographic-kasifleri-2-antik-maya-mezari-kesfetti-965400.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Gümrük</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="ağrigürbulak gümrük kapisinda 395 kg uyuşturucu ele geçirildi ticaret bakanliği gümrükler muhafaza ekiplerince, ağri-gürbulak gümrük kapisi’nda gerçekleştirilen üç ayri operasyonda toplam 395 kilo 228 gram metamfetamin cinsi uyuşturucu madde ele geçirildi. gümrük trt haber"
+            data-category="gümrük"
+            lang="tr"
+        >
+            
+            <p class="category-label">Gümrük</p>
+            <h3>AğrıGürbulak Gümrük Kapısında 395 kg uyuşturucu ele geçirildi</h3>
+            <p>Ticaret Bakanlığı Gümrükler Muhafaza ekiplerince, Ağrı-Gürbulak Gümrük Kapısı’nda gerçekleştirilen üç ayrı operasyonda toplam 395 kilo 228 gram metamfetamin cinsi uyuşturucu madde ele geçirildi.</p>
+            <div class="source">TRT Haber · 04.12.2026 08:39</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/agri-gurbulak-gumruk-kapisinda-395-kg-uyusturucu-ele-gecirildi-965406.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section>
+</section>
+
+<section class="lang-panel" id="panel-en" data-lang="en" aria-label="İngilizce haberler" hidden>
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">7</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">1</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">6</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="millions in the us could face massive consequences unless mccarthy can navigate out of a debt trap he set for biden • desantis goes to washington, a place he once despised, looking for support to take on trump • opinion: for the gop to win, it must ditch trump • chris christie mulling 2024 white house bid • analysis: the fire next time has begun burning in tennessee ekonomi cnn "
+            data-category="ekonomi"
+            lang="en"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</h3>
+            <p>• DeSantis goes to Washington, a place he once despised, looking for support to take on Trump • Opinion: For the GOP to win, it must ditch Trump • Chris Christie mulling 2024 White House bid • Analysis: The fire next time has begun burning in Tennessee</p>
+            <div class="source">CNN  · 18.04.2023 23:34</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">6 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="newly released video shows scene of jeremy renner&#x27;s snowplow accident newly released body camera footage shows firefighters and sheriff&#x27;s deputies rushing to help actor jeremy renner after a near-fatal snowplow accident in january. the &quot;avengers&quot; actor broke more than 30 bones and suffered other severe injuries. cnn&#x27;s chloe melas has more. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Newly released video shows scene of Jeremy Renner&#x27;s snowplow accident</h3>
+            <p>Newly released body camera footage shows firefighters and sheriff&#x27;s deputies rushing to help actor Jeremy Renner after a near-fatal snowplow accident in January. The &quot;Avengers&quot; actor broke more than 30 bones and suffered other severe injuries. CNN&#x27;s Chloe Melas has more.</p>
+            <div class="source">CNN  · 18.04.2023 17:09</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="here are the 20 specific fox broadcasts and tweets dominion says were defamatory • fox-dominion trial delay &#x27;is not unusual,&#x27; judge says • fox news&#x27; defamation battle isn&#x27;t stopping trump&#x27;s election lies dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</h3>
+            <p>• Fox-Dominion trial delay &#x27;is not unusual,&#x27; judge says • Fox News&#x27; defamation battle isn&#x27;t stopping Trump&#x27;s election lies</p>
+            <div class="source">CNN  · 17.04.2023 19:01</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="judge in fox news-dominion defamation trial: &#x27;the parties have resolved their case&#x27; the judge just announced in court that a settlement has been reached in the historic defamation case between fox news and dominion voting systems. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Judge in Fox News-Dominion defamation trial: &#x27;The parties have resolved their case&#x27;</h3>
+            <p>The judge just announced in court that a settlement has been reached in the historic defamation case between Fox News and Dominion Voting Systems.</p>
+            <div class="source">CNN  · 19.04.2023 11:28</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="white homeowner accused of shooting a black teen who rang his doorbell turns himself in to face criminal charges • &#x27;a major part of ralph died&#x27;: aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate new york, officials say dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>White homeowner accused of shooting a Black teen who rang his doorbell turns himself in to face criminal charges</h3>
+            <p>• &#x27;A major part of Ralph died&#x27;: Aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate New York, officials say</p>
+            <div class="source">CNN  · 19.04.2023 07:29</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/us/kansas-city-ralph-yarl-shooting-tuesday/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="jake gyllenhaal and jamie lee curtis spent the covid-19 lockdown together it&#x27;s sourdough bread and handstands for jake gyllenhaal and jamie lee curtis. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Jake Gyllenhaal and Jamie Lee Curtis spent the Covid-19 lockdown together</h3>
+            <p>It&#x27;s sourdough bread and handstands for Jake Gyllenhaal and Jamie Lee Curtis.</p>
+            <div class="source">CNN  · 18.04.2023 17:40</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/entertainment/jake-gyllenhaal-jamie-lee-curtis-pandemic-living/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="toddler crawls through white house fence, prompts secret service response a tiny intruder infiltrated white house grounds tuesday, prompting a swift response from the us secret service. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Toddler crawls through White House fence, prompts Secret Service response</h3>
+            <p>A tiny intruder infiltrated White House grounds Tuesday, prompting a swift response from the US Secret Service.</p>
+            <div class="source">CNN  · 18.04.2023 20:38</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/politics/white-house-toddler/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+</div></section>
+</section>
+
+    </section>
+    
+    <section id="bulten" class="subscribe-box">
+        <h2>Günlük bülten</h2>
+        <p>Günün öne çıkan haberleri e-postana gelsin.</p>
+        <form class="subscribe-form" action="https://buttondown.com/api/emails/embed-subscribe/korhan" method="post" target="_blank">
+            <label class="sr-only" for="bd-email">E-posta adresin</label>
+            <input id="bd-email" type="email" name="email" placeholder="ornek@mail.com" autocomplete="email" required>
+            <button type="submit">Abone ol</button>
+        </form>
+        <p class="subscribe-note">Aboneliği e-postadan onaylayabilir, istediğin zaman iptal edebilirsin.</p>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>AI Haber · RSS kaynaklarından otomatik derlenir</div>
+            <div class="footer-links"><a href="https://github.com/mithdreamer/ai-news-system">GitHub</a> · Korhan ÖRS</div>
+        </div>
+    </footer>
+
+<div id="ios-install-hint" class="ios-hint" hidden>
+    Ana ekrana eklemek için Paylaş <span aria-hidden="true">⎋</span> menüsünden
+    <strong>“Ana Ekrana Ekle”</strong>yi seçin.
+    <button type="button" class="ios-hint-close" aria-label="Kapat">✕</button>
+</div>
+
+</main>
+
+</body>
+</html>

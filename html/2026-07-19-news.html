@@ -1,578 +1,381 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Günün Haberleri</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 1000px;
-            margin: 40px auto;
-            line-height: 1.6;
-        }
-
-        .stats-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            border: 1px solid #ddd;
-            padding: 12px 20px;
-            border-radius: 8px;
-            min-width: 140px;
-            background: #f7f7f7;
-        }
-
-        .stat-card strong {
-            display: block;
-            color: #444;
-        }
-
-        .stat-card span {
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .featured-list {
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 16px 24px;
-            background: #fafafa;
-            margin-bottom: 35px;
-        }
-
-        .featured-list li {
-            margin-bottom: 8px;
-        }
-
-        .category-title {
-            margin-top: 40px;
-            border-bottom: 2px solid #222;
-            padding-bottom: 6px;
-        }
-
-        .news-card {
-            border: 1px solid #ddd;
-            padding: 16px;
-            margin-bottom: 16px;
-            border-radius: 8px;
-        }
-
-        .news-card h3 {
-            margin-top: 0;
-        }
-
-        .source {
-            font-size: 13px;
-            color: #777;
-            margin-bottom: 8px;
-        }
-
-        a {
-            color: #0066cc;
-        }
-        .search-box {
-    margin: 25px 0;
-    }
-
-        .search-box input {
-            width: 100%;
-            padding: 12px 14px;
-            font-size: 16px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-        }
-
-            .category-filters {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-                margin: 20px 0 30px;
-            }
-
-            .category-filter-btn {
-                padding: 8px 14px;
-                border: 1px solid #ddd;
-                border-radius: 999px;
-                background: #f7f7f7;
-                cursor: pointer;
-            }
-
-            .category-filter-btn.active {
-                background: #222;
-                color: white;
-            }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#215541">
+    <meta name="description" content="Türkçe ve İngilizce haber bülteni. Gelişmeleri ve orijinal kaynakları tek yerde okuyun.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="AI Haber">
+    <title>Günün bülteni | AI Haber</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icons/favicon-32.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/news.css">
+    <script src="assets/js/news.js" defer></script>
 </head>
 <body>
 
-        <nav>
-            <a href="index.html">Güncel Haberler</a> |
-            <a href="archive.html">Arşiv</a> |
-            <a href="search.html">Arama</a>
-        </nav>
-    <h1>Günün Haberleri</h1>
-    <div class="search-box">
-    <input
-        type="text"
-        id="home-search-input"
-        placeholder="Güncel haberlerde ara..."
-    >
-</div>
-
-<div class="category-filters">
-    <button class="category-filter-btn active" data-category="all">Tümü</button>
-    <button class="category-filter-btn" data-category="ekonomi">Ekonomi</button>
-    <button class="category-filter-btn" data-category="teknoloji">Teknoloji</button>
-    <button class="category-filter-btn" data-category="dünya">Dünya</button>
-    <button class="category-filter-btn" data-category="gümrük">Gümrük</button>
-    <button class="category-filter-btn" data-category="genel">Genel</button>
-</div>
-
-
-    <div class="stats-grid">
-
-        <div class="stat-card">
-            <strong>toplam_haber</strong>
-            <span>20</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>dünya</strong>
-            <span>9</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>genel</strong>
-            <span>7</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>teknoloji</strong>
-            <span>2</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>ekonomi</strong>
-            <span>2</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>generated_at</strong>
-            <span>2026-07-19 07:29</span>
-        </div>
-
+<a class="skip-link" href="#content">İçeriğe geç</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AI Haber</a>
+        <nav class="nav-links" aria-label="Ana menü"><a href="index.html" class="active" aria-current="page">Güncel</a><a href="archive.html">Arşiv</a><a href="search.html">Arama</a></nav>
+        <button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button>
     </div>
+</header>
 
-    <h2>🔥 Öne Çıkan Haberler</h2>
-    <ul class="featured-list">
+<nav class="tab-bar" aria-label="Alt menü"><a href="index.html" class="active" aria-current="page"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Güncel</span></a><a href="archive.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M10 12.5h4"/></svg><span>Arşiv</span></a><a href="search.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span>Arama</span></a></nav>
 
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cly53pn0v18o?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Rus basını neden Türkiye'yi 'Karadeniz'i kontrol etmeye çalışmakla' suçluyor?</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cgewy8wpznwo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Kontrol, tehditler, şekil bozucu ameliyatlar: Jeffrey Epstein'ın 'tarikatının' içindeki hayatım</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/crl7842k75jo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Bisiklet taytı nedeniyle eleştirilen Ardahan valisi görevden alındı</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cvg7293gzg8o?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Çözülememiş cinayetleri aydınlatan kadın: 'Ölen herkes adının bilinmesini hak eder'</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/ekonomi/ticaret-bakanligi-haziranda-608-firmaya-dahilde-isleme-izin-belgesi-verdi-951590.html" target="_blank">
-                <strong>Ticaret Bakanlığı haziranda 608 firmaya dahilde işleme izin belgesi verdi</strong>
-            </a>
-        </li>
-
-    </ul>
-
-    <h2 class="category-title">DÜNYA</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            rus basını neden türkiye'yi 'karadeniz'i kontrol etmeye çalışmakla' suçluyor?
-            dışişleri bakanı hakan fidan 16 temmuz'da, olası bir rusya-ukrayna anlaşmasıyla ilgili olarak türkiye'nin "deniz unsurlarına liderlik etmeyi kabul ettiğini" söyledi. kremlin türkiye'nin açıklamalarına ılımlı yaklaşsa da kremlin yanlısı bazı rus yorumcular ise çok daha saldırgan bir tutum sergiledi.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Rus basını neden Türkiye'yi 'Karadeniz'i kontrol etmeye çalışmakla' suçluyor?</h3>
-                    <p>Dışişleri Bakanı Hakan Fidan 16 Temmuz'da, olası bir Rusya-Ukrayna anlaşmasıyla ilgili olarak Türkiye'nin "deniz unsurlarına liderlik etmeyi kabul ettiğini" söyledi. Kremlin Türkiye'nin açıklamalarına ılımlı yaklaşsa da Kremlin yanlısı bazı Rus yorumcular ise çok daha saldırgan bir tutum sergiledi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cly53pn0v18o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            kontrol, tehditler, şekil bozucu ameliyatlar: jeffrey epstein'ın 'tarikatının' içindeki hayatım
-            "anya", bbc'ye cinsel suçlardan hüküm giyen epstein'ın "asistanlarını" nasıl kandırıp istismar ettiğine dair az bilinen detaylar anlattı. asistanlar epstein tarafından barındırılan, onun emriyle günün her saati çalışan ve düzenli olarak onun tarafından cinsel istismara uğrayan bir grup kadından oluşuyordu; anya'nın tahminine göre bu sayı bir dönem 10'dan fazlaydı.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Kontrol, tehditler, şekil bozucu ameliyatlar: Jeffrey Epstein'ın 'tarikatının' içindeki hayatım</h3>
-                    <p>"Anya", BBC'ye cinsel suçlardan hüküm giyen Epstein'ın "asistanlarını" nasıl kandırıp istismar ettiğine dair az bilinen detaylar anlattı. Asistanlar Epstein tarafından barındırılan, onun emriyle günün her saati çalışan ve düzenli olarak onun tarafından cinsel istismara uğrayan bir grup kadından oluşuyordu; Anya'nın tahminine göre bu sayı bir dönem 10'dan fazlaydı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cgewy8wpznwo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            kuveyt'te hava savunma sistemleri devreye girdi
-            kuveyt ordusu, i̇ran'dan atılan füze ve kamikaze insansız hava araçlarının (i̇ha) önlenmesi için hava savunma sistemlerinin devreye girdiğini açıkladı.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Kuveyt'te hava savunma sistemleri devreye girdi</h3>
-                    <p>Kuveyt ordusu, İran'dan atılan füze ve kamikaze insansız hava araçlarının (İHA) önlenmesi için hava savunma sistemlerinin devreye girdiğini açıkladı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/kuveytte-hava-savunma-sistemleri-devreye-girdi-951596.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            ukrayna: rusya 41 füze, 125 si̇ha ile hava saldırısı düzenledi
-            ukrayna, rus ordusunun bu gece ülkeye 41 füze ve 125 silahlı insansız hava aracıyla (si̇ha) saldırı gerçekleştirdiğini bildirdi.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Ukrayna: Rusya 41 füze, 125 SİHA ile hava saldırısı düzenledi</h3>
-                    <p>Ukrayna, Rus ordusunun bu gece ülkeye 41 füze ve 125 silahlı insansız hava aracıyla (SİHA) saldırı gerçekleştirdiğini bildirdi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/ukrayna-rusya-41-fuze-125-siha-ile-hava-saldirisi-duzenledi-951594.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            yks sonuçları için geri sayım
-            milyonlarca üniversite adayının heyecanla beklediği yükseköğretim kurumları sınavı (yks) sonuçları, ösym'nin takvimine göre 22 temmuz çarşamba günü açıklanacak.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>YKS sonuçları için geri sayım</h3>
-                    <p>Milyonlarca üniversite adayının heyecanla beklediği Yükseköğretim Kurumları Sınavı (YKS) sonuçları, ÖSYM'nin takvimine göre 22 Temmuz Çarşamba günü açıklanacak.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/egitim/yks-sonuclari-icin-geri-sayim-951593.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇ran ordusu, kuveyt'teki 2 abd üssünü i̇ha'larla hedef aldığını duyurdu
-            i̇ran ordusu, kuveyt'te abd ordusunun kullandığı el-adiri kampı ile ali es-salem hava üssü'ndeki amerikan teçhizatlarını kamikaze insansız hava araçlarıyla (i̇ha) hedef aldığını duyurdu.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>İran ordusu, Kuveyt'teki 2 ABD üssünü İHA'larla hedef aldığını duyurdu</h3>
-                    <p>İran ordusu, Kuveyt'te ABD ordusunun kullandığı El-Adiri Kampı ile Ali es-Salem Hava Üssü'ndeki Amerikan teçhizatlarını kamikaze insansız hava araçlarıyla (İHA) hedef aldığını duyurdu.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/iran-ordusu-kuveytteki-2-abd-ussunu-ihalarla-hedef-aldigini-duyurdu-951587.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            ürdün'de iki abd askeri öldürüldü: abd ve i̇ran'dan karşılıklı saldırılar
-            abd ordusu cumartesi gecesi i̇ran'a yönelik yeni bir hava saldırısı dalgası başlattıklarını, i̇ran'ın kıyı gözetleme ile hava savunma tesislerini hedef aldığını duyurdu.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Ürdün'de iki ABD askeri öldürüldü: ABD ve İran'dan karşılıklı saldırılar</h3>
-                    <p>ABD ordusu Cumartesi gecesi İran'a yönelik yeni bir hava saldırısı dalgası başlattıklarını, İran'ın kıyı gözetleme ile hava savunma tesislerini hedef aldığını duyurdu.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c07rnxj949po?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            abd ordusu, i̇ran'a yönelik başlattığı son saldırı dalgasını tamamladığını duyurdu
-            abd ordusu, "ürdün'de 2 abd askerinin öldüğü saldırılara da karşılık vermek amacıyla" i̇ran'a yönelik başlattığı hava saldırılarını tamamladığını duyurdu.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>ABD ordusu, İran'a yönelik başlattığı son saldırı dalgasını tamamladığını duyurdu</h3>
-                    <p>ABD ordusu, "Ürdün'de 2 ABD askerinin öldüğü saldırılara da karşılık vermek amacıyla" İran'a yönelik başlattığı hava saldırılarını tamamladığını duyurdu.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/abd-ordusu-irana-yonelik-baslattigi-son-saldiri-dalgasini-tamamladigini-duyurdu-951592.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇ran basını, abd'nin hürmüz yakınlarındaki hacıabad'a saldırı düzenlediğini duyurdu
-            abd'nin hürmüz boğazı yakınlarında i̇ran'ın hürmüzgan eyaletine bağlı hacıabad kentine saldırı düzenlediği duyuruldu.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>İran basını, ABD'nin Hürmüz yakınlarındaki Hacıabad'a saldırı düzenlediğini duyurdu</h3>
-                    <p>ABD'nin Hürmüz Boğazı yakınlarında İran'ın Hürmüzgan eyaletine bağlı Hacıabad kentine saldırı düzenlediği duyuruldu.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/iran-basini-abdnin-hurmuz-yakinlarindaki-haciabada-saldiri-duzenledigini-duyurdu-951591.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">GENEL</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            bisiklet taytı nedeniyle eleştirilen ardahan valisi görevden alındı
-            resmi gazete'de yayımlanan bir kararla ardahan valisi mehmet fatih çiçekli görevden alındı. cumhurbaşkanı recep tayyip erdoğan'ın imzasıyla 17 temmuz'da yayımlanan kararla yerine gaziantep şehitkamil kaymakamı ömer hilmi yamlı atandı. mehmet fatih çiçekli son dönemde bisiklet sürerken videolarını sosyal medyada paylaşmasıyla gündeme gelmişti.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Bisiklet taytı nedeniyle eleştirilen Ardahan valisi görevden alındı</h3>
-                    <p>Resmi Gazete'de yayımlanan bir kararla Ardahan Valisi Mehmet Fatih Çiçekli görevden alındı. Cumhurbaşkanı Recep Tayyip Erdoğan'ın imzasıyla 17 Temmuz'da yayımlanan kararla yerine Gaziantep Şehitkamil Kaymakamı Ömer Hilmi Yamlı atandı. Mehmet Fatih Çiçekli son dönemde bisiklet sürerken videolarını sosyal medyada paylaşmasıyla gündeme gelmişti.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/crl7842k75jo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            dem parti: 'çerçeve yasa müzakereye alan açmalı'
-            dem parti yöneticileri süreçle ilgili değerlendirmelerde bulundu. çerçeve yasayla, pkk'lılar hakkındaki tüm davaların düşmesinin sağlanması gerektiğini savunan dem parti yöneticileri, "ama hangi pkk'lının nerede yaşayacağı meselesi müzakere konusudur. yasa, müzakereye alan açmalıdır" dedi.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>DEM Parti: 'Çerçeve yasa müzakereye alan açmalı'</h3>
-                    <p>DEM Parti yöneticileri süreçle ilgili değerlendirmelerde bulundu. Çerçeve yasayla, PKK'lılar hakkındaki tüm davaların düşmesinin sağlanması gerektiğini savunan DEM Parti yöneticileri, "Ama hangi PKK'lının nerede yaşayacağı meselesi müzakere konusudur. Yasa, müzakereye alan açmalıdır" dedi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c8enldry305o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            dünya kupası'nda dev final: i̇spanyaarjantin maçı bugün trt1'de
-            2026 fifa dünya kupası'nda i̇spanya ile arjantin arasında bugün 22.00'de oynanacak final, devre arası şovundan şampiyonluk yüzüğüne, tarihi eşleşmelerden kırılacak rekorlara kadar birçok ilke sahne olacak.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Dünya Kupası'nda dev final: İspanyaArjantin maçı bugün TRT1'de</h3>
-                    <p>2026 FIFA Dünya Kupası'nda İspanya ile Arjantin arasında bugün 22.00'de oynanacak final, devre arası şovundan şampiyonluk yüzüğüne, tarihi eşleşmelerden kırılacak rekorlara kadar birçok ilke sahne olacak.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/dunya-kupasinda-dev-final-ispanya-arjantin-maci-bugun-trt1de-951589.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇ran'ın huzistan kentinde 5 büyüklüğünde deprem
-            i̇ran'ın huzistan kenti yakınlarındaki salend ilçesinde 5 büyüklüğünde deprem meydana geldi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>İran'ın Huzistan kentinde 5 büyüklüğünde deprem</h3>
-                    <p>İran'ın Huzistan kenti yakınlarındaki Salend ilçesinde 5 büyüklüğünde deprem meydana geldi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/iranin-huzistan-kentinde-5-buyuklugunde-deprem-951588.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            perseid meteor yağmuru görsel bir şölen sunacak
-            perseid meteor yağmuru önümüzdeki beş hafta boyunca gece gökyüzünü aydınlatacak.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Perseid meteor yağmuru görsel bir şölen sunacak</h3>
-                    <p>Perseid meteor yağmuru önümüzdeki beş hafta boyunca gece gökyüzünü aydınlatacak.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c935ye3z010o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            sıcak havalarda vantilatörünüzden en iyi şekilde nasıl yararlanabilirsiniz?
-            yüzünüze mi tutmalısınız, bir kase buz mu kullanmalı yoksa pencere mi açmalısınız? uzmanlara göre vantilatörden en iyi şekilde yararlanma yolları.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Sıcak havalarda vantilatörünüzden en iyi şekilde nasıl yararlanabilirsiniz?</h3>
-                    <p>Yüzünüze mi tutmalısınız, bir kase buz mu kullanmalı yoksa pencere mi açmalısınız? Uzmanlara göre vantilatörden en iyi şekilde yararlanma yolları.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c4gy5w0993eo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            adli tatil yarın başlıyor
-            yargıda, "toplu izin kullanımı" anlamına gelen adli tatil yarın başlayacak.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Adli tatil yarın başlıyor</h3>
-                    <p>Yargıda, "toplu izin kullanımı" anlamına gelen adli tatil yarın başlayacak.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/adli-tatil-yarin-basliyor-951595.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">TEKNOLOJI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            çözülememiş cinayetleri aydınlatan kadın: 'ölen herkes adının bilinmesini hak eder'
-            margaret press, cinayet kurbanlarını tespit etmek için dna teknolojisi ve soyağacını birleştirme fikrini ortaya attı. gönüllülerden oluşan ekibi o zamandan beri 150'den fazla vakayı çözdü.
-            teknoloji
-            bbc türkçe
-            "
-                    data-category="teknoloji"
-                >
-                    <h3>Çözülememiş cinayetleri aydınlatan kadın: 'Ölen herkes adının bilinmesini hak eder'</h3>
-                    <p>Margaret Press, cinayet kurbanlarını tespit etmek için DNA teknolojisi ve soyağacını birleştirme fikrini ortaya attı. Gönüllülerden oluşan ekibi o zamandan beri 150'den fazla vakayı çözdü.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cvg7293gzg8o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            çocukların telefonda fazla zaman geçirmesini engellemenin beş yolu
-            çocuk yetiştirme uzmanlarından çocuklarının telefon ve tabletleri ellerinden kısa süreliğine bile olsa bırakmasına yardımcı olacak tavsiyeler.
-            teknoloji
-            bbc türkçe
-            "
-                    data-category="teknoloji"
-                >
-                    <h3>Çocukların telefonda fazla zaman geçirmesini engellemenin beş yolu</h3>
-                    <p>Çocuk yetiştirme uzmanlarından çocuklarının telefon ve tabletleri ellerinden kısa süreliğine bile olsa bırakmasına yardımcı olacak tavsiyeler.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cy45y3y2vdeo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">EKONOMI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            ticaret bakanlığı haziranda 608 firmaya dahilde işleme izin belgesi verdi
-            ticaret bakanlığı, dahilde işleme rejimi kapsamında haziranda 608 firma için izin belgesi düzenledi.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Ticaret Bakanlığı haziranda 608 firmaya dahilde işleme izin belgesi verdi</h3>
-                    <p>Ticaret Bakanlığı, dahilde işleme rejimi kapsamında haziranda 608 firma için izin belgesi düzenledi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/ticaret-bakanligi-haziranda-608-firmaya-dahilde-isleme-izin-belgesi-verdi-951590.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            hürmüz boğazı: alternatif rotalar hangileri, türkiye rol oynayabilir mi?
-            uzmanlar, alternatifler mevcut olsa da hiçbirinin deniz yoluyla yapılan petrol ticaretinin yaklaşık dörtte birinin geçtiği hürmüz boğazı'nın yerini alamayacağını söylüyor.
-            ekonomi
-            bbc türkçe
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Hürmüz Boğazı: Alternatif rotalar hangileri, Türkiye rol oynayabilir mi?</h3>
-                    <p>Uzmanlar, alternatifler mevcut olsa da hiçbirinin deniz yoluyla yapılan petrol ticaretinin yaklaşık dörtte birinin geçtiği Hürmüz Boğazı'nın yerini alamayacağını söylüyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cdx76yywprpo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-        <script>
-            const homeSearchInput = document.querySelector("#home-search-input");
-            const newsCards = document.querySelectorAll(".news-card");
-            const categoryButtons = document.querySelectorAll(".category-filter-btn");
-
-            let selectedCategory = "all";
-
-            function filterNews() {
-                const query = homeSearchInput.value.toLowerCase();
-
-                newsCards.forEach(function (card) {
-                    const text = card.dataset.search || "";
-                    const category = card.dataset.category || "genel";
-
-                    const matchesSearch = text.includes(query);
-                    const matchesCategory =
-                        selectedCategory === "all" || category === selectedCategory;
-
-                    if (matchesSearch && matchesCategory) {
-                        card.style.display = "block";
-                    } else {
-                        card.style.display = "none";
-                    }
-                });
-            }
-
-            homeSearchInput.addEventListener("input", filterNews);
-
-            categoryButtons.forEach(function (button) {
-                button.addEventListener("click", function () {
-                    categoryButtons.forEach(function (btn) {
-                        btn.classList.remove("active");
-                    });
-
-                    button.classList.add("active");
-                    selectedCategory = button.dataset.category;
-
-                    filterNews();
-                });
-            });
-        </script>
-
-    </body>
-    </html>
+<main id="content" class="site-wrapper" tabindex="-1">
+    <header class="hero">
+        <div><p class="hero-date">HABER BÜLTENİ</p><h1>Günün bülteni</h1></div>
+        <div class="edition-meta"><time datetime="2026-07-19">19 Temmuz 2026</time><span>20 haber</span><a class="edition-subscribe" href="#bulten">Bültene abone ol</a></div>
+    </header>
     
+    
+<section class="edition-stories" data-brief-lang="tr" aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Dünya</p>
+            <h2 lang="tr">Rus basını neden Türkiye&#x27;yi &#x27;Karadeniz&#x27;i kontrol etmeye çalışmakla&#x27; suçluyor?</h2>
+            <p lang="tr">Dışişleri Bakanı Hakan Fidan 16 Temmuz&#x27;da, olası bir Rusya-Ukrayna anlaşmasıyla ilgili olarak Türkiye&#x27;nin &quot;deniz unsurlarına liderlik etmeyi kabul ettiğini&quot; söyledi. Kremlin Türkiye&#x27;nin açıklamalarına ılımlı yaklaşsa da Kremlin yanlısı bazı Rus yorumcular ise çok daha saldırgan bir tutum sergiledi.</p>
+            <div class="card-footer"><span class="source">BBC Türkçe · 18.07.2026 17:14</span>
+            <a class="read-link" href="https://www.bbc.com/turkce/articles/cly53pn0v18o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/cgewy8wpznwo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Kontrol, tehditler, şekil bozucu ameliyatlar: Jeffrey Epstein&#x27;ın &#x27;tarikatının&#x27; içindeki hayatım</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/crl7842k75jo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Bisiklet taytı nedeniyle eleştirilen Ardahan valisi görevden alındı</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/cvg7293gzg8o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Çözülememiş cinayetleri aydınlatan kadın: &#x27;Ölen herkes adının bilinmesini hak eder&#x27;</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/ekonomi/ticaret-bakanligi-haziranda-608-firmaya-dahilde-isleme-izin-belgesi-verdi-951590.html" target="_blank" rel="noopener">Ticaret Bakanlığı haziranda 608 firmaya dahilde işleme izin belgesi verdi</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+    <section class="feed-tools" aria-labelledby="feed-title">
+        <h2 id="feed-title">Haber akışı</h2>
+        <div class="search-box">
+            <span class="search-icon" aria-hidden="true">Ara</span>
+            <label class="sr-only" for="home-search-input">Bu bültende ara</label>
+            <input type="search" id="home-search-input" placeholder="Bu bültende ara">
+        </div>
+        
+<section class="lang-panel" id="panel-tr" data-lang="tr" aria-label="Türkçe haberler">
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">19</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="genel">Genel <span class="count">7</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="teknoloji">Teknoloji <span class="count">2</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">2</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">7</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="spor">Spor <span class="count">1</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Genel</h3><span class="category-count">7 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="kontrol, tehditler, şekil bozucu ameliyatlar: jeffrey epstein&#x27;in &#x27;tarikatinin&#x27; içindeki hayatim &quot;anya&quot;, bbc&#x27;ye cinsel suçlardan hüküm giyen epstein&#x27;in &quot;asistanlarini&quot; nasil kandirip istismar ettiğine dair az bilinen detaylar anlatti. asistanlar epstein tarafindan barindirilan, onun emriyle günün her saati çalişan ve düzenli olarak onun tarafindan cinsel istismara uğrayan bir grup kadindan oluşuyordu; anya&#x27;nin tahminine göre bu sayi bir dönem 10&#x27;dan fazlaydi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Kontrol, tehditler, şekil bozucu ameliyatlar: Jeffrey Epstein&#x27;ın &#x27;tarikatının&#x27; içindeki hayatım</h3>
+            <p>&quot;Anya&quot;, BBC&#x27;ye cinsel suçlardan hüküm giyen Epstein&#x27;ın &quot;asistanlarını&quot; nasıl kandırıp istismar ettiğine dair az bilinen detaylar anlattı. Asistanlar Epstein tarafından barındırılan, onun emriyle günün her saati çalışan ve düzenli olarak onun tarafından cinsel istismara uğrayan bir grup kadından oluşuyordu; Anya&#x27;nın tahminine göre bu sayı bir dönem 10&#x27;dan fazlaydı.</p>
+            <div class="source">BBC Türkçe · 18.07.2026 15:53</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cgewy8wpznwo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="dem parti: &#x27;çerçeve yasa müzakereye alan açmali&#x27; dem parti yöneticileri süreçle ilgili değerlendirmelerde bulundu. çerçeve yasayla, pkk&#x27;lilar hakkindaki tüm davalarin düşmesinin sağlanmasi gerektiğini savunan dem parti yöneticileri, &quot;ama hangi pkk&#x27;linin nerede yaşayacaği meselesi müzakere konusudur. yasa, müzakereye alan açmalidir&quot; dedi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>DEM Parti: &#x27;Çerçeve yasa müzakereye alan açmalı&#x27;</h3>
+            <p>DEM Parti yöneticileri süreçle ilgili değerlendirmelerde bulundu. Çerçeve yasayla, PKK&#x27;lılar hakkındaki tüm davaların düşmesinin sağlanması gerektiğini savunan DEM Parti yöneticileri, &quot;Ama hangi PKK&#x27;lının nerede yaşayacağı meselesi müzakere konusudur. Yasa, müzakereye alan açmalıdır&quot; dedi.</p>
+            <div class="source">BBC Türkçe · 17.07.2026 19:25</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c8enldry305o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="yks sonuçlari için geri sayim milyonlarca üniversite adayinin heyecanla beklediği yükseköğretim kurumlari sinavi (yks) sonuçlari, ösym&#x27;nin takvimine göre 22 temmuz çarşamba günü açiklanacak. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>YKS sonuçları için geri sayım</h3>
+            <p>Milyonlarca üniversite adayının heyecanla beklediği Yükseköğretim Kurumları Sınavı (YKS) sonuçları, ÖSYM&#x27;nin takvimine göre 22 Temmuz Çarşamba günü açıklanacak.</p>
+            <div class="source">TRT Haber · 19.07.2026 09:39</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/egitim/yks-sonuclari-icin-geri-sayim-951593.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="perseid meteor yağmuru görsel bir şölen sunacak perseid meteor yağmuru önümüzdeki beş hafta boyunca gece gökyüzünü aydinlatacak. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Perseid meteor yağmuru görsel bir şölen sunacak</h3>
+            <p>Perseid meteor yağmuru önümüzdeki beş hafta boyunca gece gökyüzünü aydınlatacak.</p>
+            <div class="source">BBC Türkçe · 18.07.2026 16:29</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c935ye3z010o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="çocuklarin telefonda fazla zaman geçirmesini engellemenin beş yolu çocuk yetiştirme uzmanlarindan çocuklarinin telefon ve tabletleri ellerinden kisa süreliğine bile olsa birakmasina yardimci olacak tavsiyeler. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Çocukların telefonda fazla zaman geçirmesini engellemenin beş yolu</h3>
+            <p>Çocuk yetiştirme uzmanlarından çocuklarının telefon ve tabletleri ellerinden kısa süreliğine bile olsa bırakmasına yardımcı olacak tavsiyeler.</p>
+            <div class="source">BBC Türkçe · 18.07.2026 11:22</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cy45y3y2vdeo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="sicak havalarda vantilatörünüzden en iyi şekilde nasil yararlanabilirsiniz? yüzünüze mi tutmalisiniz, bir kase buz mu kullanmali yoksa pencere mi açmalisiniz? uzmanlara göre vantilatörden en iyi şekilde yararlanma yollari. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Sıcak havalarda vantilatörünüzden en iyi şekilde nasıl yararlanabilirsiniz?</h3>
+            <p>Yüzünüze mi tutmalısınız, bir kase buz mu kullanmalı yoksa pencere mi açmalısınız? Uzmanlara göre vantilatörden en iyi şekilde yararlanma yolları.</p>
+            <div class="source">BBC Türkçe · 18.07.2026 11:29</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c4gy5w0993eo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="adli tatil yarin başliyor yargida, &quot;toplu izin kullanimi&quot; anlamina gelen adli tatil yarin başlayacak. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Adli tatil yarın başlıyor</h3>
+            <p>Yargıda, &quot;toplu izin kullanımı&quot; anlamına gelen adli tatil yarın başlayacak.</p>
+            <div class="source">TRT Haber · 19.07.2026 09:58</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/adli-tatil-yarin-basliyor-951595.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Teknoloji</h3><span class="category-count">2 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="bisiklet tayti nedeniyle eleştirilen ardahan valisi görevden alindi resmi gazete&#x27;de yayimlanan bir kararla ardahan valisi mehmet fatih çiçekli görevden alindi. cumhurbaşkani recep tayyip erdoğan&#x27;in imzasiyla 17 temmuz&#x27;da yayimlanan kararla yerine gaziantep şehitkamil kaymakami ömer hilmi yamli atandi. mehmet fatih çiçekli son dönemde bisiklet sürerken videolarini sosyal medyada paylaşmasiyla gündeme gelmişti. teknoloji bbc türkçe"
+            data-category="teknoloji"
+            lang="tr"
+        >
+            
+            <p class="category-label">Teknoloji</p>
+            <h3>Bisiklet taytı nedeniyle eleştirilen Ardahan valisi görevden alındı</h3>
+            <p>Resmi Gazete&#x27;de yayımlanan bir kararla Ardahan Valisi Mehmet Fatih Çiçekli görevden alındı. Cumhurbaşkanı Recep Tayyip Erdoğan&#x27;ın imzasıyla 17 Temmuz&#x27;da yayımlanan kararla yerine Gaziantep Şehitkamil Kaymakamı Ömer Hilmi Yamlı atandı. Mehmet Fatih Çiçekli son dönemde bisiklet sürerken videolarını sosyal medyada paylaşmasıyla gündeme gelmişti.</p>
+            <div class="source">BBC Türkçe · 18.07.2026 14:50</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/crl7842k75jo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="çözülememiş cinayetleri aydinlatan kadin: &#x27;ölen herkes adinin bilinmesini hak eder&#x27; margaret press, cinayet kurbanlarini tespit etmek için dna teknolojisi ve soyağacini birleştirme fikrini ortaya atti. gönüllülerden oluşan ekibi o zamandan beri 150&#x27;den fazla vakayi çözdü. teknoloji bbc türkçe"
+            data-category="teknoloji"
+            lang="tr"
+        >
+            
+            <p class="category-label">Teknoloji</p>
+            <h3>Çözülememiş cinayetleri aydınlatan kadın: &#x27;Ölen herkes adının bilinmesini hak eder&#x27;</h3>
+            <p>Margaret Press, cinayet kurbanlarını tespit etmek için DNA teknolojisi ve soyağacını birleştirme fikrini ortaya attı. Gönüllülerden oluşan ekibi o zamandan beri 150&#x27;den fazla vakayı çözdü.</p>
+            <div class="source">BBC Türkçe · 18.07.2026 10:56</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cvg7293gzg8o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">2 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="ticaret bakanliği haziranda 608 firmaya dahilde işleme izin belgesi verdi ticaret bakanliği, dahilde işleme rejimi kapsaminda haziranda 608 firma için izin belgesi düzenledi. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Ticaret Bakanlığı haziranda 608 firmaya dahilde işleme izin belgesi verdi</h3>
+            <p>Ticaret Bakanlığı, dahilde işleme rejimi kapsamında haziranda 608 firma için izin belgesi düzenledi.</p>
+            <div class="source">TRT Haber · 19.07.2026 09:31</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/ticaret-bakanligi-haziranda-608-firmaya-dahilde-isleme-izin-belgesi-verdi-951590.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="hürmüz boğazi: alternatif rotalar hangileri, türkiye rol oynayabilir mi? uzmanlar, alternatifler mevcut olsa da hiçbirinin deniz yoluyla yapilan petrol ticaretinin yaklaşik dörtte birinin geçtiği hürmüz boğazi&#x27;nin yerini alamayacağini söylüyor. ekonomi bbc türkçe"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Hürmüz Boğazı: Alternatif rotalar hangileri, Türkiye rol oynayabilir mi?</h3>
+            <p>Uzmanlar, alternatifler mevcut olsa da hiçbirinin deniz yoluyla yapılan petrol ticaretinin yaklaşık dörtte birinin geçtiği Hürmüz Boğazı&#x27;nın yerini alamayacağını söylüyor.</p>
+            <div class="source">BBC Türkçe · 18.07.2026 10:34</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cdx76yywprpo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">7 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="kuveyt&#x27;te hava savunma sistemleri devreye girdi kuveyt ordusu, iran&#x27;dan atilan füze ve kamikaze insansiz hava araçlarinin (iha) önlenmesi için hava savunma sistemlerinin devreye girdiğini açikladi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Kuveyt&#x27;te hava savunma sistemleri devreye girdi</h3>
+            <p>Kuveyt ordusu, İran&#x27;dan atılan füze ve kamikaze insansız hava araçlarının (İHA) önlenmesi için hava savunma sistemlerinin devreye girdiğini açıkladı.</p>
+            <div class="source">TRT Haber · 19.07.2026 09:57</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/kuveytte-hava-savunma-sistemleri-devreye-girdi-951596.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="ukrayna: rusya 41 füze, 125 siha ile hava saldirisi düzenledi ukrayna, rus ordusunun bu gece ülkeye 41 füze ve 125 silahli insansiz hava araciyla (siha) saldiri gerçekleştirdiğini bildirdi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Ukrayna: Rusya 41 füze, 125 SİHA ile hava saldırısı düzenledi</h3>
+            <p>Ukrayna, Rus ordusunun bu gece ülkeye 41 füze ve 125 silahlı insansız hava aracıyla (SİHA) saldırı gerçekleştirdiğini bildirdi.</p>
+            <div class="source">TRT Haber · 19.07.2026 09:43</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/ukrayna-rusya-41-fuze-125-siha-ile-hava-saldirisi-duzenledi-951594.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="iran&#x27;in huzistan kentinde 5 büyüklüğünde deprem iran&#x27;in huzistan kenti yakinlarindaki salend ilçesinde 5 büyüklüğünde deprem meydana geldi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>İran&#x27;ın Huzistan kentinde 5 büyüklüğünde deprem</h3>
+            <p>İran&#x27;ın Huzistan kenti yakınlarındaki Salend ilçesinde 5 büyüklüğünde deprem meydana geldi.</p>
+            <div class="source">TRT Haber · 19.07.2026 09:22</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/iranin-huzistan-kentinde-5-buyuklugunde-deprem-951588.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="iran ordusu, kuveyt&#x27;teki 2 abd üssünü iha&#x27;larla hedef aldiğini duyurdu iran ordusu, kuveyt&#x27;te abd ordusunun kullandiği el-adiri kampi ile ali es-salem hava üssü&#x27;ndeki amerikan teçhizatlarini kamikaze insansiz hava araçlariyla (iha) hedef aldiğini duyurdu. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>İran ordusu, Kuveyt&#x27;teki 2 ABD üssünü İHA&#x27;larla hedef aldığını duyurdu</h3>
+            <p>İran ordusu, Kuveyt&#x27;te ABD ordusunun kullandığı El-Adiri Kampı ile Ali es-Salem Hava Üssü&#x27;ndeki Amerikan teçhizatlarını kamikaze insansız hava araçlarıyla (İHA) hedef aldığını duyurdu.</p>
+            <div class="source">TRT Haber · 19.07.2026 09:16</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/iran-ordusu-kuveytteki-2-abd-ussunu-ihalarla-hedef-aldigini-duyurdu-951587.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="ürdün&#x27;de iki abd askeri öldürüldü: abd ve iran&#x27;dan karşilikli saldirilar abd ordusu cumartesi gecesi iran&#x27;a yönelik yeni bir hava saldirisi dalgasi başlattiklarini, iran&#x27;in kiyi gözetleme ile hava savunma tesislerini hedef aldiğini duyurdu. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Ürdün&#x27;de iki ABD askeri öldürüldü: ABD ve İran&#x27;dan karşılıklı saldırılar</h3>
+            <p>ABD ordusu Cumartesi gecesi İran&#x27;a yönelik yeni bir hava saldırısı dalgası başlattıklarını, İran&#x27;ın kıyı gözetleme ile hava savunma tesislerini hedef aldığını duyurdu.</p>
+            <div class="source">BBC Türkçe · 19.07.2026 10:18</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c07rnxj949po?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="abd ordusu, iran&#x27;a yönelik başlattiği son saldiri dalgasini tamamladiğini duyurdu abd ordusu, &quot;ürdün&#x27;de 2 abd askerinin öldüğü saldirilara da karşilik vermek amaciyla&quot; iran&#x27;a yönelik başlattiği hava saldirilarini tamamladiğini duyurdu. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>ABD ordusu, İran&#x27;a yönelik başlattığı son saldırı dalgasını tamamladığını duyurdu</h3>
+            <p>ABD ordusu, &quot;Ürdün&#x27;de 2 ABD askerinin öldüğü saldırılara da karşılık vermek amacıyla&quot; İran&#x27;a yönelik başlattığı hava saldırılarını tamamladığını duyurdu.</p>
+            <div class="source">TRT Haber · 19.07.2026 09:41</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/abd-ordusu-irana-yonelik-baslattigi-son-saldiri-dalgasini-tamamladigini-duyurdu-951592.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="iran basini, abd&#x27;nin hürmüz yakinlarindaki haciabad&#x27;a saldiri düzenlediğini duyurdu abd&#x27;nin hürmüz boğazi yakinlarinda iran&#x27;in hürmüzgan eyaletine bağli haciabad kentine saldiri düzenlediği duyuruldu. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>İran basını, ABD&#x27;nin Hürmüz yakınlarındaki Hacıabad&#x27;a saldırı düzenlediğini duyurdu</h3>
+            <p>ABD&#x27;nin Hürmüz Boğazı yakınlarında İran&#x27;ın Hürmüzgan eyaletine bağlı Hacıabad kentine saldırı düzenlediği duyuruldu.</p>
+            <div class="source">TRT Haber · 19.07.2026 09:40</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/iran-basini-abdnin-hurmuz-yakinlarindaki-haciabada-saldiri-duzenledigini-duyurdu-951591.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Spor</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="dünya kupasi&#x27;nda dev final: ispanyaarjantin maçi bugün trt1&#x27;de 2026 fifa dünya kupasi&#x27;nda ispanya ile arjantin arasinda bugün 22.00&#x27;de oynanacak final, devre arasi şovundan şampiyonluk yüzüğüne, tarihi eşleşmelerden kirilacak rekorlara kadar birçok ilke sahne olacak. spor trt haber"
+            data-category="spor"
+            lang="tr"
+        >
+            
+            <p class="category-label">Spor</p>
+            <h3>Dünya Kupası&#x27;nda dev final: İspanyaArjantin maçı bugün TRT1&#x27;de</h3>
+            <p>2026 FIFA Dünya Kupası&#x27;nda İspanya ile Arjantin arasında bugün 22.00&#x27;de oynanacak final, devre arası şovundan şampiyonluk yüzüğüne, tarihi eşleşmelerden kırılacak rekorlara kadar birçok ilke sahne olacak.</p>
+            <div class="source">TRT Haber · 19.07.2026 09:25</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/dunya-kupasinda-dev-final-ispanya-arjantin-maci-bugun-trt1de-951589.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section>
+</section>
+
+    </section>
+    
+    <section id="bulten" class="subscribe-box">
+        <h2>Günlük bülten</h2>
+        <p>Günün öne çıkan haberleri e-postana gelsin.</p>
+        <form class="subscribe-form" action="https://buttondown.com/api/emails/embed-subscribe/korhan" method="post" target="_blank">
+            <label class="sr-only" for="bd-email">E-posta adresin</label>
+            <input id="bd-email" type="email" name="email" placeholder="ornek@mail.com" autocomplete="email" required>
+            <button type="submit">Abone ol</button>
+        </form>
+        <p class="subscribe-note">Aboneliği e-postadan onaylayabilir, istediğin zaman iptal edebilirsin.</p>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>AI Haber · RSS kaynaklarından otomatik derlenir</div>
+            <div class="footer-links"><a href="https://github.com/mithdreamer/ai-news-system">GitHub</a> · Korhan ÖRS</div>
+        </div>
+    </footer>
+
+<div id="ios-install-hint" class="ios-hint" hidden>
+    Ana ekrana eklemek için Paylaş <span aria-hidden="true">⎋</span> menüsünden
+    <strong>“Ana Ekrana Ekle”</strong>yi seçin.
+    <button type="button" class="ios-hint-close" aria-label="Kapat">✕</button>
+</div>
+
+</main>
+
+</body>
+</html>

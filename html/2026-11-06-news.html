@@ -1,706 +1,506 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Günün Haberleri</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 1000px;
-            margin: 40px auto;
-            line-height: 1.6;
-        }
-
-        .stats-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            border: 1px solid #ddd;
-            padding: 12px 20px;
-            border-radius: 8px;
-            min-width: 140px;
-            background: #f7f7f7;
-        }
-
-        .stat-card strong {
-            display: block;
-            color: #444;
-        }
-
-        .stat-card span {
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .featured-list {
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 16px 24px;
-            background: #fafafa;
-            margin-bottom: 35px;
-        }
-
-        .featured-list li {
-            margin-bottom: 8px;
-        }
-
-        .category-title {
-            margin-top: 40px;
-            border-bottom: 2px solid #222;
-            padding-bottom: 6px;
-        }
-
-        .news-card {
-            border: 1px solid #ddd;
-            padding: 16px;
-            margin-bottom: 16px;
-            border-radius: 8px;
-        }
-
-        .news-card h3 {
-            margin-top: 0;
-        }
-
-        .source {
-            font-size: 13px;
-            color: #777;
-            margin-bottom: 8px;
-        }
-
-        a {
-            color: #0066cc;
-        }
-        .search-box {
-    margin: 25px 0;
-    }
-
-        .search-box input {
-            width: 100%;
-            padding: 12px 14px;
-            font-size: 16px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-        }
-
-            .category-filters {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-                margin: 20px 0 30px;
-            }
-
-            .category-filter-btn {
-                padding: 8px 14px;
-                border: 1px solid #ddd;
-                border-radius: 999px;
-                background: #f7f7f7;
-                cursor: pointer;
-            }
-
-            .category-filter-btn.active {
-                background: #222;
-                color: white;
-            }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#215541">
+    <meta name="description" content="Türkçe ve İngilizce haber bülteni. Gelişmeleri ve orijinal kaynakları tek yerde okuyun.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="AI Haber">
+    <title>Günün bülteni | AI Haber</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icons/favicon-32.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/news.css">
+    <script src="assets/js/news.js" defer></script>
 </head>
 <body>
 
-        <nav>
-            <a href="index.html">Güncel Haberler</a> |
-            <a href="archive.html">Arşiv</a> |
-            <a href="search.html">Arama</a>
-        </nav>
-    <h1>Günün Haberleri</h1>
-    <div class="search-box">
-    <input
-        type="text"
-        id="home-search-input"
-        placeholder="Güncel haberlerde ara..."
-    >
-</div>
-
-<div class="category-filters">
-    <button class="category-filter-btn active" data-category="all">Tümü</button>
-    <button class="category-filter-btn" data-category="ekonomi">Ekonomi</button>
-    <button class="category-filter-btn" data-category="teknoloji">Teknoloji</button>
-    <button class="category-filter-btn" data-category="dünya">Dünya</button>
-    <button class="category-filter-btn" data-category="gümrük">Gümrük</button>
-    <button class="category-filter-btn" data-category="genel">Genel</button>
-</div>
-
-
-    <div class="stats-grid">
-
-        <div class="stat-card">
-            <strong>toplam_haber</strong>
-            <span>28</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>ekonomi</strong>
-            <span>2</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>dünya</strong>
-            <span>4</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>genel</strong>
-            <span>20</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>spor</strong>
-            <span>2</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>generated_at</strong>
-            <span>2026-11-06 12:58</span>
-        </div>
-
+<a class="skip-link" href="#content">İçeriğe geç</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AI Haber</a>
+        <nav class="nav-links" aria-label="Ana menü"><a href="index.html" class="active" aria-current="page">Güncel</a><a href="archive.html">Arşiv</a><a href="search.html">Arama</a></nav>
+        <button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button>
     </div>
+</header>
 
-    <h2>🔥 Öne Çıkan Haberler</h2>
-    <ul class="featured-list">
+<nav class="tab-bar" aria-label="Alt menü"><a href="index.html" class="active" aria-current="page"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Güncel</span></a><a href="archive.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M10 12.5h4"/></svg><span>Arşiv</span></a><a href="search.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span>Arama</span></a></nav>
 
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cxvgdd06y2m4o?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Küresel piyasalarda yapay zeka depremi: Teknoloji devleri trilyonlarca dolar zarar etti</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cmvgxx5xn42qo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Avrupa'da yolcu uçaklarına sahte bomba ihbarlarının arkasında kim olabilir?</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cr15j811q309o?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Erdoğan'dan fon açıklaması: 'Hiç ummadığınız insanlar bu işlerin içerisine girmişler'</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cw77p42vg76do?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Fatma Betül Sayan Kaya tutuklandı</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/crq8njjvyg4vo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>TBMM'de kabul edildi: Beş soruda Mekke Anlaşması</strong>
-            </a>
-        </li>
-
-    </ul>
-
-    <h2 class="category-title">EKONOMI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            küresel piyasalarda yapay zeka depremi: teknoloji devleri trilyonlarca dolar zarar etti
-            teknoloji devlerinin hisselerinde yapay zeka yatırımlarının yavaşlama ihtimaline dair endişeler sebebiyle trilyonlarca dolarlık düşüş yaşandı. uzmanlara göre düşüşün ardında yatırımcıların yapay zeka yatırımlarından geri dönüşlere dair endişeleri ve abd ara seçimlerinde yapay zeka karşıtı adayların kazanması var.
-            ekonomi
-            bbc türkçe
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Küresel piyasalarda yapay zeka depremi: Teknoloji devleri trilyonlarca dolar zarar etti</h3>
-                    <p>Teknoloji devlerinin hisselerinde yapay zeka yatırımlarının yavaşlama ihtimaline dair endişeler sebebiyle trilyonlarca dolarlık düşüş yaşandı. Uzmanlara göre düşüşün ardında yatırımcıların yapay zeka yatırımlarından geri dönüşlere dair endişeleri ve ABD ara seçimlerinde yapay zeka karşıtı adayların kazanması var.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cxvgdd06y2m4o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            fatma betül sayan kaya tutuklandı
-            savcılığın, "sermaye piyasası kanunu'na muhalefet" ile "suç işlemek amacıyla kurulan örgüte üye olma" suçlarından tutuklama talep ettiği eski akp'li bakan fatma betül sayan kaya, çıkarıldığı nöbetçi mahkemece tutuklandı.
-            ekonomi
-            bbc türkçe
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Fatma Betül Sayan Kaya tutuklandı</h3>
-                    <p>Savcılığın, "Sermaye Piyasası Kanunu'na muhalefet" ile "suç işlemek amacıyla kurulan örgüte üye olma" suçlarından tutuklama talep ettiği eski AKP'li bakan Fatma Betül Sayan Kaya, çıkarıldığı nöbetçi mahkemece tutuklandı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cw77p42vg76do?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">DÜNYA</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            avrupa'da yolcu uçaklarına sahte bomba ihbarlarının arkasında kim olabilir?
-            avrupa'da havayolu şirketleri ve havalimanlarına yönelik bomba tehditlerinini arkasında kim olduğu henüz bilinmiyor. rusya ve i̇ran'dan şüphelenilse de henüz bu iki ülke veya onlara bağlı grupları ihbarlara bağlayan bir kanıt ortaya çıkmadı. 5 kasım'da sahte ihbarlar yüzünden 20'den fazla uçuş etkilendi.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Avrupa'da yolcu uçaklarına sahte bomba ihbarlarının arkasında kim olabilir?</h3>
-                    <p>Avrupa'da havayolu şirketleri ve havalimanlarına yönelik bomba tehditlerinini arkasında kim olduğu henüz bilinmiyor. Rusya ve İran'dan şüphelenilse de henüz bu iki ülke veya onlara bağlı grupları ihbarlara bağlayan bir kanıt ortaya çıkmadı. 5 Kasım'da sahte ihbarlar yüzünden 20'den fazla uçuş etkilendi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cmvgxx5xn42qo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            tbmm'de kabul edildi: beş soruda mekke anlaşması
-            türkiye, suudi arabistan ve pakistan'ı askeri bir ittifakta bir araya getiren mekke ortak savunma anlaşması tbmm'de onaylandı. böylece üç ülke de anlaşmanın yürürlüğe girmesi için gerekli iç onay süreçlerini tamamlamış oldu. mekke i̇ttifakı'nı ve türkiye'de muhalefetin anlaşmaya itirazlarını beş soruda inceledik.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>TBMM'de kabul edildi: Beş soruda Mekke Anlaşması</h3>
-                    <p>Türkiye, Suudi Arabistan ve Pakistan'ı askeri bir ittifakta bir araya getiren Mekke Ortak Savunma Anlaşması TBMM'de onaylandı. Böylece üç ülke de anlaşmanın yürürlüğe girmesi için gerekli iç onay süreçlerini tamamlamış oldu. Mekke İttifakı'nı ve Türkiye'de muhalefetin anlaşmaya itirazlarını beş soruda inceledik.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/crq8njjvyg4vo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            türkiye ve ab'den vize mesajları: ankara muafiyet, brüksel uyum istiyor
-            türkiye'nin avrupa birliği'nden öncelikli beklentilerinden biri, türk vatandaşlarına schengen bölgesi'nde vize muafiyeti. ab, bu konuda adım atması gerekenin türkiye olduğu görüşünde. brüksel'in ankara'dan bir talebi var daha var: vize politikasının değiştirilmesi. güven özalp'ın haberi.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Türkiye ve AB'den vize mesajları: Ankara muafiyet, Brüksel uyum istiyor</h3>
-                    <p>Türkiye'nin Avrupa Birliği'nden öncelikli beklentilerinden biri, Türk vatandaşlarına Schengen Bölgesi'nde vize muafiyeti. AB, bu konuda adım atması gerekenin Türkiye olduğu görüşünde. Brüksel'in Ankara'dan bir talebi var daha var: Vize politikasının değiştirilmesi. Güven Özalp'ın haberi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c5y43z3pdk3wo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            avrupa'da uçaklara yönelik bugün de bomba ihbarı yapıldı
-            avrupa'nın farklı ülkelerinde hava trafiğini aksatan bomba ihbarları sürerken, bazı yolcu uçakları acil iniş yapmak zorunda kalıyor ve güvenlik kontrolleri gerçekleştiriliyor.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Avrupa'da uçaklara yönelik bugün de bomba ihbarı yapıldı</h3>
-                    <p>Avrupa'nın farklı ülkelerinde hava trafiğini aksatan bomba ihbarları sürerken, bazı yolcu uçakları acil iniş yapmak zorunda kalıyor ve güvenlik kontrolleri gerçekleştiriliyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/avrupada-ucaklara-yonelik-bugun-de-bomba-ihbari-yapildi-962444.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">GENEL</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            erdoğan'dan fon açıklaması: 'hiç ummadığınız insanlar bu işlerin içerisine girmişler'
-            cumhurbaşkanı recep tayyip erdoğan, yüzbinlerce yatırımcıyı etkileyen ve hacmi yüzmilyarlarca lirayı aşan fon krizine "ummadığı kişilerin" dahil olduğunu öğrendiklerini söyledi, "yargının gerekeni yaptığını" belirtti.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Erdoğan'dan fon açıklaması: 'Hiç ummadığınız insanlar bu işlerin içerisine girmişler'</h3>
-                    <p>Cumhurbaşkanı Recep Tayyip Erdoğan, yüzbinlerce yatırımcıyı etkileyen ve hacmi yüzmilyarlarca lirayı aşan fon krizine "ummadığı kişilerin" dahil olduğunu öğrendiklerini söyledi, "yargının gerekeni yaptığını" belirtti.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cr15j811q309o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            cumhurbaşkanı erdoğan: trt, 62 senedir çizgisini bozmadan yoluna devam ediyor
-            cumhurbaşkanı recep tayyip erdoğan, "trt gerek konvansiyonel medyada gerekse dijital alanda ilkeli ve sorumlu yayıncılık anlayışıyla çizgisini hiç bozmadan tam 62 senedir istikrarlı bir şekilde yoluna devam ediyor" dedi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Cumhurbaşkanı Erdoğan: TRT, 62 senedir çizgisini bozmadan yoluna devam ediyor</h3>
-                    <p>Cumhurbaşkanı Recep Tayyip Erdoğan, "TRT gerek konvansiyonel medyada gerekse dijital alanda ilkeli ve sorumlu yayıncılık anlayışıyla çizgisini hiç bozmadan tam 62 senedir istikrarlı bir şekilde yoluna devam ediyor" dedi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/cumhurbaskani-erdogan-trt-62-senedir-cizgisini-bozmadan-yoluna-devam-ediyor-962439.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            sarıgül ailesi soruşturması: 11 yeni gözaltı, şişli meslek yüksekokulu'na kayyum atandı
-            i̇stanbul cumhuriyet başsavcılığı'nın para aklama iddiasıyla yürüttüğü ve mustafa sarıgül'ün aile üyelerinin de tutuklandığı soruşturmada 11 kişi daha gözaltına alındı, şişli meslek yüksekokulu'na kayyum atandı.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Sarıgül ailesi soruşturması: 11 yeni gözaltı, Şişli Meslek Yüksekokulu'na kayyum atandı</h3>
-                    <p>İstanbul Cumhuriyet Başsavcılığı'nın para aklama iddiasıyla yürüttüğü ve Mustafa Sarıgül'ün aile üyelerinin de tutuklandığı soruşturmada 11 kişi daha gözaltına alındı, Şişli Meslek Yüksekokulu'na kayyum atandı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cm86zz07qlx5o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            yeni parti ilk kurultayına hazırlanıyor: özel'den kapsamlı kadro revizyonu
-            yeni parti genel başkan özgür özel, partisinin 14-15 kasım'da yapılacak ilk olağan kurultayına hazırlanıyor. özel, kuruluş sürecinde oluşturulan geçici yönetim yapısını geride bırakarak partiyi iktidar hedefine taşıyacak daha geniş ve işlevsel bir kadro oluşturmayı hedefliyor. ankara'dan ayşe sayın'ın haberi.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Yeni Parti ilk kurultayına hazırlanıyor: Özel'den kapsamlı kadro revizyonu</h3>
-                    <p>Yeni Parti Genel Başkan Özgür Özel, partisinin 14-15 Kasım'da yapılacak ilk olağan kurultayına hazırlanıyor. Özel, kuruluş sürecinde oluşturulan geçici yönetim yapısını geride bırakarak partiyi iktidar hedefine taşıyacak daha geniş ve işlevsel bir kadro oluşturmayı hedefliyor. Ankara'dan Ayşe Sayın'ın haberi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c6d7q9128xqvo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            filistin çevre kalitesi kurumu: i̇srail, batı şeria'da 760 saldırıyla çevresel soykırım gerçekleştirdi
-            filistin çevre kalitesi kurumu, katil i̇srail ordusu ve filistin topraklarını gasbeden i̇sraillilerin, yılbaşından eylül ayı sonuna kadar işgal altındaki batı şeria'da tarım arazileri, bitki örtüsü, su kaynakları ve altyapıya yönelik 760 saldırı düzenleyerek "çevresel soykırım" gerçekleştirdiğini bildirdi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Filistin Çevre Kalitesi Kurumu: İsrail, Batı Şeria'da 760 saldırıyla çevresel soykırım gerçekleştirdi</h3>
-                    <p>Filistin Çevre Kalitesi Kurumu, katil İsrail ordusu ve Filistin topraklarını gasbeden İsraillilerin, yılbaşından eylül ayı sonuna kadar işgal altındaki Batı Şeria'da tarım arazileri, bitki örtüsü, su kaynakları ve altyapıya yönelik 760 saldırı düzenleyerek "çevresel soykırım" gerçekleştirdiğini bildirdi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/filistin-cevre-kalitesi-kurumu-israil-bati-seriada-760-saldiriyla-cevresel-soykirim-gerceklestirdi-962448.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            türkiye'nin zengin gastronomi kültürü cop31'de tanıtılacak
-            birleşmiş milletler (bm) i̇klim değişikliği çerçeve sözleşmesi 31. taraflar konferansı'na (cop31) ev sahipliği yapmaya hazırlanan antalya'da yerli ve yabancı ziyaretçiler, "7 bölge 7 mutfak" yaklaşımıyla kurulacak yemek evlerinde, anadolu'nun mutfak kültürünü deneyimleyecek.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Türkiye'nin zengin gastronomi kültürü COP31'de tanıtılacak</h3>
-                    <p>Birleşmiş Milletler (BM) İklim Değişikliği Çerçeve Sözleşmesi 31. Taraflar Konferansı'na (COP31) ev sahipliği yapmaya hazırlanan Antalya'da yerli ve yabancı ziyaretçiler, "7 Bölge 7 Mutfak" yaklaşımıyla kurulacak yemek evlerinde, Anadolu'nun mutfak kültürünü deneyimleyecek.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/turkiyenin-zengin-gastronomi-kulturu-cop31de-tanitilacak-962447.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            trt genel müdürü sobacı: küresel düzenin merkezi hızla çözülüp dağılıyor
-            bu yıl 10'uncusu düzenlenen trt world forum'un açılışında konuşan trt genel müdürü mehmet zahid sobacı, 1945 sonrası kurulan küresel sistemin iflas ettiğine dikkat çekerek, "bugün hiçbir ülke dünyanın yegane merkezi olduğunu iddia edemiyor. türkiye ise kaba gücün devirdiği masaları yeniden kuruyor" dedi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>TRT Genel Müdürü Sobacı: Küresel düzenin merkezi hızla çözülüp dağılıyor</h3>
-                    <p>Bu yıl 10'uncusu düzenlenen TRT World Forum'un açılışında konuşan TRT Genel Müdürü Mehmet Zahid Sobacı, 1945 sonrası kurulan küresel sistemin iflas ettiğine dikkat çekerek, "Bugün hiçbir ülke dünyanın yegane merkezi olduğunu iddia edemiyor. Türkiye ise kaba gücün devirdiği masaları yeniden kuruyor" dedi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/trt-genel-muduru-sobaci-kuresel-duzenin-merkezi-hizla-cozulup-dagiliyor-962446.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            tmo, çks kaydını başkasına kullandıran üreticiden fındık almayacak
-            toprak mahsulleri ofisi (tmo), tüccarların üreticilere ait belgelerle ürün satmaya çalıştığını belirterek, çks kaydını bilerek başkasına kullandıran üreticilerden 2 yıl süreyle kabuklu fındık alınmayacağını ve ilgililer hakkında hukuki süreç başlatılacağını duyurdu.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>TMO, ÇKS kaydını başkasına kullandıran üreticiden fındık almayacak</h3>
-                    <p>Toprak Mahsulleri Ofisi (TMO), tüccarların üreticilere ait belgelerle ürün satmaya çalıştığını belirterek, ÇKS kaydını bilerek başkasına kullandıran üreticilerden 2 yıl süreyle kabuklu fındık alınmayacağını ve ilgililer hakkında hukuki süreç başlatılacağını duyurdu.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/tmo-cks-kaydini-baskasina-kullandiran-ureticiden-findik-almayacak-962445.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            'difficult to say with a straight face': tapper reacts to fox news' statement on settlement
-            a settlement has been reached in dominion voting systems' defamation case against fox news, the judge for the case announced. the network will pay more than $787 million to dominion, a lawyer for the company said.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>'Difficult to say with a straight face': Tapper reacts to Fox News' statement on settlement</h3>
-                    <p>A settlement has been reached in Dominion Voting Systems' defamation case against Fox News, the judge for the case announced. The network will pay more than $787 million to Dominion, a lawyer for the company said.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            millions in the us could face massive consequences unless mccarthy can navigate out of a debt trap he set for biden
-            • desantis goes to washington, a place he once despised, looking for support to take on trump • opinion: for the gop to win, it must ditch trump • chris christie mulling 2024 white house bid • analysis: the fire next time has begun burning in tennessee
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</h3>
-                    <p>• DeSantis goes to Washington, a place he once despised, looking for support to take on Trump • Opinion: For the GOP to win, it must ditch Trump • Chris Christie mulling 2024 White House bid • Analysis: The fire next time has begun burning in Tennessee</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            newly released video shows scene of jeremy renner's snowplow accident
-            newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor jeremy renner after a near-fatal snowplow accident in january. the "avengers" actor broke more than 30 bones and suffered other severe injuries. cnn's chloe melas has more.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Newly released video shows scene of Jeremy Renner's snowplow accident</h3>
-                    <p>Newly released body camera footage shows firefighters and sheriff's deputies rushing to help actor Jeremy Renner after a near-fatal snowplow accident in January. The "Avengers" actor broke more than 30 bones and suffered other severe injuries. CNN's Chloe Melas has more.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            afyon'da 8 kişiyi öldüren saldırgan yakalandı
-            afyonkarahisar valiliği, ilde meydana gelen silahlı saldırılarda sekiz kişinin hayatını kaybettiğini ve bir kişinin de yaralandığını duyurdu. eskişehir valiliği saldırganın yakalandığını duyurdu.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Afyon'da 8 kişiyi öldüren saldırgan yakalandı</h3>
-                    <p>Afyonkarahisar Valiliği, ilde meydana gelen silahlı saldırılarda sekiz kişinin hayatını kaybettiğini ve bir kişinin de yaralandığını duyurdu. Eskişehir Valiliği saldırganın yakalandığını duyurdu.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cm8xzzl5q98xo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇rlanda'da epostayla bombalı saldırı tehdidi alan 4 medya şirketinden 3'ü binalarını boşalttı
-            i̇rlanda'da e-postayla bombalı saldırı tehdidi alan, aralarında kamu yayıncısı rte'nin de bulunduğu 4 medya şirketinden 3'ü binalarını tahliye etti.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>İrlanda'da epostayla bombalı saldırı tehdidi alan 4 medya şirketinden 3'ü binalarını boşalttı</h3>
-                    <p>İrlanda'da e-postayla bombalı saldırı tehdidi alan, aralarında kamu yayıncısı RTE'nin de bulunduğu 4 medya şirketinden 3'ü binalarını tahliye etti.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/irlandada-e-postayla-bombali-saldiri-tehdidi-alan-4-medya-sirketinden-3u-binalarini-bosaltti-962443.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            trt world forum başladı: küresel sistemin geleceği i̇stanbul'da tartışılıyor
-            trt world forum, 10. yılında "merkezsiz dünya: kurallar geçersiz kaldığında kim liderlik eder?" temasıyla i̇stanbul'da başladı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>TRT World Forum başladı: Küresel sistemin geleceği İstanbul'da tartışılıyor</h3>
-                    <p>TRT World Forum, 10. yılında "Merkezsiz Dünya: Kurallar Geçersiz Kaldığında Kim Liderlik Eder?" temasıyla İstanbul'da başladı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/trt-world-forum-basladi-kuresel-sistemin-gelecegi-istanbulda-tartisiliyor-962441.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            fransa'da okul otobüsünün kaza yapması sonucu 2 kişi öldü, 16 kişi yaralandı
-            fransa'nın ain ilinde okul otobüsünün yaptığı kazada 2 kişinin hayatını kaybettiği, 3'ü ağır 16 kişinin yaralandığı bildirildi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Fransa'da okul otobüsünün kaza yapması sonucu 2 kişi öldü, 16 kişi yaralandı</h3>
-                    <p>Fransa'nın Ain ilinde okul otobüsünün yaptığı kazada 2 kişinin hayatını kaybettiği, 3'ü ağır 16 kişinin yaralandığı bildirildi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/fransada-okul-otobusunun-kaza-yapmasi-sonucu-2-kisi-oldu-16-kisi-yaralandi-962440.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            here are the 20 specific fox broadcasts and tweets dominion says were defamatory
-            • fox-dominion trial delay 'is not unusual,' judge says • fox news' defamation battle isn't stopping trump's election lies
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</h3>
-                    <p>• Fox-Dominion trial delay 'is not unusual,' judge says • Fox News' defamation battle isn't stopping Trump's election lies</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            judge in fox news-dominion defamation trial: 'the parties have resolved their case'
-            the judge just announced in court that a settlement has been reached in the historic defamation case between fox news and dominion voting systems.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Judge in Fox News-Dominion defamation trial: 'The parties have resolved their case'</h3>
-                    <p>The judge just announced in court that a settlement has been reached in the historic defamation case between Fox News and Dominion Voting Systems.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            white homeowner accused of shooting a black teen who rang his doorbell turns himself in to face criminal charges
-            • 'a major part of ralph died': aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate new york, officials say
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>White homeowner accused of shooting a Black teen who rang his doorbell turns himself in to face criminal charges</h3>
-                    <p>• 'A major part of Ralph died': Aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate New York, officials say</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/us/kansas-city-ralph-yarl-shooting-tuesday/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            jake gyllenhaal and jamie lee curtis spent the covid-19 lockdown together
-            it's sourdough bread and handstands for jake gyllenhaal and jamie lee curtis.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Jake Gyllenhaal and Jamie Lee Curtis spent the Covid-19 lockdown together</h3>
-                    <p>It's sourdough bread and handstands for Jake Gyllenhaal and Jamie Lee Curtis.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/entertainment/jake-gyllenhaal-jamie-lee-curtis-pandemic-living/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            toddler crawls through white house fence, prompts secret service response
-            a tiny intruder infiltrated white house grounds tuesday, prompting a swift response from the us secret service.
-            genel
-            cnn 
-            "
-                    data-category="genel"
-                >
-                    <h3>Toddler crawls through White House fence, prompts Secret Service response</h3>
-                    <p>A tiny intruder infiltrated White House grounds Tuesday, prompting a swift response from the US Secret Service.</p>
-                    <div class="source">Kaynak: CNN </div>
-                    <a href="https://www.cnn.com/2023/04/18/politics/white-house-toddler/index.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">SPOR</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            a milli futbol takımı aday kadrosu açıklandı
-            a milli takım teknik direktörü sergen yalçın, türkiye'nin uefa uluslar a ligi’nde 12 kasım’da belçika ve 15 kasım’da fransa ile oynayacağı karşılaşmaların aday kadrosunu açıkladı.
-            spor
-            trt haber
-            "
-                    data-category="spor"
-                >
-                    <h3>A Milli Futbol Takımı aday kadrosu açıklandı</h3>
-                    <p>A Milli Takım Teknik Direktörü Sergen Yalçın, Türkiye'nin UEFA Uluslar A Ligi’nde 12 Kasım’da Belçika ve 15 Kasım’da Fransa ile oynayacağı karşılaşmaların aday kadrosunu açıkladı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/spor/a-milli-futbol-takimi-aday-kadrosu-aciklandi-962442.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            cristiano ronaldo milli takım kariyerini noktaladı
-            portekiz futbolunun efsane ismi cristiano ronaldo, milli takım kariyerini noktaladığını açıkladı.
-            spor
-            bbc türkçe
-            "
-                    data-category="spor"
-                >
-                    <h3>Cristiano Ronaldo milli takım kariyerini noktaladı</h3>
-                    <p>Portekiz futbolunun efsane ismi Cristiano Ronaldo, milli takım kariyerini noktaladığını açıkladı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c69qzr8gn0wro?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-        <script>
-            const homeSearchInput = document.querySelector("#home-search-input");
-            const newsCards = document.querySelectorAll(".news-card");
-            const categoryButtons = document.querySelectorAll(".category-filter-btn");
-
-            let selectedCategory = "all";
-
-            function filterNews() {
-                const query = homeSearchInput.value.toLowerCase();
-
-                newsCards.forEach(function (card) {
-                    const text = card.dataset.search || "";
-                    const category = card.dataset.category || "genel";
-
-                    const matchesSearch = text.includes(query);
-                    const matchesCategory =
-                        selectedCategory === "all" || category === selectedCategory;
-
-                    if (matchesSearch && matchesCategory) {
-                        card.style.display = "block";
-                    } else {
-                        card.style.display = "none";
-                    }
-                });
-            }
-
-            homeSearchInput.addEventListener("input", filterNews);
-
-            categoryButtons.forEach(function (button) {
-                button.addEventListener("click", function () {
-                    categoryButtons.forEach(function (btn) {
-                        btn.classList.remove("active");
-                    });
-
-                    button.classList.add("active");
-                    selectedCategory = button.dataset.category;
-
-                    filterNews();
-                });
-            });
-        </script>
-
-    </body>
-    </html>
+<main id="content" class="site-wrapper" tabindex="-1">
+    <header class="hero">
+        <div><p class="hero-date">HABER BÜLTENİ</p><h1>Günün bülteni</h1></div>
+        <div class="edition-meta"><time datetime="2026-11-06">6 Kasım 2026</time><span>28 haber</span><a class="edition-subscribe" href="#bulten">Bültene abone ol</a></div>
+    </header>
+    <div class="lang-tabs" role="group" aria-label="Haber dili"><button type="button" class="lang-tab" data-lang="tr" aria-pressed="true">Türkçe <span class="count">20</span></button><button type="button" class="lang-tab" data-lang="en" aria-pressed="false">İngilizce <span class="count">8</span></button></div>
     
+<section class="edition-stories" data-brief-lang="tr" aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Ekonomi</p>
+            <h2 lang="tr">Küresel piyasalarda yapay zeka depremi: Teknoloji devleri trilyonlarca dolar zarar etti</h2>
+            <p lang="tr">Teknoloji devlerinin hisselerinde yapay zeka yatırımlarının yavaşlama ihtimaline dair endişeler sebebiyle trilyonlarca dolarlık düşüş yaşandı. Uzmanlara göre düşüşün ardında yatırımcıların yapay zeka yatırımlarından geri dönüşlere dair endişeleri ve ABD ara seçimlerinde yapay zeka karşıtı adayların kazanması var.</p>
+            <div class="card-footer"><span class="source">BBC Türkçe · 06.11.2026 14:17</span>
+            <a class="read-link" href="https://www.bbc.com/turkce/articles/cxvgdd06y2m4o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/cmvgxx5xn42qo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Avrupa&#x27;da yolcu uçaklarına sahte bomba ihbarlarının arkasında kim olabilir?</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/cr15j811q309o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Erdoğan&#x27;dan fon açıklaması: &#x27;Hiç ummadığınız insanlar bu işlerin içerisine girmişler&#x27;</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/cw77p42vg76do?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Fatma Betül Sayan Kaya tutuklandı</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/crq8njjvyg4vo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">TBMM&#x27;de kabul edildi: Beş soruda Mekke Anlaşması</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+<section class="edition-stories" data-brief-lang="en" hidden aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Ekonomi</p>
+            <h2 lang="en">&#x27;Difficult to say with a straight face&#x27;: Tapper reacts to Fox News&#x27; statement on settlement</h2>
+            <p lang="en">A settlement has been reached in Dominion Voting Systems&#x27; defamation case against Fox News, the judge for the case announced. The network will pay more than $787 million to Dominion, a lawyer for the company said.</p>
+            <div class="card-footer"><span class="source">CNN  · 19.04.2023 00:17</span>
+            <a class="read-link" href="https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank" rel="noopener">Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank" rel="noopener">Newly released video shows scene of Jeremy Renner&#x27;s snowplow accident</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank" rel="noopener">Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">CNN </p><h3 lang="en"><a href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank" rel="noopener">Judge in Fox News-Dominion defamation trial: &#x27;The parties have resolved their case&#x27;</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+    <section class="feed-tools" aria-labelledby="feed-title">
+        <h2 id="feed-title">Haber akışı</h2>
+        <div class="search-box">
+            <span class="search-icon" aria-hidden="true">Ara</span>
+            <label class="sr-only" for="home-search-input">Bu bültende ara</label>
+            <input type="search" id="home-search-input" placeholder="Bu bültende ara">
+        </div>
+        
+<section class="lang-panel" id="panel-tr" data-lang="tr" aria-label="Türkçe haberler">
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">19</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">7</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">4</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="teknoloji">Teknoloji <span class="count">1</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="genel">Genel <span class="count">5</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="spor">Spor <span class="count">2</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">7 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="avrupa&#x27;da yolcu uçaklarina sahte bomba ihbarlarinin arkasinda kim olabilir? avrupa&#x27;da havayolu şirketleri ve havalimanlarina yönelik bomba tehditlerinini arkasinda kim olduğu henüz bilinmiyor. rusya ve iran&#x27;dan şüphelenilse de henüz bu iki ülke veya onlara bağli gruplari ihbarlara bağlayan bir kanit ortaya çikmadi. 5 kasim&#x27;da sahte ihbarlar yüzünden 20&#x27;den fazla uçuş etkilendi. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Avrupa&#x27;da yolcu uçaklarına sahte bomba ihbarlarının arkasında kim olabilir?</h3>
+            <p>Avrupa&#x27;da havayolu şirketleri ve havalimanlarına yönelik bomba tehditlerinini arkasında kim olduğu henüz bilinmiyor. Rusya ve İran&#x27;dan şüphelenilse de henüz bu iki ülke veya onlara bağlı grupları ihbarlara bağlayan bir kanıt ortaya çıkmadı. 5 Kasım&#x27;da sahte ihbarlar yüzünden 20&#x27;den fazla uçuş etkilendi.</p>
+            <div class="source">BBC Türkçe · 06.11.2026 15:43</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cmvgxx5xn42qo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="tbmm&#x27;de kabul edildi: beş soruda mekke anlaşmasi türkiye, suudi arabistan ve pakistan&#x27;i askeri bir ittifakta bir araya getiren mekke ortak savunma anlaşmasi tbmm&#x27;de onaylandi. böylece üç ülke de anlaşmanin yürürlüğe girmesi için gerekli iç onay süreçlerini tamamlamiş oldu. mekke ittifaki&#x27;ni ve türkiye&#x27;de muhalefetin anlaşmaya itirazlarini beş soruda inceledik. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>TBMM&#x27;de kabul edildi: Beş soruda Mekke Anlaşması</h3>
+            <p>Türkiye, Suudi Arabistan ve Pakistan&#x27;ı askeri bir ittifakta bir araya getiren Mekke Ortak Savunma Anlaşması TBMM&#x27;de onaylandı. Böylece üç ülke de anlaşmanın yürürlüğe girmesi için gerekli iç onay süreçlerini tamamlamış oldu. Mekke İttifakı&#x27;nı ve Türkiye&#x27;de muhalefetin anlaşmaya itirazlarını beş soruda inceledik.</p>
+            <div class="source">BBC Türkçe · 06.11.2026 00:18</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/crq8njjvyg4vo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="türkiye ve ab&#x27;den vize mesajlari: ankara muafiyet, brüksel uyum istiyor türkiye&#x27;nin avrupa birliği&#x27;nden öncelikli beklentilerinden biri, türk vatandaşlarina schengen bölgesi&#x27;nde vize muafiyeti. ab, bu konuda adim atmasi gerekenin türkiye olduğu görüşünde. brüksel&#x27;in ankara&#x27;dan bir talebi var daha var: vize politikasinin değiştirilmesi. güven özalp&#x27;in haberi. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Türkiye ve AB&#x27;den vize mesajları: Ankara muafiyet, Brüksel uyum istiyor</h3>
+            <p>Türkiye&#x27;nin Avrupa Birliği&#x27;nden öncelikli beklentilerinden biri, Türk vatandaşlarına Schengen Bölgesi&#x27;nde vize muafiyeti. AB, bu konuda adım atması gerekenin Türkiye olduğu görüşünde. Brüksel&#x27;in Ankara&#x27;dan bir talebi var daha var: Vize politikasının değiştirilmesi. Güven Özalp&#x27;ın haberi.</p>
+            <div class="source">BBC Türkçe · 05.11.2026 17:06</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c5y43z3pdk3wo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="filistin çevre kalitesi kurumu: israil, bati şeria&#x27;da 760 saldiriyla çevresel soykirim gerçekleştirdi filistin çevre kalitesi kurumu, katil israil ordusu ve filistin topraklarini gasbeden israillilerin, yilbaşindan eylül ayi sonuna kadar işgal altindaki bati şeria&#x27;da tarim arazileri, bitki örtüsü, su kaynaklari ve altyapiya yönelik 760 saldiri düzenleyerek &quot;çevresel soykirim&quot; gerçekleştirdiğini bildirdi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Filistin Çevre Kalitesi Kurumu: İsrail, Batı Şeria&#x27;da 760 saldırıyla çevresel soykırım gerçekleştirdi</h3>
+            <p>Filistin Çevre Kalitesi Kurumu, katil İsrail ordusu ve Filistin topraklarını gasbeden İsraillilerin, yılbaşından eylül ayı sonuna kadar işgal altındaki Batı Şeria&#x27;da tarım arazileri, bitki örtüsü, su kaynakları ve altyapıya yönelik 760 saldırı düzenleyerek &quot;çevresel soykırım&quot; gerçekleştirdiğini bildirdi.</p>
+            <div class="source">TRT Haber · 06.11.2026 15:32</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/filistin-cevre-kalitesi-kurumu-israil-bati-seriada-760-saldiriyla-cevresel-soykirim-gerceklestirdi-962448.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="avrupa&#x27;da uçaklara yönelik bugün de bomba ihbari yapildi avrupa&#x27;nin farkli ülkelerinde hava trafiğini aksatan bomba ihbarlari sürerken, bazi yolcu uçaklari acil iniş yapmak zorunda kaliyor ve güvenlik kontrolleri gerçekleştiriliyor. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Avrupa&#x27;da uçaklara yönelik bugün de bomba ihbarı yapıldı</h3>
+            <p>Avrupa&#x27;nın farklı ülkelerinde hava trafiğini aksatan bomba ihbarları sürerken, bazı yolcu uçakları acil iniş yapmak zorunda kalıyor ve güvenlik kontrolleri gerçekleştiriliyor.</p>
+            <div class="source">TRT Haber · 06.11.2026 14:56</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/avrupada-ucaklara-yonelik-bugun-de-bomba-ihbari-yapildi-962444.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="irlanda&#x27;da epostayla bombali saldiri tehdidi alan 4 medya şirketinden 3&#x27;ü binalarini boşaltti irlanda&#x27;da e-postayla bombali saldiri tehdidi alan, aralarinda kamu yayincisi rte&#x27;nin de bulunduğu 4 medya şirketinden 3&#x27;ü binalarini tahliye etti. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>İrlanda&#x27;da epostayla bombalı saldırı tehdidi alan 4 medya şirketinden 3&#x27;ü binalarını boşalttı</h3>
+            <p>İrlanda&#x27;da e-postayla bombalı saldırı tehdidi alan, aralarında kamu yayıncısı RTE&#x27;nin de bulunduğu 4 medya şirketinden 3&#x27;ü binalarını tahliye etti.</p>
+            <div class="source">TRT Haber · 06.11.2026 14:52</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/irlandada-e-postayla-bombali-saldiri-tehdidi-alan-4-medya-sirketinden-3u-binalarini-bosaltti-962443.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="fransa&#x27;da okul otobüsünün kaza yapmasi sonucu 2 kişi öldü, 16 kişi yaralandi fransa&#x27;nin ain ilinde okul otobüsünün yaptiği kazada 2 kişinin hayatini kaybettiği, 3&#x27;ü ağir 16 kişinin yaralandiği bildirildi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Fransa&#x27;da okul otobüsünün kaza yapması sonucu 2 kişi öldü, 16 kişi yaralandı</h3>
+            <p>Fransa&#x27;nın Ain ilinde okul otobüsünün yaptığı kazada 2 kişinin hayatını kaybettiği, 3&#x27;ü ağır 16 kişinin yaralandığı bildirildi.</p>
+            <div class="source">TRT Haber · 06.11.2026 14:08</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/fransada-okul-otobusunun-kaza-yapmasi-sonucu-2-kisi-oldu-16-kisi-yaralandi-962440.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">4 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="erdoğan&#x27;dan fon açiklamasi: &#x27;hiç ummadiğiniz insanlar bu işlerin içerisine girmişler&#x27; cumhurbaşkani recep tayyip erdoğan, yüzbinlerce yatirimciyi etkileyen ve hacmi yüzmilyarlarca lirayi aşan fon krizine &quot;ummadiği kişilerin&quot; dahil olduğunu öğrendiklerini söyledi, &quot;yarginin gerekeni yaptiğini&quot; belirtti. ekonomi bbc türkçe"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Erdoğan&#x27;dan fon açıklaması: &#x27;Hiç ummadığınız insanlar bu işlerin içerisine girmişler&#x27;</h3>
+            <p>Cumhurbaşkanı Recep Tayyip Erdoğan, yüzbinlerce yatırımcıyı etkileyen ve hacmi yüzmilyarlarca lirayı aşan fon krizine &quot;ummadığı kişilerin&quot; dahil olduğunu öğrendiklerini söyledi, &quot;yargının gerekeni yaptığını&quot; belirtti.</p>
+            <div class="source">BBC Türkçe · 05.11.2026 13:31</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cr15j811q309o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="fatma betül sayan kaya tutuklandi savciliğin, &quot;sermaye piyasasi kanunu&#x27;na muhalefet&quot; ile &quot;suç işlemek amaciyla kurulan örgüte üye olma&quot; suçlarindan tutuklama talep ettiği eski akp&#x27;li bakan fatma betül sayan kaya, çikarildiği nöbetçi mahkemece tutuklandi. ekonomi bbc türkçe"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Fatma Betül Sayan Kaya tutuklandı</h3>
+            <p>Savcılığın, &quot;Sermaye Piyasası Kanunu&#x27;na muhalefet&quot; ile &quot;suç işlemek amacıyla kurulan örgüte üye olma&quot; suçlarından tutuklama talep ettiği eski AKP&#x27;li bakan Fatma Betül Sayan Kaya, çıkarıldığı nöbetçi mahkemece tutuklandı.</p>
+            <div class="source">BBC Türkçe · 06.11.2026 02:23</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cw77p42vg76do?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="türkiye&#x27;nin zengin gastronomi kültürü cop31&#x27;de tanitilacak birleşmiş milletler (bm) iklim değişikliği çerçeve sözleşmesi 31. taraflar konferansi&#x27;na (cop31) ev sahipliği yapmaya hazirlanan antalya&#x27;da yerli ve yabanci ziyaretçiler, &quot;7 bölge 7 mutfak&quot; yaklaşimiyla kurulacak yemek evlerinde, anadolu&#x27;nun mutfak kültürünü deneyimleyecek. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Türkiye&#x27;nin zengin gastronomi kültürü COP31&#x27;de tanıtılacak</h3>
+            <p>Birleşmiş Milletler (BM) İklim Değişikliği Çerçeve Sözleşmesi 31. Taraflar Konferansı&#x27;na (COP31) ev sahipliği yapmaya hazırlanan Antalya&#x27;da yerli ve yabancı ziyaretçiler, &quot;7 Bölge 7 Mutfak&quot; yaklaşımıyla kurulacak yemek evlerinde, Anadolu&#x27;nun mutfak kültürünü deneyimleyecek.</p>
+            <div class="source">TRT Haber · 06.11.2026 15:14</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/turkiyenin-zengin-gastronomi-kulturu-cop31de-tanitilacak-962447.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="tmo, çks kaydini başkasina kullandiran üreticiden findik almayacak toprak mahsulleri ofisi (tmo), tüccarlarin üreticilere ait belgelerle ürün satmaya çaliştiğini belirterek, çks kaydini bilerek başkasina kullandiran üreticilerden 2 yil süreyle kabuklu findik alinmayacağini ve ilgililer hakkinda hukuki süreç başlatilacağini duyurdu. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>TMO, ÇKS kaydını başkasına kullandıran üreticiden fındık almayacak</h3>
+            <p>Toprak Mahsulleri Ofisi (TMO), tüccarların üreticilere ait belgelerle ürün satmaya çalıştığını belirterek, ÇKS kaydını bilerek başkasına kullandıran üreticilerden 2 yıl süreyle kabuklu fındık alınmayacağını ve ilgililer hakkında hukuki süreç başlatılacağını duyurdu.</p>
+            <div class="source">TRT Haber · 06.11.2026 15:05</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/tmo-cks-kaydini-baskasina-kullandiran-ureticiden-findik-almayacak-962445.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Teknoloji</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="cumhurbaşkani erdoğan: trt, 62 senedir çizgisini bozmadan yoluna devam ediyor cumhurbaşkani recep tayyip erdoğan, &quot;trt gerek konvansiyonel medyada gerekse dijital alanda ilkeli ve sorumlu yayincilik anlayişiyla çizgisini hiç bozmadan tam 62 senedir istikrarli bir şekilde yoluna devam ediyor&quot; dedi. teknoloji trt haber"
+            data-category="teknoloji"
+            lang="tr"
+        >
+            
+            <p class="category-label">Teknoloji</p>
+            <h3>Cumhurbaşkanı Erdoğan: TRT, 62 senedir çizgisini bozmadan yoluna devam ediyor</h3>
+            <p>Cumhurbaşkanı Recep Tayyip Erdoğan, &quot;TRT gerek konvansiyonel medyada gerekse dijital alanda ilkeli ve sorumlu yayıncılık anlayışıyla çizgisini hiç bozmadan tam 62 senedir istikrarlı bir şekilde yoluna devam ediyor&quot; dedi.</p>
+            <div class="source">TRT Haber · 06.11.2026 14:06</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/cumhurbaskani-erdogan-trt-62-senedir-cizgisini-bozmadan-yoluna-devam-ediyor-962439.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Genel</h3><span class="category-count">5 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="sarigül ailesi soruşturmasi: 11 yeni gözalti, şişli meslek yüksekokulu&#x27;na kayyum atandi istanbul cumhuriyet başsavciliği&#x27;nin para aklama iddiasiyla yürüttüğü ve mustafa sarigül&#x27;ün aile üyelerinin de tutuklandiği soruşturmada 11 kişi daha gözaltina alindi, şişli meslek yüksekokulu&#x27;na kayyum atandi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Sarıgül ailesi soruşturması: 11 yeni gözaltı, Şişli Meslek Yüksekokulu&#x27;na kayyum atandı</h3>
+            <p>İstanbul Cumhuriyet Başsavcılığı&#x27;nın para aklama iddiasıyla yürüttüğü ve Mustafa Sarıgül&#x27;ün aile üyelerinin de tutuklandığı soruşturmada 11 kişi daha gözaltına alındı, Şişli Meslek Yüksekokulu&#x27;na kayyum atandı.</p>
+            <div class="source">BBC Türkçe · 06.11.2026 13:37</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cm86zz07qlx5o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="yeni parti ilk kurultayina hazirlaniyor: özel&#x27;den kapsamli kadro revizyonu yeni parti genel başkan özgür özel, partisinin 14-15 kasim&#x27;da yapilacak ilk olağan kurultayina hazirlaniyor. özel, kuruluş sürecinde oluşturulan geçici yönetim yapisini geride birakarak partiyi iktidar hedefine taşiyacak daha geniş ve işlevsel bir kadro oluşturmayi hedefliyor. ankara&#x27;dan ayşe sayin&#x27;in haberi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Yeni Parti ilk kurultayına hazırlanıyor: Özel&#x27;den kapsamlı kadro revizyonu</h3>
+            <p>Yeni Parti Genel Başkan Özgür Özel, partisinin 14-15 Kasım&#x27;da yapılacak ilk olağan kurultayına hazırlanıyor. Özel, kuruluş sürecinde oluşturulan geçici yönetim yapısını geride bırakarak partiyi iktidar hedefine taşıyacak daha geniş ve işlevsel bir kadro oluşturmayı hedefliyor. Ankara&#x27;dan Ayşe Sayın&#x27;ın haberi.</p>
+            <div class="source">BBC Türkçe · 06.11.2026 03:15</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c6d7q9128xqvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="trt genel müdürü sobaci: küresel düzenin merkezi hizla çözülüp dağiliyor bu yil 10&#x27;uncusu düzenlenen trt world forum&#x27;un açilişinda konuşan trt genel müdürü mehmet zahid sobaci, 1945 sonrasi kurulan küresel sistemin iflas ettiğine dikkat çekerek, &quot;bugün hiçbir ülke dünyanin yegane merkezi olduğunu iddia edemiyor. türkiye ise kaba gücün devirdiği masalari yeniden kuruyor&quot; dedi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>TRT Genel Müdürü Sobacı: Küresel düzenin merkezi hızla çözülüp dağılıyor</h3>
+            <p>Bu yıl 10&#x27;uncusu düzenlenen TRT World Forum&#x27;un açılışında konuşan TRT Genel Müdürü Mehmet Zahid Sobacı, 1945 sonrası kurulan küresel sistemin iflas ettiğine dikkat çekerek, &quot;Bugün hiçbir ülke dünyanın yegane merkezi olduğunu iddia edemiyor. Türkiye ise kaba gücün devirdiği masaları yeniden kuruyor&quot; dedi.</p>
+            <div class="source">TRT Haber · 06.11.2026 15:07</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/trt-genel-muduru-sobaci-kuresel-duzenin-merkezi-hizla-cozulup-dagiliyor-962446.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="afyon&#x27;da 8 kişiyi öldüren saldirgan yakalandi afyonkarahisar valiliği, ilde meydana gelen silahli saldirilarda sekiz kişinin hayatini kaybettiğini ve bir kişinin de yaralandiğini duyurdu. eskişehir valiliği saldirganin yakalandiğini duyurdu. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Afyon&#x27;da 8 kişiyi öldüren saldırgan yakalandı</h3>
+            <p>Afyonkarahisar Valiliği, ilde meydana gelen silahlı saldırılarda sekiz kişinin hayatını kaybettiğini ve bir kişinin de yaralandığını duyurdu. Eskişehir Valiliği saldırganın yakalandığını duyurdu.</p>
+            <div class="source">BBC Türkçe · 05.11.2026 22:31</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cm8xzzl5q98xo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="trt world forum başladi: küresel sistemin geleceği istanbul&#x27;da tartişiliyor trt world forum, 10. yilinda &quot;merkezsiz dünya: kurallar geçersiz kaldiğinda kim liderlik eder?&quot; temasiyla istanbul&#x27;da başladi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>TRT World Forum başladı: Küresel sistemin geleceği İstanbul&#x27;da tartışılıyor</h3>
+            <p>TRT World Forum, 10. yılında &quot;Merkezsiz Dünya: Kurallar Geçersiz Kaldığında Kim Liderlik Eder?&quot; temasıyla İstanbul&#x27;da başladı.</p>
+            <div class="source">TRT Haber · 06.11.2026 14:22</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/trt-world-forum-basladi-kuresel-sistemin-gelecegi-istanbulda-tartisiliyor-962441.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Spor</h3><span class="category-count">2 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="a milli futbol takimi aday kadrosu açiklandi a milli takim teknik direktörü sergen yalçin, türkiye&#x27;nin uefa uluslar a ligi’nde 12 kasim’da belçika ve 15 kasim’da fransa ile oynayacaği karşilaşmalarin aday kadrosunu açikladi. spor trt haber"
+            data-category="spor"
+            lang="tr"
+        >
+            
+            <p class="category-label">Spor</p>
+            <h3>A Milli Futbol Takımı aday kadrosu açıklandı</h3>
+            <p>A Milli Takım Teknik Direktörü Sergen Yalçın, Türkiye&#x27;nin UEFA Uluslar A Ligi’nde 12 Kasım’da Belçika ve 15 Kasım’da Fransa ile oynayacağı karşılaşmaların aday kadrosunu açıkladı.</p>
+            <div class="source">TRT Haber · 06.11.2026 14:29</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/spor/a-milli-futbol-takimi-aday-kadrosu-aciklandi-962442.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="cristiano ronaldo milli takim kariyerini noktaladi portekiz futbolunun efsane ismi cristiano ronaldo, milli takim kariyerini noktaladiğini açikladi. spor bbc türkçe"
+            data-category="spor"
+            lang="tr"
+        >
+            
+            <p class="category-label">Spor</p>
+            <h3>Cristiano Ronaldo milli takım kariyerini noktaladı</h3>
+            <p>Portekiz futbolunun efsane ismi Cristiano Ronaldo, milli takım kariyerini noktaladığını açıkladı.</p>
+            <div class="source">BBC Türkçe · 05.11.2026 17:20</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c69qzr8gn0wro?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section>
+</section>
+
+<section class="lang-panel" id="panel-en" data-lang="en" aria-label="İngilizce haberler" hidden>
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">7</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">1</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">6</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="millions in the us could face massive consequences unless mccarthy can navigate out of a debt trap he set for biden • desantis goes to washington, a place he once despised, looking for support to take on trump • opinion: for the gop to win, it must ditch trump • chris christie mulling 2024 white house bid • analysis: the fire next time has begun burning in tennessee ekonomi cnn "
+            data-category="ekonomi"
+            lang="en"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Millions in the US could face massive consequences unless McCarthy can navigate out of a debt trap he set for Biden</h3>
+            <p>• DeSantis goes to Washington, a place he once despised, looking for support to take on Trump • Opinion: For the GOP to win, it must ditch Trump • Chris Christie mulling 2024 White House bid • Analysis: The fire next time has begun burning in Tennessee</p>
+            <div class="source">CNN  · 18.04.2023 23:34</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/politics/mccarthy-biden-debt-ceiling/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">6 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="newly released video shows scene of jeremy renner&#x27;s snowplow accident newly released body camera footage shows firefighters and sheriff&#x27;s deputies rushing to help actor jeremy renner after a near-fatal snowplow accident in january. the &quot;avengers&quot; actor broke more than 30 bones and suffered other severe injuries. cnn&#x27;s chloe melas has more. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Newly released video shows scene of Jeremy Renner&#x27;s snowplow accident</h3>
+            <p>Newly released body camera footage shows firefighters and sheriff&#x27;s deputies rushing to help actor Jeremy Renner after a near-fatal snowplow accident in January. The &quot;Avengers&quot; actor broke more than 30 bones and suffered other severe injuries. CNN&#x27;s Chloe Melas has more.</p>
+            <div class="source">CNN  · 18.04.2023 17:09</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="here are the 20 specific fox broadcasts and tweets dominion says were defamatory • fox-dominion trial delay &#x27;is not unusual,&#x27; judge says • fox news&#x27; defamation battle isn&#x27;t stopping trump&#x27;s election lies dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Here are the 20 specific Fox broadcasts and tweets Dominion says were defamatory</h3>
+            <p>• Fox-Dominion trial delay &#x27;is not unusual,&#x27; judge says • Fox News&#x27; defamation battle isn&#x27;t stopping Trump&#x27;s election lies</p>
+            <div class="source">CNN  · 17.04.2023 19:01</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/17/media/dominion-fox-news-allegations/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="judge in fox news-dominion defamation trial: &#x27;the parties have resolved their case&#x27; the judge just announced in court that a settlement has been reached in the historic defamation case between fox news and dominion voting systems. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Judge in Fox News-Dominion defamation trial: &#x27;The parties have resolved their case&#x27;</h3>
+            <p>The judge just announced in court that a settlement has been reached in the historic defamation case between Fox News and Dominion Voting Systems.</p>
+            <div class="source">CNN  · 19.04.2023 11:28</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/media/fox-dominion-settlement/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="white homeowner accused of shooting a black teen who rang his doorbell turns himself in to face criminal charges • &#x27;a major part of ralph died&#x27;: aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate new york, officials say dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>White homeowner accused of shooting a Black teen who rang his doorbell turns himself in to face criminal charges</h3>
+            <p>• &#x27;A major part of Ralph died&#x27;: Aunt of teen shot after ringing wrong doorbell speaks • 20-year-old woman shot after friend turned into the wrong driveway in upstate New York, officials say</p>
+            <div class="source">CNN  · 19.04.2023 07:29</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/us/kansas-city-ralph-yarl-shooting-tuesday/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="jake gyllenhaal and jamie lee curtis spent the covid-19 lockdown together it&#x27;s sourdough bread and handstands for jake gyllenhaal and jamie lee curtis. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Jake Gyllenhaal and Jamie Lee Curtis spent the Covid-19 lockdown together</h3>
+            <p>It&#x27;s sourdough bread and handstands for Jake Gyllenhaal and Jamie Lee Curtis.</p>
+            <div class="source">CNN  · 18.04.2023 17:40</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/entertainment/jake-gyllenhaal-jamie-lee-curtis-pandemic-living/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="toddler crawls through white house fence, prompts secret service response a tiny intruder infiltrated white house grounds tuesday, prompting a swift response from the us secret service. dünya cnn "
+            data-category="dünya"
+            lang="en"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Toddler crawls through White House fence, prompts Secret Service response</h3>
+            <p>A tiny intruder infiltrated White House grounds Tuesday, prompting a swift response from the US Secret Service.</p>
+            <div class="source">CNN  · 18.04.2023 20:38</div>
+            
+            <a class="read-btn" href="https://www.cnn.com/2023/04/18/politics/white-house-toddler/index.html" target="_blank" rel="noopener">Haberi Oku (EN)</a>
+        </article>
+</div></section>
+</section>
+
+    </section>
+    
+    <section id="bulten" class="subscribe-box">
+        <h2>Günlük bülten</h2>
+        <p>Günün öne çıkan haberleri e-postana gelsin.</p>
+        <form class="subscribe-form" action="https://buttondown.com/api/emails/embed-subscribe/korhan" method="post" target="_blank">
+            <label class="sr-only" for="bd-email">E-posta adresin</label>
+            <input id="bd-email" type="email" name="email" placeholder="ornek@mail.com" autocomplete="email" required>
+            <button type="submit">Abone ol</button>
+        </form>
+        <p class="subscribe-note">Aboneliği e-postadan onaylayabilir, istediğin zaman iptal edebilirsin.</p>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>AI Haber · RSS kaynaklarından otomatik derlenir</div>
+            <div class="footer-links"><a href="https://github.com/mithdreamer/ai-news-system">GitHub</a> · Korhan ÖRS</div>
+        </div>
+    </footer>
+
+<div id="ios-install-hint" class="ios-hint" hidden>
+    Ana ekrana eklemek için Paylaş <span aria-hidden="true">⎋</span> menüsünden
+    <strong>“Ana Ekrana Ekle”</strong>yi seçin.
+    <button type="button" class="ios-hint-close" aria-label="Kapat">✕</button>
+</div>
+
+</main>
+
+</body>
+</html>

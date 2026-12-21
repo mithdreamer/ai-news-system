@@ -1,571 +1,381 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Günün Haberleri</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 1000px;
-            margin: 40px auto;
-            line-height: 1.6;
-        }
-
-        .stats-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            border: 1px solid #ddd;
-            padding: 12px 20px;
-            border-radius: 8px;
-            min-width: 140px;
-            background: #f7f7f7;
-        }
-
-        .stat-card strong {
-            display: block;
-            color: #444;
-        }
-
-        .stat-card span {
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .featured-list {
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 16px 24px;
-            background: #fafafa;
-            margin-bottom: 35px;
-        }
-
-        .featured-list li {
-            margin-bottom: 8px;
-        }
-
-        .category-title {
-            margin-top: 40px;
-            border-bottom: 2px solid #222;
-            padding-bottom: 6px;
-        }
-
-        .news-card {
-            border: 1px solid #ddd;
-            padding: 16px;
-            margin-bottom: 16px;
-            border-radius: 8px;
-        }
-
-        .news-card h3 {
-            margin-top: 0;
-        }
-
-        .source {
-            font-size: 13px;
-            color: #777;
-            margin-bottom: 8px;
-        }
-
-        a {
-            color: #0066cc;
-        }
-        .search-box {
-    margin: 25px 0;
-    }
-
-        .search-box input {
-            width: 100%;
-            padding: 12px 14px;
-            font-size: 16px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-        }
-
-            .category-filters {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-                margin: 20px 0 30px;
-            }
-
-            .category-filter-btn {
-                padding: 8px 14px;
-                border: 1px solid #ddd;
-                border-radius: 999px;
-                background: #f7f7f7;
-                cursor: pointer;
-            }
-
-            .category-filter-btn.active {
-                background: #222;
-                color: white;
-            }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#215541">
+    <meta name="description" content="Türkçe ve İngilizce haber bülteni. Gelişmeleri ve orijinal kaynakları tek yerde okuyun.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="AI Haber">
+    <title>Günün bülteni | AI Haber</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icons/favicon-32.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/news.css">
+    <script src="assets/js/news.js" defer></script>
 </head>
 <body>
 
-        <nav>
-            <a href="index.html">Güncel Haberler</a> |
-            <a href="archive.html">Arşiv</a> |
-            <a href="search.html">Arama</a>
-        </nav>
-    <h1>Günün Haberleri</h1>
-    <div class="search-box">
-    <input
-        type="text"
-        id="home-search-input"
-        placeholder="Güncel haberlerde ara..."
-    >
-</div>
-
-<div class="category-filters">
-    <button class="category-filter-btn active" data-category="all">Tümü</button>
-    <button class="category-filter-btn" data-category="ekonomi">Ekonomi</button>
-    <button class="category-filter-btn" data-category="teknoloji">Teknoloji</button>
-    <button class="category-filter-btn" data-category="dünya">Dünya</button>
-    <button class="category-filter-btn" data-category="gümrük">Gümrük</button>
-    <button class="category-filter-btn" data-category="genel">Genel</button>
-</div>
-
-
-    <div class="stats-grid">
-
-        <div class="stat-card">
-            <strong>toplam_haber</strong>
-            <span>20</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>genel</strong>
-            <span>8</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>dünya</strong>
-            <span>10</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>ekonomi</strong>
-            <span>2</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>generated_at</strong>
-            <span>2026-07-30 07:36</span>
-        </div>
-
+<a class="skip-link" href="#content">İçeriğe geç</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AI Haber</a>
+        <nav class="nav-links" aria-label="Ana menü"><a href="index.html" class="active" aria-current="page">Güncel</a><a href="archive.html">Arşiv</a><a href="search.html">Arama</a></nav>
+        <button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button>
     </div>
+</header>
 
-    <h2>🔥 Öne Çıkan Haberler</h2>
-    <ul class="featured-list">
+<nav class="tab-bar" aria-label="Alt menü"><a href="index.html" class="active" aria-current="page"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Güncel</span></a><a href="archive.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M10 12.5h4"/></svg><span>Arşiv</span></a><a href="search.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span>Arama</span></a></nav>
 
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cd7w7pg8g71o?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Balıkesir, Muğla ve Antalya'da orman yangıları sürüyor</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cj4keerzgn0o?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Irak'taki Şii milisler hakkında neler biliniyor?</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cdx71e1g114o?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Avrupa'da yangınlar: Girit'te üç itfaiye eri hayatını kaybetti</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/c1e106211nno?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>CHP'de 'üçüncü yolcular' bildiri hazırlığında</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/gundem/bakan-yumakli-orman-yanginlarindaki-son-durumu-acikladi-952577.html" target="_blank">
-                <strong>Bakan Yumaklı, orman yangınlarındaki son durumu açıkladı</strong>
-            </a>
-        </li>
-
-    </ul>
-
-    <h2 class="category-title">GENEL</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            balıkesir, muğla ve antalya'da orman yangıları sürüyor
-            tarım ve orman bakanı i̇brahim yumaklı, yumaklı, muğla'nın seydikemer ilçesi, antalya'nın kaş ve kumluca ilçeleri, balıkesir'in edremit, altınoluk ve gömeç ilçeleri ile çanakkale'nin ayvacık ilçesindeki yangınların büyük ölçüde kontrol altına alındığını söyledi.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Balıkesir, Muğla ve Antalya'da orman yangıları sürüyor</h3>
-                    <p>Tarım ve Orman Bakanı İbrahim Yumaklı, Yumaklı, Muğla'nın Seydikemer ilçesi, Antalya'nın Kaş ve Kumluca ilçeleri, Balıkesir'in Edremit, Altınoluk ve Gömeç ilçeleri ile Çanakkale'nin Ayvacık ilçesindeki yangınların büyük ölçüde kontrol altına alındığını söyledi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cd7w7pg8g71o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            bakan yumaklı, orman yangınlarındaki son durumu açıkladı
-            tarım ve orman bakanı i̇brahim yumaklı, "balıkesir edremit, çanakkale ayvacık, antalya kumluca olmak üzere 3 yangın daha tamamen kontrol altına alındı" dedi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Bakan Yumaklı, orman yangınlarındaki son durumu açıkladı</h3>
-                    <p>Tarım ve Orman Bakanı İbrahim Yumaklı, "Balıkesir Edremit, Çanakkale Ayvacık, Antalya Kumluca olmak üzere 3 yangın daha tamamen kontrol altına alındı" dedi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/bakan-yumakli-orman-yanginlarindaki-son-durumu-acikladi-952577.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            meb'in son yönetmeliğiyle okul öncesi eğitimde ve ilkokullarda neler değişecek?
-            milli eğitim bakanlığı'nın okul öncesi eğitim ve i̇lköğretim kurumları yönetmeliği'nde yaptığı değişiklikler 28 temmuz'da resmi gazete'de yayımlanarak yürürlüğe girdi.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>MEB'in son yönetmeliğiyle okul öncesi eğitimde ve ilkokullarda neler değişecek?</h3>
-                    <p>Milli Eğitim Bakanlığı'nın Okul Öncesi Eğitim ve İlköğretim Kurumları Yönetmeliği'nde yaptığı değişiklikler 28 Temmuz'da Resmi Gazete'de yayımlanarak yürürlüğe girdi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cn9nyxwjnnjo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            etimesgut belediye başkanı erdal beşikçioğlu dahil 52 kişi gözaltına alındı
-            ankara cumhuriyet başsavcılığı tarafından yürütülen soruşturma kapsamında etimesgut belediye başkanı erdal beşikçioğlu'nun da yer aldığı 55 kişi hakkında gözaltı kararı verildi.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Etimesgut Belediye Başkanı Erdal Beşikçioğlu dahil 52 kişi gözaltına alındı</h3>
-                    <p>Ankara Cumhuriyet Başsavcılığı tarafından yürütülen soruşturma kapsamında Etimesgut Belediye Başkanı Erdal Beşikçioğlu'nun da yer aldığı 55 kişi hakkında gözaltı kararı verildi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cq5630yz169o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            davutoğlu, gelecek partisi'ni feshettiklerini açıkladı
-            ahmet davutoğlu, genel başkanı olduğu gelecek partisi'nin siyasi faaliyetlerini sonlandırma kararı aldıklarını açıkladı. davutoğlu kararı "ahlaki bir mesafe koyma kararı" olarak niteledi.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Davutoğlu, Gelecek Partisi'ni feshettiklerini açıkladı</h3>
-                    <p>Ahmet Davutoğlu, genel başkanı olduğu Gelecek Partisi'nin siyasi faaliyetlerini sonlandırma kararı aldıklarını açıkladı. Davutoğlu kararı "ahlaki bir mesafe koyma kararı" olarak niteledi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cy07w8dey5no?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            gülistan doku soruşturmasında 8 şüpheli adliyeye sevk edildi
-            tunceli'de 5 ocak 2020'den beri haber alınamayan üniversite öğrencisi gülistan doku ile ilgili soruşturma kapsamında gözaltına alınan 18 şüpheliden 8'i adliyeye sevk edildi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Gülistan Doku soruşturmasında 8 şüpheli adliyeye sevk edildi</h3>
-                    <p>Tunceli'de 5 Ocak 2020'den beri haber alınamayan üniversite öğrencisi Gülistan Doku ile ilgili soruşturma kapsamında gözaltına alınan 18 şüpheliden 8'i adliyeye sevk edildi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/gulistan-doku-sorusturmasinda-8-supheli-adliyeye-sevk-edildi-952573.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            hindistan'ın kuzeydoğusundaki sellerde can kaybı 78'e yükseldi
-            hindistan'ın kuzeydoğusundaki assam eyaletinde meydana gelen sellerde hayatını kaybedenlerin sayısı 78'e çıktı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Hindistan'ın kuzeydoğusundaki sellerde can kaybı 78'e yükseldi</h3>
-                    <p>Hindistan'ın kuzeydoğusundaki Assam eyaletinde meydana gelen sellerde hayatını kaybedenlerin sayısı 78'e çıktı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/hindistanin-kuzeydogusundaki-sellerde-can-kaybi-78e-yukseldi-952571.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            altın güne nasıl başladı?
-            gram altın, güne düşüşle başlamasının ardından 6 bin 156 liradan işlem görüyor. çeyrek altın 10 bin 108 liradan, cumhuriyet altını 40 bin 274 liradan satılıyor.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Altın güne nasıl başladı?</h3>
-                    <p>Gram altın, güne düşüşle başlamasının ardından 6 bin 156 liradan işlem görüyor. Çeyrek altın 10 bin 108 liradan, cumhuriyet altını 40 bin 274 liradan satılıyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/altin-gune-nasil-basladi-952570.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">DÜNYA</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            irak'taki şii milisler hakkında neler biliniyor?
-            irak, i̇ran savaşında hem i̇ran hem de abd tarafının saldırılar düzenlediği ülke olmasıyla sıradışı bir konuma sahip. son olarak suudi ve amerikan güçlerinin irak'taki i̇ran destekli milisleri hedef alması dikkatleri bu gruplara çekti.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Irak'taki Şii milisler hakkında neler biliniyor?</h3>
-                    <p>Irak, İran savaşında hem İran hem de ABD tarafının saldırılar düzenlediği ülke olmasıyla sıradışı bir konuma sahip. Son olarak Suudi ve Amerikan güçlerinin Irak'taki İran destekli milisleri hedef alması dikkatleri bu gruplara çekti.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cj4keerzgn0o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            avrupa'da yangınlar: girit'te üç itfaiye eri hayatını kaybetti
-            girit'te etkili olan bir orman yangınına müdahale ederken mahsur kalan üç yunan itfaiyeci hayatını kaybetti.fransa ve i̇spanya'da ise bu yazın dördüncü sıcak hava dalgası başladı. i̇ki ülkede de itfaiyeciler kısa süre önce kontrol altına alınan büyük yangınların yeniden alevlenmesini önlemeye çalışıyor.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Avrupa'da yangınlar: Girit'te üç itfaiye eri hayatını kaybetti</h3>
-                    <p>Girit'te etkili olan bir orman yangınına müdahale ederken mahsur kalan üç Yunan itfaiyeci hayatını kaybetti.Fransa ve İspanya'da ise bu yazın dördüncü sıcak hava dalgası başladı. İki ülkede de itfaiyeciler kısa süre önce kontrol altına alınan büyük yangınların yeniden alevlenmesini önlemeye çalışıyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cdx71e1g114o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            chp'de 'üçüncü yolcular' bildiri hazırlığında
-            özgür özel ve ekibinin ayrılarak yeni parti'yi kurmasına karşın, chp içindeki çalkantı sürüyor. partide kalan 44 milletvekili içinde kendilerini "ne özgürcü ne kemalci" olarak tanımlayan ve kulislerde "üçüncü yolcular" diye anılan grubun, partinin en kısa sürede olağan kurultayını gerçekleştirmesi talebiyle ortak bir bildiri açıklama hazırlığında olduğu öğrenildi.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>CHP'de 'üçüncü yolcular' bildiri hazırlığında</h3>
-                    <p>Özgür Özel ve ekibinin ayrılarak Yeni Parti'yi kurmasına karşın, CHP içindeki çalkantı sürüyor. Partide kalan 44 milletvekili içinde kendilerini "Ne Özgürcü ne Kemalci" olarak tanımlayan ve kulislerde "üçüncü yolcular" diye anılan grubun, partinin en kısa sürede olağan kurultayını gerçekleştirmesi talebiyle ortak bir bildiri açıklama hazırlığında olduğu öğrenildi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c1e106211nno?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            suudi arabistan'ın abd-i̇ran savaşındaki ikilemi
-            krallık, caydırıcı bir önlem olarak misilleme yapmaya devam etmek ya da durumu yatıştırmaya çalışmak arasında bir seçimle karşı karşıya.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Suudi Arabistan'ın ABD-İran savaşındaki ikilemi</h3>
-                    <p>Krallık, caydırıcı bir önlem olarak misilleme yapmaya devam etmek ya da durumu yatıştırmaya çalışmak arasında bir seçimle karşı karşıya.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c74gwz8ywx1o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇ki yaşından önce şeker tüketimini sınırlamak beyin sağlığını iyileştirebilir
-            yapılan bir çalışma, erken yaşlarda daha az şeker tüketmenin uzun vadeli beyin sağlığı için iyi olduğunu öne sürüyor, ancak kanıtlar kesin değil.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>İki yaşından önce şeker tüketimini sınırlamak beyin sağlığını iyileştirebilir</h3>
-                    <p>Yapılan bir çalışma, erken yaşlarda daha az şeker tüketmenin uzun vadeli beyin sağlığı için iyi olduğunu öne sürüyor, ancak kanıtlar kesin değil.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/crmrvernge2o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            abd i̇ran'a karşı 'sert' saldırılar başlattı
-            donald trump'ın 29 temmuz'da misilleme yapacaklarını açıklamasından saatler sonra abd i̇ran'a karşı yeniden saldırılara başladı. abd başkanı, beyaz saray'da basın mensuplarına yaptığı açıklamada, "onları çok sert vuracağız çünkü vurma sırası şimdi bizde" dedi.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>ABD İran'a karşı 'sert' saldırılar başlattı</h3>
-                    <p>Donald Trump'ın 29 Temmuz'da misilleme yapacaklarını açıklamasından saatler sonra ABD İran'a karşı yeniden saldırılara başladı. ABD Başkanı, Beyaz Saray'da basın mensuplarına yaptığı açıklamada, "Onları çok sert vuracağız çünkü vurma sırası şimdi bizde" dedi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cvgvp3e2dgeo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            fransa'da bir evde beş bebeğe ait kalıntılar bulundu
-            fransa'nın güneydoğusundaki orange kentinde polisin bir apartman dairesinde yaptığı aramada, karton kutular içinde beş yeni doğmuş bebeğe ait olduğu değerlendirilen kemik kalıntıları tespit edildi.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Fransa'da bir evde beş bebeğe ait kalıntılar bulundu</h3>
-                    <p>Fransa'nın güneydoğusundaki Orange kentinde polisin bir apartman dairesinde yaptığı aramada, karton kutular içinde beş yeni doğmuş bebeğe ait olduğu değerlendirilen kemik kalıntıları tespit edildi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/fransada-bir-evde-bes-bebege-ait-kalintilar-bulundu-952576.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇şsizlik haziranda azaldı
-            türkiye'de işsizlik oranı, haziranda bir önceki aya göre 0,5 puan azalarak yüzde 7,6 oldu
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>İşsizlik haziranda azaldı</h3>
-                    <p>Türkiye'de işsizlik oranı, haziranda bir önceki aya göre 0,5 puan azalarak yüzde 7,6 oldu</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/issizlik-haziranda-azaldi-952575.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇ran: abd'nin müdahaleleri sürdüğü sürece hürmüz boğazı yeniden açılmayacak
-            i̇ran devrim muhafızları ordusu, abd'nin "tehditleri ve bölgesel deniz trafiğine müdahaleleri sürdüğü sürece" hürmüz boğazı'nın yeniden açılmayacağını bildirdi.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>İran: ABD'nin müdahaleleri sürdüğü sürece Hürmüz Boğazı yeniden açılmayacak</h3>
-                    <p>İran Devrim Muhafızları Ordusu, ABD'nin "tehditleri ve bölgesel deniz trafiğine müdahaleleri sürdüğü sürece" Hürmüz Boğazı'nın yeniden açılmayacağını bildirdi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/iran-abdnin-mudahaleleri-surdugu-surece-hurmuz-bogazi-yeniden-acilmayacak-952574.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            abd'nin i̇ran'daki keşm adası'na düzenlediği saldırıda biri çocuk 3 kişi öldü
-            i̇ran'ın hürmüz boğazı yakınındaki keşm adası'na abd tarafından düzenlenen saldırıda aynı aileden biri çocuk 3 kişinin hayatını kaybettiği, 2 çocuğun ise yaralandığı belirtildi.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>ABD'nin İran'daki Keşm Adası'na düzenlediği saldırıda biri çocuk 3 kişi öldü</h3>
-                    <p>İran'ın Hürmüz Boğazı yakınındaki Keşm Adası'na ABD tarafından düzenlenen saldırıda aynı aileden biri çocuk 3 kişinin hayatını kaybettiği, 2 çocuğun ise yaralandığı belirtildi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/abdnin-irandaki-kesm-adasina-duzenledigi-saldirida-biri-cocuk-3-kisi-oldu-952569.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">EKONOMI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            yasa dışı şans oyunları reklamları yasak kapsamına alınıyor
-            ticaret bakanlığınca yasa dışı şans oyunları, bahis ve kumar reklamlarının yanı sıra falcı, medyum ve astrolog gibi kişilerce sunulan hizmetlerin reklamları da 1 ağustos 2026 itibarıyla yasak kapsamına alınıyor.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Yasa dışı şans oyunları reklamları yasak kapsamına alınıyor</h3>
-                    <p>Ticaret Bakanlığınca yasa dışı şans oyunları, bahis ve kumar reklamlarının yanı sıra falcı, medyum ve astrolog gibi kişilerce sunulan hizmetlerin reklamları da 1 Ağustos 2026 itibarıyla yasak kapsamına alınıyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/yasa-disi-sans-oyunlari-reklamlari-yasak-kapsamina-aliniyor-952572.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            brent petrol 89,50 dolar seviyesinde
-            brent petrolün varili, uluslararası piyasalarda 89,50 dolardan işlem görüyor.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Brent petrol 89,50 dolar seviyesinde</h3>
-                    <p>Brent petrolün varili, uluslararası piyasalarda 89,50 dolardan işlem görüyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/brent-petrol-8950-dolar-seviyesinde-952579.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-        <script>
-            const homeSearchInput = document.querySelector("#home-search-input");
-            const newsCards = document.querySelectorAll(".news-card");
-            const categoryButtons = document.querySelectorAll(".category-filter-btn");
-
-            let selectedCategory = "all";
-
-            function filterNews() {
-                const query = homeSearchInput.value.toLowerCase();
-
-                newsCards.forEach(function (card) {
-                    const text = card.dataset.search || "";
-                    const category = card.dataset.category || "genel";
-
-                    const matchesSearch = text.includes(query);
-                    const matchesCategory =
-                        selectedCategory === "all" || category === selectedCategory;
-
-                    if (matchesSearch && matchesCategory) {
-                        card.style.display = "block";
-                    } else {
-                        card.style.display = "none";
-                    }
-                });
-            }
-
-            homeSearchInput.addEventListener("input", filterNews);
-
-            categoryButtons.forEach(function (button) {
-                button.addEventListener("click", function () {
-                    categoryButtons.forEach(function (btn) {
-                        btn.classList.remove("active");
-                    });
-
-                    button.classList.add("active");
-                    selectedCategory = button.dataset.category;
-
-                    filterNews();
-                });
-            });
-        </script>
-
-    </body>
-    </html>
+<main id="content" class="site-wrapper" tabindex="-1">
+    <header class="hero">
+        <div><p class="hero-date">HABER BÜLTENİ</p><h1>Günün bülteni</h1></div>
+        <div class="edition-meta"><time datetime="2026-07-30">30 Temmuz 2026</time><span>20 haber</span><a class="edition-subscribe" href="#bulten">Bültene abone ol</a></div>
+    </header>
     
+    
+<section class="edition-stories" data-brief-lang="tr" aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Genel</p>
+            <h2 lang="tr">Balıkesir, Muğla ve Antalya&#x27;da orman yangıları sürüyor</h2>
+            <p lang="tr">Tarım ve Orman Bakanı İbrahim Yumaklı, Yumaklı, Muğla&#x27;nın Seydikemer ilçesi, Antalya&#x27;nın Kaş ve Kumluca ilçeleri, Balıkesir&#x27;in Edremit, Altınoluk ve Gömeç ilçeleri ile Çanakkale&#x27;nin Ayvacık ilçesindeki yangınların büyük ölçüde kontrol altına alındığını söyledi.</p>
+            <div class="card-footer"><span class="source">BBC Türkçe · 30.07.2026 09:58</span>
+            <a class="read-link" href="https://www.bbc.com/turkce/articles/cd7w7pg8g71o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/cj4keerzgn0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Irak&#x27;taki Şii milisler hakkında neler biliniyor?</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/cdx71e1g114o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Avrupa&#x27;da yangınlar: Girit&#x27;te üç itfaiye eri hayatını kaybetti</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/c1e106211nno?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">CHP&#x27;de &#x27;üçüncü yolcular&#x27; bildiri hazırlığında</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/gundem/bakan-yumakli-orman-yanginlarindaki-son-durumu-acikladi-952577.html" target="_blank" rel="noopener">Bakan Yumaklı, orman yangınlarındaki son durumu açıkladı</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+    <section class="feed-tools" aria-labelledby="feed-title">
+        <h2 id="feed-title">Haber akışı</h2>
+        <div class="search-box">
+            <span class="search-icon" aria-hidden="true">Ara</span>
+            <label class="sr-only" for="home-search-input">Bu bültende ara</label>
+            <input type="search" id="home-search-input" placeholder="Bu bültende ara">
+        </div>
+        
+<section class="lang-panel" id="panel-tr" data-lang="tr" aria-label="Türkçe haberler">
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">19</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">8</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="genel">Genel <span class="count">7</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">4</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">8 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="irak&#x27;taki şii milisler hakkinda neler biliniyor? irak, iran savaşinda hem iran hem de abd tarafinin saldirilar düzenlediği ülke olmasiyla siradişi bir konuma sahip. son olarak suudi ve amerikan güçlerinin irak&#x27;taki iran destekli milisleri hedef almasi dikkatleri bu gruplara çekti. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Irak&#x27;taki Şii milisler hakkında neler biliniyor?</h3>
+            <p>Irak, İran savaşında hem İran hem de ABD tarafının saldırılar düzenlediği ülke olmasıyla sıradışı bir konuma sahip. Son olarak Suudi ve Amerikan güçlerinin Irak&#x27;taki İran destekli milisleri hedef alması dikkatleri bu gruplara çekti.</p>
+            <div class="source">BBC Türkçe · 30.07.2026 06:24</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cj4keerzgn0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="avrupa&#x27;da yanginlar: girit&#x27;te üç itfaiye eri hayatini kaybetti girit&#x27;te etkili olan bir orman yanginina müdahale ederken mahsur kalan üç yunan itfaiyeci hayatini kaybetti.fransa ve ispanya&#x27;da ise bu yazin dördüncü sicak hava dalgasi başladi. iki ülkede de itfaiyeciler kisa süre önce kontrol altina alinan büyük yanginlarin yeniden alevlenmesini önlemeye çalişiyor. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Avrupa&#x27;da yangınlar: Girit&#x27;te üç itfaiye eri hayatını kaybetti</h3>
+            <p>Girit&#x27;te etkili olan bir orman yangınına müdahale ederken mahsur kalan üç Yunan itfaiyeci hayatını kaybetti.Fransa ve İspanya&#x27;da ise bu yazın dördüncü sıcak hava dalgası başladı. İki ülkede de itfaiyeciler kısa süre önce kontrol altına alınan büyük yangınların yeniden alevlenmesini önlemeye çalışıyor.</p>
+            <div class="source">BBC Türkçe · 30.07.2026 07:25</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cdx71e1g114o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="suudi arabistan&#x27;in abd-iran savaşindaki ikilemi krallik, caydirici bir önlem olarak misilleme yapmaya devam etmek ya da durumu yatiştirmaya çalişmak arasinda bir seçimle karşi karşiya. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Suudi Arabistan&#x27;ın ABD-İran savaşındaki ikilemi</h3>
+            <p>Krallık, caydırıcı bir önlem olarak misilleme yapmaya devam etmek ya da durumu yatıştırmaya çalışmak arasında bir seçimle karşı karşıya.</p>
+            <div class="source">BBC Türkçe · 30.07.2026 06:22</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c74gwz8ywx1o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="abd iran&#x27;a karşi &#x27;sert&#x27; saldirilar başlatti donald trump&#x27;in 29 temmuz&#x27;da misilleme yapacaklarini açiklamasindan saatler sonra abd iran&#x27;a karşi yeniden saldirilara başladi. abd başkani, beyaz saray&#x27;da basin mensuplarina yaptiği açiklamada, &quot;onlari çok sert vuracağiz çünkü vurma sirasi şimdi bizde&quot; dedi. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>ABD İran&#x27;a karşı &#x27;sert&#x27; saldırılar başlattı</h3>
+            <p>Donald Trump&#x27;ın 29 Temmuz&#x27;da misilleme yapacaklarını açıklamasından saatler sonra ABD İran&#x27;a karşı yeniden saldırılara başladı. ABD Başkanı, Beyaz Saray&#x27;da basın mensuplarına yaptığı açıklamada, &quot;Onları çok sert vuracağız çünkü vurma sırası şimdi bizde&quot; dedi.</p>
+            <div class="source">BBC Türkçe · 30.07.2026 05:23</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cvgvp3e2dgeo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="fransa&#x27;da bir evde beş bebeğe ait kalintilar bulundu fransa&#x27;nin güneydoğusundaki orange kentinde polisin bir apartman dairesinde yaptiği aramada, karton kutular içinde beş yeni doğmuş bebeğe ait olduğu değerlendirilen kemik kalintilari tespit edildi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Fransa&#x27;da bir evde beş bebeğe ait kalıntılar bulundu</h3>
+            <p>Fransa&#x27;nın güneydoğusundaki Orange kentinde polisin bir apartman dairesinde yaptığı aramada, karton kutular içinde beş yeni doğmuş bebeğe ait olduğu değerlendirilen kemik kalıntıları tespit edildi.</p>
+            <div class="source">TRT Haber · 30.07.2026 10:13</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/fransada-bir-evde-bes-bebege-ait-kalintilar-bulundu-952576.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="iran: abd&#x27;nin müdahaleleri sürdüğü sürece hürmüz boğazi yeniden açilmayacak iran devrim muhafizlari ordusu, abd&#x27;nin &quot;tehditleri ve bölgesel deniz trafiğine müdahaleleri sürdüğü sürece&quot; hürmüz boğazi&#x27;nin yeniden açilmayacağini bildirdi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>İran: ABD&#x27;nin müdahaleleri sürdüğü sürece Hürmüz Boğazı yeniden açılmayacak</h3>
+            <p>İran Devrim Muhafızları Ordusu, ABD&#x27;nin &quot;tehditleri ve bölgesel deniz trafiğine müdahaleleri sürdüğü sürece&quot; Hürmüz Boğazı&#x27;nın yeniden açılmayacağını bildirdi.</p>
+            <div class="source">TRT Haber · 30.07.2026 09:59</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/iran-abdnin-mudahaleleri-surdugu-surece-hurmuz-bogazi-yeniden-acilmayacak-952574.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="hindistan&#x27;in kuzeydoğusundaki sellerde can kaybi 78&#x27;e yükseldi hindistan&#x27;in kuzeydoğusundaki assam eyaletinde meydana gelen sellerde hayatini kaybedenlerin sayisi 78&#x27;e çikti. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Hindistan&#x27;ın kuzeydoğusundaki sellerde can kaybı 78&#x27;e yükseldi</h3>
+            <p>Hindistan&#x27;ın kuzeydoğusundaki Assam eyaletinde meydana gelen sellerde hayatını kaybedenlerin sayısı 78&#x27;e çıktı.</p>
+            <div class="source">TRT Haber · 30.07.2026 09:46</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/hindistanin-kuzeydogusundaki-sellerde-can-kaybi-78e-yukseldi-952571.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="abd&#x27;nin iran&#x27;daki keşm adasi&#x27;na düzenlediği saldirida biri çocuk 3 kişi öldü iran&#x27;in hürmüz boğazi yakinindaki keşm adasi&#x27;na abd tarafindan düzenlenen saldirida ayni aileden biri çocuk 3 kişinin hayatini kaybettiği, 2 çocuğun ise yaralandiği belirtildi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>ABD&#x27;nin İran&#x27;daki Keşm Adası&#x27;na düzenlediği saldırıda biri çocuk 3 kişi öldü</h3>
+            <p>İran&#x27;ın Hürmüz Boğazı yakınındaki Keşm Adası&#x27;na ABD tarafından düzenlenen saldırıda aynı aileden biri çocuk 3 kişinin hayatını kaybettiği, 2 çocuğun ise yaralandığı belirtildi.</p>
+            <div class="source">TRT Haber · 30.07.2026 09:31</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/abdnin-irandaki-kesm-adasina-duzenledigi-saldirida-biri-cocuk-3-kisi-oldu-952569.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Genel</h3><span class="category-count">7 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="chp&#x27;de &#x27;üçüncü yolcular&#x27; bildiri hazirliğinda özgür özel ve ekibinin ayrilarak yeni parti&#x27;yi kurmasina karşin, chp içindeki çalkanti sürüyor. partide kalan 44 milletvekili içinde kendilerini &quot;ne özgürcü ne kemalci&quot; olarak tanimlayan ve kulislerde &quot;üçüncü yolcular&quot; diye anilan grubun, partinin en kisa sürede olağan kurultayini gerçekleştirmesi talebiyle ortak bir bildiri açiklama hazirliğinda olduğu öğrenildi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>CHP&#x27;de &#x27;üçüncü yolcular&#x27; bildiri hazırlığında</h3>
+            <p>Özgür Özel ve ekibinin ayrılarak Yeni Parti&#x27;yi kurmasına karşın, CHP içindeki çalkantı sürüyor. Partide kalan 44 milletvekili içinde kendilerini &quot;Ne Özgürcü ne Kemalci&quot; olarak tanımlayan ve kulislerde &quot;üçüncü yolcular&quot; diye anılan grubun, partinin en kısa sürede olağan kurultayını gerçekleştirmesi talebiyle ortak bir bildiri açıklama hazırlığında olduğu öğrenildi.</p>
+            <div class="source">BBC Türkçe · 30.07.2026 07:22</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c1e106211nno?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="bakan yumakli, orman yanginlarindaki son durumu açikladi tarim ve orman bakani ibrahim yumakli, &quot;balikesir edremit, çanakkale ayvacik, antalya kumluca olmak üzere 3 yangin daha tamamen kontrol altina alindi&quot; dedi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Bakan Yumaklı, orman yangınlarındaki son durumu açıkladı</h3>
+            <p>Tarım ve Orman Bakanı İbrahim Yumaklı, &quot;Balıkesir Edremit, Çanakkale Ayvacık, Antalya Kumluca olmak üzere 3 yangın daha tamamen kontrol altına alındı&quot; dedi.</p>
+            <div class="source">TRT Haber · 30.07.2026 10:18</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/bakan-yumakli-orman-yanginlarindaki-son-durumu-acikladi-952577.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="meb&#x27;in son yönetmeliğiyle okul öncesi eğitimde ve ilkokullarda neler değişecek? milli eğitim bakanliği&#x27;nin okul öncesi eğitim ve ilköğretim kurumlari yönetmeliği&#x27;nde yaptiği değişiklikler 28 temmuz&#x27;da resmi gazete&#x27;de yayimlanarak yürürlüğe girdi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>MEB&#x27;in son yönetmeliğiyle okul öncesi eğitimde ve ilkokullarda neler değişecek?</h3>
+            <p>Milli Eğitim Bakanlığı&#x27;nın Okul Öncesi Eğitim ve İlköğretim Kurumları Yönetmeliği&#x27;nde yaptığı değişiklikler 28 Temmuz&#x27;da Resmi Gazete&#x27;de yayımlanarak yürürlüğe girdi.</p>
+            <div class="source">BBC Türkçe · 30.07.2026 07:19</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cn9nyxwjnnjo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="iki yaşindan önce şeker tüketimini sinirlamak beyin sağliğini iyileştirebilir yapilan bir çalişma, erken yaşlarda daha az şeker tüketmenin uzun vadeli beyin sağliği için iyi olduğunu öne sürüyor, ancak kanitlar kesin değil. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>İki yaşından önce şeker tüketimini sınırlamak beyin sağlığını iyileştirebilir</h3>
+            <p>Yapılan bir çalışma, erken yaşlarda daha az şeker tüketmenin uzun vadeli beyin sağlığı için iyi olduğunu öne sürüyor, ancak kanıtlar kesin değil.</p>
+            <div class="source">BBC Türkçe · 30.07.2026 07:02</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/crmrvernge2o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="etimesgut belediye başkani erdal beşikçioğlu dahil 52 kişi gözaltina alindi ankara cumhuriyet başsavciliği tarafindan yürütülen soruşturma kapsaminda etimesgut belediye başkani erdal beşikçioğlu&#x27;nun da yer aldiği 55 kişi hakkinda gözalti karari verildi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Etimesgut Belediye Başkanı Erdal Beşikçioğlu dahil 52 kişi gözaltına alındı</h3>
+            <p>Ankara Cumhuriyet Başsavcılığı tarafından yürütülen soruşturma kapsamında Etimesgut Belediye Başkanı Erdal Beşikçioğlu&#x27;nun da yer aldığı 55 kişi hakkında gözaltı kararı verildi.</p>
+            <div class="source">BBC Türkçe · 30.07.2026 09:29</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cq5630yz169o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="davutoğlu, gelecek partisi&#x27;ni feshettiklerini açikladi ahmet davutoğlu, genel başkani olduğu gelecek partisi&#x27;nin siyasi faaliyetlerini sonlandirma karari aldiklarini açikladi. davutoğlu karari &quot;ahlaki bir mesafe koyma karari&quot; olarak niteledi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Davutoğlu, Gelecek Partisi&#x27;ni feshettiklerini açıkladı</h3>
+            <p>Ahmet Davutoğlu, genel başkanı olduğu Gelecek Partisi&#x27;nin siyasi faaliyetlerini sonlandırma kararı aldıklarını açıkladı. Davutoğlu kararı &quot;ahlaki bir mesafe koyma kararı&quot; olarak niteledi.</p>
+            <div class="source">BBC Türkçe · 30.07.2026 00:30</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cy07w8dey5no?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="gülistan doku soruşturmasinda 8 şüpheli adliyeye sevk edildi tunceli&#x27;de 5 ocak 2020&#x27;den beri haber alinamayan üniversite öğrencisi gülistan doku ile ilgili soruşturma kapsaminda gözaltina alinan 18 şüpheliden 8&#x27;i adliyeye sevk edildi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Gülistan Doku soruşturmasında 8 şüpheli adliyeye sevk edildi</h3>
+            <p>Tunceli&#x27;de 5 Ocak 2020&#x27;den beri haber alınamayan üniversite öğrencisi Gülistan Doku ile ilgili soruşturma kapsamında gözaltına alınan 18 şüpheliden 8&#x27;i adliyeye sevk edildi.</p>
+            <div class="source">TRT Haber · 30.07.2026 09:57</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/gulistan-doku-sorusturmasinda-8-supheli-adliyeye-sevk-edildi-952573.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">4 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="yasa dişi şans oyunlari reklamlari yasak kapsamina aliniyor ticaret bakanliğinca yasa dişi şans oyunlari, bahis ve kumar reklamlarinin yani sira falci, medyum ve astrolog gibi kişilerce sunulan hizmetlerin reklamlari da 1 ağustos 2026 itibariyla yasak kapsamina aliniyor. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Yasa dışı şans oyunları reklamları yasak kapsamına alınıyor</h3>
+            <p>Ticaret Bakanlığınca yasa dışı şans oyunları, bahis ve kumar reklamlarının yanı sıra falcı, medyum ve astrolog gibi kişilerce sunulan hizmetlerin reklamları da 1 Ağustos 2026 itibarıyla yasak kapsamına alınıyor.</p>
+            <div class="source">TRT Haber · 30.07.2026 09:51</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/yasa-disi-sans-oyunlari-reklamlari-yasak-kapsamina-aliniyor-952572.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="brent petrol 89,50 dolar seviyesinde brent petrolün varili, uluslararasi piyasalarda 89,50 dolardan işlem görüyor. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Brent petrol 89,50 dolar seviyesinde</h3>
+            <p>Brent petrolün varili, uluslararası piyasalarda 89,50 dolardan işlem görüyor.</p>
+            <div class="source">TRT Haber · 30.07.2026 10:06</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/brent-petrol-8950-dolar-seviyesinde-952579.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="işsizlik haziranda azaldi türkiye&#x27;de işsizlik orani, haziranda bir önceki aya göre 0,5 puan azalarak yüzde 7,6 oldu ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>İşsizlik haziranda azaldı</h3>
+            <p>Türkiye&#x27;de işsizlik oranı, haziranda bir önceki aya göre 0,5 puan azalarak yüzde 7,6 oldu</p>
+            <div class="source">TRT Haber · 30.07.2026 10:04</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/issizlik-haziranda-azaldi-952575.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="altin güne nasil başladi? gram altin, güne düşüşle başlamasinin ardindan 6 bin 156 liradan işlem görüyor. çeyrek altin 10 bin 108 liradan, cumhuriyet altini 40 bin 274 liradan satiliyor. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Altın güne nasıl başladı?</h3>
+            <p>Gram altın, güne düşüşle başlamasının ardından 6 bin 156 liradan işlem görüyor. Çeyrek altın 10 bin 108 liradan, cumhuriyet altını 40 bin 274 liradan satılıyor.</p>
+            <div class="source">TRT Haber · 30.07.2026 09:33</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/altin-gune-nasil-basladi-952570.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section>
+</section>
+
+    </section>
+    
+    <section id="bulten" class="subscribe-box">
+        <h2>Günlük bülten</h2>
+        <p>Günün öne çıkan haberleri e-postana gelsin.</p>
+        <form class="subscribe-form" action="https://buttondown.com/api/emails/embed-subscribe/korhan" method="post" target="_blank">
+            <label class="sr-only" for="bd-email">E-posta adresin</label>
+            <input id="bd-email" type="email" name="email" placeholder="ornek@mail.com" autocomplete="email" required>
+            <button type="submit">Abone ol</button>
+        </form>
+        <p class="subscribe-note">Aboneliği e-postadan onaylayabilir, istediğin zaman iptal edebilirsin.</p>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>AI Haber · RSS kaynaklarından otomatik derlenir</div>
+            <div class="footer-links"><a href="https://github.com/mithdreamer/ai-news-system">GitHub</a> · Korhan ÖRS</div>
+        </div>
+    </footer>
+
+<div id="ios-install-hint" class="ios-hint" hidden>
+    Ana ekrana eklemek için Paylaş <span aria-hidden="true">⎋</span> menüsünden
+    <strong>“Ana Ekrana Ekle”</strong>yi seçin.
+    <button type="button" class="ios-hint-close" aria-label="Kapat">✕</button>
+</div>
+
+</main>
+
+</body>
+</html>

@@ -1,578 +1,381 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Günün Haberleri</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 1000px;
-            margin: 40px auto;
-            line-height: 1.6;
-        }
-
-        .stats-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            border: 1px solid #ddd;
-            padding: 12px 20px;
-            border-radius: 8px;
-            min-width: 140px;
-            background: #f7f7f7;
-        }
-
-        .stat-card strong {
-            display: block;
-            color: #444;
-        }
-
-        .stat-card span {
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .featured-list {
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 16px 24px;
-            background: #fafafa;
-            margin-bottom: 35px;
-        }
-
-        .featured-list li {
-            margin-bottom: 8px;
-        }
-
-        .category-title {
-            margin-top: 40px;
-            border-bottom: 2px solid #222;
-            padding-bottom: 6px;
-        }
-
-        .news-card {
-            border: 1px solid #ddd;
-            padding: 16px;
-            margin-bottom: 16px;
-            border-radius: 8px;
-        }
-
-        .news-card h3 {
-            margin-top: 0;
-        }
-
-        .source {
-            font-size: 13px;
-            color: #777;
-            margin-bottom: 8px;
-        }
-
-        a {
-            color: #0066cc;
-        }
-        .search-box {
-    margin: 25px 0;
-    }
-
-        .search-box input {
-            width: 100%;
-            padding: 12px 14px;
-            font-size: 16px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-        }
-
-            .category-filters {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-                margin: 20px 0 30px;
-            }
-
-            .category-filter-btn {
-                padding: 8px 14px;
-                border: 1px solid #ddd;
-                border-radius: 999px;
-                background: #f7f7f7;
-                cursor: pointer;
-            }
-
-            .category-filter-btn.active {
-                background: #222;
-                color: white;
-            }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#215541">
+    <meta name="description" content="Türkçe ve İngilizce haber bülteni. Gelişmeleri ve orijinal kaynakları tek yerde okuyun.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="AI Haber">
+    <title>Günün bülteni | AI Haber</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icons/favicon-32.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/news.css">
+    <script src="assets/js/news.js" defer></script>
 </head>
 <body>
 
-        <nav>
-            <a href="index.html">Güncel Haberler</a> |
-            <a href="archive.html">Arşiv</a> |
-            <a href="search.html">Arama</a>
-        </nav>
-    <h1>Günün Haberleri</h1>
-    <div class="search-box">
-    <input
-        type="text"
-        id="home-search-input"
-        placeholder="Güncel haberlerde ara..."
-    >
-</div>
-
-<div class="category-filters">
-    <button class="category-filter-btn active" data-category="all">Tümü</button>
-    <button class="category-filter-btn" data-category="ekonomi">Ekonomi</button>
-    <button class="category-filter-btn" data-category="teknoloji">Teknoloji</button>
-    <button class="category-filter-btn" data-category="dünya">Dünya</button>
-    <button class="category-filter-btn" data-category="gümrük">Gümrük</button>
-    <button class="category-filter-btn" data-category="genel">Genel</button>
-</div>
-
-
-    <div class="stats-grid">
-
-        <div class="stat-card">
-            <strong>toplam_haber</strong>
-            <span>20</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>dünya</strong>
-            <span>7</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>genel</strong>
-            <span>10</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>ekonomi</strong>
-            <span>2</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>gümrük</strong>
-            <span>1</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>generated_at</strong>
-            <span>2026-07-20 08:09</span>
-        </div>
-
+<a class="skip-link" href="#content">İçeriğe geç</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AI Haber</a>
+        <nav class="nav-links" aria-label="Ana menü"><a href="index.html" class="active" aria-current="page">Güncel</a><a href="archive.html">Arşiv</a><a href="search.html">Arama</a></nav>
+        <button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button>
     </div>
+</header>
 
-    <h2>🔥 Öne Çıkan Haberler</h2>
-    <ul class="featured-list">
+<nav class="tab-bar" aria-label="Alt menü"><a href="index.html" class="active" aria-current="page"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Güncel</span></a><a href="archive.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M10 12.5h4"/></svg><span>Arşiv</span></a><a href="search.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span>Arama</span></a></nav>
 
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cly53pn0v18o?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Rus basını neden Türkiye'yi 'Karadeniz'i kontrol etmeye çalışmakla' suçluyor?</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/ekonomi/istihdami-koruma-destek-programinin-suresi-3-yila-cikarildi-951666.html" target="_blank">
-                <strong>İstihdamı Koruma Destek Programı'nın süresi 3 yıla çıkarıldı</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cvge2zwq0e2o?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Bakan Gürlek: Muhsin Yazıcıoğlu soruşturmasında sonuna kadar gidilecek</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cgk41zke535o?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Andy Burnham bugün İngiltere Başbakanı olarak ilk konuşmasını yapacak</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/c199wp4l1edo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Kıbrıs Harekâtı: O gün Atina'da neler yaşandı?</strong>
-            </a>
-        </li>
-
-    </ul>
-
-    <h2 class="category-title">DÜNYA</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            rus basını neden türkiye'yi 'karadeniz'i kontrol etmeye çalışmakla' suçluyor?
-            dışişleri bakanı hakan fidan 16 temmuz'da, olası bir rusya-ukrayna anlaşmasıyla ilgili olarak türkiye'nin "deniz unsurlarına liderlik etmeyi kabul ettiğini" söyledi. kremlin türkiye'nin açıklamalarına ılımlı yaklaşsa da kremlin yanlısı bazı rus yorumcular ise çok daha saldırgan bir tutum sergiledi.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Rus basını neden Türkiye'yi 'Karadeniz'i kontrol etmeye çalışmakla' suçluyor?</h3>
-                    <p>Dışişleri Bakanı Hakan Fidan 16 Temmuz'da, olası bir Rusya-Ukrayna anlaşmasıyla ilgili olarak Türkiye'nin "deniz unsurlarına liderlik etmeyi kabul ettiğini" söyledi. Kremlin Türkiye'nin açıklamalarına ılımlı yaklaşsa da Kremlin yanlısı bazı Rus yorumcular ise çok daha saldırgan bir tutum sergiledi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cly53pn0v18o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇stihdamı koruma destek programı'nın süresi 3 yıla çıkarıldı
-            çalışma ve sosyal güvenlik bakanı vedat işıkhan, i̇stihdamı koruma destek programı'nın süresinin 3 yıla çıkarıldığını ve 2026-2028 yılları arasında istihdamı koruyan imalat sektörü işverenlerine çalıştırdıkları sigortalılar için toplam 187,5 milyar lira destek sağlayacaklarını açıkladı.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>İstihdamı Koruma Destek Programı'nın süresi 3 yıla çıkarıldı</h3>
-                    <p>Çalışma ve Sosyal Güvenlik Bakanı Vedat Işıkhan, İstihdamı Koruma Destek Programı'nın süresinin 3 yıla çıkarıldığını ve 2026-2028 yılları arasında istihdamı koruyan imalat sektörü işverenlerine çalıştırdıkları sigortalılar için toplam 187,5 milyar lira destek sağlayacaklarını açıkladı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/istihdami-koruma-destek-programinin-suresi-3-yila-cikarildi-951666.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            kıbrıs harekâtı: o gün atina'da neler yaşandı?
-            uzun yıllardır çeşitli basın-yayın organlarının atina muhabirliğini yapan tecrübeli gazeteci stelyo berberakis, 20 temmuz 1974'te harekât başladığında 19 yaşındaydı. o günü atina'da yaşayan berberakis yaşadıklarını bbc türkçe için kaleme aldı.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Kıbrıs Harekâtı: O gün Atina'da neler yaşandı?</h3>
-                    <p>Uzun yıllardır çeşitli basın-yayın organlarının Atina muhabirliğini yapan tecrübeli gazeteci Stelyo Berberakis, 20 Temmuz 1974'te harekât başladığında 19 yaşındaydı. O günü Atina'da yaşayan Berberakis yaşadıklarını BBC Türkçe için kaleme aldı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c199wp4l1edo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            yks sonuçları çarşamba günü açıklanacak
-            yks sonuçlarının açıklanması için geri sayım başladı. milyonlarca üniversite adayı sonuçları öğrenmek için 22 temmuz'u bekliyor. sonuçların ilanı ile birlikte yükseköğretim programları ve kontenjan kılavuzu da yayımlanacak. adaylar kılavuza göre üniversite tercihlerini yapacak.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>YKS sonuçları çarşamba günü açıklanacak</h3>
-                    <p>YKS sonuçlarının açıklanması için geri sayım başladı. Milyonlarca üniversite adayı sonuçları öğrenmek için 22 Temmuz'u bekliyor. Sonuçların ilanı ile birlikte Yükseköğretim Programları ve Kontenjan Kılavuzu da yayımlanacak. Adaylar kılavuza göre üniversite tercihlerini yapacak.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/yks-sonuclari-carsamba-gunu-aciklanacak-951667.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇ran'ın irak'taki saldırısının ardından bir abd askeri öldü
-            abd ordusu, cumartesi günü irak'ın kuzeyinde düzenlenen bir i̇ran saldırısının ardından bir askerinin öldüğünü açıkladı. bir gün önce ürdün'deki bir üsse düzenlenen saldırıda da iki abd askeri öldürülmüştü.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>İran'ın Irak'taki saldırısının ardından bir ABD askeri öldü</h3>
-                    <p>ABD ordusu, Cumartesi günü Irak'ın kuzeyinde düzenlenen bir İran saldırısının ardından bir askerinin öldüğünü açıkladı. Bir gün önce Ürdün'deki bir üsse düzenlenen saldırıda da iki ABD askeri öldürülmüştü.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c07rnxj949po?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇ran devrim muhafızları ordusu: ürdün ve kuveyt'te abd üslerini hedef aldık
-            i̇ran devrim muhafızları ordusu, "nasr 2" operasyonunun 21 ve 22. dalgaları kapsamında ürdün ve kuveyt'teki abd askeri hedeflerine füze ve insansız hava araçlarıyla (i̇ha) saldırılar düzenlediğini açıkladı.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>İran Devrim Muhafızları Ordusu: Ürdün ve Kuveyt'te ABD üslerini hedef aldık</h3>
-                    <p>İran Devrim Muhafızları Ordusu, "Nasr 2" operasyonunun 21 ve 22. dalgaları kapsamında Ürdün ve Kuveyt'teki ABD askeri hedeflerine füze ve insansız hava araçlarıyla (İHA) saldırılar düzenlediğini açıkladı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/iran-devrim-muhafizlari-ordusu-urdun-ve-kuveytte-abd-uslerini-hedef-aldik-951665.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            andrew ve tristan tate abd'de gözaltına alındı
-            tartışmalı sosyal medya ünlüsü andrew tate ve kardeşi tristan, i̇ngiliz makamlarının ikili hakkında 38 yeni suçlama yöneltmesinin ardından abd'de gözaltına alındı.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Andrew ve Tristan Tate ABD'de gözaltına alındı</h3>
-                    <p>Tartışmalı sosyal medya ünlüsü Andrew Tate ve kardeşi Tristan, İngiliz makamlarının ikili hakkında 38 yeni suçlama yöneltmesinin ardından ABD'de gözaltına alındı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c8xnp8e8kv1o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">GENEL</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            bakan gürlek: muhsin yazıcıoğlu soruşturmasında sonuna kadar gidilecek
-            adalet bakanı akın gürlek, büyük birlik partisi'nin (bbp) eski lideri muhsin yazıcıoğlu'nun 2009'da hayatını kaybettiği helikopter kazasına dair yürütülen yeni soruşturmayla ilgili bir açıklama yaptı. dosyada gülen yapılanmasının "karanlık izlerinin de araştırıldığını" ifade etti.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Bakan Gürlek: Muhsin Yazıcıoğlu soruşturmasında sonuna kadar gidilecek</h3>
-                    <p>Adalet Bakanı Akın Gürlek, Büyük Birlik Partisi'nin (BBP) eski lideri Muhsin Yazıcıoğlu'nun 2009'da hayatını kaybettiği helikopter kazasına dair yürütülen yeni soruşturmayla ilgili bir açıklama yaptı. Dosyada Gülen yapılanmasının "karanlık izlerinin de araştırıldığını" ifade etti.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cvge2zwq0e2o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            andy burnham bugün i̇ngiltere başbakanı olarak ilk konuşmasını yapacak
-            andy burnham'ın 20 temmuz pazartesi günü i̇ngiltere'nin başkenti londra'daki başbakanlık konutu önünde yapacağı ilk konuşmasında insanlara "daha fazla nefes alma alanı" sağlayacağına söz vermesi bekleniyor.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Andy Burnham bugün İngiltere Başbakanı olarak ilk konuşmasını yapacak</h3>
-                    <p>Andy Burnham'ın 20 Temmuz Pazartesi günü İngiltere'nin başkenti Londra'daki başbakanlık konutu önünde yapacağı ilk konuşmasında insanlara "daha fazla nefes alma alanı" sağlayacağına söz vermesi bekleniyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cgk41zke535o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇zmit belediye başkanı fatma kaplan hürriyet gözaltına alındı
-            i̇stanbul cumhuriyet başsavcılığı'nın yürüttüğü soruşturma kapsamında i̇zmit belediye başkanı fatma kaplan hürriyet ve eşi murat hürriyet dahil 31 kişi hakkında gözaltı kararı verildi. yöneltilen suçlamalar, 'suç işlemek amacıyla örgüt kurmak', 'rüşvet' ve 'ihaleye fesat karıştırmak' olarak duyuruldu.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>İzmit Belediye Başkanı Fatma Kaplan Hürriyet gözaltına alındı</h3>
-                    <p>İstanbul Cumhuriyet Başsavcılığı'nın yürüttüğü soruşturma kapsamında İzmit Belediye Başkanı Fatma Kaplan Hürriyet ve eşi Murat Hürriyet dahil 31 kişi hakkında gözaltı kararı verildi. Yöneltilen suçlamalar, 'suç işlemek amacıyla örgüt kurmak', 'rüşvet' ve 'ihaleye fesat karıştırmak' olarak duyuruldu.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c2dkl2pgyn0o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            burhanettin duran: mavi vatan'daki haklarımızı korumaya devam edeceğiz
-            i̇letişim başkanı burhanettin duran, "türkiye; kuzey kıbrıs türk cumhuriyeti’nin egemen eşitliği ve eşit uluslararası statüsüne dayalı haklı davasını kararlılıkla desteklemeye, mavi vatan’daki hak ve menfaatlerini tavizsiz şekilde korumaya devam edecektir" dedi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Burhanettin Duran: Mavi Vatan'daki haklarımızı korumaya devam edeceğiz</h3>
-                    <p>İletişim Başkanı Burhanettin Duran, "Türkiye; Kuzey Kıbrıs Türk Cumhuriyeti’nin egemen eşitliği ve eşit uluslararası statüsüne dayalı haklı davasını kararlılıkla desteklemeye, Mavi Vatan’daki hak ve menfaatlerini tavizsiz şekilde korumaya devam edecektir" dedi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/burhanettin-duran-mavi-vatandaki-haklarimizi-korumaya-devam-edecegiz-951672.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            ankarakahire hattı güçleniyor: yeni bir denklem kurulabilir
-            son dönemlerde türkiye-mısır ilişkilerinde gözle görülür bir dönüşüm var. i̇ki ülke ortak tatbikatlar yapıyor, savunma iş birliği anlaşması imzalıyor, üst düzey heyetler sürekli bir araya geliyor... tüm bunlara deniz yetki alanlarında izlenecek muhtemel yol haritası da eklendiğinde sürecin yeni bir gerçeklik yaratması gayet mümkün görünüyor.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>AnkaraKahire hattı güçleniyor: Yeni bir denklem kurulabilir</h3>
-                    <p>Son dönemlerde Türkiye-Mısır ilişkilerinde gözle görülür bir dönüşüm var. İki ülke ortak tatbikatlar yapıyor, savunma iş birliği anlaşması imzalıyor, üst düzey heyetler sürekli bir araya geliyor... Tüm bunlara deniz yetki alanlarında izlenecek muhtemel yol haritası da eklendiğinde sürecin yeni bir gerçeklik yaratması gayet mümkün görünüyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/ankara-kahire-hatti-gucleniyor-yeni-bir-denklem-kurulabilir-951664.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            göcek'te yanan tekne battı
-            muğla'nın fethiye ilçesi göcek mahallesi'ndeki hamam koyu'nda 'princess alize' isimli charter teknede yangın çıktı. yangında 5 yolcu ile 3 personel tahliye edilirken tekne battı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Göcek'te yanan tekne battı</h3>
-                    <p>Muğla'nın Fethiye ilçesi Göcek Mahallesi'ndeki Hamam Koyu'nda 'Princess Alize' isimli charter teknede yangın çıktı. Yangında 5 yolcu ile 3 personel tahliye edilirken tekne battı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/gocekte-yanan-tekne-batti-951662.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇spanya, finalde arjantin'i 1-0 yenerek 2026 dünya kupası şampiyonu oldu
-            i̇spanya, 2026 dünya kupası finalinde 10 kişi kalan arjantin'in direncini ferran torres'in uzatmalarda attığı golle kırdı ve şampiyonluğa ulaştı
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>İspanya, finalde Arjantin'i 1-0 yenerek 2026 Dünya Kupası şampiyonu oldu</h3>
-                    <p>İspanya, 2026 Dünya Kupası finalinde 10 kişi kalan Arjantin'in direncini Ferran Torres'in uzatmalarda attığı golle kırdı ve şampiyonluğa ulaştı</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cwyr5jvnr88o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            'acımı tiktok'ta paylaşmak hayatıma anlam katıyor'
-            kelsey mulcahy, nişanlısı joseph day'in 2022'deki ölümünün ardından yaşadığı acıyı tiktok üzerinden anlatıyor.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>'Acımı TikTok'ta paylaşmak hayatıma anlam katıyor'</h3>
-                    <p>Kelsey Mulcahy, nişanlısı Joseph Day'in 2022'deki ölümünün ardından yaşadığı acıyı TikTok üzerinden anlatıyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c1l1gr61r5zo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇ngiltere'nin dünya kupası'ndan elenmesi aile içi şiddeti nasıl etkiledi?
-            lancaster üniversitesi'nin araştırmasına göre, i̇ngiltere'nin maç yaptığı zamanlarda aile içi şiddet %26, maç kaybettiği zamanlarda ise %38 oranında artıyor.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>İngiltere'nin Dünya Kupası'ndan elenmesi aile içi şiddeti nasıl etkiledi?</h3>
-                    <p>Lancaster Üniversitesi'nin araştırmasına göre, İngiltere'nin maç yaptığı zamanlarda aile içi şiddet %26, maç kaybettiği zamanlarda ise %38 oranında artıyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c9q9v219zqvo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇ran devrim muhafızları: hürmüz boğazı'ndan geçmeye çalışan iki petrol tankeri patladı
-            i̇ran devrim muhafızları ordusu, hürmüz boğazı'nda güvenli olmayan rotadan geçmeye çalışan iki petrol tankerinin "patladığını" açıkladı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>İran Devrim Muhafızları: Hürmüz Boğazı'ndan geçmeye çalışan iki petrol tankeri patladı</h3>
-                    <p>İran Devrim Muhafızları Ordusu, Hürmüz Boğazı'nda güvenli olmayan rotadan geçmeye çalışan iki petrol tankerinin "patladığını" açıkladı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/iran-devrim-muhafizlari-hurmuz-bogazindan-gecmeye-calisan-iki-petrol-tankeri-patladi-951663.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">EKONOMI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            aselsan'ın yarım asırlık teknoloji yolculuğu
-            türk savunma sanayiinin öncü kuruluşu aselsan, kuruluşundan bugüne uzanan 50 yıllık teknoloji yolculuğunu ve türkiye’nin savunmadaki bağımsızlık mücadelesini "güvenden gurura" adlı belgeselle kamuoyuyla paylaştı.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>ASELSAN'ın yarım asırlık teknoloji yolculuğu</h3>
-                    <p>Türk savunma sanayiinin öncü kuruluşu ASELSAN, kuruluşundan bugüne uzanan 50 yıllık teknoloji yolculuğunu ve Türkiye’nin savunmadaki bağımsızlık mücadelesini "Güvenden Gurura" adlı belgeselle kamuoyuyla paylaştı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/savunma/aselsanin-yarim-asirlik-teknoloji-yolculugu-951669.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            tarımsal girdi fiyat endeksi mayısta arttı
-            tarımsal girdi fiyat endeksi (tarım-gfe), mayısta yıllık bazda yüzde 36,65, aylık bazda yüzde 0,44 artış gösterdi.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Tarımsal girdi fiyat endeksi mayısta arttı</h3>
-                    <p>Tarımsal girdi fiyat endeksi (Tarım-GFE), mayısta yıllık bazda yüzde 36,65, aylık bazda yüzde 0,44 artış gösterdi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/tarimsal-girdi-fiyat-endeksi-mayista-artti-951670.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">GÜMRÜK</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            sabiha gökçen havalimanı'ndan rekor
-            sabiha gökçen uluslararası havalimanı'nda, tarihinin en yüksek günlük yolcu ve uçuş sayısına dün ulaşıldı. dün, 171 bin 460 yolcu havalimanında ağırlanırken 915 uçuş gerçekleşti.
-            gümrük
-            trt haber
-            "
-                    data-category="gümrük"
-                >
-                    <h3>Sabiha Gökçen Havalimanı'ndan rekor</h3>
-                    <p>Sabiha Gökçen Uluslararası Havalimanı'nda, tarihinin en yüksek günlük yolcu ve uçuş sayısına dün ulaşıldı. Dün, 171 bin 460 yolcu havalimanında ağırlanırken 915 uçuş gerçekleşti.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/sabiha-gokcen-havalimanindan-rekor-951668.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-        <script>
-            const homeSearchInput = document.querySelector("#home-search-input");
-            const newsCards = document.querySelectorAll(".news-card");
-            const categoryButtons = document.querySelectorAll(".category-filter-btn");
-
-            let selectedCategory = "all";
-
-            function filterNews() {
-                const query = homeSearchInput.value.toLowerCase();
-
-                newsCards.forEach(function (card) {
-                    const text = card.dataset.search || "";
-                    const category = card.dataset.category || "genel";
-
-                    const matchesSearch = text.includes(query);
-                    const matchesCategory =
-                        selectedCategory === "all" || category === selectedCategory;
-
-                    if (matchesSearch && matchesCategory) {
-                        card.style.display = "block";
-                    } else {
-                        card.style.display = "none";
-                    }
-                });
-            }
-
-            homeSearchInput.addEventListener("input", filterNews);
-
-            categoryButtons.forEach(function (button) {
-                button.addEventListener("click", function () {
-                    categoryButtons.forEach(function (btn) {
-                        btn.classList.remove("active");
-                    });
-
-                    button.classList.add("active");
-                    selectedCategory = button.dataset.category;
-
-                    filterNews();
-                });
-            });
-        </script>
-
-    </body>
-    </html>
+<main id="content" class="site-wrapper" tabindex="-1">
+    <header class="hero">
+        <div><p class="hero-date">HABER BÜLTENİ</p><h1>Günün bülteni</h1></div>
+        <div class="edition-meta"><time datetime="2026-07-20">20 Temmuz 2026</time><span>20 haber</span><a class="edition-subscribe" href="#bulten">Bültene abone ol</a></div>
+    </header>
     
+    
+<section class="edition-stories" data-brief-lang="tr" aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Dünya</p>
+            <h2 lang="tr">Rus basını neden Türkiye&#x27;yi &#x27;Karadeniz&#x27;i kontrol etmeye çalışmakla&#x27; suçluyor?</h2>
+            <p lang="tr">Dışişleri Bakanı Hakan Fidan 16 Temmuz&#x27;da, olası bir Rusya-Ukrayna anlaşmasıyla ilgili olarak Türkiye&#x27;nin &quot;deniz unsurlarına liderlik etmeyi kabul ettiğini&quot; söyledi. Kremlin Türkiye&#x27;nin açıklamalarına ılımlı yaklaşsa da Kremlin yanlısı bazı Rus yorumcular ise çok daha saldırgan bir tutum sergiledi.</p>
+            <div class="card-footer"><span class="source">BBC Türkçe · 18.07.2026 17:14</span>
+            <a class="read-link" href="https://www.bbc.com/turkce/articles/cly53pn0v18o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/ekonomi/istihdami-koruma-destek-programinin-suresi-3-yila-cikarildi-951666.html" target="_blank" rel="noopener">İstihdamı Koruma Destek Programı&#x27;nın süresi 3 yıla çıkarıldı</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/cvge2zwq0e2o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Bakan Gürlek: Muhsin Yazıcıoğlu soruşturmasında sonuna kadar gidilecek</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/cgk41zke535o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Andy Burnham bugün İngiltere Başbakanı olarak ilk konuşmasını yapacak</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/c199wp4l1edo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Kıbrıs Harekâtı: O gün Atina&#x27;da neler yaşandı?</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+    <section class="feed-tools" aria-labelledby="feed-title">
+        <h2 id="feed-title">Haber akışı</h2>
+        <div class="search-box">
+            <span class="search-icon" aria-hidden="true">Ara</span>
+            <label class="sr-only" for="home-search-input">Bu bültende ara</label>
+            <input type="search" id="home-search-input" placeholder="Bu bültende ara">
+        </div>
+        
+<section class="lang-panel" id="panel-tr" data-lang="tr" aria-label="Türkçe haberler">
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">19</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">2</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="genel">Genel <span class="count">6</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">8</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="teknoloji">Teknoloji <span class="count">1</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="spor">Spor <span class="count">2</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">2 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="istihdami koruma destek programi&#x27;nin süresi 3 yila çikarildi çalişma ve sosyal güvenlik bakani vedat işikhan, istihdami koruma destek programi&#x27;nin süresinin 3 yila çikarildiğini ve 2026-2028 yillari arasinda istihdami koruyan imalat sektörü işverenlerine çaliştirdiklari sigortalilar için toplam 187,5 milyar lira destek sağlayacaklarini açikladi. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>İstihdamı Koruma Destek Programı&#x27;nın süresi 3 yıla çıkarıldı</h3>
+            <p>Çalışma ve Sosyal Güvenlik Bakanı Vedat Işıkhan, İstihdamı Koruma Destek Programı&#x27;nın süresinin 3 yıla çıkarıldığını ve 2026-2028 yılları arasında istihdamı koruyan imalat sektörü işverenlerine çalıştırdıkları sigortalılar için toplam 187,5 milyar lira destek sağlayacaklarını açıkladı.</p>
+            <div class="source">TRT Haber · 20.07.2026 10:08</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/istihdami-koruma-destek-programinin-suresi-3-yila-cikarildi-951666.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="tarimsal girdi fiyat endeksi mayista artti tarimsal girdi fiyat endeksi (tarim-gfe), mayista yillik bazda yüzde 36,65, aylik bazda yüzde 0,44 artiş gösterdi. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Tarımsal girdi fiyat endeksi mayısta arttı</h3>
+            <p>Tarımsal girdi fiyat endeksi (Tarım-GFE), mayısta yıllık bazda yüzde 36,65, aylık bazda yüzde 0,44 artış gösterdi.</p>
+            <div class="source">TRT Haber · 20.07.2026 10:51</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/tarimsal-girdi-fiyat-endeksi-mayista-artti-951670.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Genel</h3><span class="category-count">6 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="bakan gürlek: muhsin yazicioğlu soruşturmasinda sonuna kadar gidilecek adalet bakani akin gürlek, büyük birlik partisi&#x27;nin (bbp) eski lideri muhsin yazicioğlu&#x27;nun 2009&#x27;da hayatini kaybettiği helikopter kazasina dair yürütülen yeni soruşturmayla ilgili bir açiklama yapti. dosyada gülen yapilanmasinin &quot;karanlik izlerinin de araştirildiğini&quot; ifade etti. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Bakan Gürlek: Muhsin Yazıcıoğlu soruşturmasında sonuna kadar gidilecek</h3>
+            <p>Adalet Bakanı Akın Gürlek, Büyük Birlik Partisi&#x27;nin (BBP) eski lideri Muhsin Yazıcıoğlu&#x27;nun 2009&#x27;da hayatını kaybettiği helikopter kazasına dair yürütülen yeni soruşturmayla ilgili bir açıklama yaptı. Dosyada Gülen yapılanmasının &quot;karanlık izlerinin de araştırıldığını&quot; ifade etti.</p>
+            <div class="source">BBC Türkçe · 20.07.2026 08:33</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cvge2zwq0e2o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="yks sonuçlari çarşamba günü açiklanacak yks sonuçlarinin açiklanmasi için geri sayim başladi. milyonlarca üniversite adayi sonuçlari öğrenmek için 22 temmuz&#x27;u bekliyor. sonuçlarin ilani ile birlikte yükseköğretim programlari ve kontenjan kilavuzu da yayimlanacak. adaylar kilavuza göre üniversite tercihlerini yapacak. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>YKS sonuçları çarşamba günü açıklanacak</h3>
+            <p>YKS sonuçlarının açıklanması için geri sayım başladı. Milyonlarca üniversite adayı sonuçları öğrenmek için 22 Temmuz&#x27;u bekliyor. Sonuçların ilanı ile birlikte Yükseköğretim Programları ve Kontenjan Kılavuzu da yayımlanacak. Adaylar kılavuza göre üniversite tercihlerini yapacak.</p>
+            <div class="source">TRT Haber · 20.07.2026 10:35</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/yks-sonuclari-carsamba-gunu-aciklanacak-951667.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="izmit belediye başkani fatma kaplan hürriyet gözaltina alindi istanbul cumhuriyet başsavciliği&#x27;nin yürüttüğü soruşturma kapsaminda izmit belediye başkani fatma kaplan hürriyet ve eşi murat hürriyet dahil 31 kişi hakkinda gözalti karari verildi. yöneltilen suçlamalar, &#x27;suç işlemek amaciyla örgüt kurmak&#x27;, &#x27;rüşvet&#x27; ve &#x27;ihaleye fesat kariştirmak&#x27; olarak duyuruldu. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>İzmit Belediye Başkanı Fatma Kaplan Hürriyet gözaltına alındı</h3>
+            <p>İstanbul Cumhuriyet Başsavcılığı&#x27;nın yürüttüğü soruşturma kapsamında İzmit Belediye Başkanı Fatma Kaplan Hürriyet ve eşi Murat Hürriyet dahil 31 kişi hakkında gözaltı kararı verildi. Yöneltilen suçlamalar, &#x27;suç işlemek amacıyla örgüt kurmak&#x27;, &#x27;rüşvet&#x27; ve &#x27;ihaleye fesat karıştırmak&#x27; olarak duyuruldu.</p>
+            <div class="source">BBC Türkçe · 20.07.2026 10:19</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c2dkl2pgyn0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="göcek&#x27;te yanan tekne batti muğla&#x27;nin fethiye ilçesi göcek mahallesi&#x27;ndeki hamam koyu&#x27;nda &#x27;princess alize&#x27; isimli charter teknede yangin çikti. yanginda 5 yolcu ile 3 personel tahliye edilirken tekne batti. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Göcek&#x27;te yanan tekne battı</h3>
+            <p>Muğla&#x27;nın Fethiye ilçesi Göcek Mahallesi&#x27;ndeki Hamam Koyu&#x27;nda &#x27;Princess Alize&#x27; isimli charter teknede yangın çıktı. Yangında 5 yolcu ile 3 personel tahliye edilirken tekne battı.</p>
+            <div class="source">TRT Haber · 20.07.2026 09:59</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/gocekte-yanan-tekne-batti-951662.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="&#x27;acimi tiktok&#x27;ta paylaşmak hayatima anlam katiyor&#x27; kelsey mulcahy, nişanlisi joseph day&#x27;in 2022&#x27;deki ölümünün ardindan yaşadiği aciyi tiktok üzerinden anlatiyor. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>&#x27;Acımı TikTok&#x27;ta paylaşmak hayatıma anlam katıyor&#x27;</h3>
+            <p>Kelsey Mulcahy, nişanlısı Joseph Day&#x27;in 2022&#x27;deki ölümünün ardından yaşadığı acıyı TikTok üzerinden anlatıyor.</p>
+            <div class="source">BBC Türkçe · 20.07.2026 05:45</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c1l1gr61r5zo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="sabiha gökçen havalimani&#x27;ndan rekor sabiha gökçen uluslararasi havalimani&#x27;nda, tarihinin en yüksek günlük yolcu ve uçuş sayisina dün ulaşildi. dün, 171 bin 460 yolcu havalimaninda ağirlanirken 915 uçuş gerçekleşti. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Sabiha Gökçen Havalimanı&#x27;ndan rekor</h3>
+            <p>Sabiha Gökçen Uluslararası Havalimanı&#x27;nda, tarihinin en yüksek günlük yolcu ve uçuş sayısına dün ulaşıldı. Dün, 171 bin 460 yolcu havalimanında ağırlanırken 915 uçuş gerçekleşti.</p>
+            <div class="source">TRT Haber · 20.07.2026 10:42</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/sabiha-gokcen-havalimanindan-rekor-951668.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">8 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="andy burnham bugün ingiltere başbakani olarak ilk konuşmasini yapacak andy burnham&#x27;in 20 temmuz pazartesi günü ingiltere&#x27;nin başkenti londra&#x27;daki başbakanlik konutu önünde yapacaği ilk konuşmasinda insanlara &quot;daha fazla nefes alma alani&quot; sağlayacağina söz vermesi bekleniyor. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Andy Burnham bugün İngiltere Başbakanı olarak ilk konuşmasını yapacak</h3>
+            <p>Andy Burnham&#x27;ın 20 Temmuz Pazartesi günü İngiltere&#x27;nin başkenti Londra&#x27;daki başbakanlık konutu önünde yapacağı ilk konuşmasında insanlara &quot;daha fazla nefes alma alanı&quot; sağlayacağına söz vermesi bekleniyor.</p>
+            <div class="source">BBC Türkçe · 20.07.2026 05:44</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cgk41zke535o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="kibris harekâti: o gün atina&#x27;da neler yaşandi? uzun yillardir çeşitli basin-yayin organlarinin atina muhabirliğini yapan tecrübeli gazeteci stelyo berberakis, 20 temmuz 1974&#x27;te harekât başladiğinda 19 yaşindaydi. o günü atina&#x27;da yaşayan berberakis yaşadiklarini bbc türkçe için kaleme aldi. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Kıbrıs Harekâtı: O gün Atina&#x27;da neler yaşandı?</h3>
+            <p>Uzun yıllardır çeşitli basın-yayın organlarının Atina muhabirliğini yapan tecrübeli gazeteci Stelyo Berberakis, 20 Temmuz 1974&#x27;te harekât başladığında 19 yaşındaydı. O günü Atina&#x27;da yaşayan Berberakis yaşadıklarını BBC Türkçe için kaleme aldı.</p>
+            <div class="source">BBC Türkçe · 09.09.2024 18:43</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c199wp4l1edo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="iran&#x27;in irak&#x27;taki saldirisinin ardindan bir abd askeri öldü abd ordusu, cumartesi günü irak&#x27;in kuzeyinde düzenlenen bir iran saldirisinin ardindan bir askerinin öldüğünü açikladi. bir gün önce ürdün&#x27;deki bir üsse düzenlenen saldirida da iki abd askeri öldürülmüştü. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>İran&#x27;ın Irak&#x27;taki saldırısının ardından bir ABD askeri öldü</h3>
+            <p>ABD ordusu, Cumartesi günü Irak&#x27;ın kuzeyinde düzenlenen bir İran saldırısının ardından bir askerinin öldüğünü açıkladı. Bir gün önce Ürdün&#x27;deki bir üsse düzenlenen saldırıda da iki ABD askeri öldürülmüştü.</p>
+            <div class="source">BBC Türkçe · 20.07.2026 07:15</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c07rnxj949po?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="burhanettin duran: mavi vatan&#x27;daki haklarimizi korumaya devam edeceğiz iletişim başkani burhanettin duran, &quot;türkiye; kuzey kibris türk cumhuriyeti’nin egemen eşitliği ve eşit uluslararasi statüsüne dayali hakli davasini kararlilikla desteklemeye, mavi vatan’daki hak ve menfaatlerini tavizsiz şekilde korumaya devam edecektir&quot; dedi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Burhanettin Duran: Mavi Vatan&#x27;daki haklarımızı korumaya devam edeceğiz</h3>
+            <p>İletişim Başkanı Burhanettin Duran, &quot;Türkiye; Kuzey Kıbrıs Türk Cumhuriyeti’nin egemen eşitliği ve eşit uluslararası statüsüne dayalı haklı davasını kararlılıkla desteklemeye, Mavi Vatan’daki hak ve menfaatlerini tavizsiz şekilde korumaya devam edecektir&quot; dedi.</p>
+            <div class="source">TRT Haber · 20.07.2026 10:57</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/burhanettin-duran-mavi-vatandaki-haklarimizi-korumaya-devam-edecegiz-951672.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="iran devrim muhafizlari ordusu: ürdün ve kuveyt&#x27;te abd üslerini hedef aldik iran devrim muhafizlari ordusu, &quot;nasr 2&quot; operasyonunun 21 ve 22. dalgalari kapsaminda ürdün ve kuveyt&#x27;teki abd askeri hedeflerine füze ve insansiz hava araçlariyla (iha) saldirilar düzenlediğini açikladi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>İran Devrim Muhafızları Ordusu: Ürdün ve Kuveyt&#x27;te ABD üslerini hedef aldık</h3>
+            <p>İran Devrim Muhafızları Ordusu, &quot;Nasr 2&quot; operasyonunun 21 ve 22. dalgaları kapsamında Ürdün ve Kuveyt&#x27;teki ABD askeri hedeflerine füze ve insansız hava araçlarıyla (İHA) saldırılar düzenlediğini açıkladı.</p>
+            <div class="source">TRT Haber · 20.07.2026 10:27</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/iran-devrim-muhafizlari-ordusu-urdun-ve-kuveytte-abd-uslerini-hedef-aldik-951665.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="ankarakahire hatti güçleniyor: yeni bir denklem kurulabilir son dönemlerde türkiye-misir ilişkilerinde gözle görülür bir dönüşüm var. iki ülke ortak tatbikatlar yapiyor, savunma iş birliği anlaşmasi imzaliyor, üst düzey heyetler sürekli bir araya geliyor... tüm bunlara deniz yetki alanlarinda izlenecek muhtemel yol haritasi da eklendiğinde sürecin yeni bir gerçeklik yaratmasi gayet mümkün görünüyor. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>AnkaraKahire hattı güçleniyor: Yeni bir denklem kurulabilir</h3>
+            <p>Son dönemlerde Türkiye-Mısır ilişkilerinde gözle görülür bir dönüşüm var. İki ülke ortak tatbikatlar yapıyor, savunma iş birliği anlaşması imzalıyor, üst düzey heyetler sürekli bir araya geliyor... Tüm bunlara deniz yetki alanlarında izlenecek muhtemel yol haritası da eklendiğinde sürecin yeni bir gerçeklik yaratması gayet mümkün görünüyor.</p>
+            <div class="source">TRT Haber · 20.07.2026 10:45</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/ankara-kahire-hatti-gucleniyor-yeni-bir-denklem-kurulabilir-951664.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="andrew ve tristan tate abd&#x27;de gözaltina alindi tartişmali sosyal medya ünlüsü andrew tate ve kardeşi tristan, ingiliz makamlarinin ikili hakkinda 38 yeni suçlama yöneltmesinin ardindan abd&#x27;de gözaltina alindi. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Andrew ve Tristan Tate ABD&#x27;de gözaltına alındı</h3>
+            <p>Tartışmalı sosyal medya ünlüsü Andrew Tate ve kardeşi Tristan, İngiliz makamlarının ikili hakkında 38 yeni suçlama yöneltmesinin ardından ABD&#x27;de gözaltına alındı.</p>
+            <div class="source">BBC Türkçe · 19.07.2026 16:31</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c8xnp8e8kv1o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="iran devrim muhafizlari: hürmüz boğazi&#x27;ndan geçmeye çalişan iki petrol tankeri patladi iran devrim muhafizlari ordusu, hürmüz boğazi&#x27;nda güvenli olmayan rotadan geçmeye çalişan iki petrol tankerinin &quot;patladiğini&quot; açikladi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>İran Devrim Muhafızları: Hürmüz Boğazı&#x27;ndan geçmeye çalışan iki petrol tankeri patladı</h3>
+            <p>İran Devrim Muhafızları Ordusu, Hürmüz Boğazı&#x27;nda güvenli olmayan rotadan geçmeye çalışan iki petrol tankerinin &quot;patladığını&quot; açıkladı.</p>
+            <div class="source">TRT Haber · 20.07.2026 10:07</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/iran-devrim-muhafizlari-hurmuz-bogazindan-gecmeye-calisan-iki-petrol-tankeri-patladi-951663.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Teknoloji</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="aselsan&#x27;in yarim asirlik teknoloji yolculuğu türk savunma sanayiinin öncü kuruluşu aselsan, kuruluşundan bugüne uzanan 50 yillik teknoloji yolculuğunu ve türkiye’nin savunmadaki bağimsizlik mücadelesini &quot;güvenden gurura&quot; adli belgeselle kamuoyuyla paylaşti. teknoloji trt haber"
+            data-category="teknoloji"
+            lang="tr"
+        >
+            
+            <p class="category-label">Teknoloji</p>
+            <h3>ASELSAN&#x27;ın yarım asırlık teknoloji yolculuğu</h3>
+            <p>Türk savunma sanayiinin öncü kuruluşu ASELSAN, kuruluşundan bugüne uzanan 50 yıllık teknoloji yolculuğunu ve Türkiye’nin savunmadaki bağımsızlık mücadelesini &quot;Güvenden Gurura&quot; adlı belgeselle kamuoyuyla paylaştı.</p>
+            <div class="source">TRT Haber · 20.07.2026 10:33</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/savunma/aselsanin-yarim-asirlik-teknoloji-yolculugu-951669.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Spor</h3><span class="category-count">2 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="ispanya, finalde arjantin&#x27;i 1-0 yenerek 2026 dünya kupasi şampiyonu oldu ispanya, 2026 dünya kupasi finalinde 10 kişi kalan arjantin&#x27;in direncini ferran torres&#x27;in uzatmalarda attiği golle kirdi ve şampiyonluğa ulaşti spor bbc türkçe"
+            data-category="spor"
+            lang="tr"
+        >
+            
+            <p class="category-label">Spor</p>
+            <h3>İspanya, finalde Arjantin&#x27;i 1-0 yenerek 2026 Dünya Kupası şampiyonu oldu</h3>
+            <p>İspanya, 2026 Dünya Kupası finalinde 10 kişi kalan Arjantin&#x27;in direncini Ferran Torres&#x27;in uzatmalarda attığı golle kırdı ve şampiyonluğa ulaştı</p>
+            <div class="source">BBC Türkçe · 20.07.2026 02:42</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cwyr5jvnr88o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="ingiltere&#x27;nin dünya kupasi&#x27;ndan elenmesi aile içi şiddeti nasil etkiledi? lancaster üniversitesi&#x27;nin araştirmasina göre, ingiltere&#x27;nin maç yaptiği zamanlarda aile içi şiddet %26, maç kaybettiği zamanlarda ise %38 oraninda artiyor. spor bbc türkçe"
+            data-category="spor"
+            lang="tr"
+        >
+            
+            <p class="category-label">Spor</p>
+            <h3>İngiltere&#x27;nin Dünya Kupası&#x27;ndan elenmesi aile içi şiddeti nasıl etkiledi?</h3>
+            <p>Lancaster Üniversitesi&#x27;nin araştırmasına göre, İngiltere&#x27;nin maç yaptığı zamanlarda aile içi şiddet %26, maç kaybettiği zamanlarda ise %38 oranında artıyor.</p>
+            <div class="source">BBC Türkçe · 20.07.2026 06:51</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c9q9v219zqvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section>
+</section>
+
+    </section>
+    
+    <section id="bulten" class="subscribe-box">
+        <h2>Günlük bülten</h2>
+        <p>Günün öne çıkan haberleri e-postana gelsin.</p>
+        <form class="subscribe-form" action="https://buttondown.com/api/emails/embed-subscribe/korhan" method="post" target="_blank">
+            <label class="sr-only" for="bd-email">E-posta adresin</label>
+            <input id="bd-email" type="email" name="email" placeholder="ornek@mail.com" autocomplete="email" required>
+            <button type="submit">Abone ol</button>
+        </form>
+        <p class="subscribe-note">Aboneliği e-postadan onaylayabilir, istediğin zaman iptal edebilirsin.</p>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>AI Haber · RSS kaynaklarından otomatik derlenir</div>
+            <div class="footer-links"><a href="https://github.com/mithdreamer/ai-news-system">GitHub</a> · Korhan ÖRS</div>
+        </div>
+    </footer>
+
+<div id="ios-install-hint" class="ios-hint" hidden>
+    Ana ekrana eklemek için Paylaş <span aria-hidden="true">⎋</span> menüsünden
+    <strong>“Ana Ekrana Ekle”</strong>yi seçin.
+    <button type="button" class="ios-hint-close" aria-label="Kapat">✕</button>
+</div>
+
+</main>
+
+</body>
+</html>

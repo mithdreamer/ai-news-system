@@ -1,571 +1,381 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Günün Haberleri</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 1000px;
-            margin: 40px auto;
-            line-height: 1.6;
-        }
-
-        .stats-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            border: 1px solid #ddd;
-            padding: 12px 20px;
-            border-radius: 8px;
-            min-width: 140px;
-            background: #f7f7f7;
-        }
-
-        .stat-card strong {
-            display: block;
-            color: #444;
-        }
-
-        .stat-card span {
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .featured-list {
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 16px 24px;
-            background: #fafafa;
-            margin-bottom: 35px;
-        }
-
-        .featured-list li {
-            margin-bottom: 8px;
-        }
-
-        .category-title {
-            margin-top: 40px;
-            border-bottom: 2px solid #222;
-            padding-bottom: 6px;
-        }
-
-        .news-card {
-            border: 1px solid #ddd;
-            padding: 16px;
-            margin-bottom: 16px;
-            border-radius: 8px;
-        }
-
-        .news-card h3 {
-            margin-top: 0;
-        }
-
-        .source {
-            font-size: 13px;
-            color: #777;
-            margin-bottom: 8px;
-        }
-
-        a {
-            color: #0066cc;
-        }
-        .search-box {
-    margin: 25px 0;
-    }
-
-        .search-box input {
-            width: 100%;
-            padding: 12px 14px;
-            font-size: 16px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-        }
-
-            .category-filters {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-                margin: 20px 0 30px;
-            }
-
-            .category-filter-btn {
-                padding: 8px 14px;
-                border: 1px solid #ddd;
-                border-radius: 999px;
-                background: #f7f7f7;
-                cursor: pointer;
-            }
-
-            .category-filter-btn.active {
-                background: #222;
-                color: white;
-            }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#215541">
+    <meta name="description" content="Türkçe ve İngilizce haber bülteni. Gelişmeleri ve orijinal kaynakları tek yerde okuyun.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="AI Haber">
+    <title>Günün bülteni | AI Haber</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icons/favicon-32.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/news.css">
+    <script src="assets/js/news.js" defer></script>
 </head>
 <body>
 
-        <nav>
-            <a href="index.html">Güncel Haberler</a> |
-            <a href="archive.html">Arşiv</a> |
-            <a href="search.html">Arama</a>
-        </nav>
-    <h1>Günün Haberleri</h1>
-    <div class="search-box">
-    <input
-        type="text"
-        id="home-search-input"
-        placeholder="Güncel haberlerde ara..."
-    >
-</div>
-
-<div class="category-filters">
-    <button class="category-filter-btn active" data-category="all">Tümü</button>
-    <button class="category-filter-btn" data-category="ekonomi">Ekonomi</button>
-    <button class="category-filter-btn" data-category="teknoloji">Teknoloji</button>
-    <button class="category-filter-btn" data-category="dünya">Dünya</button>
-    <button class="category-filter-btn" data-category="gümrük">Gümrük</button>
-    <button class="category-filter-btn" data-category="genel">Genel</button>
-</div>
-
-
-    <div class="stats-grid">
-
-        <div class="stat-card">
-            <strong>toplam_haber</strong>
-            <span>20</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>ekonomi</strong>
-            <span>7</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>dünya</strong>
-            <span>7</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>genel</strong>
-            <span>6</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>generated_at</strong>
-            <span>2026-07-22 07:36</span>
-        </div>
-
+<a class="skip-link" href="#content">İçeriğe geç</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AI Haber</a>
+        <nav class="nav-links" aria-label="Ana menü"><a href="index.html" class="active" aria-current="page">Güncel</a><a href="archive.html">Arşiv</a><a href="search.html">Arama</a></nav>
+        <button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button>
     </div>
+</header>
 
-    <h2>🔥 Öne Çıkan Haberler</h2>
-    <ul class="featured-list">
+<nav class="tab-bar" aria-label="Alt menü"><a href="index.html" class="active" aria-current="page"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Güncel</span></a><a href="archive.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M10 12.5h4"/></svg><span>Arşiv</span></a><a href="search.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span>Arama</span></a></nav>
 
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/c935gy0rd2vo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>ABD Savunma Bakanı: 'İran savaşı şu ana kadar ABD'ye 37,5 milyar dolara mal oldu'</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/c30yvn17y2yo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Dilovası parfüm fabrikası yangını: 5 kişinin tutukluluğunun devamına karar verildi</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/gundem/bakan-goktas-kimsenin-otekilestirilmesine-sessiz-kalmayacagiz-951848.html" target="_blank">
-                <strong>Bakan Göktaş: Kimsenin ötekileştirilmesine sessiz kalmayacağız</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/ekonomi/petrol-fiyatlari-arz-endisesiyle-yukselisini-surduruyor-951847.html" target="_blank">
-                <strong>Petrol fiyatları arz endişesiyle yükselişini sürdürüyor</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/dunya/rusyanin-guneyindeki-wildberries-lojistik-merkezlerine-iha-saldirisi-duzenlendi-951842.html" target="_blank">
-                <strong>Rusyanın güneyindeki Wildberries lojistik merkezlerine İHA saldırısı düzenlendi</strong>
-            </a>
-        </li>
-
-    </ul>
-
-    <h2 class="category-title">EKONOMI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            abd savunma bakanı: 'i̇ran savaşı şu ana kadar abd'ye 37,5 milyar dolara mal oldu'
-            abd savunma bakanı pete hegseth, i̇ran ile savaşın şu ana kadar abd'ye yaklaşık 37,5 milyar dolara (yaklaşık 1 trilyon 770 milyar tl) mal olduğunu söyledi.
-            ekonomi
-            bbc türkçe
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>ABD Savunma Bakanı: 'İran savaşı şu ana kadar ABD'ye 37,5 milyar dolara mal oldu'</h3>
-                    <p>ABD Savunma Bakanı Pete Hegseth, İran ile savaşın şu ana kadar ABD'ye yaklaşık 37,5 milyar dolara (yaklaşık 1 trilyon 770 milyar TL) mal olduğunu söyledi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c935gy0rd2vo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            petrol fiyatları arz endişesiyle yükselişini sürdürüyor
-            abd'de ham petrol stoklarının beklentilerin aksine artış göstermesine rağmen, orta doğu'daki sıcak çatışmalar piyasadaki yönü yukarıda tutuyor. hürmüz boğazı ve kızıldeniz'deki güvenlik riskleri nedeniyle brent petrol 93 dolar sınırına yaklaştı.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Petrol fiyatları arz endişesiyle yükselişini sürdürüyor</h3>
-                    <p>ABD'de ham petrol stoklarının beklentilerin aksine artış göstermesine rağmen, Orta Doğu'daki sıcak çatışmalar piyasadaki yönü yukarıda tutuyor. Hürmüz Boğazı ve Kızıldeniz'deki güvenlik riskleri nedeniyle Brent petrol 93 dolar sınırına yaklaştı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/petrol-fiyatlari-arz-endisesiyle-yukselisini-surduruyor-951847.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            rusyanın güneyindeki wildberries lojistik merkezlerine i̇ha saldırısı düzenlendi
-            rusya’nın güneyindeki krasnodar ve nevinnomıssk şehirlerinde e-ticaret platformu wildberries’e ait lojistik merkezlerine düzenlenen insansız hava aracı (i̇ha) saldırılarında 10 kişinin yaralandığı duyuruldu.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Rusyanın güneyindeki Wildberries lojistik merkezlerine İHA saldırısı düzenlendi</h3>
-                    <p>Rusya’nın güneyindeki Krasnodar ve Nevinnomıssk şehirlerinde e-ticaret platformu Wildberries’e ait lojistik merkezlerine düzenlenen insansız hava aracı (İHA) saldırılarında 10 kişinin yaralandığı duyuruldu.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/rusyanin-guneyindeki-wildberries-lojistik-merkezlerine-iha-saldirisi-duzenlendi-951842.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            bazı kentlerde görülen çekirge yoğunluğu ne anlama geliyor?
-            özellikle trakya bölgesi ve i̇stanbul genelinde boyutları 12 santimetreye ulaşan ergin çekirge yoğunluğu arttı. uzmanlar ise tarımsal üretimi olumsuz etkileyecek bir çekirge artışının olmadığını söylüyor.
-            ekonomi
-            bbc türkçe
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Bazı kentlerde görülen çekirge yoğunluğu ne anlama geliyor?</h3>
-                    <p>Özellikle Trakya bölgesi ve İstanbul genelinde boyutları 12 santimetreye ulaşan ergin çekirge yoğunluğu arttı. Uzmanlar ise tarımsal üretimi olumsuz etkileyecek bir çekirge artışının olmadığını söylüyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c87n8elje8zo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            küresel piyasalarda jeopolitik riskler teknoloji iyimserliğiyle dengeleniyor
-            orta doğu'daki jeopolitik belirsizliklere karşın hızlanan bilanço sezonunda teknoloji şirketlerine yönelik iyimserlikler, küresel piyasalardaki toparlanmayı destekliyor.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Küresel piyasalarda jeopolitik riskler teknoloji iyimserliğiyle dengeleniyor</h3>
-                    <p>Orta Doğu'daki jeopolitik belirsizliklere karşın hızlanan bilanço sezonunda teknoloji şirketlerine yönelik iyimserlikler, küresel piyasalardaki toparlanmayı destekliyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/kuresel-piyasalarda-jeopolitik-riskler-teknoloji-iyimserligiyle-dengeleniyor-951843.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            kapasite kullanım oranı temmuzda yüzde 73,9 oldu
-            i̇malat sanayisi genelinde mevsimsel etkilerden arındırılmamış kapasite kullanım oranı, temmuzda geçen aya göre 0,6 puan azalarak yüzde 73,9 oldu.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Kapasite kullanım oranı temmuzda yüzde 73,9 oldu</h3>
-                    <p>İmalat sanayisi genelinde mevsimsel etkilerden arındırılmamış kapasite kullanım oranı, temmuzda geçen aya göre 0,6 puan azalarak yüzde 73,9 oldu.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/kapasite-kullanim-orani-temmuzda-yuzde-739-oldu-951851.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            bist 100 endeksi güne yükselişle başladı
-            borsa i̇stanbul'da bist 100 endeksi, güne yüzde 0,26 yükselişle 14.010,38 puandan başladı.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>BIST 100 endeksi güne yükselişle başladı</h3>
-                    <p>Borsa İstanbul'da BIST 100 endeksi, güne yüzde 0,26 yükselişle 14.010,38 puandan başladı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/bist-100-endeksi-gune-yukselisle-basladi-951850.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">DÜNYA</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            dilovası parfüm fabrikası yangını: 5 kişinin tutukluluğunun devamına karar verildi
-            kocaeli'nin dilovası ilçesindeki bir kozmetik fabrikası yangınında yedi işçinin yaşamını yitirmesine ilişkin davanın üçüncü duruşması 21 temmuz'da kandıra cezaevi'nde görüldü. mahkeme beş sanığın tutukluluğunun devamına karar verdi.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Dilovası parfüm fabrikası yangını: 5 kişinin tutukluluğunun devamına karar verildi</h3>
-                    <p>Kocaeli'nin Dilovası ilçesindeki bir kozmetik fabrikası yangınında yedi işçinin yaşamını yitirmesine ilişkin davanın üçüncü duruşması 21 Temmuz'da Kandıra Cezaevi'nde görüldü. Mahkeme beş sanığın tutukluluğunun devamına karar verdi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c30yvn17y2yo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            araştırma: büyük insansı maymunlar huzuru korumak için öpüşüp sarılıyorlar
-            bilim insanları insana en yakın maymun akrabalarının davranışlarını inceledi ve buna göre, stresli olaylardan önce dokunmak, kucaklaşmak ve öpüşmek, güven oluşturmanın eski bir yolu olabilir.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Araştırma: Büyük insansı maymunlar huzuru korumak için öpüşüp sarılıyorlar</h3>
-                    <p>Bilim insanları insana en yakın maymun akrabalarının davranışlarını inceledi ve buna göre, stresli olaylardan önce dokunmak, kucaklaşmak ve öpüşmek, güven oluşturmanın eski bir yolu olabilir.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c4gxwyd3jy4o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            venezuela'daki depremlerde can kaybı 5 bin 346'ya yükseldi
-            venezuela'da 24 haziran'da meydana gelen iki büyük depremde hayatını kaybedenlerin sayısının 5 bin 346'ya yükseldiği bildirildi.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Venezuela'daki depremlerde can kaybı 5 bin 346'ya yükseldi</h3>
-                    <p>Venezuela'da 24 Haziran'da meydana gelen iki büyük depremde hayatını kaybedenlerin sayısının 5 bin 346'ya yükseldiği bildirildi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/venezueladaki-depremlerde-can-kaybi-5-bin-346ya-yukseldi-951846.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            kurtulmuş tura çıktı, çerçeve yasada hedef netleşti: 'teklif meclis kapanmadan yasalaşacak'
-            dem parti i̇mralı heyeti’nin pazartesi günü pkk lideri abdullah öcalan'la görüşmesinin ardından tbmm başkanı numan kurtulmuş, siyasi parti liderlerini ziyaret turuna başladı.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>Kurtulmuş tura çıktı, çerçeve yasada hedef netleşti: 'Teklif Meclis kapanmadan yasalaşacak'</h3>
-                    <p>DEM Parti İmralı Heyeti’nin pazartesi günü PKK lideri Abdullah Öcalan'la görüşmesinin ardından TBMM Başkanı Numan Kurtulmuş, siyasi parti liderlerini ziyaret turuna başladı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cr596vd5n6no?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇ran hürmüz boğazı konusunda neden bu kadar büyük risk alıyor?
-            i̇ran’ın liderlerinin önündeki seçeneklerin hiçbiri, abd ile çatışma sürerken zafere giden net bir yol sunmuyor.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>İran Hürmüz Boğazı konusunda neden bu kadar büyük risk alıyor?</h3>
-                    <p>İran’ın liderlerinin önündeki seçeneklerin hiçbiri, ABD ile çatışma sürerken zafere giden net bir yol sunmuyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c9w0lxvkw5wo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            abd ordusu, i̇ran'a yönelik 11. saldırı dalgasını tamamladığını duyurdu
-            abd merkez kuvvetler komutanlığı (centcom), i̇ran'ın hürmüz boğazı'nda "ticari gemileri tehdit etme kabiliyetini zayıflatmayı amaçlayan" 11. saldırı dalgasını tamamladığını açıkladı.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>ABD ordusu, İran'a yönelik 11. saldırı dalgasını tamamladığını duyurdu</h3>
-                    <p>ABD Merkez Kuvvetler Komutanlığı (CENTCOM), İran'ın Hürmüz Boğazı'nda "ticari gemileri tehdit etme kabiliyetini zayıflatmayı amaçlayan" 11. saldırı dalgasını tamamladığını açıkladı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/abd-ordusu-irana-yonelik-11-saldiri-dalgasini-tamamladigini-duyurdu-951845.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            yanıltıcı reklamlara yaklaşık 185 milyon lira ceza kesildi
-            reklam kurulu, yanıltıcı reklamlar ve haksız ticari uygulamalara karşı 7 ayda yaklaşık 21 bin dosyayı karara bağlarken 185 milyon liranın üzerinde idari para cezası uygulanmasını kararlaştırdı.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Yanıltıcı reklamlara yaklaşık 185 milyon lira ceza kesildi</h3>
-                    <p>Reklam Kurulu, yanıltıcı reklamlar ve haksız ticari uygulamalara karşı 7 ayda yaklaşık 21 bin dosyayı karara bağlarken 185 milyon liranın üzerinde idari para cezası uygulanmasını kararlaştırdı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/ekonomi/yaniltici-reklamlara-yaklasik-185-milyon-lira-ceza-kesildi-951844.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">GENEL</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            bakan göktaş: kimsenin ötekileştirilmesine sessiz kalmayacağız
-            aile ve sosyal hizmetler bakanı mahinur özdemir göktaş, evlatlarının mezuniyet sevincini paylaşan annelerin ve ailelerin kılık kıyafetleri üzerinden hedef alınmasına tepki göstererek, "kimsenin inancı, kimliği, kıyafeti ya da yaşam tarzı nedeniyle küçümsenmesine, hedef gösterilmesine ve ötekileştirilmesine sessiz kalmayacağız" dedi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Bakan Göktaş: Kimsenin ötekileştirilmesine sessiz kalmayacağız</h3>
-                    <p>Aile ve Sosyal Hizmetler Bakanı Mahinur Özdemir Göktaş, evlatlarının mezuniyet sevincini paylaşan annelerin ve ailelerin kılık kıyafetleri üzerinden hedef alınmasına tepki göstererek, "Kimsenin inancı, kimliği, kıyafeti ya da yaşam tarzı nedeniyle küçümsenmesine, hedef gösterilmesine ve ötekileştirilmesine sessiz kalmayacağız" dedi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/bakan-goktas-kimsenin-otekilestirilmesine-sessiz-kalmayacagiz-951848.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            özgür özel'den chp'ye veda: 'yeni partimizi kuruyoruz'
-            özgür özel, kendisi dahil 83 milletvekilinin bulunduğu grup toplantısında cumhuriyet halk partisi'ne veda konuşması yaptı ve "yeni partimizi kuruyoruz" dedi.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Özgür Özel'den CHP'ye veda: 'Yeni partimizi kuruyoruz'</h3>
-                    <p>Özgür Özel, kendisi dahil 83 milletvekilinin bulunduğu grup toplantısında Cumhuriyet Halk Partisi'ne veda konuşması yaptı ve "Yeni partimizi kuruyoruz" dedi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cm2glz2n6v5o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            yıldızlararası uzayda ahudududa bulunan şeker tespit edildi
-            bilim insanları uzayda, ahudududa ve bazı bronzlaştırıcı losyonlarda da bulunan bir şeker türü keşfetti.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Yıldızlararası uzayda ahudududa bulunan şeker tespit edildi</h3>
-                    <p>Bilim insanları uzayda, ahudududa ve bazı bronzlaştırıcı losyonlarda da bulunan bir şeker türü keşfetti.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/ckg6z3gd978o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            nato zirvesi öncesi tutuklanan tema gönüllülerine tahliye
-            ankara'da 7-8 temmuz'da düzenlenen nato zirvesi öncesinde tutuklanan doç. dr. emel memiş dahil yedi tema vakfı gönüllüsü ile umut-sen sözcüsü burcu arıkan hakkında tahliye kararı verildi.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>NATO Zirvesi öncesi tutuklanan TEMA gönüllülerine tahliye</h3>
-                    <p>Ankara'da 7-8 Temmuz'da düzenlenen NATO Zirvesi öncesinde tutuklanan Doç. Dr. Emel Memiş dahil yedi TEMA Vakfı gönüllüsü ile Umut-Sen Sözcüsü Burcu Arıkan hakkında tahliye kararı verildi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cwyd855ee7po?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            türkiye'de hava sıcaklıkları mevsim normallerinin üzerinde seyredecek
-            meteoroloji genel müdürlüğü'ne (mgm) göre türkiye'de hava sıcaklıkları mevsim normallerinin üzerinde seyretmeye devam ediyor.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Türkiye'de hava sıcaklıkları mevsim normallerinin üzerinde seyredecek</h3>
-                    <p>Meteoroloji Genel Müdürlüğü'ne (MGM) göre Türkiye'de hava sıcaklıkları mevsim normallerinin üzerinde seyretmeye devam ediyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cgje7e302lpo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            zehir tacirlerine dağıtılacak uyuşturucular ele geçirildi
-            i̇zmir'in karşıyaka ilçesinde "torbacı" olarak adlandırılan sokak satıcılarına dağıtımı yapılacağı belirlenen çok miktarda uyuşturucu ele geçirildi, şüpheli tutuklandı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Zehir tacirlerine dağıtılacak uyuşturucular ele geçirildi</h3>
-                    <p>İzmir'in Karşıyaka ilçesinde "torbacı" olarak adlandırılan sokak satıcılarına dağıtımı yapılacağı belirlenen çok miktarda uyuşturucu ele geçirildi, şüpheli tutuklandı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/zehir-tacirlerine-dagitilacak-uyusturucular-ele-gecirildi-951849.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-        <script>
-            const homeSearchInput = document.querySelector("#home-search-input");
-            const newsCards = document.querySelectorAll(".news-card");
-            const categoryButtons = document.querySelectorAll(".category-filter-btn");
-
-            let selectedCategory = "all";
-
-            function filterNews() {
-                const query = homeSearchInput.value.toLowerCase();
-
-                newsCards.forEach(function (card) {
-                    const text = card.dataset.search || "";
-                    const category = card.dataset.category || "genel";
-
-                    const matchesSearch = text.includes(query);
-                    const matchesCategory =
-                        selectedCategory === "all" || category === selectedCategory;
-
-                    if (matchesSearch && matchesCategory) {
-                        card.style.display = "block";
-                    } else {
-                        card.style.display = "none";
-                    }
-                });
-            }
-
-            homeSearchInput.addEventListener("input", filterNews);
-
-            categoryButtons.forEach(function (button) {
-                button.addEventListener("click", function () {
-                    categoryButtons.forEach(function (btn) {
-                        btn.classList.remove("active");
-                    });
-
-                    button.classList.add("active");
-                    selectedCategory = button.dataset.category;
-
-                    filterNews();
-                });
-            });
-        </script>
-
-    </body>
-    </html>
+<main id="content" class="site-wrapper" tabindex="-1">
+    <header class="hero">
+        <div><p class="hero-date">HABER BÜLTENİ</p><h1>Günün bülteni</h1></div>
+        <div class="edition-meta"><time datetime="2026-07-22">22 Temmuz 2026</time><span>20 haber</span><a class="edition-subscribe" href="#bulten">Bültene abone ol</a></div>
+    </header>
     
+    
+<section class="edition-stories" data-brief-lang="tr" aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Dünya</p>
+            <h2 lang="tr">ABD Savunma Bakanı: &#x27;İran savaşı şu ana kadar ABD&#x27;ye 37,5 milyar dolara mal oldu&#x27;</h2>
+            <p lang="tr">ABD Savunma Bakanı Pete Hegseth, İran ile savaşın şu ana kadar ABD&#x27;ye yaklaşık 37,5 milyar dolara (yaklaşık 1 trilyon 770 milyar TL) mal olduğunu söyledi.</p>
+            <div class="card-footer"><span class="source">BBC Türkçe · 22.07.2026 07:33</span>
+            <a class="read-link" href="https://www.bbc.com/turkce/articles/c935gy0rd2vo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/c30yvn17y2yo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Dilovası parfüm fabrikası yangını: 5 kişinin tutukluluğunun devamına karar verildi</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/gundem/bakan-goktas-kimsenin-otekilestirilmesine-sessiz-kalmayacagiz-951848.html" target="_blank" rel="noopener">Bakan Göktaş: Kimsenin ötekileştirilmesine sessiz kalmayacağız</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/ekonomi/petrol-fiyatlari-arz-endisesiyle-yukselisini-surduruyor-951847.html" target="_blank" rel="noopener">Petrol fiyatları arz endişesiyle yükselişini sürdürüyor</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/dunya/rusyanin-guneyindeki-wildberries-lojistik-merkezlerine-iha-saldirisi-duzenlendi-951842.html" target="_blank" rel="noopener">Rusyanın güneyindeki Wildberries lojistik merkezlerine İHA saldırısı düzenlendi</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+    <section class="feed-tools" aria-labelledby="feed-title">
+        <h2 id="feed-title">Haber akışı</h2>
+        <div class="search-box">
+            <span class="search-icon" aria-hidden="true">Ara</span>
+            <label class="sr-only" for="home-search-input">Bu bültende ara</label>
+            <input type="search" id="home-search-input" placeholder="Bu bültende ara">
+        </div>
+        
+<section class="lang-panel" id="panel-tr" data-lang="tr" aria-label="Türkçe haberler">
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">19</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="genel">Genel <span class="count">7</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="ekonomi">Ekonomi <span class="count">5</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">5</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="teknoloji">Teknoloji <span class="count">2</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Genel</h3><span class="category-count">7 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="dilovasi parfüm fabrikasi yangini: 5 kişinin tutukluluğunun devamina karar verildi kocaeli&#x27;nin dilovasi ilçesindeki bir kozmetik fabrikasi yangininda yedi işçinin yaşamini yitirmesine ilişkin davanin üçüncü duruşmasi 21 temmuz&#x27;da kandira cezaevi&#x27;nde görüldü. mahkeme beş saniğin tutukluluğunun devamina karar verdi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Dilovası parfüm fabrikası yangını: 5 kişinin tutukluluğunun devamına karar verildi</h3>
+            <p>Kocaeli&#x27;nin Dilovası ilçesindeki bir kozmetik fabrikası yangınında yedi işçinin yaşamını yitirmesine ilişkin davanın üçüncü duruşması 21 Temmuz&#x27;da Kandıra Cezaevi&#x27;nde görüldü. Mahkeme beş sanığın tutukluluğunun devamına karar verdi.</p>
+            <div class="source">BBC Türkçe · 22.07.2026 03:41</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c30yvn17y2yo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="bakan göktaş: kimsenin ötekileştirilmesine sessiz kalmayacağiz aile ve sosyal hizmetler bakani mahinur özdemir göktaş, evlatlarinin mezuniyet sevincini paylaşan annelerin ve ailelerin kilik kiyafetleri üzerinden hedef alinmasina tepki göstererek, &quot;kimsenin inanci, kimliği, kiyafeti ya da yaşam tarzi nedeniyle küçümsenmesine, hedef gösterilmesine ve ötekileştirilmesine sessiz kalmayacağiz&quot; dedi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Bakan Göktaş: Kimsenin ötekileştirilmesine sessiz kalmayacağız</h3>
+            <p>Aile ve Sosyal Hizmetler Bakanı Mahinur Özdemir Göktaş, evlatlarının mezuniyet sevincini paylaşan annelerin ve ailelerin kılık kıyafetleri üzerinden hedef alınmasına tepki göstererek, &quot;Kimsenin inancı, kimliği, kıyafeti ya da yaşam tarzı nedeniyle küçümsenmesine, hedef gösterilmesine ve ötekileştirilmesine sessiz kalmayacağız&quot; dedi.</p>
+            <div class="source">TRT Haber · 22.07.2026 10:20</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/bakan-goktas-kimsenin-otekilestirilmesine-sessiz-kalmayacagiz-951848.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="bazi kentlerde görülen çekirge yoğunluğu ne anlama geliyor? özellikle trakya bölgesi ve istanbul genelinde boyutlari 12 santimetreye ulaşan ergin çekirge yoğunluğu artti. uzmanlar ise tarimsal üretimi olumsuz etkileyecek bir çekirge artişinin olmadiğini söylüyor. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Bazı kentlerde görülen çekirge yoğunluğu ne anlama geliyor?</h3>
+            <p>Özellikle Trakya bölgesi ve İstanbul genelinde boyutları 12 santimetreye ulaşan ergin çekirge yoğunluğu arttı. Uzmanlar ise tarımsal üretimi olumsuz etkileyecek bir çekirge artışının olmadığını söylüyor.</p>
+            <div class="source">BBC Türkçe · 21.07.2026 16:23</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c87n8elje8zo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="kurtulmuş tura çikti, çerçeve yasada hedef netleşti: &#x27;teklif meclis kapanmadan yasalaşacak&#x27; dem parti imrali heyeti’nin pazartesi günü pkk lideri abdullah öcalan&#x27;la görüşmesinin ardindan tbmm başkani numan kurtulmuş, siyasi parti liderlerini ziyaret turuna başladi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Kurtulmuş tura çıktı, çerçeve yasada hedef netleşti: &#x27;Teklif Meclis kapanmadan yasalaşacak&#x27;</h3>
+            <p>DEM Parti İmralı Heyeti’nin pazartesi günü PKK lideri Abdullah Öcalan&#x27;la görüşmesinin ardından TBMM Başkanı Numan Kurtulmuş, siyasi parti liderlerini ziyaret turuna başladı.</p>
+            <div class="source">BBC Türkçe · 21.07.2026 20:35</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cr596vd5n6no?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="özgür özel&#x27;den chp&#x27;ye veda: &#x27;yeni partimizi kuruyoruz&#x27; özgür özel, kendisi dahil 83 milletvekilinin bulunduğu grup toplantisinda cumhuriyet halk partisi&#x27;ne veda konuşmasi yapti ve &quot;yeni partimizi kuruyoruz&quot; dedi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Özgür Özel&#x27;den CHP&#x27;ye veda: &#x27;Yeni partimizi kuruyoruz&#x27;</h3>
+            <p>Özgür Özel, kendisi dahil 83 milletvekilinin bulunduğu grup toplantısında Cumhuriyet Halk Partisi&#x27;ne veda konuşması yaptı ve &quot;Yeni partimizi kuruyoruz&quot; dedi.</p>
+            <div class="source">BBC Türkçe · 21.07.2026 18:42</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cm2glz2n6v5o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="türkiye&#x27;de hava sicakliklari mevsim normallerinin üzerinde seyredecek meteoroloji genel müdürlüğü&#x27;ne (mgm) göre türkiye&#x27;de hava sicakliklari mevsim normallerinin üzerinde seyretmeye devam ediyor. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Türkiye&#x27;de hava sıcaklıkları mevsim normallerinin üzerinde seyredecek</h3>
+            <p>Meteoroloji Genel Müdürlüğü&#x27;ne (MGM) göre Türkiye&#x27;de hava sıcaklıkları mevsim normallerinin üzerinde seyretmeye devam ediyor.</p>
+            <div class="source">BBC Türkçe · 22.07.2026 10:31</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cgje7e302lpo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="zehir tacirlerine dağitilacak uyuşturucular ele geçirildi izmir&#x27;in karşiyaka ilçesinde &quot;torbaci&quot; olarak adlandirilan sokak saticilarina dağitimi yapilacaği belirlenen çok miktarda uyuşturucu ele geçirildi, şüpheli tutuklandi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Zehir tacirlerine dağıtılacak uyuşturucular ele geçirildi</h3>
+            <p>İzmir&#x27;in Karşıyaka ilçesinde &quot;torbacı&quot; olarak adlandırılan sokak satıcılarına dağıtımı yapılacağı belirlenen çok miktarda uyuşturucu ele geçirildi, şüpheli tutuklandı.</p>
+            <div class="source">TRT Haber · 22.07.2026 10:24</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/zehir-tacirlerine-dagitilacak-uyusturucular-ele-gecirildi-951849.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Ekonomi</h3><span class="category-count">5 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="petrol fiyatlari arz endişesiyle yükselişini sürdürüyor abd&#x27;de ham petrol stoklarinin beklentilerin aksine artiş göstermesine rağmen, orta doğu&#x27;daki sicak çatişmalar piyasadaki yönü yukarida tutuyor. hürmüz boğazi ve kizildeniz&#x27;deki güvenlik riskleri nedeniyle brent petrol 93 dolar sinirina yaklaşti. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Petrol fiyatları arz endişesiyle yükselişini sürdürüyor</h3>
+            <p>ABD&#x27;de ham petrol stoklarının beklentilerin aksine artış göstermesine rağmen, Orta Doğu&#x27;daki sıcak çatışmalar piyasadaki yönü yukarıda tutuyor. Hürmüz Boğazı ve Kızıldeniz&#x27;deki güvenlik riskleri nedeniyle Brent petrol 93 dolar sınırına yaklaştı.</p>
+            <div class="source">TRT Haber · 22.07.2026 09:56</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/petrol-fiyatlari-arz-endisesiyle-yukselisini-surduruyor-951847.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="küresel piyasalarda jeopolitik riskler teknoloji iyimserliğiyle dengeleniyor orta doğu&#x27;daki jeopolitik belirsizliklere karşin hizlanan bilanço sezonunda teknoloji şirketlerine yönelik iyimserlikler, küresel piyasalardaki toparlanmayi destekliyor. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Küresel piyasalarda jeopolitik riskler teknoloji iyimserliğiyle dengeleniyor</h3>
+            <p>Orta Doğu&#x27;daki jeopolitik belirsizliklere karşın hızlanan bilanço sezonunda teknoloji şirketlerine yönelik iyimserlikler, küresel piyasalardaki toparlanmayı destekliyor.</p>
+            <div class="source">TRT Haber · 22.07.2026 09:38</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/kuresel-piyasalarda-jeopolitik-riskler-teknoloji-iyimserligiyle-dengeleniyor-951843.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="kapasite kullanim orani temmuzda yüzde 73,9 oldu imalat sanayisi genelinde mevsimsel etkilerden arindirilmamiş kapasite kullanim orani, temmuzda geçen aya göre 0,6 puan azalarak yüzde 73,9 oldu. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Kapasite kullanım oranı temmuzda yüzde 73,9 oldu</h3>
+            <p>İmalat sanayisi genelinde mevsimsel etkilerden arındırılmamış kapasite kullanım oranı, temmuzda geçen aya göre 0,6 puan azalarak yüzde 73,9 oldu.</p>
+            <div class="source">TRT Haber · 22.07.2026 10:26</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/kapasite-kullanim-orani-temmuzda-yuzde-739-oldu-951851.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="bist 100 endeksi güne yükselişle başladi borsa istanbul&#x27;da bist 100 endeksi, güne yüzde 0,26 yükselişle 14.010,38 puandan başladi. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>BIST 100 endeksi güne yükselişle başladı</h3>
+            <p>Borsa İstanbul&#x27;da BIST 100 endeksi, güne yüzde 0,26 yükselişle 14.010,38 puandan başladı.</p>
+            <div class="source">TRT Haber · 22.07.2026 10:27</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/bist-100-endeksi-gune-yukselisle-basladi-951850.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="yaniltici reklamlara yaklaşik 185 milyon lira ceza kesildi reklam kurulu, yaniltici reklamlar ve haksiz ticari uygulamalara karşi 7 ayda yaklaşik 21 bin dosyayi karara bağlarken 185 milyon liranin üzerinde idari para cezasi uygulanmasini kararlaştirdi. ekonomi trt haber"
+            data-category="ekonomi"
+            lang="tr"
+        >
+            
+            <p class="category-label">Ekonomi</p>
+            <h3>Yanıltıcı reklamlara yaklaşık 185 milyon lira ceza kesildi</h3>
+            <p>Reklam Kurulu, yanıltıcı reklamlar ve haksız ticari uygulamalara karşı 7 ayda yaklaşık 21 bin dosyayı karara bağlarken 185 milyon liranın üzerinde idari para cezası uygulanmasını kararlaştırdı.</p>
+            <div class="source">TRT Haber · 22.07.2026 09:47</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/ekonomi/yaniltici-reklamlara-yaklasik-185-milyon-lira-ceza-kesildi-951844.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">5 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="rusyanin güneyindeki wildberries lojistik merkezlerine iha saldirisi düzenlendi rusya’nin güneyindeki krasnodar ve nevinnomissk şehirlerinde e-ticaret platformu wildberries’e ait lojistik merkezlerine düzenlenen insansiz hava araci (iha) saldirilarinda 10 kişinin yaralandiği duyuruldu. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Rusyanın güneyindeki Wildberries lojistik merkezlerine İHA saldırısı düzenlendi</h3>
+            <p>Rusya’nın güneyindeki Krasnodar ve Nevinnomıssk şehirlerinde e-ticaret platformu Wildberries’e ait lojistik merkezlerine düzenlenen insansız hava aracı (İHA) saldırılarında 10 kişinin yaralandığı duyuruldu.</p>
+            <div class="source">TRT Haber · 22.07.2026 09:25</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/rusyanin-guneyindeki-wildberries-lojistik-merkezlerine-iha-saldirisi-duzenlendi-951842.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="venezuela&#x27;daki depremlerde can kaybi 5 bin 346&#x27;ya yükseldi venezuela&#x27;da 24 haziran&#x27;da meydana gelen iki büyük depremde hayatini kaybedenlerin sayisinin 5 bin 346&#x27;ya yükseldiği bildirildi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Venezuela&#x27;daki depremlerde can kaybı 5 bin 346&#x27;ya yükseldi</h3>
+            <p>Venezuela&#x27;da 24 Haziran&#x27;da meydana gelen iki büyük depremde hayatını kaybedenlerin sayısının 5 bin 346&#x27;ya yükseldiği bildirildi.</p>
+            <div class="source">TRT Haber · 22.07.2026 09:56</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/venezueladaki-depremlerde-can-kaybi-5-bin-346ya-yukseldi-951846.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="iran hürmüz boğazi konusunda neden bu kadar büyük risk aliyor? iran’in liderlerinin önündeki seçeneklerin hiçbiri, abd ile çatişma sürerken zafere giden net bir yol sunmuyor. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>İran Hürmüz Boğazı konusunda neden bu kadar büyük risk alıyor?</h3>
+            <p>İran’ın liderlerinin önündeki seçeneklerin hiçbiri, ABD ile çatışma sürerken zafere giden net bir yol sunmuyor.</p>
+            <div class="source">BBC Türkçe · 22.07.2026 05:34</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c9w0lxvkw5wo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="nato zirvesi öncesi tutuklanan tema gönüllülerine tahliye ankara&#x27;da 7-8 temmuz&#x27;da düzenlenen nato zirvesi öncesinde tutuklanan doç. dr. emel memiş dahil yedi tema vakfi gönüllüsü ile umut-sen sözcüsü burcu arikan hakkinda tahliye karari verildi. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>NATO Zirvesi öncesi tutuklanan TEMA gönüllülerine tahliye</h3>
+            <p>Ankara&#x27;da 7-8 Temmuz&#x27;da düzenlenen NATO Zirvesi öncesinde tutuklanan Doç. Dr. Emel Memiş dahil yedi TEMA Vakfı gönüllüsü ile Umut-Sen Sözcüsü Burcu Arıkan hakkında tahliye kararı verildi.</p>
+            <div class="source">BBC Türkçe · 22.07.2026 01:02</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cwyd855ee7po?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="abd ordusu, iran&#x27;a yönelik 11. saldiri dalgasini tamamladiğini duyurdu abd merkez kuvvetler komutanliği (centcom), iran&#x27;in hürmüz boğazi&#x27;nda &quot;ticari gemileri tehdit etme kabiliyetini zayiflatmayi amaçlayan&quot; 11. saldiri dalgasini tamamladiğini açikladi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>ABD ordusu, İran&#x27;a yönelik 11. saldırı dalgasını tamamladığını duyurdu</h3>
+            <p>ABD Merkez Kuvvetler Komutanlığı (CENTCOM), İran&#x27;ın Hürmüz Boğazı&#x27;nda &quot;ticari gemileri tehdit etme kabiliyetini zayıflatmayı amaçlayan&quot; 11. saldırı dalgasını tamamladığını açıkladı.</p>
+            <div class="source">TRT Haber · 22.07.2026 09:21</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/abd-ordusu-irana-yonelik-11-saldiri-dalgasini-tamamladigini-duyurdu-951845.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Teknoloji</h3><span class="category-count">2 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="araştirma: büyük insansi maymunlar huzuru korumak için öpüşüp sariliyorlar bilim insanlari insana en yakin maymun akrabalarinin davranişlarini inceledi ve buna göre, stresli olaylardan önce dokunmak, kucaklaşmak ve öpüşmek, güven oluşturmanin eski bir yolu olabilir. teknoloji bbc türkçe"
+            data-category="teknoloji"
+            lang="tr"
+        >
+            
+            <p class="category-label">Teknoloji</p>
+            <h3>Araştırma: Büyük insansı maymunlar huzuru korumak için öpüşüp sarılıyorlar</h3>
+            <p>Bilim insanları insana en yakın maymun akrabalarının davranışlarını inceledi ve buna göre, stresli olaylardan önce dokunmak, kucaklaşmak ve öpüşmek, güven oluşturmanın eski bir yolu olabilir.</p>
+            <div class="source">BBC Türkçe · 22.07.2026 04:14</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c4gxwyd3jy4o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="yildizlararasi uzayda ahudududa bulunan şeker tespit edildi bilim insanlari uzayda, ahudududa ve bazi bronzlaştirici losyonlarda da bulunan bir şeker türü keşfetti. teknoloji bbc türkçe"
+            data-category="teknoloji"
+            lang="tr"
+        >
+            
+            <p class="category-label">Teknoloji</p>
+            <h3>Yıldızlararası uzayda ahudududa bulunan şeker tespit edildi</h3>
+            <p>Bilim insanları uzayda, ahudududa ve bazı bronzlaştırıcı losyonlarda da bulunan bir şeker türü keşfetti.</p>
+            <div class="source">BBC Türkçe · 22.07.2026 02:09</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/ckg6z3gd978o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section>
+</section>
+
+    </section>
+    
+    <section id="bulten" class="subscribe-box">
+        <h2>Günlük bülten</h2>
+        <p>Günün öne çıkan haberleri e-postana gelsin.</p>
+        <form class="subscribe-form" action="https://buttondown.com/api/emails/embed-subscribe/korhan" method="post" target="_blank">
+            <label class="sr-only" for="bd-email">E-posta adresin</label>
+            <input id="bd-email" type="email" name="email" placeholder="ornek@mail.com" autocomplete="email" required>
+            <button type="submit">Abone ol</button>
+        </form>
+        <p class="subscribe-note">Aboneliği e-postadan onaylayabilir, istediğin zaman iptal edebilirsin.</p>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>AI Haber · RSS kaynaklarından otomatik derlenir</div>
+            <div class="footer-links"><a href="https://github.com/mithdreamer/ai-news-system">GitHub</a> · Korhan ÖRS</div>
+        </div>
+    </footer>
+
+<div id="ios-install-hint" class="ios-hint" hidden>
+    Ana ekrana eklemek için Paylaş <span aria-hidden="true">⎋</span> menüsünden
+    <strong>“Ana Ekrana Ekle”</strong>yi seçin.
+    <button type="button" class="ios-hint-close" aria-label="Kapat">✕</button>
+</div>
+
+</main>
+
+</body>
+</html>

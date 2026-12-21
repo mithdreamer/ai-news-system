@@ -1,585 +1,381 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Günün Haberleri</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 1000px;
-            margin: 40px auto;
-            line-height: 1.6;
-        }
-
-        .stats-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            border: 1px solid #ddd;
-            padding: 12px 20px;
-            border-radius: 8px;
-            min-width: 140px;
-            background: #f7f7f7;
-        }
-
-        .stat-card strong {
-            display: block;
-            color: #444;
-        }
-
-        .stat-card span {
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .featured-list {
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 16px 24px;
-            background: #fafafa;
-            margin-bottom: 35px;
-        }
-
-        .featured-list li {
-            margin-bottom: 8px;
-        }
-
-        .category-title {
-            margin-top: 40px;
-            border-bottom: 2px solid #222;
-            padding-bottom: 6px;
-        }
-
-        .news-card {
-            border: 1px solid #ddd;
-            padding: 16px;
-            margin-bottom: 16px;
-            border-radius: 8px;
-        }
-
-        .news-card h3 {
-            margin-top: 0;
-        }
-
-        .source {
-            font-size: 13px;
-            color: #777;
-            margin-bottom: 8px;
-        }
-
-        a {
-            color: #0066cc;
-        }
-        .search-box {
-    margin: 25px 0;
-    }
-
-        .search-box input {
-            width: 100%;
-            padding: 12px 14px;
-            font-size: 16px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-        }
-
-            .category-filters {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-                margin: 20px 0 30px;
-            }
-
-            .category-filter-btn {
-                padding: 8px 14px;
-                border: 1px solid #ddd;
-                border-radius: 999px;
-                background: #f7f7f7;
-                cursor: pointer;
-            }
-
-            .category-filter-btn.active {
-                background: #222;
-                color: white;
-            }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#215541">
+    <meta name="description" content="Türkçe ve İngilizce haber bülteni. Gelişmeleri ve orijinal kaynakları tek yerde okuyun.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="AI Haber">
+    <title>Günün bülteni | AI Haber</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icons/favicon-32.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/news.css">
+    <script src="assets/js/news.js" defer></script>
 </head>
 <body>
 
-        <nav>
-            <a href="index.html">Güncel Haberler</a> |
-            <a href="archive.html">Arşiv</a> |
-            <a href="search.html">Arama</a>
-        </nav>
-    <h1>Günün Haberleri</h1>
-    <div class="search-box">
-    <input
-        type="text"
-        id="home-search-input"
-        placeholder="Güncel haberlerde ara..."
-    >
-</div>
-
-<div class="category-filters">
-    <button class="category-filter-btn active" data-category="all">Tümü</button>
-    <button class="category-filter-btn" data-category="ekonomi">Ekonomi</button>
-    <button class="category-filter-btn" data-category="teknoloji">Teknoloji</button>
-    <button class="category-filter-btn" data-category="dünya">Dünya</button>
-    <button class="category-filter-btn" data-category="gümrük">Gümrük</button>
-    <button class="category-filter-btn" data-category="genel">Genel</button>
-</div>
-
-
-    <div class="stats-grid">
-
-        <div class="stat-card">
-            <strong>toplam_haber</strong>
-            <span>20</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>dünya</strong>
-            <span>5</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>genel</strong>
-            <span>12</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>spor</strong>
-            <span>1</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>teknoloji</strong>
-            <span>1</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>ekonomi</strong>
-            <span>1</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>generated_at</strong>
-            <span>2026-08-02 07:33</span>
-        </div>
-
+<a class="skip-link" href="#content">İçeriğe geç</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AI Haber</a>
+        <nav class="nav-links" aria-label="Ana menü"><a href="index.html" class="active" aria-current="page">Güncel</a><a href="archive.html">Arşiv</a><a href="search.html">Arama</a></nav>
+        <button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button>
     </div>
+</header>
 
-    <h2>🔥 Öne Çıkan Haberler</h2>
-    <ul class="featured-list">
+<nav class="tab-bar" aria-label="Alt menü"><a href="index.html" class="active" aria-current="page"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Güncel</span></a><a href="archive.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M10 12.5h4"/></svg><span>Arşiv</span></a><a href="search.html"><svg class="tab-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span>Arama</span></a></nav>
 
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cdx70eq0vlgo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>İran ABD ile barıştansa düşük yoğunluklu bir savaşı mı tercih ediyor?</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/ckg4rdn5ydgo?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Tutuklanan Üsküdar Belediye Başkanı Sinem Dedetaş görevden uzaklaştırıldı</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/c3w046g8106o?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>FIFA, UEFA'nın boykot resti sonrası Dünya Kupası 'yatırım planlarını' geri çekti</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.trthaber.com/haber/gundem/tbmmde-yeni-haftada-3-onemli-baslik-952845.html" target="_blank">
-                <strong>TBMM'de yeni haftada 3 önemli başlık</strong>
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.bbc.com/turkce/articles/cnvn7q297m7o?at_medium=RSS&at_campaign=rss" target="_blank">
-                <strong>Suudi Arabistan'da idam sırasını bekleyen umutsuz mahkumlar BBC'yi arıyor</strong>
-            </a>
-        </li>
-
-    </ul>
-
-    <h2 class="category-title">DÜNYA</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            i̇ran abd ile barıştansa düşük yoğunluklu bir savaşı mı tercih ediyor?
-            i̇lk bakışta i̇ran'ın bu hafta başlarında ürdün'deki bir abd üssüne düzenlediği sürpriz füze saldırısını açıklamak zor görünebilir. i̇ran, çatışmayı dikkatli bir şekilde yöneterek abd üzerinde baskıyı sürdürebileceğine ve topyekün bir savaştan kaçınabileceğine inanıyor olabilir.
-            dünya
-            bbc türkçe
-            "
-                    data-category="dünya"
-                >
-                    <h3>İran ABD ile barıştansa düşük yoğunluklu bir savaşı mı tercih ediyor?</h3>
-                    <p>İlk bakışta İran'ın bu hafta başlarında Ürdün'deki bir ABD üssüne düzenlediği sürpriz füze saldırısını açıklamak zor görünebilir. İran, çatışmayı dikkatli bir şekilde yöneterek ABD üzerinde baskıyı sürdürebileceğine ve topyekün bir savaştan kaçınabileceğine inanıyor olabilir.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cdx70eq0vlgo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            tbmm'de yeni haftada 3 önemli başlık
-            meclis yaz döneminde de yoğun mesaisini sürdürüyor. bu hafta 18 yaş altı suçlularda ceza üst sınırını artırmaya yönelik düzenlemenin genel kurul gündemine gelmesi bekleniyor. terörsüz türkiye hedefi için de kanun teklifi hazırlıkları sürüyor. teklifin meclis başkanlığı'na hafta içinde sunulması öngörülüyor.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>TBMM'de yeni haftada 3 önemli başlık</h3>
-                    <p>Meclis yaz döneminde de yoğun mesaisini sürdürüyor. Bu hafta 18 yaş altı suçlularda ceza üst sınırını artırmaya yönelik düzenlemenin Genel Kurul gündemine gelmesi bekleniyor. Terörsüz Türkiye hedefi için de kanun teklifi hazırlıkları sürüyor. Teklifin Meclis Başkanlığı'na hafta içinde sunulması öngörülüyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/tbmmde-yeni-haftada-3-onemli-baslik-952845.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            avrupa atletizm şampiyonası'nda türkiye'den rekor katılım
-            türkiye, 10-16 ağustos tarihlerinde i̇ngiltere'nin birmingham kentinde düzenlenecek avrupa atletizm şampiyonası'na 50 sporcuyla katılarak organizasyon tarihindeki en yüksek sporcu sayısına ulaşacak.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Avrupa Atletizm Şampiyonası'nda Türkiye'den rekor katılım</h3>
-                    <p>Türkiye, 10-16 Ağustos tarihlerinde İngiltere'nin Birmingham kentinde düzenlenecek Avrupa Atletizm Şampiyonası'na 50 sporcuyla katılarak organizasyon tarihindeki en yüksek sporcu sayısına ulaşacak.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/avrupa-atletizm-sampiyonasinda-turkiyeden-rekor-katilim-952848.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            abd'de bir restoranda silahlı saldırı: en az 3 ölü, 2 yaralı
-            abd'nin idaho eyaletinde bir restoranda gerçekleşen silahlı saldırıda en az 3 kişi hayatını kaybetti ve 2 kişi de yaralandı.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>ABD'de bir restoranda silahlı saldırı: En az 3 ölü, 2 yaralı</h3>
-                    <p>ABD'nin Idaho eyaletinde bir restoranda gerçekleşen silahlı saldırıda en az 3 kişi hayatını kaybetti ve 2 kişi de yaralandı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/abdde-bir-restoranda-silahli-saldiri-en-az-3-olu-2-yarali-952842.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            trump i̇ran'a yönelik saldırıları iptal etti
-            abd başkanı donald trump, i̇ran'la bir anlaşmanın ana hatları üzerinde uzlaşma sağlandığını ve bu nedenle i̇ran'a yönelik planlanan saldırıları askıya aldığını açıkladı.
-            dünya
-            trt haber
-            "
-                    data-category="dünya"
-                >
-                    <h3>Trump İran'a yönelik saldırıları iptal etti</h3>
-                    <p>ABD Başkanı Donald Trump, İran'la bir anlaşmanın ana hatları üzerinde uzlaşma sağlandığını ve bu nedenle İran'a yönelik planlanan saldırıları askıya aldığını açıkladı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/trump-irana-yonelik-saldirilari-iptal-etti-952841.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">GENEL</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            tutuklanan üsküdar belediye başkanı sinem dedetaş görevden uzaklaştırıldı
-            i̇stanbul anadolu cumhuriyet başsavcılığı'nca yürütülen soruşturma kapsamında gözaltına alınan üsküdar belediye başkanı sinem dedetaş'ın da aralarında bulunduğu dört kişi tutuklandı. i̇çişleri bakanlığı, sinem dedetaş'ın üsküdar belediye başkanlığı görevinden uzaklaştırıldığını duyurdu.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Tutuklanan Üsküdar Belediye Başkanı Sinem Dedetaş görevden uzaklaştırıldı</h3>
-                    <p>İstanbul Anadolu Cumhuriyet Başsavcılığı'nca yürütülen soruşturma kapsamında gözaltına alınan Üsküdar Belediye Başkanı Sinem Dedetaş'ın da aralarında bulunduğu dört kişi tutuklandı. İçişleri Bakanlığı, Sinem Dedetaş'ın Üsküdar Belediye Başkanlığı görevinden uzaklaştırıldığını duyurdu.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/ckg4rdn5ydgo?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇talya'nın 'i̇spanya ile schengen'i askıya alma' kararı ne anlama geliyor?
-            i̇spanya'nın kuzey afrika'daki toprağı ceuta'ya fas'tan on binlerce kişinin geçmesinin ardından i̇talya'nın i̇spanya ile "schengen serbest dolaşım rejimini geçici olarak askıya alma" kararı tartışmalara neden oldu. bu tedbirin ceuta vakasında ne amaca hizmet edeceği ve pratikte nasıl uygulanacağı konusunda soru işaretleri doğdu.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>İtalya'nın 'İspanya ile Schengen'i askıya alma' kararı ne anlama geliyor?</h3>
-                    <p>İspanya'nın Kuzey Afrika'daki toprağı Ceuta'ya Fas'tan on binlerce kişinin geçmesinin ardından İtalya'nın İspanya ile "Schengen serbest dolaşım rejimini geçici olarak askıya alma" kararı tartışmalara neden oldu. Bu tedbirin Ceuta vakasında ne amaca hizmet edeceği ve pratikte nasıl uygulanacağı konusunda soru işaretleri doğdu.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cg4dx7zqzy9o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            batı şeria'da i̇srailli yerleşimci: 'tanrı bizi seçti, filistinlilere saldırılar haklı bir intikam'
-            i̇şgal altındaki batı şeria'nın derinliklerinde yer alan i̇sraillilerin yasa dışı yerleşimlerinden havat gilad, son dönemde filistinlilere yönelik saldırılarla tekrar gündemde. aşırılık yanlısı i̇srailli yerleşimcilerin önderi, bu bölgenin kendilerine vadedildiğini söyleyerek saldırıları haklı buluyor.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Batı Şeria'da İsrailli yerleşimci: 'Tanrı bizi seçti, Filistinlilere saldırılar haklı bir intikam'</h3>
-                    <p>İşgal altındaki Batı Şeria'nın derinliklerinde yer alan İsraillilerin yasa dışı yerleşimlerinden Havat Gilad, son dönemde Filistinlilere yönelik saldırılarla tekrar gündemde. Aşırılık yanlısı İsrailli yerleşimcilerin önderi, bu bölgenin kendilerine vadedildiğini söyleyerek saldırıları haklı buluyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cj03y3115d8o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            balıkesir, antalya, mersin ve aydın'da yangınlar sürüyor
-            türkiye'nin farklı noktalarında orman yangınları ile mücadele devam ediyor.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Balıkesir, Antalya, Mersin ve Aydın'da yangınlar sürüyor</h3>
-                    <p>Türkiye'nin farklı noktalarında orman yangınları ile mücadele devam ediyor.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cd7w7pg8g71o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            i̇stanbul'da üç belediye başkanı daha akp'ye katıldı
-            i̇stanbul'da 31 mart 2024 yerel seçimlerinde chp'den seçilen tuzla belediye başkanı eren ali bingöl, çekmeköy belediye başkanı orhan çerkez ve şile belediye başkanvekili sacit terzi akp'ye katıldı.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>İstanbul'da üç belediye başkanı daha AKP'ye katıldı</h3>
-                    <p>İstanbul'da 31 Mart 2024 yerel seçimlerinde CHP'den seçilen Tuzla Belediye Başkanı Eren Ali Bingöl, Çekmeköy Belediye Başkanı Orhan Çerkez ve Şile Belediye Başkanvekili Sacit Terzi AKP'ye katıldı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cvgv3264gj7o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            'bu gezegenin gerçek hükümdarı biz değiliz': dünya'nın derinliklerinde kol gezen gizemli şeytan solucanları
-            dünya'nın derinliklerinde hiçbir canlının yaşayamayacağını düşünüyorduk. yanılmışız.
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>'Bu gezegenin gerçek hükümdarı biz değiliz': Dünya'nın derinliklerinde kol gezen gizemli şeytan solucanları</h3>
-                    <p>Dünya'nın derinliklerinde hiçbir canlının yaşayamayacağını düşünüyorduk. Yanılmışız.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cm2gzrjm121o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            cem küçük 'halkı yanıltıcı bilgiyi alenen yayma' suçlamasıyla tutuklandı
-            i̇stanbul cumhuriyet başsavcılığı tarafından yürütülen soruşturma kapsamında gözaltına alınan tv yorumcusu cem küçük tutuklandı
-            genel
-            bbc türkçe
-            "
-                    data-category="genel"
-                >
-                    <h3>Cem Küçük 'halkı yanıltıcı bilgiyi alenen yayma' suçlamasıyla tutuklandı</h3>
-                    <p>İstanbul Cumhuriyet Başsavcılığı tarafından yürütülen soruşturma kapsamında gözaltına alınan TV yorumcusu Cem Küçük tutuklandı</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cwyqe433j9no?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            japonya'da şirketler aşırı sıcaklar nedeniyle çalışma saatlerini azaltmaya başladı
-            japonya'da şirketler, etkisini artıran aşırı sıcaklardan çalışanları korumak amacıyla çalışma saatlerini kısaltmaya başladı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Japonya'da şirketler aşırı sıcaklar nedeniyle çalışma saatlerini azaltmaya başladı</h3>
-                    <p>Japonya'da şirketler, etkisini artıran aşırı sıcaklardan çalışanları korumak amacıyla çalışma saatlerini kısaltmaya başladı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/japonyada-sirketler-asiri-sicaklar-nedeniyle-calisma-saatlerini-azaltmaya-basladi-952846.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            ankara'da bir otomobil park halindeki araçlara çarptı
-            ankara'da seyir halindeki bir otomobilin park halindeki araçlara çarpması sonucu 4 kişi yaralandı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Ankara'da bir otomobil park halindeki araçlara çarptı</h3>
-                    <p>Ankara'da seyir halindeki bir otomobilin park halindeki araçlara çarpması sonucu 4 kişi yaralandı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/ankarada-bir-otomobil-park-halindeki-araclara-carpti-952843.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            soykırımcı i̇srail gazze'ye saldırdı: 2'si çocuk 8 filistinli hayatını kaybetti
-            soykırımcı i̇srail ordusunun ateşkese rağmen gazze şeridi'nde evleri hedef alan saldırılarında 2'si çocuk 8 filistinli yaşamını yitirdi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Soykırımcı İsrail Gazze'ye saldırdı: 2'si çocuk 8 Filistinli hayatını kaybetti</h3>
-                    <p>Soykırımcı İsrail ordusunun ateşkese rağmen Gazze Şeridi'nde evleri hedef alan saldırılarında 2'si çocuk 8 Filistinli yaşamını yitirdi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/soykirimci-israil-gazzeye-saldirdi-2si-cocuk-8-filistinli-hayatini-kaybetti-952840.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            bursa'da iki otomobilin çarpıştığı kazada 7 kişi yaralandı
-            bursa'nın yıldırım ilçesinde iki otomobilin çarpıştığı kazada 7 kişi yaralandı.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Bursa'da iki otomobilin çarpıştığı kazada 7 kişi yaralandı</h3>
-                    <p>Bursa'nın Yıldırım ilçesinde iki otomobilin çarpıştığı kazada 7 kişi yaralandı.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/turkiye/bursada-iki-otomobilin-carpistigi-kazada-7-kisi-yaralandi-952839.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-                <div
-                    class="news-card"
-                    data-search="
-            peru'da uçak düştü: 13 ölü
-            peru'da turistleri taşıyan uçağın nazca kentindeki kırsal alana düşmesi sonucu 13 kişi yaşamını yitirdi.
-            genel
-            trt haber
-            "
-                    data-category="genel"
-                >
-                    <h3>Peru'da uçak düştü: 13 ölü</h3>
-                    <p>Peru'da turistleri taşıyan uçağın Nazca kentindeki kırsal alana düşmesi sonucu 13 kişi yaşamını yitirdi.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/dunya/peruda-ucak-dustu-13-olu-952838.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">SPOR</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            fifa, uefa'nın boykot resti sonrası dünya kupası 'yatırım planlarını' geri çekti
-            uluslararası futbol federasyonları birliği (fifa) başkanı gianni infantino, dünya kupası dahil uluslararası turnuvalardaki hisselerin özel yatırımcılara satılmasını öngören ve "futbolun satılması" eleştirilerine hedef olan planı, yaşanan krizin ardından iptal ettiğini söyledi.
-            spor
-            bbc türkçe
-            "
-                    data-category="spor"
-                >
-                    <h3>FIFA, UEFA'nın boykot resti sonrası Dünya Kupası 'yatırım planlarını' geri çekti</h3>
-                    <p>Uluslararası Futbol Federasyonları Birliği (FIFA) Başkanı Gianni Infantino, Dünya Kupası dahil uluslararası turnuvalardaki hisselerin özel yatırımcılara satılmasını öngören ve "futbolun satılması" eleştirilerine hedef olan planı, yaşanan krizin ardından iptal ettiğini söyledi.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/c3w046g8106o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">TEKNOLOJI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            suudi arabistan'da idam sırasını bekleyen umutsuz mahkumlar bbc'yi arıyor
-            bazı etiyopyalı mahkumlar hikayelerini anlatmak için bbc tigrinya servisi'nin numarasını bulup cezaevi telefonundan aradı.
-            teknoloji
-            bbc türkçe
-            "
-                    data-category="teknoloji"
-                >
-                    <h3>Suudi Arabistan'da idam sırasını bekleyen umutsuz mahkumlar BBC'yi arıyor</h3>
-                    <p>Bazı Etiyopyalı mahkumlar hikayelerini anlatmak için BBC Tigrinya Servisi'nin numarasını bulup cezaevi telefonundan aradı.</p>
-                    <div class="source">Kaynak: BBC Türkçe</div>
-                    <a href="https://www.bbc.com/turkce/articles/cnvn7q297m7o?at_medium=RSS&at_campaign=rss" target="_blank">Haberi Oku</a>
-                </div>
-            
-    <h2 class="category-title">EKONOMI</h2>
-
-                <div
-                    class="news-card"
-                    data-search="
-            dereköy gümrük kapısı hafif ticari kargo araçlarına açıldı
-            türkiye ile bulgaristan arasında varılan mutabakat kapsamında kırklareli'ndeki dereköy gümrük kapısı, 1 ağustos'tan itibaren 3,5 tona kadar olan hafif ticari kargo araçlarının geçişine açıldı. yeni uygulamayla sınır kapılarındaki yoğunluğun azaltılması ve ihracatın daha hızlı yapılması hedefleniyor.
-            ekonomi
-            trt haber
-            "
-                    data-category="ekonomi"
-                >
-                    <h3>Dereköy Gümrük Kapısı hafif ticari kargo araçlarına açıldı</h3>
-                    <p>Türkiye ile Bulgaristan arasında varılan mutabakat kapsamında Kırklareli'ndeki Dereköy Gümrük Kapısı, 1 Ağustos'tan itibaren 3,5 tona kadar olan hafif ticari kargo araçlarının geçişine açıldı. Yeni uygulamayla sınır kapılarındaki yoğunluğun azaltılması ve ihracatın daha hızlı yapılması hedefleniyor.</p>
-                    <div class="source">Kaynak: TRT Haber</div>
-                    <a href="https://www.trthaber.com/haber/gundem/derekoy-gumruk-kapisi-hafif-ticari-kargo-araclarina-acildi-952844.html" target="_blank">Haberi Oku</a>
-                </div>
-            
-        <script>
-            const homeSearchInput = document.querySelector("#home-search-input");
-            const newsCards = document.querySelectorAll(".news-card");
-            const categoryButtons = document.querySelectorAll(".category-filter-btn");
-
-            let selectedCategory = "all";
-
-            function filterNews() {
-                const query = homeSearchInput.value.toLowerCase();
-
-                newsCards.forEach(function (card) {
-                    const text = card.dataset.search || "";
-                    const category = card.dataset.category || "genel";
-
-                    const matchesSearch = text.includes(query);
-                    const matchesCategory =
-                        selectedCategory === "all" || category === selectedCategory;
-
-                    if (matchesSearch && matchesCategory) {
-                        card.style.display = "block";
-                    } else {
-                        card.style.display = "none";
-                    }
-                });
-            }
-
-            homeSearchInput.addEventListener("input", filterNews);
-
-            categoryButtons.forEach(function (button) {
-                button.addEventListener("click", function () {
-                    categoryButtons.forEach(function (btn) {
-                        btn.classList.remove("active");
-                    });
-
-                    button.classList.add("active");
-                    selectedCategory = button.dataset.category;
-
-                    filterNews();
-                });
-            });
-        </script>
-
-    </body>
-    </html>
+<main id="content" class="site-wrapper" tabindex="-1">
+    <header class="hero">
+        <div><p class="hero-date">HABER BÜLTENİ</p><h1>Günün bülteni</h1></div>
+        <div class="edition-meta"><time datetime="2026-08-02">2 Ağustos 2026</time><span>20 haber</span><a class="edition-subscribe" href="#bulten">Bültene abone ol</a></div>
+    </header>
     
+    
+<section class="edition-stories" data-brief-lang="tr" aria-label="Öne çıkan haberler">
+    <div class="briefing-shell">
+        <article class="briefing-lead">
+            <p class="briefing-kicker">MANŞET · Dünya</p>
+            <h2 lang="tr">İran ABD ile barıştansa düşük yoğunluklu bir savaşı mı tercih ediyor?</h2>
+            <p lang="tr">İlk bakışta İran&#x27;ın bu hafta başlarında Ürdün&#x27;deki bir ABD üssüne düzenlediği sürpriz füze saldırısını açıklamak zor görünebilir. İran, çatışmayı dikkatli bir şekilde yöneterek ABD üzerinde baskıyı sürdürebileceğine ve topyekün bir savaştan kaçınabileceğine inanıyor olabilir.</p>
+            <div class="card-footer"><span class="source">BBC Türkçe · 01.08.2026 10:43</span>
+            <a class="read-link" href="https://www.bbc.com/turkce/articles/cdx70eq0vlgo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi oku</a></div>
+            
+        </article>
+        <aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list"><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">2</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/ckg4rdn5ydgo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Tutuklanan Üsküdar Belediye Başkanı Sinem Dedetaş görevden uzaklaştırıldı</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">3</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/c3w046g8106o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">FIFA, UEFA&#x27;nın boykot resti sonrası Dünya Kupası &#x27;yatırım planlarını&#x27; geri çekti</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">4</span><div class="briefing-copy"><p class="source">TRT Haber</p><h3 lang="tr"><a href="https://www.trthaber.com/haber/gundem/tbmmde-yeni-haftada-3-onemli-baslik-952845.html" target="_blank" rel="noopener">TBMM&#x27;de yeni haftada 3 önemli başlık</a></h3></div></article></li><li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">5</span><div class="briefing-copy"><p class="source">BBC Türkçe</p><h3 lang="tr"><a href="https://www.bbc.com/turkce/articles/cnvn7q297m7o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Suudi Arabistan&#x27;da idam sırasını bekleyen umutsuz mahkumlar BBC&#x27;yi arıyor</a></h3></div></article></li></ol></aside>
+    </div>
+</section>
+
+    <section class="feed-tools" aria-labelledby="feed-title">
+        <h2 id="feed-title">Haber akışı</h2>
+        <div class="search-box">
+            <span class="search-icon" aria-hidden="true">Ara</span>
+            <label class="sr-only" for="home-search-input">Bu bültende ara</label>
+            <input type="search" id="home-search-input" placeholder="Bu bültende ara">
+        </div>
+        
+<section class="lang-panel" id="panel-tr" data-lang="tr" aria-label="Türkçe haberler">
+    <div class="category-filters" role="group" aria-label="Kategori filtresi"><button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">Tümü <span class="count">19</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="genel">Genel <span class="count">9</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="spor">Spor <span class="count">2</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="dünya">Dünya <span class="count">7</span></button><button type="button" class="category-filter-btn" aria-pressed="false" data-category="gümrük">Gümrük <span class="count">1</span></button></div>
+    <p class="empty-state no-results" role="status" hidden>Sonuç bulunamadı.</p>
+    <section class="category-section"><div class="category-heading"><h3 class="category-title">Genel</h3><span class="category-count">9 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="tutuklanan üsküdar belediye başkani sinem dedetaş görevden uzaklaştirildi istanbul anadolu cumhuriyet başsavciliği&#x27;nca yürütülen soruşturma kapsaminda gözaltina alinan üsküdar belediye başkani sinem dedetaş&#x27;in da aralarinda bulunduğu dört kişi tutuklandi. içişleri bakanliği, sinem dedetaş&#x27;in üsküdar belediye başkanliği görevinden uzaklaştirildiğini duyurdu. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Tutuklanan Üsküdar Belediye Başkanı Sinem Dedetaş görevden uzaklaştırıldı</h3>
+            <p>İstanbul Anadolu Cumhuriyet Başsavcılığı&#x27;nca yürütülen soruşturma kapsamında gözaltına alınan Üsküdar Belediye Başkanı Sinem Dedetaş&#x27;ın da aralarında bulunduğu dört kişi tutuklandı. İçişleri Bakanlığı, Sinem Dedetaş&#x27;ın Üsküdar Belediye Başkanlığı görevinden uzaklaştırıldığını duyurdu.</p>
+            <div class="source">BBC Türkçe · 01.08.2026 17:21</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/ckg4rdn5ydgo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="tbmm&#x27;de yeni haftada 3 önemli başlik meclis yaz döneminde de yoğun mesaisini sürdürüyor. bu hafta 18 yaş alti suçlularda ceza üst sinirini artirmaya yönelik düzenlemenin genel kurul gündemine gelmesi bekleniyor. terörsüz türkiye hedefi için de kanun teklifi hazirliklari sürüyor. teklifin meclis başkanliği&#x27;na hafta içinde sunulmasi öngörülüyor. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>TBMM&#x27;de yeni haftada 3 önemli başlık</h3>
+            <p>Meclis yaz döneminde de yoğun mesaisini sürdürüyor. Bu hafta 18 yaş altı suçlularda ceza üst sınırını artırmaya yönelik düzenlemenin Genel Kurul gündemine gelmesi bekleniyor. Terörsüz Türkiye hedefi için de kanun teklifi hazırlıkları sürüyor. Teklifin Meclis Başkanlığı&#x27;na hafta içinde sunulması öngörülüyor.</p>
+            <div class="source">TRT Haber · 02.08.2026 09:43</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/tbmmde-yeni-haftada-3-onemli-baslik-952845.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="italya&#x27;nin &#x27;ispanya ile schengen&#x27;i askiya alma&#x27; karari ne anlama geliyor? ispanya&#x27;nin kuzey afrika&#x27;daki topraği ceuta&#x27;ya fas&#x27;tan on binlerce kişinin geçmesinin ardindan italya&#x27;nin ispanya ile &quot;schengen serbest dolaşim rejimini geçici olarak askiya alma&quot; karari tartişmalara neden oldu. bu tedbirin ceuta vakasinda ne amaca hizmet edeceği ve pratikte nasil uygulanacaği konusunda soru işaretleri doğdu. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>İtalya&#x27;nın &#x27;İspanya ile Schengen&#x27;i askıya alma&#x27; kararı ne anlama geliyor?</h3>
+            <p>İspanya&#x27;nın Kuzey Afrika&#x27;daki toprağı Ceuta&#x27;ya Fas&#x27;tan on binlerce kişinin geçmesinin ardından İtalya&#x27;nın İspanya ile &quot;Schengen serbest dolaşım rejimini geçici olarak askıya alma&quot; kararı tartışmalara neden oldu. Bu tedbirin Ceuta vakasında ne amaca hizmet edeceği ve pratikte nasıl uygulanacağı konusunda soru işaretleri doğdu.</p>
+            <div class="source">BBC Türkçe · 01.08.2026 16:58</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cg4dx7zqzy9o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="balikesir, antalya, mersin ve aydin&#x27;da yanginlar sürüyor türkiye&#x27;nin farkli noktalarinda orman yanginlari ile mücadele devam ediyor. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Balıkesir, Antalya, Mersin ve Aydın&#x27;da yangınlar sürüyor</h3>
+            <p>Türkiye&#x27;nin farklı noktalarında orman yangınları ile mücadele devam ediyor.</p>
+            <div class="source">BBC Türkçe · 31.07.2026 12:39</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cd7w7pg8g71o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="istanbul&#x27;da üç belediye başkani daha akp&#x27;ye katildi istanbul&#x27;da 31 mart 2024 yerel seçimlerinde chp&#x27;den seçilen tuzla belediye başkani eren ali bingöl, çekmeköy belediye başkani orhan çerkez ve şile belediye başkanvekili sacit terzi akp&#x27;ye katildi. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>İstanbul&#x27;da üç belediye başkanı daha AKP&#x27;ye katıldı</h3>
+            <p>İstanbul&#x27;da 31 Mart 2024 yerel seçimlerinde CHP&#x27;den seçilen Tuzla Belediye Başkanı Eren Ali Bingöl, Çekmeköy Belediye Başkanı Orhan Çerkez ve Şile Belediye Başkanvekili Sacit Terzi AKP&#x27;ye katıldı.</p>
+            <div class="source">BBC Türkçe · 01.08.2026 18:53</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cvgv3264gj7o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="&#x27;bu gezegenin gerçek hükümdari biz değiliz&#x27;: dünya&#x27;nin derinliklerinde kol gezen gizemli şeytan solucanlari dünya&#x27;nin derinliklerinde hiçbir canlinin yaşayamayacağini düşünüyorduk. yanilmişiz. genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>&#x27;Bu gezegenin gerçek hükümdarı biz değiliz&#x27;: Dünya&#x27;nın derinliklerinde kol gezen gizemli şeytan solucanları</h3>
+            <p>Dünya&#x27;nın derinliklerinde hiçbir canlının yaşayamayacağını düşünüyorduk. Yanılmışız.</p>
+            <div class="source">BBC Türkçe · 01.08.2026 11:20</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cm2gzrjm121o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="cem küçük &#x27;halki yaniltici bilgiyi alenen yayma&#x27; suçlamasiyla tutuklandi istanbul cumhuriyet başsavciliği tarafindan yürütülen soruşturma kapsaminda gözaltina alinan tv yorumcusu cem küçük tutuklandi genel bbc türkçe"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Cem Küçük &#x27;halkı yanıltıcı bilgiyi alenen yayma&#x27; suçlamasıyla tutuklandı</h3>
+            <p>İstanbul Cumhuriyet Başsavcılığı tarafından yürütülen soruşturma kapsamında gözaltına alınan TV yorumcusu Cem Küçük tutuklandı</p>
+            <div class="source">BBC Türkçe · 01.08.2026 00:11</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cwyqe433j9no?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="ankara&#x27;da bir otomobil park halindeki araçlara çarpti ankara&#x27;da seyir halindeki bir otomobilin park halindeki araçlara çarpmasi sonucu 4 kişi yaralandi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Ankara&#x27;da bir otomobil park halindeki araçlara çarptı</h3>
+            <p>Ankara&#x27;da seyir halindeki bir otomobilin park halindeki araçlara çarpması sonucu 4 kişi yaralandı.</p>
+            <div class="source">TRT Haber · 02.08.2026 07:42</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/ankarada-bir-otomobil-park-halindeki-araclara-carpti-952843.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="bursa&#x27;da iki otomobilin çarpiştiği kazada 7 kişi yaralandi bursa&#x27;nin yildirim ilçesinde iki otomobilin çarpiştiği kazada 7 kişi yaralandi. genel trt haber"
+            data-category="genel"
+            lang="tr"
+        >
+            
+            <p class="category-label">Genel</p>
+            <h3>Bursa&#x27;da iki otomobilin çarpıştığı kazada 7 kişi yaralandı</h3>
+            <p>Bursa&#x27;nın Yıldırım ilçesinde iki otomobilin çarpıştığı kazada 7 kişi yaralandı.</p>
+            <div class="source">TRT Haber · 02.08.2026 04:57</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/turkiye/bursada-iki-otomobilin-carpistigi-kazada-7-kisi-yaralandi-952839.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Spor</h3><span class="category-count">2 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="fifa, uefa&#x27;nin boykot resti sonrasi dünya kupasi &#x27;yatirim planlarini&#x27; geri çekti uluslararasi futbol federasyonlari birliği (fifa) başkani gianni infantino, dünya kupasi dahil uluslararasi turnuvalardaki hisselerin özel yatirimcilara satilmasini öngören ve &quot;futbolun satilmasi&quot; eleştirilerine hedef olan plani, yaşanan krizin ardindan iptal ettiğini söyledi. spor bbc türkçe"
+            data-category="spor"
+            lang="tr"
+        >
+            
+            <p class="category-label">Spor</p>
+            <h3>FIFA, UEFA&#x27;nın boykot resti sonrası Dünya Kupası &#x27;yatırım planlarını&#x27; geri çekti</h3>
+            <p>Uluslararası Futbol Federasyonları Birliği (FIFA) Başkanı Gianni Infantino, Dünya Kupası dahil uluslararası turnuvalardaki hisselerin özel yatırımcılara satılmasını öngören ve &quot;futbolun satılması&quot; eleştirilerine hedef olan planı, yaşanan krizin ardından iptal ettiğini söyledi.</p>
+            <div class="source">BBC Türkçe · 01.08.2026 11:10</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/c3w046g8106o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="avrupa atletizm şampiyonasi&#x27;nda türkiye&#x27;den rekor katilim türkiye, 10-16 ağustos tarihlerinde ingiltere&#x27;nin birmingham kentinde düzenlenecek avrupa atletizm şampiyonasi&#x27;na 50 sporcuyla katilarak organizasyon tarihindeki en yüksek sporcu sayisina ulaşacak. spor trt haber"
+            data-category="spor"
+            lang="tr"
+        >
+            
+            <p class="category-label">Spor</p>
+            <h3>Avrupa Atletizm Şampiyonası&#x27;nda Türkiye&#x27;den rekor katılım</h3>
+            <p>Türkiye, 10-16 Ağustos tarihlerinde İngiltere&#x27;nin Birmingham kentinde düzenlenecek Avrupa Atletizm Şampiyonası&#x27;na 50 sporcuyla katılarak organizasyon tarihindeki en yüksek sporcu sayısına ulaşacak.</p>
+            <div class="source">TRT Haber · 02.08.2026 10:19</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/avrupa-atletizm-sampiyonasinda-turkiyeden-rekor-katilim-952848.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Dünya</h3><span class="category-count">7 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="suudi arabistan&#x27;da idam sirasini bekleyen umutsuz mahkumlar bbc&#x27;yi ariyor bazi etiyopyali mahkumlar hikayelerini anlatmak için bbc tigrinya servisi&#x27;nin numarasini bulup cezaevi telefonundan aradi. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Suudi Arabistan&#x27;da idam sırasını bekleyen umutsuz mahkumlar BBC&#x27;yi arıyor</h3>
+            <p>Bazı Etiyopyalı mahkumlar hikayelerini anlatmak için BBC Tigrinya Servisi&#x27;nin numarasını bulup cezaevi telefonundan aradı.</p>
+            <div class="source">BBC Türkçe · 02.08.2026 10:09</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cnvn7q297m7o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="bati şeria&#x27;da israilli yerleşimci: &#x27;tanri bizi seçti, filistinlilere saldirilar hakli bir intikam&#x27; işgal altindaki bati şeria&#x27;nin derinliklerinde yer alan israillilerin yasa dişi yerleşimlerinden havat gilad, son dönemde filistinlilere yönelik saldirilarla tekrar gündemde. aşirilik yanlisi israilli yerleşimcilerin önderi, bu bölgenin kendilerine vadedildiğini söyleyerek saldirilari hakli buluyor. dünya bbc türkçe"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Batı Şeria&#x27;da İsrailli yerleşimci: &#x27;Tanrı bizi seçti, Filistinlilere saldırılar haklı bir intikam&#x27;</h3>
+            <p>İşgal altındaki Batı Şeria&#x27;nın derinliklerinde yer alan İsraillilerin yasa dışı yerleşimlerinden Havat Gilad, son dönemde Filistinlilere yönelik saldırılarla tekrar gündemde. Aşırılık yanlısı İsrailli yerleşimcilerin önderi, bu bölgenin kendilerine vadedildiğini söyleyerek saldırıları haklı buluyor.</p>
+            <div class="source">BBC Türkçe · 01.08.2026 14:52</div>
+            
+            <a class="read-btn" href="https://www.bbc.com/turkce/articles/cj03y3115d8o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="japonya&#x27;da şirketler aşiri sicaklar nedeniyle çalişma saatlerini azaltmaya başladi japonya&#x27;da şirketler, etkisini artiran aşiri sicaklardan çalişanlari korumak amaciyla çalişma saatlerini kisaltmaya başladi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Japonya&#x27;da şirketler aşırı sıcaklar nedeniyle çalışma saatlerini azaltmaya başladı</h3>
+            <p>Japonya&#x27;da şirketler, etkisini artıran aşırı sıcaklardan çalışanları korumak amacıyla çalışma saatlerini kısaltmaya başladı.</p>
+            <div class="source">TRT Haber · 02.08.2026 10:01</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/japonyada-sirketler-asiri-sicaklar-nedeniyle-calisma-saatlerini-azaltmaya-basladi-952846.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="abd&#x27;de bir restoranda silahli saldiri: en az 3 ölü, 2 yarali abd&#x27;nin idaho eyaletinde bir restoranda gerçekleşen silahli saldirida en az 3 kişi hayatini kaybetti ve 2 kişi de yaralandi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>ABD&#x27;de bir restoranda silahlı saldırı: En az 3 ölü, 2 yaralı</h3>
+            <p>ABD&#x27;nin Idaho eyaletinde bir restoranda gerçekleşen silahlı saldırıda en az 3 kişi hayatını kaybetti ve 2 kişi de yaralandı.</p>
+            <div class="source">TRT Haber · 02.08.2026 06:09</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/abdde-bir-restoranda-silahli-saldiri-en-az-3-olu-2-yarali-952842.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="trump iran&#x27;a yönelik saldirilari iptal etti abd başkani donald trump, iran&#x27;la bir anlaşmanin ana hatlari üzerinde uzlaşma sağlandiğini ve bu nedenle iran&#x27;a yönelik planlanan saldirilari askiya aldiğini açikladi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Trump İran&#x27;a yönelik saldırıları iptal etti</h3>
+            <p>ABD Başkanı Donald Trump, İran&#x27;la bir anlaşmanın ana hatları üzerinde uzlaşma sağlandığını ve bu nedenle İran&#x27;a yönelik planlanan saldırıları askıya aldığını açıkladı.</p>
+            <div class="source">TRT Haber · 02.08.2026 05:43</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/trump-irana-yonelik-saldirilari-iptal-etti-952841.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="soykirimci israil gazze&#x27;ye saldirdi: 2&#x27;si çocuk 8 filistinli hayatini kaybetti soykirimci israil ordusunun ateşkese rağmen gazze şeridi&#x27;nde evleri hedef alan saldirilarinda 2&#x27;si çocuk 8 filistinli yaşamini yitirdi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Soykırımcı İsrail Gazze&#x27;ye saldırdı: 2&#x27;si çocuk 8 Filistinli hayatını kaybetti</h3>
+            <p>Soykırımcı İsrail ordusunun ateşkese rağmen Gazze Şeridi&#x27;nde evleri hedef alan saldırılarında 2&#x27;si çocuk 8 Filistinli yaşamını yitirdi.</p>
+            <div class="source">TRT Haber · 02.08.2026 05:34</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/soykirimci-israil-gazzeye-saldirdi-2si-cocuk-8-filistinli-hayatini-kaybetti-952840.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+
+        <article
+            class="news-card"
+            data-search="peru&#x27;da uçak düştü: 13 ölü peru&#x27;da turistleri taşiyan uçağin nazca kentindeki kirsal alana düşmesi sonucu 13 kişi yaşamini yitirdi. dünya trt haber"
+            data-category="dünya"
+            lang="tr"
+        >
+            
+            <p class="category-label">Dünya</p>
+            <h3>Peru&#x27;da uçak düştü: 13 ölü</h3>
+            <p>Peru&#x27;da turistleri taşıyan uçağın Nazca kentindeki kırsal alana düşmesi sonucu 13 kişi yaşamını yitirdi.</p>
+            <div class="source">TRT Haber · 02.08.2026 00:50</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/dunya/peruda-ucak-dustu-13-olu-952838.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section><section class="category-section"><div class="category-heading"><h3 class="category-title">Gümrük</h3><span class="category-count">1 haber</span></div><div class="news-list">
+        <article
+            class="news-card"
+            data-search="dereköy gümrük kapisi hafif ticari kargo araçlarina açildi türkiye ile bulgaristan arasinda varilan mutabakat kapsaminda kirklareli&#x27;ndeki dereköy gümrük kapisi, 1 ağustos&#x27;tan itibaren 3,5 tona kadar olan hafif ticari kargo araçlarinin geçişine açildi. yeni uygulamayla sinir kapilarindaki yoğunluğun azaltilmasi ve ihracatin daha hizli yapilmasi hedefleniyor. gümrük trt haber"
+            data-category="gümrük"
+            lang="tr"
+        >
+            
+            <p class="category-label">Gümrük</p>
+            <h3>Dereköy Gümrük Kapısı hafif ticari kargo araçlarına açıldı</h3>
+            <p>Türkiye ile Bulgaristan arasında varılan mutabakat kapsamında Kırklareli&#x27;ndeki Dereköy Gümrük Kapısı, 1 Ağustos&#x27;tan itibaren 3,5 tona kadar olan hafif ticari kargo araçlarının geçişine açıldı. Yeni uygulamayla sınır kapılarındaki yoğunluğun azaltılması ve ihracatın daha hızlı yapılması hedefleniyor.</p>
+            <div class="source">TRT Haber · 02.08.2026 09:18</div>
+            
+            <a class="read-btn" href="https://www.trthaber.com/haber/gundem/derekoy-gumruk-kapisi-hafif-ticari-kargo-araclarina-acildi-952844.html" target="_blank" rel="noopener">Haberi Oku</a>
+        </article>
+</div></section>
+</section>
+
+    </section>
+    
+    <section id="bulten" class="subscribe-box">
+        <h2>Günlük bülten</h2>
+        <p>Günün öne çıkan haberleri e-postana gelsin.</p>
+        <form class="subscribe-form" action="https://buttondown.com/api/emails/embed-subscribe/korhan" method="post" target="_blank">
+            <label class="sr-only" for="bd-email">E-posta adresin</label>
+            <input id="bd-email" type="email" name="email" placeholder="ornek@mail.com" autocomplete="email" required>
+            <button type="submit">Abone ol</button>
+        </form>
+        <p class="subscribe-note">Aboneliği e-postadan onaylayabilir, istediğin zaman iptal edebilirsin.</p>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>AI Haber · RSS kaynaklarından otomatik derlenir</div>
+            <div class="footer-links"><a href="https://github.com/mithdreamer/ai-news-system">GitHub</a> · Korhan ÖRS</div>
+        </div>
+    </footer>
+
+<div id="ios-install-hint" class="ios-hint" hidden>
+    Ana ekrana eklemek için Paylaş <span aria-hidden="true">⎋</span> menüsünden
+    <strong>“Ana Ekrana Ekle”</strong>yi seçin.
+    <button type="button" class="ios-hint-close" aria-label="Kapat">✕</button>
+</div>
+
+</main>
+
+</body>
+</html>
