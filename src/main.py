@@ -10,7 +10,7 @@ from services.statistics import generate_statistics
 from services.script_generator import generate_news_script
 from services.html_generator import generate_news_html
 from services.search_page import generate_search_page
-from services.archive_generator import generate_archive, generate_search_index
+from services.archive_generator import generate_archive, generate_search_index, rebuild_archive_pages
 from services.publisher import publish
 from services.newsletter_sender import send_newsletter
 
@@ -103,6 +103,9 @@ def main():
     save_text(generate_news_html(categorized_news, stats, edition_date=today), archive_html_file)
     save_text(html, latest_html_file.parent / "daily-news.html")
     save_text(generate_search_page(), latest_html_file.parent / "search.html")
+
+    rebuilt = rebuild_archive_pages(PROJECT_ROOT, skip_dates={today})
+    print(f"{rebuilt} arşiv sayfası güncel kurallarla yeniden üretildi.")
 
     archive_html = generate_archive(PROJECT_ROOT)
     search_index = generate_search_index(PROJECT_ROOT)

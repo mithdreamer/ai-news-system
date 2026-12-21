@@ -4,7 +4,7 @@ from pathlib import Path
 import json
 
 from services.page_shell import page_head, site_nav, site_footer, page_end
-from services.html_generator import issue_label
+from services.html_generator import issue_label, generate_news_html
 from html import escape
 from services.news_categorizer import detect_category, detect_language
 
@@ -128,3 +128,42 @@ def generate_search_index(project_root):
             print(f"Hata: {file.name} -> {e}")
 
     return all_news
+
+def rebuild_archive_pages(project_root, skip_dates=()):
+    """Geçmiş günlerin sayfalarını kayıtlı ham veriden yeniden üretir.
+
+    Arşiv sayfaları üretildikleri günün kurallarıyla donmuş kalıyordu;
+    her çalıştırmada güncel kategori kuralları ve tasarımla yenilenir.
+    """
+    raw_folder = project_root / "data" / "raw"
+    stats_folder = project_root / "data" / "stats"
+    html_folder = project_root / "outputs" / "html"
+    html_folder.mkdir(parents=True, exist_ok=True)
+
+    rebuilt = 0
+    for file in sorted(raw_folder.glob("*-news.json")):
+        date_name = file.name.removesuffix("-news.json")
+        if date_name == "latest" or date_name in skip_dates:
+            continue
+        try:
+            datetime.strptime(date_name, "%Y-%m-%d")
+            items = json.loads(file.read_text(encoding="utf-8"))
+            if not isinstance(items, list):
+                continue
+            items = [item for item in items if isinstance(item, dict)]
+            for item in items:
+                item["lang"] = detect_language(item)
+                item["category"] = detect_category(item)
+
+            stats_file = stats_folder / f"{date_name}-statistics.json"
+            stats = {}
+            if stats_file.exists():
+                stats = json.loads(stats_file.read_text(encoding="utf-8"))
+
+            page = generate_news_html(items, stats, edition_date=date_name)
+            (html_folder / f"{date_name}-news.html").write_text(page, encoding="utf-8")
+            rebuilt += 1
+        except (OSError, ValueError, TypeError, AttributeError) as error:
+            print(f"Arşiv sayfası yeniden üretilemedi ({file.name}): {error}")
+
+    return rebuilt

@@ -46,3 +46,22 @@ class AppShellTests(unittest.TestCase):
         body = generate_news_html(items, {})
         self.assertEqual(body.count("Lead story"), 1)
         self.assertIn("Second story", body.split('id="feed-title"')[1])
+
+
+class ArchiveRebuildTests(unittest.TestCase):
+    def test_old_pages_use_current_categories(self):
+        import json, tempfile
+        from pathlib import Path
+        from services.archive_generator import rebuild_archive_pages
+        with tempfile.TemporaryDirectory() as tmp:
+            raw = Path(tmp) / "data" / "raw"
+            raw.mkdir(parents=True)
+            item = {"title": "İstanbul'da Niğde Tanıtım Günleri başladı",
+                    "summary": "Atatürk Havalimanı Millet Bahçesi'ndeki törenle açıldı.",
+                    "category": "gümrük", "link": "https://example.com/a"}
+            (raw / "2026-07-10-news.json").write_text(json.dumps([item, dict(item, title="İkinci haber")]), encoding="utf-8")
+            (raw / "latest-news.json").write_text("[]", encoding="utf-8")
+            self.assertEqual(rebuild_archive_pages(Path(tmp)), 1)
+            page = (Path(tmp) / "outputs" / "html" / "2026-07-10-news.html").read_text(encoding="utf-8")
+            self.assertIn("10 Temmuz 2026", page)
+            self.assertNotIn('data-category="gümrük"', page)
