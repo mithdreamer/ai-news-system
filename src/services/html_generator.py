@@ -1,7 +1,7 @@
 from email.utils import parsedate_to_datetime
 from html import escape, unescape
 
-from services.page_shell import page_head, site_nav, site_footer, page_end
+from services.page_shell import page_head, site_nav, site_footer, page_end, buttondown_username
 
 
 CATEGORY_LABELS = {
@@ -171,6 +171,10 @@ def generate_news_html(news_items, stats):
     if not languages:
         languages = [LANGUAGES[0]]
 
+    subscribe_link = (
+        ' · <a href="#bulten">📬 Bültene abone ol</a>' if buttondown_username() else ""
+    )
+
     html = page_head("Günün Haberleri")
     html += site_nav("index")
 
@@ -178,7 +182,7 @@ def generate_news_html(news_items, stats):
 <main class="site-wrapper">
     <section class="hero">
         <h1>Günün Haberleri</h1>
-        <p>{total} haber · Son güncelleme: {escape(str(generated_at))}</p>
+        <p>{total} haber · Son güncelleme: {escape(str(generated_at))}{subscribe_link}</p>
     </section>
 """
 

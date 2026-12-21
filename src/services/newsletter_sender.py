@@ -1,10 +1,13 @@
 import html
 import os
+import re
 from datetime import datetime
 from typing import Any
 from collections import Counter
 
-import resend
+import requests
+
+BUTTONDOWN_EMAILS_URL = "https://api.buttondown.com/v1/emails"
 
 
 def build_newsletter_html(
@@ -31,6 +34,12 @@ def build_newsletter_html(
             "icon": "🌍",
             "color": "#4338ca",
             "background": "#eef2ff",
+        },
+        "spor": {
+            "label": "Spor",
+            "icon": "⚽",
+            "color": "#b91c1c",
+            "background": "#fef2f2",
         },
         "gümrük": {
             "label": "Gümrük",
@@ -76,6 +85,7 @@ def build_newsletter_html(
         "teknoloji",
         "ekonomi",
         "dünya",
+        "spor",
         "gümrük",
         "genel",
     ]
@@ -473,34 +483,79 @@ def build_newsletter_html(
     """
 
 
-def send_newsletter(
-    categorized_news: list[dict[str, Any]],
-    stats: dict[str, Any],
-) -> dict[str, Any]:
-    """HTML bülteni ortam değişkenlerindeki sabit alıcıya gönderir."""
+def newsletter_subject() -> str:
+    return f"Günün Haberleri - {datetime.now().strftime('%d.%m.%Y')}"
 
-    api_key = os.getenv("RESEND_API_KEY")
+
+def extract_body(document: str) -> str:
+    """Tam HTML belgesinden <body> içeriğini alır (Buttondown kendi şablonunu sarar)."""
+
+    match = re.search(r"<body[^>]*>(.*)</body>", document, re.S)
+    return match.group(1).strip() if match else document
+
+
+def send_with_buttondown(api_key: str, subject: str, newsletter_html: str) -> dict[str, Any]:
+    """Bülteni Buttondown'daki tüm onaylı abonelere gönderir.
+
+    BUTTONDOWN_STATUS=draft ile yalnızca taslak oluşturulur (test için).
+    """
+
+    status = os.getenv("BUTTONDOWN_STATUS", "about_to_send")
+    body = "<!-- buttondown-editor-mode: fancy -->\n" + extract_body(newsletter_html)
+
+    headers = {
+        "Authorization": f"Token {api_key}",
+        "Content-Type": "application/json",
+    }
+
+    if status == "about_to_send":
+        # Yeni API sürümlerinde bir anahtarla ilk gerçek gönderimde zorunlu.
+        headers["X-Buttondown-Live-Dangerously"] = "true"
+
+    print(f"Buttondown API çağrısı yapılıyor (status={status})...")
+
+    response = requests.post(
+        BUTTONDOWN_EMAILS_URL,
+        headers=headers,
+        json={"subject": subject, "body": body, "status": status},
+        timeout=30,
+    )
+
+    if response.status_code >= 400:
+        raise RuntimeError(
+            f"Buttondown hata {response.status_code}: {response.text[:500]}"
+        )
+
+    data = response.json()
+    result = {
+        "provider": "buttondown",
+        "id": data.get("id"),
+        "status": data.get("status"),
+    }
+    print("Buttondown cevabı:", result)
+    return result
+
+
+def send_with_resend(api_key: str, subject: str, newsletter_html: str) -> dict[str, Any]:
+    """Bülteni NEWSLETTER_TO'daki tek alıcıya Resend ile gönderir."""
+
+    import resend
+
     recipient = os.getenv("NEWSLETTER_TO")
     sender = os.getenv(
         "NEWSLETTER_FROM",
         "AI News <onboarding@resend.dev>",
     )
 
-    if not api_key:
-        raise RuntimeError("RESEND_API_KEY tanımlı değil.")
-
     if not recipient:
         raise RuntimeError("NEWSLETTER_TO tanımlı değil.")
 
     resend.api_key = api_key
 
-    subject_date = datetime.now().strftime("%d.%m.%Y")
-    newsletter_html = build_newsletter_html(categorized_news, stats)
-
     params: resend.Emails.SendParams = {
         "from": sender,
         "to": [recipient],
-        "subject": f"Günün Haberleri - {subject_date}",
+        "subject": subject,
         "html": newsletter_html,
     }
 
@@ -511,3 +566,27 @@ def send_newsletter(
     print("Resend cevabı:", response)
 
     return response
+
+
+def send_newsletter(
+    categorized_news: list[dict[str, Any]],
+    stats: dict[str, Any],
+) -> dict[str, Any]:
+    """Bülteni gönderir.
+
+    BUTTONDOWN_API_KEY varsa tüm abonelere Buttondown ile,
+    yoksa RESEND_API_KEY ile yalnızca NEWSLETTER_TO adresine gider.
+    """
+
+    subject = newsletter_subject()
+    newsletter_html = build_newsletter_html(categorized_news, stats)
+
+    buttondown_key = os.getenv("BUTTONDOWN_API_KEY")
+    if buttondown_key:
+        return send_with_buttondown(buttondown_key, subject, newsletter_html)
+
+    resend_key = os.getenv("RESEND_API_KEY")
+    if resend_key:
+        return send_with_resend(resend_key, subject, newsletter_html)
+
+    raise RuntimeError("BUTTONDOWN_API_KEY veya RESEND_API_KEY tanımlı değil.")

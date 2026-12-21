@@ -6,7 +6,11 @@ burada tek yerde tutulur; docs/ altındaki manifest.webmanifest, sw.js ve
 assets/ klasörü statik dosyalardır ve publish() tarafından silinmez.
 """
 
+import json
 from html import escape
+from pathlib import Path
+
+NEWSLETTER_CONFIG = Path(__file__).resolve().parents[2] / "config" / "newsletter.json"
 
 NAV_ITEMS = [
     ("index", "index.html", "Güncel", "📰"),
@@ -71,8 +75,41 @@ def site_nav(active: str) -> str:
 """
 
 
+def buttondown_username() -> str:
+    try:
+        data = json.loads(NEWSLETTER_CONFIG.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return ""
+    return str(data.get("buttondown_username", "")).strip()
+
+
+def subscribe_box() -> str:
+    """Buttondown abonelik formu; kullanıcı adı yoksa hiç gösterilmez."""
+
+    username = buttondown_username()
+    if not username:
+        return ""
+
+    action = escape(
+        f"https://buttondown.com/api/emails/embed-subscribe/{username}", quote=True
+    )
+
+    return f"""
+    <section id="bulten" class="subscribe-box">
+        <h2>📬 Günlük bülten</h2>
+        <p>Günün öne çıkan haberleri her sabah e-postana gelsin.</p>
+        <form class="subscribe-form" action="{action}" method="post" target="_blank">
+            <label class="visually-hidden" for="bd-email">E-posta adresin</label>
+            <input id="bd-email" type="email" name="email" placeholder="ornek@mail.com" autocomplete="email" required>
+            <button type="submit">Abone ol</button>
+        </form>
+        <p class="subscribe-note">Onay e-postasındaki linke tıklayınca abonelik başlar. Her bültenin altında tek tıkla abonelikten çıkabilirsin.</p>
+    </section>
+"""
+
+
 def site_footer() -> str:
-    return """
+    return subscribe_box() + """
     <footer class="site-footer">
         <div class="inner">
             <div>AI Haber — otomatik derlenir</div>
