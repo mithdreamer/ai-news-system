@@ -96,15 +96,16 @@ def build_newsletter_html(
 
     summary_cards.append(
         f"""
-        <td style="padding: 6px;" width="20%">
+        <td style="padding: 4px;" width="__CARD_WIDTH__">
             <div style="
                 background-color: #111827;
                 border-radius: 10px;
-                color: #ffffff;
-                padding: 14px 8px;
+                color: #ffffff !important;
+                padding: 12px 4px;
                 text-align: center;
             ">
                 <div style="
+                    color: #ffffff !important;
                     font-size: 22px;
                     font-weight: 700;
                     line-height: 1;
@@ -113,6 +114,7 @@ def build_newsletter_html(
                 </div>
 
                 <div style="
+                    color: #ffffff !important;
                     font-size: 11px;
                     margin-top: 7px;
                     opacity: 0.85;
@@ -134,12 +136,12 @@ def build_newsletter_html(
 
         summary_cards.append(
             f"""
-            <td style="padding: 6px;" width="20%">
+            <td style="padding: 4px;" width="__CARD_WIDTH__">
                 <div style="
                     background-color: {settings["background"]};
                     border-radius: 10px;
-                    color: {settings["color"]};
-                    padding: 14px 8px;
+                    color: {settings["color"]} !important;
+                    padding: 12px 4px;
                     text-align: center;
                 ">
                     <div style="
@@ -150,6 +152,7 @@ def build_newsletter_html(
                     </div>
 
                     <div style="
+                        color: {settings["color"]} !important;
                         font-size: 18px;
                         font-weight: 700;
                         margin-top: 6px;
@@ -158,6 +161,7 @@ def build_newsletter_html(
                     </div>
 
                     <div style="
+                        color: {settings["color"]} !important;
                         font-size: 11px;
                         margin-top: 5px;
                     ">
@@ -167,6 +171,12 @@ def build_newsletter_html(
             </td>
             """
         )
+
+    card_width = f"{100 // len(summary_cards)}%"
+    summary_cards = [
+        card.replace("__CARD_WIDTH__", card_width)
+        for card in summary_cards
+    ]
 
     category_sections: list[str] = []
 
@@ -202,7 +212,7 @@ def build_newsletter_html(
             if source:
                 source_html = f"""
                 <div style="
-                    color: #9ca3af;
+                    color: #9ca3af !important;
                     font-size: 12px;
                     margin-bottom: 8px;
                 ">
@@ -222,7 +232,7 @@ def build_newsletter_html(
                         <a
                             href="{url}"
                             style="
-                                color: #111827;
+                                color: #111827 !important;
                                 display: block;
                                 font-size: 18px;
                                 font-weight: 700;
@@ -231,11 +241,11 @@ def build_newsletter_html(
                                 text-decoration: none;
                             "
                         >
-                            {title}
+                            <span style="color: #111827 !important;">{title}</span>
                         </a>
 
                         <p style="
-                            color: #4b5563;
+                            color: #4b5563 !important;
                             font-size: 14px;
                             line-height: 1.75;
                             margin: 0 0 16px;
@@ -248,7 +258,7 @@ def build_newsletter_html(
                             style="
                                 background-color: {settings["color"]};
                                 border-radius: 7px;
-                                color: #ffffff;
+                                color: #ffffff !important;
                                 display: inline-block;
                                 font-size: 13px;
                                 font-weight: 700;
@@ -256,7 +266,7 @@ def build_newsletter_html(
                                 text-decoration: none;
                             "
                         >
-                            Haberi Oku →
+                            <span style="color: #ffffff !important;">Haberi Oku →</span>
                         </a>
                     </td>
                 </tr>
@@ -278,7 +288,7 @@ def build_newsletter_html(
                         background-color: {settings["background"]};
                         border-left: 5px solid {settings["color"]};
                         border-radius: 8px;
-                        color: {settings["color"]};
+                        color: {settings["color"]} !important;
                         font-size: 21px;
                         font-weight: 700;
                         padding: 14px 16px;
@@ -352,7 +362,7 @@ def build_newsletter_html(
                                 text-align: center;
                             ">
                                 <div style="
-                                    color: #93c5fd;
+                                    color: #93c5fd !important;
                                     font-size: 13px;
                                     font-weight: 700;
                                     letter-spacing: 1.6px;
@@ -362,7 +372,7 @@ def build_newsletter_html(
                                 </div>
 
                                 <h1 style="
-                                    color: #ffffff;
+                                    color: #ffffff !important;
                                     font-size: 34px;
                                     line-height: 1.2;
                                     margin: 12px 0;
@@ -371,7 +381,7 @@ def build_newsletter_html(
                                 </h1>
 
                                 <p style="
-                                    color: #d1d5db;
+                                    color: #d1d5db !important;
                                     font-size: 15px;
                                     line-height: 1.6;
                                     margin: 0;
@@ -381,7 +391,7 @@ def build_newsletter_html(
                                 </p>
 
                                 <p style="
-                                    color: #9ca3af;
+                                    color: #9ca3af !important;
                                     font-size: 13px;
                                     margin: 12px 0 0;
                                 ">
@@ -393,7 +403,7 @@ def build_newsletter_html(
                         <tr>
                             <td style="padding: 26px 26px 8px;">
                                 <h2 style="
-                                    color: #111827;
+                                    color: #111827 !important;
                                     font-size: 18px;
                                     margin: 0 0 12px;
                                 ">
@@ -428,7 +438,7 @@ def build_newsletter_html(
                                 text-align: center;
                             ">
                                 <div style="
-                                    color: #111827;
+                                    color: #111827 !important;
                                     font-size: 17px;
                                     font-weight: 700;
                                     margin-bottom: 12px;
@@ -437,7 +447,7 @@ def build_newsletter_html(
                                 </div>
 
                                 <p style="
-                                    color: #6b7280;
+                                    color: #6b7280 !important;
                                     font-size: 13px;
                                     line-height: 1.6;
                                     margin: 0 0 18px;
@@ -452,7 +462,7 @@ def build_newsletter_html(
                                     style="
                                         background-color: #2563eb;
                                         border-radius: 8px;
-                                        color: #ffffff;
+                                        color: #ffffff !important;
                                         display: inline-block;
                                         font-size: 14px;
                                         font-weight: 700;
@@ -460,11 +470,11 @@ def build_newsletter_html(
                                         text-decoration: none;
                                     "
                                 >
-                                    Haber Sitesini Ziyaret Et
+                                    <span style="color: #ffffff !important;">Haber Sitesini Ziyaret Et</span>
                                 </a>
 
                                 <p style="
-                                    color: #9ca3af;
+                                    color: #9ca3af !important;
                                     font-size: 11px;
                                     line-height: 1.6;
                                     margin: 22px 0 0;
