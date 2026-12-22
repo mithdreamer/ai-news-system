@@ -34,7 +34,7 @@ def generate_archive(project_root):
 <main id="content" class="site-wrapper" tabindex="-1">
     <section class="hero hero-small">
         <h1>Haber Arşivi</h1>
-        <p>En yeni bültenden başlayarak.</p>
+
     </section>
 
     <ul class="archive-list">

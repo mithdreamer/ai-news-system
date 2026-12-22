@@ -70,11 +70,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Compact mobile reading: content remains available in native disclosures.
-  if (window.matchMedia("(max-width: 46rem)").matches) {
-    document.querySelectorAll(".lead-summary").forEach(function (details) { details.open = false; });
-  }
-
   // Ana sayfa: dil sekmeleri + arama + kategori filtresi
   // Her dil paneli kendi kategori düğmelerini tutar. Eski sayfalarda panel yoksa
   // tüm sayfa tek panel sayılır.
@@ -263,6 +258,20 @@ document.addEventListener("DOMContentLoaded", function () {
       }
       if (!currentResults.length) {
         resultsContainer.innerHTML = '<p class="empty-state">Sonuç bulunamadı.</p>';
+        if (query || selectedLang !== "all") {
+          const reset = document.createElement("button");
+          reset.type = "button";
+          reset.className = "btn";
+          reset.textContent = "Filtreleri temizle";
+          reset.addEventListener("click", function () {
+            searchInput.value = "";
+            const all = document.querySelector('.search-lang-btn[data-lang="all"]');
+            if (all) all.click();
+            else { selectedLang = "all"; runSearch(); }
+            searchInput.focus();
+          });
+          resultsContainer.appendChild(reset);
+        }
         if (moreButton) moreButton.hidden = true;
         return;
       }

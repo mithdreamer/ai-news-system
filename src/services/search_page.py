@@ -7,7 +7,7 @@ def generate_search_page():
     <section class="hero hero-small">
         <h1>Haber arama</h1>
         <div class="search-box">
-            <span class="search-icon" aria-hidden="true">Ara</span>
+            <svg class="search-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>
             <label class="sr-only" for="search-input">Tüm bültenlerde ara</label>
             <input type="search" id="search-input" placeholder="Başlık, konu veya kaynak ara">
         </div>

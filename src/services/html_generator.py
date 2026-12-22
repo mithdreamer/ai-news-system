@@ -133,7 +133,7 @@ def render_card(item) -> str:
 
 
 def _top_stories(items):
-    return sorted(items, key=lambda x: (x.get("source_count", 1), x.get("importance_score", 0)), reverse=True)[:4]
+    return sorted(items, key=lambda x: (x.get("source_count", 1), x.get("importance_score", 0)), reverse=True)[:1]
 
 
 def _without_lead(items):
@@ -159,36 +159,15 @@ def _briefing(items, lang, active):
     badge = f' · {txt(lead.get("source_count"))} {source_label}' if lead.get("source_count", 1) > 1 else ""
     kicker = "TOP STORY" if lang == "en" else "MANŞET"
     category = lead.get("category", "genel")
-    def digest_meta(item):
-        parts = [txt(item.get("source")), txt(category_label(item.get("category", "genel"), lang)), format_published(item.get("published", ""))]
-        count = item.get("source_count", 1)
-        if count > 1:
-            parts.append(f"{txt(count)} {source_label}")
-        return " · ".join(part for part in parts if part)
-
-    digest = "".join(
-        f'<article class="digest-story news-card" data-search="{txt(item_search_text(item))}" '
-        f'data-category="{attr(item.get("category", "genel"))}" lang="{lang}">'
-        f'<p class="source">{digest_meta(item)}</p>'
-        f'<h3><a href="{safe_link(item.get("link"))}" target="_blank" rel="noopener">{txt(item.get("title"))}</a></h3>'
-        f'<details><summary>{"Summary" if lang == "en" else "Özet"}</summary><p>{txt(item.get("summary"))}</p>{related_links(item)}</details>'
-        '</article>'
-        for item in remaining
-    )
-    digest_heading = "Also in this edition" if lang == "en" else "Öne çıkanlar"
-    side = f'<aside class="briefing-side"><h3 class="briefing-side-title">{digest_heading}</h3>{digest}</aside>' if digest else ""
     return f"""
 <section class="edition-stories" data-brief-lang="{lang}"{hidden} lang="{lang}" aria-label="{kicker}">
-    <div class="briefing-shell">
     <article class="briefing-lead" data-search="{txt(item_search_text(lead))}" data-category="{attr(category)}">
         <p class="briefing-kicker">{kicker} · {txt(category_label(category, lang))}</p>
         <h2><a href="{safe_link(lead.get("link"))}" target="_blank" rel="noopener">{title}</a></h2>
-        <details class="lead-summary" open><summary>{"Summary" if lang == "en" else "Özet"}</summary><p>{txt(lead.get("summary"))}</p></details>
+        <p class="lead-text">{txt(lead.get("summary"))}</p>
         <div class="card-footer"><span class="source">{meta}{badge}</span></div>
         {related_links(lead)}
     </article>
-    {side}
-    </div>
 </section>
 """
 
@@ -220,12 +199,14 @@ def render_language_panel(lang, label, items, active):
     single_story = ("<p class=\"single-story-note\">No other stories in this edition.</p>" if lang == "en" else "<p class=\"single-story-note\">Bu bültende başka haber yok.</p>") if len(items) == 1 else ""
     return f"""
 <section class="lang-panel" id="panel-{lang}" data-lang="{lang}" lang="{lang}" aria-label="{panel_label}"{hidden}>
-    <div class="category-filters" role="group" aria-label="{filter_label}">{"".join(controls)}</div>
+    <div class="category-filters reading-categories" role="group" aria-label="{filter_label}">{"".join(controls)}</div>
+    <div class="reading-column">
     <p class="results-meta filter-status" role="status" hidden></p>
     <div class="empty-state no-results" hidden><p>{no_results}</p><button class="btn reset-filters" type="button">{reset}</button></div>
     {_briefing(items, lang, True)}
     {single_story}
     {"".join(sections)}
+    </div>
 </section>
 """
 
@@ -252,10 +233,10 @@ def generate_news_html(news_items, stats, edition_date=None):
     title = "Günün bülteni" if edition_date else "Son bülten"
     panels = "".join(render_language_panel(code, label, by_lang[code], code == default_lang) for code, label in languages)
     return page_head(title, path=f"{edition_date}-news.html" if edition_date else "", description=f"{issue_label(date)} tarihli Türkçe ve İngilizce haber bülteni. Başlıklar, özetler ve orijinal kaynaklar." if date_html else None) + site_nav("index") + f"""
-<main id="content" class="site-wrapper" tabindex="-1">
-    <header class="hero">
-        <h1>{title}</h1>
-        <div class="edition-meta">{date_html}<span>{len(news_items)} haber</span>{subscribe}</div>
+<main id="content" class="site-wrapper edition-page" tabindex="-1">
+    <header class="hero edition-header">
+        <div><p class="edition-label">{title}</p><h1>{date_html or title}</h1></div>
+        <div class="edition-meta"><span>{len(news_items)} haber</span>{subscribe}</div>
     </header>
     <noscript><style>.lang-panel[hidden]{{display:block !important}} .lang-tabs,.category-filters,.feed-tools .search-box{{display:none}}</style></noscript>
     <section class="feed-tools" aria-labelledby="feed-title">
