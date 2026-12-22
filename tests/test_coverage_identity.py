@@ -1,5 +1,5 @@
 import unittest
-from services.html_generator import generate_news_html, coverage_panel
+from services.html_generator import generate_news_html, story_sources
 
 
 class CoverageIdentityTests(unittest.TestCase):
@@ -15,16 +15,34 @@ class CoverageIdentityTests(unittest.TestCase):
         self.assertIn('href="https://example.com/second" target="_blank" rel="noopener"', body)
         self.assertIn("Different real heading", body)
         self.assertIn("&lt;Actual heading&gt;", body)
-        self.assertIn('<details class="coverage-details" open>', body)
-        self.assertIn("Compare headlines", body)
-        self.assertIn("Other coverage", body)
+        self.assertIn('<details class="story-details lead-details">', body)
+        self.assertNotIn("Compare headlines", body)
+        self.assertNotIn("Other coverage", body)
         self.assertIn("World", body)
     def test_no_coverage_panel_when_no_valid_alternate_link(self):
         empty = dict(self.lead, related=[])
         invalid = dict(self.lead, related=[{"source":"Bad", "title":"Bad","link":"javascript:alert(1)"}])
-        self.assertEqual(coverage_panel(empty, "en"), "")
-        self.assertEqual(coverage_panel(invalid, "en"), "")
+        self.assertIn("Primary outlet",story_sources(empty, "en"))
+        self.assertNotIn("javascript:",story_sources(invalid, "en"))
     def test_turkish_coverage_labels(self):
-        body = coverage_panel(self.lead, "tr")
-        self.assertIn("Diğer kaynaklarda", body)
-        self.assertIn("Başlıkları karşılaştır", body)
+        body = generate_news_html([dict(self.lead,lang="tr")],{})
+        self.assertIn("Kaynaklar", body)
+        self.assertNotIn("Başlıkları karşılaştır", body)
+
+    def test_quiet_native_selects_and_no_default_metadata(self):
+        body = generate_news_html([dict(self.lead, published="Tue, 22 Dec 2026 12:39:00 +0300")], {"generated_at": "2026-12-22"})
+        self.assertIn('<select id="edition-language"', body)
+        self.assertIn('<select class="category-select"', body)
+        self.assertNotIn('class="coverage-rail"', body)
+        self.assertNotIn('class="multi-source"', body)
+        self.assertNotIn('12:39', body)
+        self.assertNotIn('class="briefing-kicker"', body)
+        self.assertIn('id="edition-search-open"', body)
+
+    def test_long_lead_reveals_exact_remaining_sentence(self):
+        first = "This is the exact first long factual sentence about a report the reader can understand without a second sentence."
+        second = "This is the exact second sentence that provides additional details and will only be shown after the user opens the disclosure."
+        body = generate_news_html([dict(self.lead, summary=f"{first} {second}")], {})
+        self.assertIn(f'<p class="lead-text">{first}</p>', body)
+        self.assertIn(f'<p>{second}</p>', body)
+        self.assertEqual(body.count(first), 1)

@@ -62,8 +62,10 @@ document.addEventListener("DOMContentLoaded", function () {
     || window.matchMedia("(display-mode: standalone)").matches;
   let hintDismissed = false;
   try { hintDismissed = localStorage.getItem("iosHintDismissed") === "1"; } catch (e) {}
-  if (iosHint && isIos && !isStandalone && !hintDismissed) {
-    iosHint.hidden = false;
+  const iosOpen = document.querySelector("#ios-install-open");
+  if (iosOpen && isIos && !isStandalone && iosHint) { iosOpen.hidden = false; iosOpen.addEventListener("click", () => { iosHint.hidden = false; }); }
+  if (iosHint && isIos && !isStandalone) {
+    if (!hintDismissed) iosHint.hidden = false;
     iosHint.querySelector(".ios-hint-close").addEventListener("click", function () {
       iosHint.hidden = true;
       try { localStorage.setItem("iosHintDismissed", "1"); } catch (e) {}
@@ -79,11 +81,35 @@ document.addEventListener("DOMContentLoaded", function () {
   // Her dil paneli kendi kategori düğmelerini tutar. Eski sayfalarda panel yoksa
   // tüm sayfa tek panel sayılır.
   const homeSearchInput = document.querySelector("#home-search-input");
+  const editionSearch = document.querySelector(".edition-search");
+  const editionSearchOpen = document.querySelector("#edition-search-open");
+  const editionSearchClose = document.querySelector("#edition-search-close");
+  const utility = document.querySelector(".reader-utility");
+  if (editionSearch && homeSearchInput && editionSearchOpen && editionSearchClose) {
+    editionSearchOpen.addEventListener("click", () => {
+      editionSearch.hidden = false;
+      if (utility) utility.open = false;
+      homeSearchInput.focus();
+    });
+    const closeEditionSearch = () => {
+      homeSearchInput.value = "";
+      editionSearch.hidden = true;
+      filterAll();
+      if (utility) utility.querySelector("summary").focus();
+    };
+    editionSearchClose.addEventListener("click", closeEditionSearch);
+    homeSearchInput.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeEditionSearch();
+    });
+  }
+
   let panels = Array.prototype.slice.call(document.querySelectorAll(".lang-panel"));
   if (!panels.length && document.querySelector(".news-card")) {
     panels = [document.querySelector("main") || document.body];
   }
   const langTabs = document.querySelectorAll(".lang-tab");
+  const editionLanguage = document.querySelector("#edition-language");
+  const categorySelects = document.querySelectorAll(".category-select");
   const briefs = document.querySelectorAll("[data-brief-lang]");
 
   function filterPanel(panel) {
@@ -110,6 +136,8 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     panel.querySelectorAll(".category-section").forEach(function (section) {
       section.hidden = !section.querySelector(".news-card:not([hidden])");
+      const heading = section.querySelector(".category-title");
+      if (heading) heading.hidden = selectedCategory !== "all";
     });
 
     const featured = panel.querySelector(".featured, #featured");
@@ -137,10 +165,13 @@ document.addEventListener("DOMContentLoaded", function () {
     const reset = panel.querySelector(".reset-filters");
     if (reset) reset.addEventListener("click", function () {
       if (homeSearchInput) homeSearchInput.value = "";
+      const categorySelect = document.querySelector('.category-select[data-lang="' + panel.dataset.lang + '"]');
+      if (categorySelect) { categorySelect.value = "all"; panel.dataset.selectedCategory = "all"; }
       const all = panel.querySelector('[data-category="all"]');
       if (all) all.click();
       filterAll();
-      if (homeSearchInput) homeSearchInput.focus();
+      if (homeSearchInput && homeSearchInput.offsetParent) homeSearchInput.focus();
+      else if (categorySelect) categorySelect.focus();
     });
     buttons.forEach(function (button) {
       button.addEventListener("click", function () {
@@ -152,6 +183,11 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     });
   });
+
+  categorySelects.forEach(select => select.addEventListener("change", () => {
+    const panel = document.getElementById("panel-" + select.dataset.lang);
+    if (panel) { panel.dataset.selectedCategory = select.value; filterPanel(panel); }
+  }));
 
   function localizeEditionChrome(lang) {
     // Keep the shared Turkish publication routes; translate edition controls to the chosen reader language.
@@ -168,7 +204,14 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     setAttr(".nav-links", "aria-label", "Ana menü", "Main navigation");
     setAttr(".tab-bar", "aria-label", "Alt menü", "Bottom navigation");
-    setAttr(".lang-tabs", "aria-label", "Haber dili", "Edition language");
+    setAttr(".lang-tabs, #edition-language", "aria-label", "Haber dili", "Edition language");
+    setText("#edition-search-open", "Bu bültende ara", "Search this edition");
+    setAttr("#edition-search-close", "aria-label", "Aramayı kapat", "Close search");
+    setAttr(".reader-utility > summary", "aria-label", "Diğer işlemler", "More actions");
+    setText(".utility-subscribe", "Abone ol", "Subscribe");
+    setText("#ios-install-open", "Ana ekrana ekle", "Add to Home Screen");
+    const stamp = document.querySelector(".masthead-date");
+    if (stamp) stamp.textContent = stamp.dataset[lang] || stamp.textContent;
     setText(".skip-link", "İçeriğe geç", "Skip to content");
     setText("#feed-title", "Haber akışı", "News feed");
     setText(".mobile-subscribe", "Abone ol", "Subscribe");
@@ -182,7 +225,7 @@ document.addEventListener("DOMContentLoaded", function () {
     setText(".subscribe-note", "Aboneliği e-postadan onaylayabilir, istediğin zaman iptal edebilirsin.", "Confirm by email and unsubscribe any time.");
     setText(".footer-inner > div:first-child", "AI Haber · RSS kaynaklarından otomatik derlenir", "AI Haber · Automatically compiled from RSS sources");
     setAttr(".ios-hint-close", "aria-label", "Kapat", "Close");
-    const emptyEnglish = document.querySelector('#panel-en > .issue-cover > .empty-state');
+    const emptyEnglish = document.querySelector('#panel-en .edition-empty, #panel-en > .issue-cover > .empty-state');
     if (emptyEnglish) emptyEnglish.textContent = english ? "No English stories in this edition." : "Bu bültende İngilizce haber yok.";
     const hint = document.querySelector("#ios-install-hint");
     if (hint) {
@@ -199,6 +242,8 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function showLanguage(lang) {
+    if (editionLanguage) editionLanguage.value = lang;
+    categorySelects.forEach(select => { select.hidden = select.dataset.lang !== lang; });
     langTabs.forEach(function (tab) {
       tab.setAttribute("aria-pressed", tab.dataset.lang === lang ? "true" : "false");
     });
@@ -224,14 +269,16 @@ document.addEventListener("DOMContentLoaded", function () {
     tab.addEventListener("click", function () { showLanguage(tab.dataset.lang); });
   });
 
-  if (langTabs.length) {
+  if (editionLanguage) editionLanguage.addEventListener("change", () => showLanguage(editionLanguage.value));
+  if (langTabs.length || editionLanguage) {
     let savedLang = null;
     try { savedLang = localStorage.getItem("newsLang"); } catch (e) {}
     if (["tr", "en"].includes(savedLang)) {
       showLanguage(savedLang);
     } else {
       const initialTab = document.querySelector('.lang-tab[aria-pressed="true"]');
-      if (initialTab) showLanguage(initialTab.dataset.lang);
+      if (editionLanguage) showLanguage(editionLanguage.value);
+      else if (initialTab) showLanguage(initialTab.dataset.lang);
     }
   }
 
@@ -280,12 +327,14 @@ document.addEventListener("DOMContentLoaded", function () {
         card.lang = item.lang === "en" ? "en" : "tr";
         let link = "#";
         try { const u = new URL(item.link); if (["http:", "https:"].includes(u.protocol)) link = u.href; } catch (e) {}
-        const langLabel = item.lang === "en" ? "English" : "";
-        const meta = [item.source, categoryLabel(item), langLabel, formatDate(item)].filter(Boolean).map(escapeHtml).join(" · ");
+        const label = item.lang === "en" ? "Summary and sources" : "Özet ve kaynaklar";
+        const sources = [item, ...(item.related || [])].filter(r => r.source).map(r => {
+          let safe = "#"; try { const u = new URL(r.link); if (["http:","https:"].includes(u.protocol)) safe = u.href; } catch(e) {}
+          return safe === "#" ? "" : '<li><a href="' + escapeHtml(safe) + '" target="_blank" rel="noopener">' + escapeHtml(r.source) + '</a></li>';
+        }).join("");
         card.innerHTML =
-          '<div class="source">' + meta + "</div>" +
           '<h3><a href="' + escapeHtml(link) + '" target="_blank" rel="noopener">' + escapeHtml(item.title) + "</a></h3>" +
-          "<p>" + escapeHtml(item.summary) + "</p>";
+          '<details class="story-details"><summary aria-label="' + label + '"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="m6 8 4 4 4-4"/></svg></summary><div class="story-detail-body"><p>' + escapeHtml(item.summary) + '</p><ul class="story-sources">' + sources + "</ul></div></details>";
         fragment.appendChild(card);
       });
       resultsContainer.appendChild(fragment);

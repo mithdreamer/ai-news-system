@@ -64,7 +64,7 @@ def page_head(title: str, path: str = "", description: str | None = None) -> str
 """
 
 
-def site_nav(active: str) -> str:
+def site_nav(active: str, edition_stamp: str = "") -> str:
     links = []
     tabs = []
     for key, href, label in NAV_ITEMS:
@@ -73,14 +73,19 @@ def site_nav(active: str) -> str:
         tabs.append(f'<a href="{href}"{current}>{_icon(key)}<span>{label}</span></a>')
 
     mobile_subscribe = '<a class="mobile-subscribe" href="#bulten">Abone ol</a>' if buttondown_username() else ""
+    if edition_stamp:
+        utility_subscribe = '<a class="utility-subscribe" href="#bulten">Abone ol</a>' if buttondown_username() else ""
+        utility = f'<details class="reader-utility"><summary aria-label="Diğer işlemler"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></summary><div class="utility-menu">{utility_subscribe}<button id="edition-search-open" class="install-btn" type="button">Bu bültende ara</button><button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button><button id="ios-install-open" class="install-btn" type="button" hidden>Ana ekrana ekle</button></div></details>'
+    else:
+        utility = mobile_subscribe + '<button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button>'
     return f"""
 <a class="skip-link" href="#content">İçeriğe geç</a>
 <header class="site-header">
     <div class="header-inner">
         <a class="brand" href="index.html" aria-label="AI Haber"><svg class="edition-mark" aria-hidden="true" viewBox="0 0 42 29" width="42" height="29" fill="none"><path d="M3 26 13 3h7l9 23h-7l-2.2-6H12l-2.3 6H3Zm11.2-12h3.6l-1.8-5-1.8 5Z" fill="currentColor"/><path d="M33 3h6v23h-6z" fill="currentColor"/></svg><span class="brand-name">haber</span></a>
+        {edition_stamp}
         <nav class="nav-links" aria-label="Ana menü">{"".join(links)}</nav>
-        {mobile_subscribe}
-        <button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button>
+        {utility}
     </div>
 </header>
 

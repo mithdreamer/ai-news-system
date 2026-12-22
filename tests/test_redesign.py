@@ -93,8 +93,8 @@ class LanguageSplitTests(unittest.TestCase):
             {"title": "English story", "summary": "b", "lang": "en", "link": "https://e.com/en"},
             {"title": "Second English story", "summary": "c", "lang": "en", "link": "https://e.com/en2"},
         ], {})
-        self.assertIn('class="lang-tab" data-lang="tr" aria-pressed="true"', body)
-        self.assertIn('data-lang="en" aria-pressed="false"', body)
+        self.assertIn('<option value="tr" selected>Türkçe</option>', body)
+        self.assertIn('<option value="en">English</option>', body)
         en_panel = body.split('id="panel-en"')[1]
         tr_panel = body.split('id="panel-tr"')[1].split('id="panel-en"')[0]
         self.assertIn("hidden", en_panel.split(">")[0])
@@ -108,17 +108,18 @@ class LineFeedTests(unittest.TestCase):
                            "link": "https://example.com/article", "source_count": 2})
         self.assertIn('<h3><a href="https://example.com/article"', row)
         self.assertNotIn('class="read-btn"', row)
-        self.assertIn("2 kaynak", row)
+        self.assertNotIn("2 kaynak", row)
+        self.assertIn("story-details", row)
 
     def test_english_visible_even_if_edition_only_has_turkish(self):
         body = generate_news_html([{"title": "Manşet", "lang": "tr", "source": "Test"}], {})
-        self.assertIn('data-lang="en" aria-pressed="false"', body)
+        self.assertIn('<option value="en">English</option>', body)
         self.assertIn("Bu bültende İngilizce haber yok.", body)
         self.assertIn("Bu bültende başka haber yok.", body)
 
     def test_english_only_edition_opens_on_english(self):
         body = generate_news_html([{"title": "Headline", "lang": "en", "source": "Test"}], {})
-        self.assertIn('data-lang="en" aria-pressed="true"', body)
+        self.assertIn('<option value="en" selected>English</option>', body)
         self.assertIn("Bu bültende Türkçe haber yok.", body)
 
     def test_english_category_copy_keeps_the_category_key(self):
@@ -128,11 +129,11 @@ class LineFeedTests(unittest.TestCase):
             {"title": "Manşet", "lang": "tr", "category": "genel"},
             {"title": "Teknoloji", "lang": "tr", "category": "teknoloji"},
         ], {})
-        self.assertIn("Top story / World", body)
-        self.assertIn('data-category="teknoloji">Technology', body)
-        self.assertIn('data-category="teknoloji">Teknoloji', body)
+        self.assertIn('<option value="dünya">World</option>', body)
+        self.assertIn('<option value="teknoloji">Technology</option>', body)
+        self.assertIn('<option value="teknoloji">Teknoloji</option>', body)
         self.assertIn('>Tech</a>', body)
-        self.assertIn('data-category="teknoloji">Technology <span class="count">1', body)
+        self.assertIn('<option value="teknoloji">Technology</option>', body)
 
 class StudioRefreshTests(unittest.TestCase):
     def setUp(self):
@@ -145,13 +146,14 @@ class StudioRefreshTests(unittest.TestCase):
         body = generate_news_html(self.items, {})
         self.assertEqual(body.count('>Lead</a>'), 1)
         self.assertIn('data-search="lead first summary', body)
-        self.assertIn('data-category="all">All <span class="count">2', body)
-        self.assertIn('data-category="dünya">World <span class="count">1', body)
+        self.assertIn('<option value="all">All categories</option>', body)
+        self.assertIn('<option value="dünya">World</option>', body)
         self.assertEqual(body.count('>Other</a>'), 1)
 
     def test_english_source_copy_and_reset(self):
         body = generate_news_html(self.items, {})
-        self.assertIn('3 sources', body)
+        self.assertNotIn('3 sources', body)
+        self.assertIn('Sources',body)
         self.assertIn('Clear filters', body)
         self.assertIn('No matching stories.', body)
 
