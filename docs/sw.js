@@ -1,7 +1,7 @@
 // AI Haber service worker
 // Sayfalar ve veri: önce ağ (haberler her gün değişir), ağ yoksa önbellek.
 // CSS/JS/ikonlar: önce önbellek, arka planda yenile.
-const VERSION = "v10";
+const VERSION = "v11";
 const STATIC_CACHE = `ai-haber-static-${VERSION}`;
 const RUNTIME_CACHE = `ai-haber-runtime-${VERSION}`;
 

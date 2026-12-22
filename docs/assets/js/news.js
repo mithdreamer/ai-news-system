@@ -70,6 +70,11 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  // The daily issue spine remains open on desktop; mobile readers can reveal it on demand.
+  if (window.matchMedia("(max-width:46rem)").matches) {
+    document.querySelectorAll(".issue-index").forEach(function (details) { details.open = false; });
+  }
+
   // Ana sayfa: dil sekmeleri + arama + kategori filtresi
   // Her dil paneli kendi kategori düğmelerini tutar. Eski sayfalarda panel yoksa
   // tüm sayfa tek panel sayılır.
@@ -143,6 +148,17 @@ document.addEventListener("DOMContentLoaded", function () {
         button.classList.add("active");
         button.setAttribute("aria-pressed", "true");
         panel.dataset.selectedCategory = button.dataset.category;
+        const index = panel.querySelector(".issue-index");
+        if (index) {
+          const summary = index.querySelector("summary");
+          const prefix = panel.dataset.lang === "en" ? "Contents" : "İçindekiler";
+          const label = button.firstChild && button.firstChild.textContent.trim();
+          summary.textContent = button.dataset.category === "all" ? prefix : prefix + " · " + label;
+          if (index.open && window.matchMedia("(max-width:46rem)").matches) {
+            summary.focus({preventScroll:true});
+            index.open = false;
+          }
+        }
         filterPanel(panel);
       });
     });

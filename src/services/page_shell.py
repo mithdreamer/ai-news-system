@@ -42,7 +42,7 @@ def page_head(title: str, path: str = "", description: str | None = None) -> str
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#f5f3ed">
     <meta name="description" content="{escape(description)}">
     <link rel="canonical" href="{escape(canonical)}">
     <meta property="og:title" content="{escape(title)} | AI Haber">
@@ -72,12 +72,14 @@ def site_nav(active: str) -> str:
         links.append(f'<a href="{href}"{current}>{label}</a>')
         tabs.append(f'<a href="{href}"{current}>{_icon(key)}<span>{label}</span></a>')
 
+    mobile_subscribe = '<a class="mobile-subscribe" href="#bulten">Abone ol</a>' if buttondown_username() else ""
     return f"""
 <a class="skip-link" href="#content">İçeriğe geç</a>
 <header class="site-header">
     <div class="header-inner">
-        <a class="brand" href="index.html">AI Haber</a>
+        <a class="brand" href="index.html" aria-label="AI Haber"><svg class="edition-mark" aria-hidden="true" viewBox="0 0 42 29" width="42" height="29" fill="none"><path d="M3 26 13 3h7l9 23h-7l-2.2-6H12l-2.3 6H3Zm11.2-12h3.6l-1.8-5-1.8 5Z" fill="currentColor"/><path d="M33 3h6v23h-6z" fill="currentColor"/></svg><span class="brand-name">haber</span></a>
         <nav class="nav-links" aria-label="Ana menü">{"".join(links)}</nav>
+        {mobile_subscribe}
         <button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button>
     </div>
 </header>

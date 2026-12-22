@@ -172,11 +172,11 @@ def _briefing(items, lang, active):
 """
 
 
-def render_language_panel(lang, label, items, active):
+def render_language_panel(lang, label, items, active, edition_stamp=""):
     hidden = "" if active else " hidden"
     if not items:
         message = f"Bu bültende {label} haber yok."
-        return f'<section class="lang-panel" id="panel-{lang}" data-lang="{lang}" aria-label="{attr(label)} haberler"{hidden}><p class="empty-state">{txt(message)}</p></section>'
+        return f'<section class="lang-panel" id="panel-{lang}" data-lang="{lang}" aria-label="{attr(label)} haberler"{hidden}><div class="issue-cover"><div class="issue-stamp">{edition_stamp}</div><p class="empty-state">{txt(message)}</p></div></section>'
     featured = {id(item) for item in _top_stories(items)}
     grouped = {}
     for item in items:
@@ -199,11 +199,19 @@ def render_language_panel(lang, label, items, active):
     single_story = ("<p class=\"single-story-note\">No other stories in this edition.</p>" if lang == "en" else "<p class=\"single-story-note\">Bu bültende başka haber yok.</p>") if len(items) == 1 else ""
     return f"""
 <section class="lang-panel" id="panel-{lang}" data-lang="{lang}" lang="{lang}" aria-label="{panel_label}"{hidden}>
-    <div class="category-filters reading-categories" role="group" aria-label="{filter_label}">{"".join(controls)}</div>
+    <div class="issue-cover">
+        <header class="issue-stamp">
+            {edition_stamp}
+            <details id="index-{lang}" class="issue-index" open>
+                <summary>{"Contents" if lang == "en" else "İçindekiler"}</summary>
+                <div class="category-filters reading-categories" role="group" aria-label="{filter_label}">{"".join(controls)}</div>
+            </details>
+        </header>
+        {_briefing(items, lang, True)}
+    </div>
     <div class="reading-column">
     <p class="results-meta filter-status" role="status" hidden></p>
     <div class="empty-state no-results" hidden><p>{no_results}</p><button class="btn reset-filters" type="button">{reset}</button></div>
-    {_briefing(items, lang, True)}
     {single_story}
     {"".join(sections)}
     </div>
@@ -231,13 +239,14 @@ def generate_news_html(news_items, stats, edition_date=None):
         )
         tabs = f'<div class="lang-tabs" role="group" aria-label="Haber dili">{buttons}</div>'
     title = "Günün bülteni" if edition_date else "Son bülten"
-    panels = "".join(render_language_panel(code, label, by_lang[code], code == default_lang) for code, label in languages)
+    def edition_stamp(code):
+        if not date_html:
+            return f'<h1 class="undated-edition">{title}</h1>'
+        month_year = issue_label(date).split(" ", 1)[1] if code == "tr" else f"{date.strftime('%B')} {date.year}"
+        return f'<h1><time lang="{code}" datetime="{date:%Y-%m-%d}"><span class="issue-day">{date.day:02}</span> <span class="issue-month">{txt(month_year)}</span></time></h1>'
+    panels = "".join(render_language_panel(code, label, by_lang[code], code == default_lang, edition_stamp(code)) for code, label in languages)
     return page_head(title, path=f"{edition_date}-news.html" if edition_date else "", description=f"{issue_label(date)} tarihli Türkçe ve İngilizce haber bülteni. Başlıklar, özetler ve orijinal kaynaklar." if date_html else None) + site_nav("index") + f"""
 <main id="content" class="site-wrapper edition-page" tabindex="-1">
-    <header class="hero edition-header">
-        <div><p class="edition-label">{title}</p><h1>{date_html or title}</h1></div>
-        <div class="edition-meta"><span>{len(news_items)} haber</span>{subscribe}</div>
-    </header>
     <noscript><style>.lang-panel[hidden]{{display:block !important}} .lang-tabs,.category-filters,.feed-tools .search-box{{display:none}}</style></noscript>
     <section class="feed-tools" aria-labelledby="feed-title">
         <h2 id="feed-title" class="sr-only">Haber akışı</h2>
@@ -247,6 +256,7 @@ def generate_news_html(news_items, stats, edition_date=None):
             <label class="sr-only" for="home-search-input">Bu bültende ara</label>
             <input type="search" id="home-search-input" placeholder="Bu bültende ara">
         </div>
+        {subscribe}
         </div>
         {panels}
     </section>

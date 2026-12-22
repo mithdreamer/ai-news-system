@@ -6,7 +6,8 @@ from services.search_page import generate_search_page
 class RedesignTests(unittest.TestCase):
     def test_preserves_edition_date(self):
         body = generate_news_html([], {"generated_at": "2026-07-10 13:16"})
-        self.assertIn('<time datetime="2026-07-10">10 Temmuz 2026</time>', body)
+        self.assertIn('datetime="2026-07-10"', body)
+        self.assertIn("Temmuz 2026",body)
         self.assertIn("Son bülten", body)
 
     def test_source_links_and_language(self):
