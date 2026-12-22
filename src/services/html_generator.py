@@ -88,11 +88,12 @@ def related_links(item) -> str:
         f'<a href="{safe_link(r.get("link"))}" target="_blank" rel="noopener" title="{txt(r.get("title"))}">{txt(r.get("source"))}</a>'
         for r in related
     )
-    return f'<div class="related">Ayrıca: {links}</div>'
+    label = "Also:" if item.get("lang") == "en" else "Ayrıca:"
+    return f'<div class="related">{label} {links}</div>'
 
 
-def render_card(item) -> str:
-    search_text = search_fold(" ".join([
+def item_search_text(item) -> str:
+    return search_fold(" ".join([
         item.get("title", ""),
         item.get("summary", ""),
         item.get("category", ""),
@@ -100,6 +101,9 @@ def render_card(item) -> str:
         item.get("source", ""),
     ]))
 
+def render_card(item) -> str:
+    search_text = item_search_text(item)
+    english = item.get("lang") == "en"
     published = format_published(item.get("published", ""))
     meta = txt(item.get("source"))
     if published:
@@ -108,7 +112,8 @@ def render_card(item) -> str:
     source_count = item.get("source_count", 1)
     badge = ""
     if source_count > 1:
-        badge = f'<span class="multi-source" title="Bu haberi {attr(source_count)} farklı kaynak verdi">{txt(source_count)} kaynak</span>'
+        label = "sources" if english else "kaynak"
+        badge = f'<span class="multi-source">{txt(source_count)} {label}</span>'
 
     related_html = related_links(item)
 
@@ -150,56 +155,79 @@ def _briefing(items, lang, active):
     source = txt(lead.get("source"))
     date = format_published(lead.get("published", ""))
     meta = " · ".join(part for part in (source, date) if part)
-    links = "".join(
-        f'<li class="briefing-item"><article><span class="briefing-rank" aria-hidden="true">{i}</span>'
-        f'<div class="briefing-copy"><p class="source">{txt(item.get("source"))}</p>'
-        f'<h3 lang="{lang}"><a href="{safe_link(item.get("link"))}" target="_blank" rel="noopener">{txt(item.get("title"))}</a></h3>'
-        '</div></article></li>' for i, item in enumerate(remaining, 2)
-    )
-    side = f'<aside class="briefing-side"><h2 class="briefing-side-title">Kısa kısa</h2><ol class="briefing-list">{links}</ol></aside>' if links else ""
-    badge = f' · {txt(lead.get("source_count"))} kaynak' if lead.get("source_count", 1) > 1 else ""
+    source_label = "sources" if lang == "en" else "kaynak"
+    badge = f' · {txt(lead.get("source_count"))} {source_label}' if lead.get("source_count", 1) > 1 else ""
     kicker = "TOP STORY" if lang == "en" else "MANŞET"
+    category = lead.get("category", "genel")
+    def digest_meta(item):
+        parts = [txt(item.get("source")), txt(category_label(item.get("category", "genel"), lang)), format_published(item.get("published", ""))]
+        count = item.get("source_count", 1)
+        if count > 1:
+            parts.append(f"{txt(count)} {source_label}")
+        return " · ".join(part for part in parts if part)
+
+    digest = "".join(
+        f'<article class="digest-story news-card" data-search="{txt(item_search_text(item))}" '
+        f'data-category="{attr(item.get("category", "genel"))}" lang="{lang}">'
+        f'<p class="source">{digest_meta(item)}</p>'
+        f'<h3><a href="{safe_link(item.get("link"))}" target="_blank" rel="noopener">{txt(item.get("title"))}</a></h3>'
+        f'<details><summary>{"Summary" if lang == "en" else "Özet"}</summary><p>{txt(item.get("summary"))}</p>{related_links(item)}</details>'
+        '</article>'
+        for item in remaining
+    )
+    digest_heading = "Also in this edition" if lang == "en" else "Öne çıkanlar"
+    side = f'<aside class="briefing-side"><h3 class="briefing-side-title">{digest_heading}</h3>{digest}</aside>' if digest else ""
     return f"""
-<section class="edition-stories" data-brief-lang="{lang}"{hidden} aria-label="Öne çıkan haberler">
+<section class="edition-stories" data-brief-lang="{lang}"{hidden} lang="{lang}" aria-label="{kicker}">
     <div class="briefing-shell">
-        <article class="briefing-lead">
-            <p class="briefing-kicker">{kicker} · {txt(category_label(lead.get("category", "genel"), lang))}</p>
-            <h2 lang="{lang}">{title}</h2>
-            <p lang="{lang}">{txt(lead.get("summary"))}</p>
-            <div class="card-footer"><span class="source">{meta}{badge}</span>
-            <a class="read-link" href="{safe_link(lead.get("link"))}" target="_blank" rel="noopener">Haberi oku</a></div>
-            {related_links(lead)}
-        </article>
-        {side}
+    <article class="briefing-lead" data-search="{txt(item_search_text(lead))}" data-category="{attr(category)}">
+        <p class="briefing-kicker">{kicker} · {txt(category_label(category, lang))}</p>
+        <h2><a href="{safe_link(lead.get("link"))}" target="_blank" rel="noopener">{title}</a></h2>
+        <p>{txt(lead.get("summary"))}</p>
+        <div class="card-footer"><span class="source">{meta}{badge}</span></div>
+        {related_links(lead)}
+    </article>
+    {side}
     </div>
 </section>
 """
 
 
-def render_language_panel(lang, label, items, active, has_lead=False):
+def render_language_panel(lang, label, items, active):
+    hidden = "" if active else " hidden"
     if not items:
-        hidden = "" if active else " hidden"
-        message = f"Bu bültende {label} haber yok." if not has_lead else "Bu bültende başka haber yok."
+        message = f"Bu bültende {label} haber yok."
         return f'<section class="lang-panel" id="panel-{lang}" data-lang="{lang}" aria-label="{attr(label)} haberler"{hidden}><p class="empty-state">{txt(message)}</p></section>'
+    featured = {id(item) for item in _top_stories(items)}
     grouped = {}
     for item in items:
         grouped.setdefault(item.get("category", "genel"), []).append(item)
-    hidden = "" if active else " hidden"
     all_label = "All" if lang == "en" else "Tümü"
     controls = [f'<button type="button" class="category-filter-btn active" aria-pressed="true" data-category="all">{all_label} <span class="count">{len(items)}</span></button>']
     sections = []
     for category, entries in grouped.items():
         count_label = ("story" if len(entries) == 1 else "stories") if lang == "en" else "haber"
         controls.append(f'<button type="button" class="category-filter-btn" aria-pressed="false" data-category="{attr(category)}">{txt(category_label(category, lang))} <span class="count">{len(entries)}</span></button>')
-        sections.append(f'<section class="category-section"><div class="category-heading"><h3 class="category-title">{txt(category_label(category, lang))}</h3><span class="category-count">{len(entries)} {count_label}</span></div><div class="news-list">{"".join(map(render_card, entries))}</div></section>')
+        rows = [item for item in entries if id(item) not in featured]
+        if rows:
+            row_count_label = ("story" if len(rows) == 1 else "stories") if lang == "en" else "haber"
+            sections.append(f'<section class="category-section"><div class="category-heading"><h3 class="category-title">{txt(category_label(category, lang))}</h3><span class="category-count">{len(rows)} {row_count_label}</span></div><div class="news-list">{"".join(map(render_card, rows))}</div></section>')
+    no_results = "No matching stories." if lang == "en" else "Sonuç bulunamadı."
+    reset = "Clear filters" if lang == "en" else "Filtreleri temizle"
+    filter_label = "Categories" if lang == "en" else "Kategori filtresi"
+    # Language panel owns the headline, all category filters and all result rows.
+    panel_label = "English news" if lang == "en" else "Türkçe haberler"
+    single_story = ("<p class=\"single-story-note\">No other stories in this edition.</p>" if lang == "en" else "<p class=\"single-story-note\">Bu bültende başka haber yok.</p>") if len(items) == 1 else ""
     return f"""
-<section class="lang-panel" id="panel-{lang}" data-lang="{lang}" aria-label="{attr(label)} haberler"{hidden}>
-    <div class="category-filters" role="group" aria-label="Kategori filtresi">{"".join(controls)}</div>
-    <p class="empty-state no-results" role="status"{' hidden' if items else ''}>Sonuç bulunamadı.</p>
+<section class="lang-panel" id="panel-{lang}" data-lang="{lang}" lang="{lang}" aria-label="{panel_label}"{hidden}>
+    <div class="category-filters" role="group" aria-label="{filter_label}">{"".join(controls)}</div>
+    <p class="results-meta filter-status" role="status" hidden></p>
+    <div class="empty-state no-results" hidden><p>{no_results}</p><button class="btn reset-filters" type="button">{reset}</button></div>
+    {_briefing(items, lang, True)}
+    {single_story}
     {"".join(sections)}
 </section>
 """
-
 
 def generate_news_html(news_items, stats, edition_date=None):
     by_lang = {code: [] for code, _, _ in LANGUAGES}
@@ -222,20 +250,19 @@ def generate_news_html(news_items, stats, edition_date=None):
         )
         tabs = f'<div class="lang-tabs" role="group" aria-label="Haber dili">{buttons}</div>'
     title = "Günün bülteni" if edition_date else "Son bülten"
-    briefs = "".join(_briefing(by_lang[code], code, code == default_lang) for code, _ in languages)
-    panels = "".join(render_language_panel(code, label, _without_lead(by_lang[code]), code == default_lang, bool(by_lang[code])) for code, label in languages)
-    return page_head(title) + site_nav("index") + f"""
+    panels = "".join(render_language_panel(code, label, by_lang[code], code == default_lang) for code, label in languages)
+    return page_head(title, path=f"{edition_date}-news.html" if edition_date else "", description=f"{issue_label(date)} tarihli Türkçe ve İngilizce haber bülteni. Başlıklar, özetler ve orijinal kaynaklar." if date_html else None) + site_nav("index") + f"""
 <main id="content" class="site-wrapper" tabindex="-1">
     <header class="hero">
-        <div><p class="hero-date">HABER BÜLTENİ</p><h1>{title}</h1></div>
+        <h1>{title}</h1>
         <div class="edition-meta">{date_html}<span>{len(news_items)} haber</span>{subscribe}</div>
     </header>
     {tabs}
-    {briefs}
+    <noscript><style>.lang-panel[hidden]{{display:block !important}} .lang-tabs,.category-filters,.feed-tools .search-box{{display:none}}</style></noscript>
     <section class="feed-tools" aria-labelledby="feed-title">
-        <h2 id="feed-title">Haber akışı</h2>
+        <h2 id="feed-title" class="sr-only">Haber akışı</h2>
         <div class="search-box">
-            <span class="search-icon" aria-hidden="true">Ara</span>
+            <svg class="search-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>
             <label class="sr-only" for="home-search-input">Bu bültende ara</label>
             <input type="search" id="home-search-input" placeholder="Bu bültende ara">
         </div>

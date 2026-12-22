@@ -2,7 +2,7 @@ from services.page_shell import page_head, site_nav, site_footer, page_end
 
 
 def generate_search_page():
-    return page_head("Haber arama") + site_nav("search") + """
+    return page_head("Haber arama", "search.html", "Geçmiş Türkçe ve İngilizce haberlerde başlık, konu veya kaynak arayın.") + site_nav("search") + """
 <main id="content" class="site-wrapper" tabindex="-1">
     <section class="hero hero-small">
         <h1>Haber arama</h1>

@@ -16,7 +16,7 @@ class RedesignTests(unittest.TestCase):
              "related": [{"source": "Second", "link": "https://example.com/two"}]},
             {"title": "<Headline>", "lang": "tr", "link": "javascript:void(0)"},
         ], {})
-        self.assertIn('data-brief-lang="en" hidden', body)
+        self.assertIn('id="panel-en" data-lang="en" lang="en" aria-label="English news" hidden', body)
         self.assertIn("https://example.com/two", body)
         self.assertIn("&lt;Headline&gt;", body)
         self.assertNotIn("javascript:", body)
@@ -130,5 +130,35 @@ class LineFeedTests(unittest.TestCase):
         self.assertIn("TOP STORY · World", body)
         self.assertIn('data-category="teknoloji">Technology', body)
         self.assertIn('data-category="teknoloji">Teknoloji', body)
-        self.assertIn('class="category-title">Technology', body)
-        self.assertIn('class="category-count">1 story', body)
+        self.assertIn('>Tech</a>', body)
+        self.assertIn('data-category="teknoloji">Technology <span class="count">1', body)
+
+class StudioRefreshTests(unittest.TestCase):
+    def setUp(self):
+        self.items = [
+            {"title": "Lead", "summary": "First summary", "lang": "en", "source_count": 3, "source": "Example", "category": "dünya", "link": "https://example.com/lead"},
+            {"title": "Other", "summary": "Second summary", "lang": "en", "source": "Other outlet", "category": "teknoloji", "link": "https://example.com/other"}
+        ]
+
+    def test_lead_is_clickable_and_included_in_filter_count(self):
+        body = generate_news_html(self.items, {})
+        self.assertEqual(body.count('>Lead</a>'), 1)
+        self.assertIn('data-search="lead first summary', body)
+        self.assertIn('data-category="all">All <span class="count">2', body)
+        self.assertIn('data-category="dünya">World <span class="count">1', body)
+        self.assertEqual(body.count('>Other</a>'), 1)
+
+    def test_english_source_copy_and_reset(self):
+        body = generate_news_html(self.items, {})
+        self.assertIn('3 sources', body)
+        self.assertIn('Clear filters', body)
+        self.assertIn('No matching stories.', body)
+
+    def test_canonical_edition_archive_and_search(self):
+        from services.archive_generator import generate_archive
+        from pathlib import Path
+        body = generate_news_html(self.items, {}, edition_date="2026-12-22")
+        self.assertIn('href="https://mithdreamer.github.io/ai-news-system/2026-12-22-news.html"', body)
+        self.assertIn('22 Aralık 2026 tarihli', body)
+        self.assertIn('href="https://mithdreamer.github.io/ai-news-system/search.html"', generate_search_page())
+        self.assertIn('href="https://mithdreamer.github.io/ai-news-system/archive.html"', generate_archive(Path(".")))

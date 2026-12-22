@@ -34,14 +34,21 @@ def _icon(key: str) -> str:
     )
 
 
-def page_head(title: str) -> str:
+def page_head(title: str, path: str = "", description: str | None = None) -> str:
+    description = description or "Türkçe ve İngilizce haber bülteni. Gelişmeleri ve orijinal kaynakları tek yerde okuyun."
+    canonical = "https://mithdreamer.github.io/ai-news-system/" + path
     return f"""<!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#215541">
-    <meta name="description" content="Türkçe ve İngilizce haber bülteni. Gelişmeleri ve orijinal kaynakları tek yerde okuyun.">
+    <meta name="description" content="{escape(description)}">
+    <link rel="canonical" href="{escape(canonical)}">
+    <meta property="og:title" content="{escape(title)} | AI Haber">
+    <meta property="og:description" content="{escape(description)}">
+    <meta property="og:url" content="{escape(canonical)}">
+    <meta property="og:type" content="website">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">

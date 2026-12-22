@@ -86,15 +86,23 @@ document.addEventListener("DOMContentLoaded", function () {
     const selectedCategory = panel.dataset.selectedCategory || "all";
     let visibleCount = 0;
 
-    panel.querySelectorAll(".news-card").forEach(function (card) {
+    panel.querySelectorAll(".news-card, .briefing-lead[data-search]").forEach(function (card) {
       const text = card.dataset.search || "";
       const category = card.dataset.category || "genel";
       const visible = text.includes(query)
         && (selectedCategory === "all" || category === selectedCategory);
       card.hidden = !visible;
+
       if (visible) visibleCount += 1;
     });
 
+    panel.querySelectorAll(".edition-stories").forEach(function (section) {
+      const lead = section.querySelector(".briefing-lead");
+      const side = section.querySelector(".briefing-side");
+      if (side) side.hidden = !side.querySelector(".digest-story:not([hidden])");
+      section.hidden = (!lead || lead.hidden) && (!side || side.hidden);
+      section.classList.toggle("filtered-brief", Boolean(lead && lead.hidden) || Boolean(side && side.hidden));
+    });
     panel.querySelectorAll(".category-section").forEach(function (section) {
       section.hidden = !section.querySelector(".news-card:not([hidden])");
     });
@@ -104,6 +112,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const noResults = panel.querySelector(".no-results, #no-results");
     if (noResults) noResults.hidden = visibleCount > 0;
+    const single = panel.querySelector(".single-story-note");
+    if (single) single.hidden = Boolean(query) || selectedCategory !== "all";
+    const status = panel.querySelector(".filter-status");
+    if (status) {
+      status.hidden = !query && selectedCategory === "all";
+      status.textContent = panel.dataset.lang === "en"
+        ? visibleCount + (visibleCount === 1 ? " story" : " stories")
+        : visibleCount + " haber";
+    }
   }
 
   function filterAll() {
@@ -112,6 +129,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
   panels.forEach(function (panel) {
     const buttons = panel.querySelectorAll(".category-filter-btn");
+    const reset = panel.querySelector(".reset-filters");
+    if (reset) reset.addEventListener("click", function () {
+      if (homeSearchInput) homeSearchInput.value = "";
+      const all = panel.querySelector('[data-category="all"]');
+      if (all) all.click();
+      filterAll();
+      if (homeSearchInput) homeSearchInput.focus();
+    });
     buttons.forEach(function (button) {
       button.addEventListener("click", function () {
         buttons.forEach(function (btn) { btn.classList.remove("active"); btn.setAttribute("aria-pressed", "false"); });
@@ -130,7 +155,17 @@ document.addEventListener("DOMContentLoaded", function () {
     panels.forEach(function (panel) {
       if (panel.dataset.lang) panel.hidden = panel.dataset.lang !== lang;
     });
-    briefs.forEach(function (brief) { brief.hidden = brief.dataset.briefLang !== lang; });
+    briefs.forEach(function (brief) {
+      if (!brief.closest(".lang-panel")) brief.hidden = brief.dataset.briefLang !== lang;
+    });
+    if (homeSearchInput) {
+      const label = lang === "en" ? "Search this edition" : "Bu bültende ara";
+      homeSearchInput.placeholder = label;
+      homeSearchInput.lang = lang;
+      const labelElement = document.querySelector('label[for="home-search-input"]');
+      if (labelElement) { labelElement.textContent = label; labelElement.lang = lang; }
+    }
+    filterAll();
     try { localStorage.setItem("newsLang", lang); } catch (e) {}
   }
 
@@ -141,8 +176,11 @@ document.addEventListener("DOMContentLoaded", function () {
   if (langTabs.length) {
     let savedLang = null;
     try { savedLang = localStorage.getItem("newsLang"); } catch (e) {}
-    if (savedLang && document.querySelector('.lang-tab[data-lang="' + savedLang + '"]')) {
+    if (["tr", "en"].includes(savedLang)) {
       showLanguage(savedLang);
+    } else {
+      const initialTab = document.querySelector('.lang-tab[aria-pressed="true"]');
+      if (initialTab) showLanguage(initialTab.dataset.lang);
     }
   }
 
@@ -157,11 +195,12 @@ document.addEventListener("DOMContentLoaded", function () {
   const statusText = document.querySelector("#search-status");
   const langFilterButtons = document.querySelectorAll(".search-lang-btn");
   const PAGE_SIZE = 30;
+  const CATEGORIES_TR = new Map([["genel", "Genel"], ["dünya", "Dünya"], ["ekonomi", "Ekonomi"], ["teknoloji", "Teknoloji"], ["gümrük", "Gümrük"], ["spor", "Spor"]]);
   const CATEGORIES_EN = new Map([
     ["genel", "General"], ["dünya", "World"], ["ekonomi", "Economy"],
     ["teknoloji", "Technology"], ["gümrük", "Customs"], ["spor", "Sports"],
   ]);
-  const categoryLabel = (item) => item.lang === "en" ? CATEGORIES_EN.get(item.category) || item.category : item.category;
+  const categoryLabel = (item) => (item.lang === "en" ? CATEGORIES_EN : CATEGORIES_TR).get(item.category) || item.category;
   const LANG_LABELS = { tr: "Türkçe", en: "İngilizce" };
 
   if (searchInput && resultsContainer) {
@@ -169,6 +208,7 @@ document.addEventListener("DOMContentLoaded", function () {
     let currentResults = [];
     let shown = 0;
     let selectedLang = "all";
+    let loadState = "loading";
 
     function publishedTime(item) {
       const t = Date.parse(item.published || item.fetched_at || "");
@@ -189,13 +229,12 @@ document.addEventListener("DOMContentLoaded", function () {
         card.lang = item.lang === "en" ? "en" : "tr";
         let link = "#";
         try { const u = new URL(item.link); if (["http:", "https:"].includes(u.protocol)) link = u.href; } catch (e) {}
-        const langLabel = item.lang === "en" ? LANG_LABELS.en : "";
+        const langLabel = item.lang === "en" ? "English" : "";
         const meta = [item.source, categoryLabel(item), langLabel, formatDate(item)].filter(Boolean).map(escapeHtml).join(" · ");
         card.innerHTML =
-          "<h3>" + escapeHtml(item.title) + "</h3>" +
-          "<p>" + escapeHtml(item.summary) + "</p>" +
           '<div class="source">' + meta + "</div>" +
-          '<a class="read-link" href="' + escapeHtml(link) + '" target="_blank" rel="noopener">Haberi Oku</a>';
+          '<h3><a href="' + escapeHtml(link) + '" target="_blank" rel="noopener">' + escapeHtml(item.title) + "</a></h3>" +
+          "<p>" + escapeHtml(item.summary) + "</p>";
         fragment.appendChild(card);
       });
       resultsContainer.appendChild(fragment);
@@ -204,6 +243,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function runSearch() {
+      if (loadState !== "ready") return;
       const query = searchFold(searchInput.value).trim();
       currentResults = newsData.filter(function (item) {
         return (selectedLang === "all" || (item.lang || "tr") === selectedLang)
@@ -224,21 +264,36 @@ document.addEventListener("DOMContentLoaded", function () {
       renderMore();
     }
 
-    fetch("data/index/search-index.json")
+    function loadIndex() {
+      loadState = "loading";
+      if (statusText) statusText.textContent = "Arşiv yükleniyor.";
+      resultsContainer.innerHTML = "";
+      if (moreButton) moreButton.hidden = true;
+      fetch("data/index/search-index.json")
       .then(function (response) { if (!response.ok) throw new Error("index"); return response.json(); })
       .then(function (data) {
+        if (!Array.isArray(data)) throw new Error("index data");
         newsData = data
           .map(function (item) {
             item._text = searchFold([item.title, item.summary, item.category, categoryLabel(item), item.source].join(" "));
             return item;
           })
           .sort(function (a, b) { return publishedTime(b) - publishedTime(a); });
+        loadState = "ready";
         runSearch();
       })
       .catch(function () {
-        if (statusText) statusText.textContent = "";
-        resultsContainer.innerHTML = '<p class="empty-state">Arama yüklenemedi. Sayfayı yenileyip tekrar deneyin.</p>';
+        loadState = "error";
+        if (statusText) statusText.textContent = "Arama yüklenemedi.";
+        const retry = document.createElement("button");
+        retry.type = "button";
+        retry.className = "btn";
+        retry.textContent = "Tekrar dene";
+        retry.addEventListener("click", loadIndex);
+        resultsContainer.replaceChildren(retry);
       });
+    }
+    loadIndex();
 
     let debounce;
     searchInput.addEventListener("input", function () {
