@@ -42,7 +42,7 @@ def page_head(title: str, path: str = "", description: str | None = None) -> str
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#215541">
+    <meta name="theme-color" content="#894337">
     <meta name="description" content="{escape(description)}">
     <link rel="canonical" href="{escape(canonical)}">
     <meta property="og:title" content="{escape(title)} | AI Haber">
@@ -76,7 +76,7 @@ def site_nav(active: str) -> str:
 <a class="skip-link" href="#content">İçeriğe geç</a>
 <header class="site-header">
     <div class="header-inner">
-        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AI Haber</a>
+        <a class="brand" href="index.html">AI Haber<span class="brand-period" aria-hidden="true">.</span></a>
         <nav class="nav-links" aria-label="Ana menü">{"".join(links)}</nav>
         <button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button>
     </div>

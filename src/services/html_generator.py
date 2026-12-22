@@ -133,7 +133,7 @@ def render_card(item) -> str:
 
 
 def _top_stories(items):
-    return sorted(items, key=lambda x: (x.get("source_count", 1), x.get("importance_score", 0)), reverse=True)[:5]
+    return sorted(items, key=lambda x: (x.get("source_count", 1), x.get("importance_score", 0)), reverse=True)[:4]
 
 
 def _without_lead(items):
@@ -183,7 +183,7 @@ def _briefing(items, lang, active):
     <article class="briefing-lead" data-search="{txt(item_search_text(lead))}" data-category="{attr(category)}">
         <p class="briefing-kicker">{kicker} · {txt(category_label(category, lang))}</p>
         <h2><a href="{safe_link(lead.get("link"))}" target="_blank" rel="noopener">{title}</a></h2>
-        <p>{txt(lead.get("summary"))}</p>
+        <details class="lead-summary" open><summary>{"Summary" if lang == "en" else "Özet"}</summary><p>{txt(lead.get("summary"))}</p></details>
         <div class="card-footer"><span class="source">{meta}{badge}</span></div>
         {related_links(lead)}
     </article>
@@ -257,14 +257,15 @@ def generate_news_html(news_items, stats, edition_date=None):
         <h1>{title}</h1>
         <div class="edition-meta">{date_html}<span>{len(news_items)} haber</span>{subscribe}</div>
     </header>
-    {tabs}
     <noscript><style>.lang-panel[hidden]{{display:block !important}} .lang-tabs,.category-filters,.feed-tools .search-box{{display:none}}</style></noscript>
     <section class="feed-tools" aria-labelledby="feed-title">
         <h2 id="feed-title" class="sr-only">Haber akışı</h2>
+        <div class="edition-controls">{tabs}
         <div class="search-box">
             <svg class="search-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>
             <label class="sr-only" for="home-search-input">Bu bültende ara</label>
             <input type="search" id="home-search-input" placeholder="Bu bültende ara">
+        </div>
         </div>
         {panels}
     </section>

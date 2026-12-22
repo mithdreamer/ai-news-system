@@ -3,7 +3,6 @@ import os
 import re
 from datetime import datetime
 from typing import Any
-from collections import Counter
 
 import requests
 
@@ -14,484 +13,97 @@ def build_newsletter_html(
     categorized_news: list[dict[str, Any]],
     stats: dict[str, Any],
 ) -> str:
-    """Haberleri kategorilere ayırarak profesyonel HTML bülteni oluşturur."""
+    """Single-column editorial bulletin; all stories and original links are retained."""
 
-    category_settings = {
-        "teknoloji": {
-            "label": "Teknoloji",
-            "icon": "🤖",
-            "color": "#2563eb",
-            "background": "#eff6ff",
-        },
-        "ekonomi": {
-            "label": "Ekonomi",
-            "icon": "💰",
-            "color": "#047857",
-            "background": "#ecfdf5",
-        },
-        "dünya": {
-            "label": "Dünya",
-            "icon": "🌍",
-            "color": "#4338ca",
-            "background": "#eef2ff",
-        },
-        "spor": {
-            "label": "Spor",
-            "icon": "⚽",
-            "color": "#b91c1c",
-            "background": "#fef2f2",
-        },
-        "gümrük": {
-            "label": "Gümrük",
-            "icon": "🛃",
-            "color": "#c2410c",
-            "background": "#fff7ed",
-        },
-        "genel": {
-            "label": "Genel",
-            "icon": "📰",
-            "color": "#374151",
-            "background": "#f3f4f6",
-        },
-    }
+    from services.html_generator import category_label, format_published
+    from urllib.parse import urlsplit
 
-    normalized_news: list[dict[str, Any]] = []
-    grouped_news: dict[str, list[dict[str, Any]]] = {}
+    def text(value):
+        return html.escape(html.unescape(str(value or "")), quote=True)
 
+    def link(value):
+        try:
+            url = urlsplit(str(value or "").strip())
+            if url.scheme in ("http", "https") and url.hostname:
+                return html.escape(str(value).strip(), quote=True)
+        except ValueError:
+            pass
+        return ""
+
+    def headline(item, large=False):
+        title = text(item.get("title") or "Başlıksız haber")
+        href = link(item.get("link"))
+        style = "color:inherit;text-decoration:underline"
+        return f'<a href="{href}" style="{style}">{title}</a>' if href else f'<span style="{style}">{title}</span>'
+
+    def story(item, lang, large=False):
+        source_count = item.get("source_count", 1)
+        count = f'{source_count} {"sources" if lang == "en" else "kaynak"}' if isinstance(source_count, int) and source_count > 1 else ""
+        meta = " · ".join(filter(None, [text(item.get("source")), text(category_label(item.get("category") or "genel", lang)) if large else "", format_published(item.get("published", "")), text(count)]))
+        related = []
+        for entry in item.get("related") or []:
+            href = link(entry.get("link"))
+            if href:
+                related.append(f'<a style="color:inherit" href="{href}">{text(entry.get("source"))}</a>')
+        related_html = f'<p class="ed-meta" style="color:#59534b;font-size:12px;margin:7px 0 0">{"Also:" if lang == "en" else "Ayrıca:"} {" · ".join(related)}</p>' if related else ""
+        heading = "h2" if large else "h3"
+        font = "bold 27px" if large else "bold 21px"
+        return f'<tr><td lang="{lang}" style="border-bottom:1px solid #d7d1c4;padding:13px 0"><{heading} style="color:#894337;margin:0 0 6px;font:{font}/1.18 Georgia,serif">{headline(item,large)}</{heading}><p class="ed-meta" style="color:#59534b;font-size:12px;margin:0 0 6px">{meta}</p><p style="margin:0">{text(item.get("summary"))}</p>{related_html}</td></tr>'
+
+    grouped = {"tr": [], "en": []}
     for item in categorized_news:
-        category = str(
-            item.get("category", "genel")
-        ).strip().lower()
-
-        if category not in category_settings:
-            category = "genel"
-
-        normalized_item = {
-            **item,
-            "normalized_category": category,
-        }
-
-        normalized_news.append(normalized_item)
-
-        grouped_news.setdefault(category, [])
-        grouped_news[category].append(normalized_item)
-
-    category_counts = Counter(
-        item["normalized_category"]
-        for item in normalized_news
-    )
-
-    category_order = [
-        "teknoloji",
-        "ekonomi",
-        "dünya",
-        "spor",
-        "gümrük",
-        "genel",
-    ]
-
-    summary_cards: list[str] = []
-
-    total_news = len(normalized_news)
-
-    summary_cards.append(
-        f"""
-        <td style="padding: 4px;" width="__CARD_WIDTH__">
-            <div style="
-                background-color: #111827;
-                border-radius: 10px;
-                color: #ffffff !important;
-                padding: 12px 4px;
-                text-align: center;
-            ">
-                <div style="
-                    color: #ffffff !important;
-                    font-size: 22px;
-                    font-weight: 700;
-                    line-height: 1;
-                ">
-                    {total_news}
-                </div>
-
-                <div style="
-                    color: #ffffff !important;
-                    font-size: 11px;
-                    margin-top: 7px;
-                    opacity: 0.85;
-                ">
-                    Toplam
-                </div>
-            </div>
-        </td>
-        """
-    )
-
-    for category_key in category_order:
-        count = category_counts.get(category_key, 0)
-
-        if count == 0:
+        grouped["en" if item.get("lang") == "en" else "tr"].append(item)
+    total = len(categorized_news)
+    site_url = link(os.getenv("NEWSLETTER_SITE_URL", "https://mithdreamer.github.io/ai-news-system/")) or "https://mithdreamer.github.io/ai-news-system/"
+    sections = []
+    for lang, items in grouped.items():
+        label = "Türkçe" if lang == "tr" else "English"
+        if not items:
+            sections.append(f'<tr><td class="ed-meta" style="padding:16px 0;color:#59534b;font-size:14px">{"Bu bültende Türkçe haber yok." if lang == "tr" else "Bu bültende İngilizce haber yok."}</td></tr>')
             continue
+        sections.append(f'<tr><td lang="{lang}" class="ed-rule ed-accent" style="padding:14px 0 6px;border-top:2px solid #894337;color:#894337;font-size:12px;font-weight:bold;letter-spacing:1px">{label} · {len(items)} {"stories" if lang == "en" else "haber"}</td></tr>')
+        lead = max(items, key=lambda x:(x.get("source_count") or 1, x.get("importance_score") or 0))
+        sections.append(story(lead, lang, True))
+        categories = {}
+        for item in items:
+            if item is lead:
+                continue
+            category = str(item.get("category") or "genel").strip().lower()
+            if category not in ("genel", "dünya", "ekonomi", "teknoloji", "gümrük", "spor"):
+                category = "genel"
+            categories.setdefault(category, []).append(item)
+        for category, entries in categories.items():
+            sections.append(f'<tr><td lang="{lang}" class="ed-rule" style="padding:21px 0 6px;border-bottom:1px solid #d7d1c4"><h2 class="ed-accent" style="color:#894337;font:bold 14px/1.4 Arial,sans-serif;margin:0">{text(category_label(category, lang))} <span class="ed-meta" style="color:#59534b;font-weight:normal">· {len(entries)}</span></h2></td></tr>')
+            sections.extend(story(item, lang) for item in entries)
 
-        settings = category_settings[category_key]
-
-        summary_cards.append(
-            f"""
-            <td style="padding: 4px;" width="__CARD_WIDTH__">
-                <div style="
-                    background-color: {settings["background"]};
-                    border-radius: 10px;
-                    color: {settings["color"]} !important;
-                    padding: 12px 4px;
-                    text-align: center;
-                ">
-                    <div style="
-                        font-size: 20px;
-                        line-height: 1;
-                    ">
-                        {settings["icon"]}
-                    </div>
-
-                    <div style="
-                        color: {settings["color"]} !important;
-                        font-size: 18px;
-                        font-weight: 700;
-                        margin-top: 6px;
-                    ">
-                        {count}
-                    </div>
-
-                    <div style="
-                        color: {settings["color"]} !important;
-                        font-size: 11px;
-                        margin-top: 5px;
-                    ">
-                        {settings["label"]}
-                    </div>
-                </div>
-            </td>
-            """
-        )
-
-    card_width = f"{100 // len(summary_cards)}%"
-    summary_cards = [
-        card.replace("__CARD_WIDTH__", card_width)
-        for card in summary_cards
-    ]
-
-    category_sections: list[str] = []
-
-    for category_key in category_order:
-        category_news = grouped_news.get(category_key, [])
-
-        if not category_news:
-            continue
-
-        settings = category_settings[category_key]
-        news_cards: list[str] = []
-
-        for item in category_news:
-            title = html.escape(
-                str(item.get("title", "Başlıksız haber"))
-            )
-
-            summary = html.escape(
-                str(item.get("summary", ""))
-            )
-
-            url = html.escape(
-                str(item.get("link", "#")),
-                quote=True,
-            )
-
-            source = html.escape(
-                str(item.get("source", ""))
-            )
-
-            source_html = ""
-
-            if source:
-                source_html = f"""
-                <div style="
-                    color: #9ca3af !important;
-                    font-size: 12px;
-                    margin-bottom: 8px;
-                ">
-                    Kaynak: {source}
-                </div>
-                """
-
-            news_cards.append(
-                f"""
-                <tr>
-                    <td style="
-                        border-bottom: 1px solid #e5e7eb;
-                        padding: 22px 0;
-                    ">
-                        {source_html}
-
-                        <a
-                            href="{url}"
-                            style="
-                                color: #111827 !important;
-                                display: block;
-                                font-size: 18px;
-                                font-weight: 700;
-                                line-height: 1.45;
-                                margin-bottom: 10px;
-                                text-decoration: none;
-                            "
-                        >
-                            <span style="color: #111827 !important;">{title}</span>
-                        </a>
-
-                        <p style="
-                            color: #4b5563 !important;
-                            font-size: 14px;
-                            line-height: 1.75;
-                            margin: 0 0 16px;
-                        ">
-                            {summary}
-                        </p>
-
-                        <a
-                            href="{url}"
-                            style="
-                                background-color: {settings["color"]};
-                                border-radius: 7px;
-                                color: #ffffff !important;
-                                display: inline-block;
-                                font-size: 13px;
-                                font-weight: 700;
-                                padding: 10px 17px;
-                                text-decoration: none;
-                            "
-                        >
-                            <span style="color: #ffffff !important;">Haberi Oku →</span>
-                        </a>
-                    </td>
-                </tr>
-                """
-            )
-
-        category_sections.append(
-            f"""
-            <table
-                role="presentation"
-                width="100%"
-                cellspacing="0"
-                cellpadding="0"
-                border="0"
-                style="margin-top: 34px;"
-            >
-                <tr>
-                    <td style="
-                        background-color: {settings["background"]};
-                        border-left: 5px solid {settings["color"]};
-                        border-radius: 8px;
-                        color: {settings["color"]} !important;
-                        font-size: 21px;
-                        font-weight: 700;
-                        padding: 14px 16px;
-                    ">
-                        {settings["icon"]} {settings["label"]}
-                    </td>
-                </tr>
-
-                {''.join(news_cards)}
-            </table>
-            """
-        )
-
-    generated_at = html.escape(
-        str(stats.get("generated_at", ""))
-    )
-
-    site_url = html.escape(
-        os.getenv(
-            "NEWSLETTER_SITE_URL",
-            "https://mithdreamer.github.io/ai-news-system/",
-        ),
-        quote=True,
-    )
-
-    return f"""
-    <!DOCTYPE html>
-    <html lang="tr">
-    <head>
-        <meta charset="UTF-8">
-        <meta
-            name="viewport"
-            content="width=device-width, initial-scale=1.0"
-        >
-        <title>AI Haber Bülteni</title>
-    </head>
-
-    <body style="
-        background-color: #eef2f7;
-        font-family: Arial, Helvetica, sans-serif;
-        margin: 0;
-        padding: 24px 10px;
-    ">
-        <table
-            role="presentation"
-            width="100%"
-            cellspacing="0"
-            cellpadding="0"
-            border="0"
-        >
-            <tr>
-                <td align="center">
-                    <table
-                        role="presentation"
-                        width="100%"
-                        cellspacing="0"
-                        cellpadding="0"
-                        border="0"
-                        style="
-                            background-color: #ffffff;
-                            border-radius: 16px;
-                            box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
-                            max-width: 700px;
-                            overflow: hidden;
-                        "
-                    >
-                        <tr>
-                            <td style="
-                                background-color: #111827;
-                                padding: 38px 32px;
-                                text-align: center;
-                            ">
-                                <div style="
-                                    color: #93c5fd !important;
-                                    font-size: 13px;
-                                    font-weight: 700;
-                                    letter-spacing: 1.6px;
-                                    text-transform: uppercase;
-                                ">
-                                    AI Haber Yayın Sistemi
-                                </div>
-
-                                <h1 style="
-                                    color: #ffffff !important;
-                                    font-size: 34px;
-                                    line-height: 1.2;
-                                    margin: 12px 0;
-                                ">
-                                    🧠 Günün Haber Bülteni
-                                </h1>
-
-                                <p style="
-                                    color: #d1d5db !important;
-                                    font-size: 15px;
-                                    line-height: 1.6;
-                                    margin: 0;
-                                ">
-                                    Dünyanın önemli gelişmeleri,
-                                    tek bir günlük özette.
-                                </p>
-
-                                <p style="
-                                    color: #9ca3af !important;
-                                    font-size: 13px;
-                                    margin: 12px 0 0;
-                                ">
-                                    {generated_at}
-                                </p>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td style="padding: 26px 26px 8px;">
-                                <h2 style="
-                                    color: #111827 !important;
-                                    font-size: 18px;
-                                    margin: 0 0 12px;
-                                ">
-                                    Bugünün Özeti
-                                </h2>
-
-                                <table
-                                    role="presentation"
-                                    width="100%"
-                                    cellspacing="0"
-                                    cellpadding="0"
-                                    border="0"
-                                >
-                                    <tr>
-                                        {''.join(summary_cards)}
-                                    </tr>
-                                </table>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td style="padding: 0 32px 36px;">
-                                {''.join(category_sections)}
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td style="
-                                background-color: #f9fafb;
-                                border-top: 1px solid #e5e7eb;
-                                padding: 30px 24px;
-                                text-align: center;
-                            ">
-                                <div style="
-                                    color: #111827 !important;
-                                    font-size: 17px;
-                                    font-weight: 700;
-                                    margin-bottom: 12px;
-                                ">
-                                    AI Haber Yayın Sistemi
-                                </div>
-
-                                <p style="
-                                    color: #6b7280 !important;
-                                    font-size: 13px;
-                                    line-height: 1.6;
-                                    margin: 0 0 18px;
-                                ">
-                                    Günlük haberleri, arşivi ve
-                                    arama sayfasını web sitemizde
-                                    inceleyebilirsin.
-                                </p>
-
-                                <a
-                                    href="{site_url}"
-                                    style="
-                                        background-color: #2563eb;
-                                        border-radius: 8px;
-                                        color: #ffffff !important;
-                                        display: inline-block;
-                                        font-size: 14px;
-                                        font-weight: 700;
-                                        padding: 12px 20px;
-                                        text-decoration: none;
-                                    "
-                                >
-                                    <span style="color: #ffffff !important;">Haber Sitesini Ziyaret Et</span>
-                                </a>
-
-                                <p style="
-                                    color: #9ca3af !important;
-                                    font-size: 11px;
-                                    line-height: 1.6;
-                                    margin: 22px 0 0;
-                                ">
-                                    Bu e-posta AI Haber Yayın Sistemi
-                                    tarafından otomatik oluşturuldu.
-                                </p>
-                            </td>
-                        </tr>
-                    </table>
-                </td>
-            </tr>
-        </table>
-    </body>
-    </html>
-    """
-
+    # Buttondown extracts the body and adds its own sender/subscribe/unsubscribe chrome.
+    # Keep base colors and dimensions inline; clients which support media queries can use
+    # the color-adjusted body styles. Do not add a second marketing banner or footer.
+    return f"""<!DOCTYPE html>
+<html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><title>AI Haber</title></head>
+<body style="margin:0;padding:0;background:#f7f4ec">
+<style>
+.ed-paper h2 a,.ed-paper h3 a {{ text-decoration-thickness:1px; text-underline-offset:3px; }}
+@media (prefers-color-scheme: dark) {{
+ .ed-paper {{ background-color:#24231f !important; color:#f2ece1 !important; }}
+ .ed-title, .ed-body {{ color:#f2ece1 !important; }}
+ .ed-meta {{ color:#cbc2b2 !important; }}
+ .ed-accent,.ed-link,.ed-paper h2,.ed-paper h3 {{ color:#edb3a0 !important; }}
+ .ed-rule,.ed-paper td {{ border-color:#655b50 !important; }}
+}}
+</style>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" class="ed-paper" bgcolor="#f7f4ec" style="width:100%;background:#f7f4ec;color:#25231f;font:15px/1.6 Arial,Helvetica,sans-serif">
+<tr><td align="center" style="padding:0 12px">
+<!--[if mso]><table role="presentation" width="600"><tr><td><![endif]-->
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:600px;font:15px/1.6 Arial,sans-serif;color:inherit">
+<tr><td style="padding:10px 0 13px">
+<p class="ed-meta" style="color:#59534b;margin:0;font-size:13px;line-height:1.6"><strong class="ed-accent" style="color:#894337">AI Haber</strong> · {total} haber · <a class="ed-link" style="color:#894337;text-decoration:underline" href="{site_url}">Web'de oku</a></p>
+</td></tr>
+{"".join(sections)}
+<tr><td class="ed-meta ed-rule" style="border-top:2px solid #d7d1c4;padding:18px 0 24px;color:#59534b;font-size:12px;line-height:1.5">RSS kaynaklarından otomatik derlenir. <a class="ed-link" style="color:#894337;text-decoration:underline" href="{site_url}">Bülten ve arşiv</a></td></tr>
+</table>
+<!--[if mso]></td></tr></table><![endif]-->
+</td></tr></table></body></html>"""
 
 def newsletter_subject() -> str:
     return f"Günün Haberleri - {datetime.now().strftime('%d.%m.%Y')}"

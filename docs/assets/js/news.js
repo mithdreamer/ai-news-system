@@ -70,6 +70,11 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  // Compact mobile reading: content remains available in native disclosures.
+  if (window.matchMedia("(max-width: 46rem)").matches) {
+    document.querySelectorAll(".lead-summary").forEach(function (details) { details.open = false; });
+  }
+
   // Ana sayfa: dil sekmeleri + arama + kategori filtresi
   // Her dil paneli kendi kategori düğmelerini tutar. Eski sayfalarda panel yoksa
   // tüm sayfa tek panel sayılır.
