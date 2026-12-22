@@ -124,10 +124,11 @@ def render_card(item) -> str:
             data-category="{attr(item.get("category", "genel"))}"
             lang="{attr(item.get("lang", "tr"))}"
         >
-            <div class="source">{meta}{badge}</div>
-            <h3><a href="{safe_link(item.get("link"))}" target="_blank" rel="noopener">{txt(item.get("title"))}</a></h3>
-            <p>{txt(item.get("summary"))}</p>
-            {related_html}
+            <div class="story-head">
+                <h3><a href="{safe_link(item.get("link"))}" target="_blank" rel="noopener">{txt(item.get("title"))}</a></h3>
+                <div class="source">{meta}{badge}</div>
+            </div>
+            <div class="story-description"><p>{txt(item.get("summary"))}</p>{related_html}</div>
         </article>
 """
 
@@ -145,28 +146,60 @@ def _without_lead(items):
     return [item for item in items if item is not lead]
 
 
+def coverage_panel(lead, lang):
+    """Expose actual original headlines, not constructed claims or scores."""
+    related = [r for r in lead.get("related") or [] if r.get("source") and safe_link(r.get("link")) != "#"]
+    if not related:
+        return ""
+    english = lang == "en"
+    label = "Other coverage" if english else "Diğer kaynaklarda"
+    show = "Compare headlines" if english else "Başlıkları karşılaştır"
+    compact = "".join(
+        f'<a href="{safe_link(r.get("link"))}" target="_blank" rel="noopener">{txt(r.get("source"))}</a>'
+        for r in related
+    )
+    rows = "".join(
+        f'<li><a href="{safe_link(r.get("link"))}" target="_blank" rel="noopener">'
+        f'<span class="coverage-outlet">{txt(r.get("source"))}</span>'
+        f'<span class="coverage-title">{txt(r.get("title") or r.get("source"))}</span></a></li>'
+        for r in related
+    )
+    return f"""
+    <aside class="coverage-rail" aria-label="{label}">
+        <h3>{label}</h3>
+        <div class="coverage-compact">{compact}</div>
+        <details class="coverage-details" open>
+            <summary>{show}</summary>
+            <ul class="coverage-list">{rows}</ul>
+        </details>
+    </aside>"""
+
+
 def _briefing(items, lang, active):
     top = _top_stories(items)
     hidden = "" if active else " hidden"
     if not top:
         return ""
-    lead, *remaining = top
+    lead = top[0]
     title = txt(lead.get("title"))
     source = txt(lead.get("source"))
+    source_link = f'<a href="{safe_link(lead.get("link"))}" target="_blank" rel="noopener">{source}</a>' if source and safe_link(lead.get("link")) != "#" else source
     date = format_published(lead.get("published", ""))
-    meta = " · ".join(part for part in (source, date) if part)
     source_label = "sources" if lang == "en" else "kaynak"
-    badge = f' · {txt(lead.get("source_count"))} {source_label}' if lead.get("source_count", 1) > 1 else ""
-    kicker = "TOP STORY" if lang == "en" else "MANŞET"
+    badge = f'<span class="multi-source">{txt(lead.get("source_count"))} {source_label}</span>' if lead.get("source_count", 1) > 1 else ""
+    kicker = "Top story" if lang == "en" else "Manşet"
     category = lead.get("category", "genel")
+    coverage = coverage_panel(lead, lang)
     return f"""
 <section class="edition-stories" data-brief-lang="{lang}"{hidden} lang="{lang}" aria-label="{kicker}">
-    <article class="briefing-lead" data-search="{txt(item_search_text(lead))}" data-category="{attr(category)}">
-        <p class="briefing-kicker">{kicker} · {txt(category_label(category, lang))}</p>
-        <h2><a href="{safe_link(lead.get("link"))}" target="_blank" rel="noopener">{title}</a></h2>
-        <p class="lead-text">{txt(lead.get("summary"))}</p>
-        <div class="card-footer"><span class="source">{meta}{badge}</span></div>
-        {related_links(lead)}
+    <article class="briefing-lead{' has-coverage' if coverage else ''}" data-search="{txt(item_search_text(lead))}" data-category="{attr(category)}">
+        <div class="lead-content">
+            <p class="briefing-kicker">{kicker} / {txt(category_label(category, lang))}</p>
+            <h2><a href="{safe_link(lead.get("link"))}" target="_blank" rel="noopener">{title}</a></h2>
+            <p class="lead-text">{txt(lead.get("summary"))}</p>
+            <div class="card-footer"><span class="source lead-source">{source_link}</span><span class="source">{date}</span>{badge}</div>
+        </div>
+        {coverage}
     </article>
 </section>
 """
@@ -202,10 +235,9 @@ def render_language_panel(lang, label, items, active, edition_stamp=""):
     <div class="issue-cover">
         <header class="issue-stamp">
             {edition_stamp}
-            <details id="index-{lang}" class="issue-index" open>
-                <summary>{"Contents" if lang == "en" else "İçindekiler"}</summary>
+            <div id="index-{lang}" class="issue-index">
                 <div class="category-filters reading-categories" role="group" aria-label="{filter_label}">{"".join(controls)}</div>
-            </details>
+            </div>
         </header>
         {_briefing(items, lang, True)}
     </div>
@@ -243,7 +275,7 @@ def generate_news_html(news_items, stats, edition_date=None):
         if not date_html:
             return f'<h1 class="undated-edition">{title}</h1>'
         month_year = issue_label(date).split(" ", 1)[1] if code == "tr" else f"{date.strftime('%B')} {date.year}"
-        return f'<h1><time lang="{code}" datetime="{date:%Y-%m-%d}"><span class="issue-day">{date.day:02}</span> <span class="issue-month">{txt(month_year)}</span></time></h1>'
+        return f'<h1><time lang="{code}" datetime="{date:%Y-%m-%d}">{date.day:02} {txt(month_year)}</time></h1>'
     panels = "".join(render_language_panel(code, label, by_lang[code], code == default_lang, edition_stamp(code)) for code, label in languages)
     return page_head(title, path=f"{edition_date}-news.html" if edition_date else "", description=f"{issue_label(date)} tarihli Türkçe ve İngilizce haber bülteni. Başlıklar, özetler ve orijinal kaynaklar." if date_html else None) + site_nav("index") + f"""
 <main id="content" class="site-wrapper edition-page" tabindex="-1">

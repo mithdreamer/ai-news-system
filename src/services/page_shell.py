@@ -42,7 +42,7 @@ def page_head(title: str, path: str = "", description: str | None = None) -> str
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#f5f3ed">
+    <meta name="theme-color" content="#fff">
     <meta name="description" content="{escape(description)}">
     <link rel="canonical" href="{escape(canonical)}">
     <meta property="og:title" content="{escape(title)} | AI Haber">

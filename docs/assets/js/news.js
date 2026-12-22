@@ -70,9 +70,9 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // The daily issue spine remains open on desktop; mobile readers can reveal it on demand.
+  // Readable source comparisons can collapse on narrow screens.
   if (window.matchMedia("(max-width:46rem)").matches) {
-    document.querySelectorAll(".issue-index").forEach(function (details) { details.open = false; });
+    document.querySelectorAll(".coverage-details").forEach(function (details) { details.open = false; });
   }
 
   // Ana sayfa: dil sekmeleri + arama + kategori filtresi
@@ -148,21 +148,55 @@ document.addEventListener("DOMContentLoaded", function () {
         button.classList.add("active");
         button.setAttribute("aria-pressed", "true");
         panel.dataset.selectedCategory = button.dataset.category;
-        const index = panel.querySelector(".issue-index");
-        if (index) {
-          const summary = index.querySelector("summary");
-          const prefix = panel.dataset.lang === "en" ? "Contents" : "İçindekiler";
-          const label = button.firstChild && button.firstChild.textContent.trim();
-          summary.textContent = button.dataset.category === "all" ? prefix : prefix + " · " + label;
-          if (index.open && window.matchMedia("(max-width:46rem)").matches) {
-            summary.focus({preventScroll:true});
-            index.open = false;
-          }
-        }
         filterPanel(panel);
       });
     });
   });
+
+  function localizeEditionChrome(lang) {
+    // Keep the shared Turkish publication routes; translate edition controls to the chosen reader language.
+    const english = lang === "en";
+    const setText = (selector, tr, en) => document.querySelectorAll(selector).forEach(el => {
+      el.textContent = english ? en : tr;
+    });
+    const setAttr = (selector, attr, tr, en) => document.querySelectorAll(selector).forEach(el => {
+      el.setAttribute(attr, english ? en : tr);
+    });
+    document.documentElement.lang = lang;
+    [["index.html", "Güncel", "Today"], ["archive.html", "Arşiv", "Archive"], ["search.html", "Arama", "Search"]].forEach(([href,tr,en]) => {
+      setText('.nav-links a[href="' + href + '"], .tab-bar a[href="' + href + '"] span', tr, en);
+    });
+    setAttr(".nav-links", "aria-label", "Ana menü", "Main navigation");
+    setAttr(".tab-bar", "aria-label", "Alt menü", "Bottom navigation");
+    setAttr(".lang-tabs", "aria-label", "Haber dili", "Edition language");
+    setText(".skip-link", "İçeriğe geç", "Skip to content");
+    setText("#feed-title", "Haber akışı", "News feed");
+    setText(".mobile-subscribe", "Abone ol", "Subscribe");
+    setText(".edition-subscribe", "Bültene abone ol", "Subscribe");
+    setText("#install-btn", "Uygulamayı yükle", "Install app");
+    setText(".subscribe-box h2", "Günlük bülten", "Daily newsletter");
+    setText(".subscribe-box h2 + p", "Günün öne çıkan haberleri e-postana gelsin.", "Get the day's top stories in your inbox.");
+    setText(".subscribe-box label[for=bd-email]", "E-posta adresin", "Email address");
+    setAttr("#bd-email", "placeholder", "ornek@mail.com", "you@example.com");
+    setText(".subscribe-form button", "Abone ol", "Subscribe");
+    setText(".subscribe-note", "Aboneliği e-postadan onaylayabilir, istediğin zaman iptal edebilirsin.", "Confirm by email and unsubscribe any time.");
+    setText(".footer-inner > div:first-child", "AI Haber · RSS kaynaklarından otomatik derlenir", "AI Haber · Automatically compiled from RSS sources");
+    setAttr(".ios-hint-close", "aria-label", "Kapat", "Close");
+    const emptyEnglish = document.querySelector('#panel-en > .issue-cover > .empty-state');
+    if (emptyEnglish) emptyEnglish.textContent = english ? "No English stories in this edition." : "Bu bültende İngilizce haber yok.";
+    const hint = document.querySelector("#ios-install-hint");
+    if (hint) {
+      const first = hint.firstChild, last = hint.querySelector("strong");
+      if (first && first.nodeType === Node.TEXT_NODE) first.textContent = english ? "To install, open Share " : "Ana ekrana eklemek için Paylaş ";
+      if (last) {
+        const separator = last.previousSibling;
+        if (separator && separator.nodeType === Node.TEXT_NODE) separator.textContent = english ? " and select " : " menüsünden ";
+        last.textContent = english ? "“Add to Home Screen”" : "“Ana Ekrana Ekle”";
+        const suffix = last.nextSibling;
+        if (suffix && suffix.nodeType === Node.TEXT_NODE) suffix.textContent = english ? "." : "yi seçin.";
+      }
+    }
+  }
 
   function showLanguage(lang) {
     langTabs.forEach(function (tab) {
@@ -181,6 +215,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const labelElement = document.querySelector('label[for="home-search-input"]');
       if (labelElement) { labelElement.textContent = label; labelElement.lang = lang; }
     }
+    localizeEditionChrome(lang);
     filterAll();
     try { localStorage.setItem("newsLang", lang); } catch (e) {}
   }

@@ -128,7 +128,7 @@ class LineFeedTests(unittest.TestCase):
             {"title": "Manşet", "lang": "tr", "category": "genel"},
             {"title": "Teknoloji", "lang": "tr", "category": "teknoloji"},
         ], {})
-        self.assertIn("TOP STORY · World", body)
+        self.assertIn("Top story / World", body)
         self.assertIn('data-category="teknoloji">Technology', body)
         self.assertIn('data-category="teknoloji">Teknoloji', body)
         self.assertIn('>Tech</a>', body)
