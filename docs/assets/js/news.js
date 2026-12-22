@@ -110,6 +110,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const langTabs = document.querySelectorAll(".lang-tab");
   const editionLanguage = document.querySelector("#edition-language");
   const categorySelects = document.querySelectorAll(".category-select");
+  const categoryPickers = document.querySelectorAll(".category-picker");
   const briefs = document.querySelectorAll("[data-brief-lang]");
 
   function filterPanel(panel) {
@@ -130,7 +131,7 @@ document.addEventListener("DOMContentLoaded", function () {
     panel.querySelectorAll(".edition-stories").forEach(function (section) {
       const lead = section.querySelector(".briefing-lead");
       const side = section.querySelector(".briefing-side");
-      if (side) side.hidden = !side.querySelector(".digest-story:not([hidden])");
+      if (side) side.hidden = !side.querySelector(".news-card:not([hidden])");
       section.hidden = (!lead || lead.hidden) && (!side || side.hidden);
       section.classList.toggle("filtered-brief", Boolean(lead && lead.hidden) || Boolean(side && side.hidden));
     });
@@ -166,12 +167,13 @@ document.addEventListener("DOMContentLoaded", function () {
     if (reset) reset.addEventListener("click", function () {
       if (homeSearchInput) homeSearchInput.value = "";
       const categorySelect = document.querySelector('.category-select[data-lang="' + panel.dataset.lang + '"]');
-      if (categorySelect) { categorySelect.value = "all"; panel.dataset.selectedCategory = "all"; }
+      if (categorySelect) setCategory(panel.dataset.lang, "all");
       const all = panel.querySelector('[data-category="all"]');
       if (all) all.click();
       filterAll();
       if (homeSearchInput && homeSearchInput.offsetParent) homeSearchInput.focus();
-      else if (categorySelect) categorySelect.focus();
+      else if (categorySelect && categorySelect.offsetParent) categorySelect.focus();
+      else document.querySelector('.category-picker[data-lang="' + panel.dataset.lang + '"] .edition-category[data-category="all"]')?.focus();
     });
     buttons.forEach(function (button) {
       button.addEventListener("click", function () {
@@ -184,10 +186,21 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  categorySelects.forEach(select => select.addEventListener("change", () => {
-    const panel = document.getElementById("panel-" + select.dataset.lang);
-    if (panel) { panel.dataset.selectedCategory = select.value; filterPanel(panel); }
-  }));
+  function setCategory(lang, category) {
+    const panel = document.getElementById("panel-" + lang);
+    const picker = document.querySelector('.category-picker[data-lang="' + lang + '"]');
+    if (!panel || !picker) return;
+    picker.querySelector("select").value = category;
+    picker.querySelectorAll(".edition-category").forEach(button => {
+      button.setAttribute("aria-pressed", button.dataset.category === category ? "true" : "false");
+    });
+    panel.dataset.selectedCategory = category;
+    filterPanel(panel);
+  }
+  categoryPickers.forEach(picker => {
+    picker.querySelector("select").addEventListener("change", event => setCategory(picker.dataset.lang, event.target.value));
+    picker.querySelectorAll(".edition-category").forEach(button => button.addEventListener("click", () => setCategory(picker.dataset.lang, button.dataset.category)));
+  });
 
   function localizeEditionChrome(lang) {
     // Keep the shared Turkish publication routes; translate edition controls to the chosen reader language.
@@ -243,7 +256,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function showLanguage(lang) {
     if (editionLanguage) editionLanguage.value = lang;
-    categorySelects.forEach(select => { select.hidden = select.dataset.lang !== lang; });
+    categoryPickers.forEach(picker => { picker.hidden = picker.dataset.lang !== lang; });
     langTabs.forEach(function (tab) {
       tab.setAttribute("aria-pressed", tab.dataset.lang === lang ? "true" : "false");
     });
@@ -313,10 +326,17 @@ document.addEventListener("DOMContentLoaded", function () {
       return isNaN(t) ? 0 : t;
     }
 
-    function formatDate(item) {
-      const t = publishedTime(item);
-      if (!t) return "";
-      return new Date(t).toLocaleDateString("tr-TR", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "Europe/Istanbul" });
+    function sourceLine(item, link) {
+      const raw = String(item.published || "");
+      const hasTimezone = /(?:[+-](?!0000$)\d{4}|GMT|UTC|[+-]\d{2}:\d{2}|Z)$/i.test(raw.trim());
+      const t = hasTimezone ? Date.parse(raw) : NaN;
+      const source = item.source ? (link !== "#" ? '<a href="' + escapeHtml(link) + '" target="_blank" rel="noopener">' + escapeHtml(item.source) + '</a>' : escapeHtml(item.source)) : "";
+      const date = Number.isFinite(t) ? new Date(t) : null;
+      const lang = item.lang === "en" ? "en-GB" : "tr-TR";
+      const stamp = date ? '<time datetime="' + date.toISOString() + '" title="' + escapeHtml(item.published) + '">' +
+          escapeHtml(new Intl.DateTimeFormat(lang, {day:"numeric",month:"short",year:"numeric",timeZone:"Europe/Istanbul"}).format(date)) + ' · ' +
+          escapeHtml(new Intl.DateTimeFormat(lang, {hour:"2-digit",minute:"2-digit",hourCycle:"h23",timeZone:"Europe/Istanbul"}).format(date)) + '</time>' : "";
+      return source || stamp ? '<div class="story-provenance">' + source + stamp + '</div>' : "";
     }
 
     function renderMore() {
@@ -328,13 +348,13 @@ document.addEventListener("DOMContentLoaded", function () {
         let link = "#";
         try { const u = new URL(item.link); if (["http:", "https:"].includes(u.protocol)) link = u.href; } catch (e) {}
         const label = item.lang === "en" ? "Summary and sources" : "Özet ve kaynaklar";
-        const sources = [item, ...(item.related || [])].filter(r => r.source).map(r => {
+        const sources = (item.related || []).filter(r => r.source).map(r => {
           let safe = "#"; try { const u = new URL(r.link); if (["http:","https:"].includes(u.protocol)) safe = u.href; } catch(e) {}
           return safe === "#" ? "" : '<li><a href="' + escapeHtml(safe) + '" target="_blank" rel="noopener">' + escapeHtml(r.source) + '</a></li>';
         }).join("");
         card.innerHTML =
-          '<h3><a href="' + escapeHtml(link) + '" target="_blank" rel="noopener">' + escapeHtml(item.title) + "</a></h3>" +
-          '<details class="story-details"><summary aria-label="' + label + '"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="m6 8 4 4 4-4"/></svg></summary><div class="story-detail-body"><p>' + escapeHtml(item.summary) + '</p><ul class="story-sources">' + sources + "</ul></div></details>";
+          '<h3><a href="' + escapeHtml(link) + '" target="_blank" rel="noopener">' + escapeHtml(item.title) + "</a></h3>" + sourceLine(item, link) +
+          (item.summary || sources ? '<details class="story-details"><summary aria-label="' + escapeHtml(label + ': ' + item.title) + '"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="m6 8 4 4 4-4"/></svg></summary><div class="story-detail-body"><p>' + escapeHtml(item.summary) + '</p><ul class="story-sources">' + sources + "</ul></div></details>" : "");
         fragment.appendChild(card);
       });
       resultsContainer.appendChild(fragment);

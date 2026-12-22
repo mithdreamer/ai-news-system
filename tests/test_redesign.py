@@ -93,8 +93,8 @@ class LanguageSplitTests(unittest.TestCase):
             {"title": "English story", "summary": "b", "lang": "en", "link": "https://e.com/en"},
             {"title": "Second English story", "summary": "c", "lang": "en", "link": "https://e.com/en2"},
         ], {})
-        self.assertIn('<option value="tr" selected>Türkçe</option>', body)
-        self.assertIn('<option value="en">English</option>', body)
+        self.assertIn('data-lang="tr" lang="tr" aria-label="Türkçe" aria-pressed="true">TR</button>', body)
+        self.assertIn('data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>', body)
         en_panel = body.split('id="panel-en"')[1]
         tr_panel = body.split('id="panel-tr"')[1].split('id="panel-en"')[0]
         self.assertIn("hidden", en_panel.split(">")[0])
@@ -109,17 +109,18 @@ class LineFeedTests(unittest.TestCase):
         self.assertIn('<h3><a href="https://example.com/article"', row)
         self.assertNotIn('class="read-btn"', row)
         self.assertNotIn("2 kaynak", row)
-        self.assertIn("story-details", row)
+        self.assertIn("story-provenance", row)
+        self.assertNotIn("story-details", row) # no summary or alternate report; no empty disclosure
 
     def test_english_visible_even_if_edition_only_has_turkish(self):
         body = generate_news_html([{"title": "Manşet", "lang": "tr", "source": "Test"}], {})
-        self.assertIn('<option value="en">English</option>', body)
+        self.assertIn('data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>', body)
         self.assertIn("Bu bültende İngilizce haber yok.", body)
         self.assertIn("Bu bültende başka haber yok.", body)
 
     def test_english_only_edition_opens_on_english(self):
         body = generate_news_html([{"title": "Headline", "lang": "en", "source": "Test"}], {})
-        self.assertIn('<option value="en" selected>English</option>', body)
+        self.assertIn('data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>', body)
         self.assertIn("Bu bültende Türkçe haber yok.", body)
 
     def test_english_category_copy_keeps_the_category_key(self):
@@ -146,14 +147,15 @@ class StudioRefreshTests(unittest.TestCase):
         body = generate_news_html(self.items, {})
         self.assertEqual(body.count('>Lead</a>'), 1)
         self.assertIn('data-search="lead first summary', body)
-        self.assertIn('<option value="all">All categories</option>', body)
+        self.assertIn('<option value="all">All stories</option>', body)
         self.assertIn('<option value="dünya">World</option>', body)
         self.assertEqual(body.count('>Other</a>'), 1)
 
     def test_english_source_copy_and_reset(self):
         body = generate_news_html(self.items, {})
         self.assertNotIn('3 sources', body)
-        self.assertIn('Sources',body)
+        self.assertIn('story-provenance',body)
+        self.assertIn('Summary and sources',body)
         self.assertIn('Clear filters', body)
         self.assertIn('No matching stories.', body)
 

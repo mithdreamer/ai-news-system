@@ -29,14 +29,15 @@ class CoverageIdentityTests(unittest.TestCase):
         self.assertIn("Kaynaklar", body)
         self.assertNotIn("Başlıkları karşılaştır", body)
 
-    def test_quiet_native_selects_and_no_default_metadata(self):
+    def test_editorial_controls_and_visible_provenance(self):
         body = generate_news_html([dict(self.lead, published="Tue, 22 Dec 2026 12:39:00 +0300")], {"generated_at": "2026-12-22"})
-        self.assertIn('<select id="edition-language"', body)
+        self.assertIn('class="lang-tab" data-lang="en"', body)
         self.assertIn('<select class="category-select"', body)
         self.assertNotIn('class="coverage-rail"', body)
         self.assertNotIn('class="multi-source"', body)
-        self.assertNotIn('12:39', body)
-        self.assertNotIn('class="briefing-kicker"', body)
+        self.assertIn('12:39', body)
+        self.assertIn('class="story-provenance"', body)
+        self.assertIn('class="briefing-kicker"', body)
         self.assertIn('id="edition-search-open"', body)
 
     def test_long_lead_reveals_exact_remaining_sentence(self):

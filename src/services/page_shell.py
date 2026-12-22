@@ -42,7 +42,7 @@ def page_head(title: str, path: str = "", description: str | None = None) -> str
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#fff">
+    <meta name="theme-color" content="#fdfdfc">
     <meta name="description" content="{escape(description)}">
     <link rel="canonical" href="{escape(canonical)}">
     <meta property="og:title" content="{escape(title)} | AI Haber">
@@ -82,7 +82,7 @@ def site_nav(active: str, edition_stamp: str = "") -> str:
 <a class="skip-link" href="#content">İçeriğe geç</a>
 <header class="site-header">
     <div class="header-inner">
-        <a class="brand" href="index.html" aria-label="AI Haber"><svg class="edition-mark" aria-hidden="true" viewBox="0 0 42 29" width="42" height="29" fill="none"><path d="M3 26 13 3h7l9 23h-7l-2.2-6H12l-2.3 6H3Zm11.2-12h3.6l-1.8-5-1.8 5Z" fill="currentColor"/><path d="M33 3h6v23h-6z" fill="currentColor"/></svg><span class="brand-name">haber</span></a>
+        <a class="brand" href="index.html" aria-label="AI Haber"><svg class="edition-mark" aria-hidden="true" viewBox="0 0 36 36" width="35" height="35"><rect width="36" height="36" fill="currentColor"/><g fill="none" stroke="#fdfdfc" stroke-width="2.5" stroke-linecap="square"><path d="M7 26 15 9 22 26 M10 19h9 M26 12h3 M25 19h4 M25 26h4"/></g></svg><span class="brand-name"><b>AI</b>haber</span></a>
         {edition_stamp}
         <nav class="nav-links" aria-label="Ana menü">{"".join(links)}</nav>
         {utility}
