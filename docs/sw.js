@@ -1,7 +1,7 @@
 // AI Haber service worker
 // Sayfalar ve veri: önce ağ (haberler her gün değişir), ağ yoksa önbellek.
 // CSS/JS/ikonlar: önce önbellek, arka planda yenile.
-const VERSION = "v14";
+const VERSION = "v16";
 const STATIC_CACHE = `ai-haber-static-${VERSION}`;
 const RUNTIME_CACHE = `ai-haber-runtime-${VERSION}`;
 
@@ -10,6 +10,7 @@ const PRECACHE = [
   "./index.html",
   "./archive.html",
   "./search.html",
+  "./photo-credits.html",
   "./offline.html",
   "./manifest.webmanifest",
   "./assets/css/news.css",
@@ -26,10 +27,18 @@ const PRECACHE = [
   "./data/index/search-index.json",
 ];
 
+const OPTIONAL_IMAGES = [
+  "./assets/editorial-photos/imf.jpg",
+  "./assets/editorial-photos/starship.jpg",
+];
+
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(STATIC_CACHE)
-      .then((cache) => cache.addAll(PRECACHE))
+      .then(async (cache) => {
+        await cache.addAll(PRECACHE);
+        await Promise.allSettled(OPTIONAL_IMAGES.map(url => cache.add(url)));
+      })
       .then(() => self.skipWaiting())
   );
 });
