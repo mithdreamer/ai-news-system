@@ -44,6 +44,19 @@ function searchFold(value) {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
+  // An absent/corrupt photo must not leave a broken box or empty layout column.
+  document.querySelectorAll(".editorial-photo img").forEach(function (img) {
+    const remove = () => {
+      const figure = img.closest(".editorial-photo");
+      if (!figure) return;
+      const owner = figure.closest(".has-editorial-photo");
+      figure.remove();
+      if (owner) owner.classList.remove("has-editorial-photo");
+    };
+    img.addEventListener("error", remove, {once:true});
+    if (img.complete && !img.naturalWidth) remove();
+  });
+
   const installBtn = document.querySelector("#install-btn");
   if (installBtn) {
     installBtn.addEventListener("click", async function () {

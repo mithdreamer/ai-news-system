@@ -364,3 +364,34 @@ a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{
  .edition-page .news-card .story-details>summary,#search-results .news-card .story-details>summary{min-height:44px;margin-block:-7px}
  .lead-details>summary{min-height:44px;line-height:44px;margin-block:-7px}
 }
+
+/* Genuine photos only: keep text-first hierarchy and credit every archival asset. */
+.editorial-photo{margin:0;min-width:0;display:flex;flex-direction:column;align-items:center}
+.editorial-photo img{display:block;max-width:100%;width:auto;height:auto;object-fit:contain}
+.editorial-photo figcaption{font-size:10px;line-height:1.3;font-weight:400;color:var(--muted);margin:4px 0 0;text-align:center}
+.editorial-photo figcaption a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.lead-story-body.has-editorial-photo{display:flow-root}
+.lead-photo{float:right;width:135px;margin-left:18px;margin-bottom:4px}
+.lead-photo img{max-height:170px}
+.edition-page .news-card.has-editorial-photo{grid-template-columns:minmax(0,1fr) 82px;column-gap:11px}
+.edition-page .news-card.has-editorial-photo h3{grid-column:1;grid-row:1}
+.edition-page .news-card.has-editorial-photo .mini-photo{grid-column:2;grid-row:1}
+.mini-photo img{max-height:76px}
+.edition-page .news-card.has-editorial-photo .story-detail-body{grid-column:1/-1}
+.photo-credit{border-top:1px solid var(--line);padding:22px 0;overflow-wrap:anywhere}
+.photo-credit h2{font-size:20px;font-weight:700;margin-bottom:10px}
+.photo-credit p{font-size:15px;margin:4px 0}
+@media(max-width:760px){
+ .lead-photo{width:94px;margin-left:12px}
+ .lead-photo img{max-height:130px}
+ .edition-page .news-card.has-editorial-photo{grid-template-columns:minmax(0,1fr) 70px;column-gap:9px}
+ .mini-photo img{max-height:65px}
+}
+@media(max-width:345px){
+ .lead-photo{width:76px;margin-left:10px}
+ .lead-photo img{max-height:110px}
+ .edition-page .news-card.has-editorial-photo{grid-template-columns:minmax(0,1fr) 61px}
+ .mini-photo img{max-height:60px}
+ .editorial-photo figcaption{font-size:9px}
+}
+.editorial-photo figcaption a{display:inline-flex;align-items:center;justify-content:center;min-height:24px}
