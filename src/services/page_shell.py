@@ -34,14 +34,21 @@ def _icon(key: str) -> str:
     )
 
 
-def page_head(title: str) -> str:
+def page_head(title: str, path: str = "", description: str | None = None) -> str:
+    description = description or "Türkçe ve İngilizce haber bülteni. Gelişmeleri ve orijinal kaynakları tek yerde okuyun."
+    canonical = "https://mithdreamer.github.io/ai-news-system/" + path
     return f"""<!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#215541">
-    <meta name="description" content="Türkçe ve İngilizce haber bülteni. Gelişmeleri ve orijinal kaynakları tek yerde okuyun.">
+    <meta name="theme-color" content="#fdfdfc">
+    <meta name="description" content="{escape(description)}">
+    <link rel="canonical" href="{escape(canonical)}">
+    <meta property="og:title" content="{escape(title)} | AI Haber">
+    <meta property="og:description" content="{escape(description)}">
+    <meta property="og:url" content="{escape(canonical)}">
+    <meta property="og:type" content="website">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -57,7 +64,7 @@ def page_head(title: str) -> str:
 """
 
 
-def site_nav(active: str) -> str:
+def site_nav(active: str, edition_stamp: str = "") -> str:
     links = []
     tabs = []
     for key, href, label in NAV_ITEMS:
@@ -65,13 +72,20 @@ def site_nav(active: str) -> str:
         links.append(f'<a href="{href}"{current}>{label}</a>')
         tabs.append(f'<a href="{href}"{current}>{_icon(key)}<span>{label}</span></a>')
 
+    mobile_subscribe = '<a class="mobile-subscribe" href="#bulten">Abone ol</a>' if buttondown_username() else ""
+    if edition_stamp:
+        utility_subscribe = '<a class="utility-subscribe" href="#bulten">Abone ol</a>' if buttondown_username() else ""
+        utility = f'<details class="reader-utility"><summary aria-label="Diğer işlemler"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></summary><div class="utility-menu">{utility_subscribe}<button id="edition-search-open" class="install-btn" type="button">Bu bültende ara</button><button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button><button id="ios-install-open" class="install-btn" type="button" hidden>Ana ekrana ekle</button></div></details>'
+    else:
+        utility = mobile_subscribe + '<button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button>'
     return f"""
 <a class="skip-link" href="#content">İçeriğe geç</a>
 <header class="site-header">
     <div class="header-inner">
-        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AI Haber</a>
+        <a class="brand" href="index.html" aria-label="AI Haber"><svg class="edition-mark" aria-hidden="true" viewBox="0 0 36 36" width="35" height="35"><rect width="36" height="36" fill="currentColor"/><g fill="none" stroke="#fdfdfc" stroke-width="2.5" stroke-linecap="square"><path d="M7 26 15 9 22 26 M10 19h9 M26 12h3 M25 19h4 M25 26h4"/></g></svg><span class="brand-name"><b>AI</b>haber</span></a>
+        {edition_stamp}
         <nav class="nav-links" aria-label="Ana menü">{"".join(links)}</nav>
-        <button id="install-btn" class="install-btn" type="button" hidden>Uygulamayı yükle</button>
+        {utility}
     </div>
 </header>
 

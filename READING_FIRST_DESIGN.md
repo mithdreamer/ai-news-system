@@ -1,0 +1,13 @@
+# Reading-first redesign
+
+A new website composition rather than a palette swap. Branch only; the v2 newsletter remains unchanged.
+
+**Reader's job:** open today's edition, understand the most important news, select a topic or language, read a complete summary and follow the original source without learning a new interface.
+
+**Comparative references:** [Nieman Lab's Oct 7 redesign account](https://www.niemanlab.org/2026/10/nieman-lab-has-a-new-look/) explains prominence for frequently updated reading and better search/archive navigation; [The Browser sample](https://thebrowser.com/sample/) uses readable, individually bounded editorial capsules. Borrow the prioritization of actual news and rhythm of reading, not branded visuals or marketing copy. The prior v2 screenshot is the alternative newspaper-style masthead and featured sidebar. This branch prioritizes uninterrupted reading, not maximal first-viewport headline count.
+
+**Composition:** modest sans-serif publication wordmark; real issue date as page heading; compact language and search controls; one useful desktop topic rail with selection/count, horizontally scrollable on mobile; actual full lead text and one thin rule; localized ordinary category rows with complete summaries; archive and search share type, spacing, link and focus treatments. No story appears twice, and no artificial photos were inserted. Source Sans 3 locally hosted variable font (Latin and Latin-ext) is used under the included SIL OFL license with a system fallback; no third-party font request at runtime.
+
+**Visual critique and revision:** the first render had a gray dashboard canvas, outlined lead card, mismatched header/content width and late mobile headline. Changed canvas to white, replaced the visual card with borderless editorial emphasis, aligned the controls with the same reading measure, reduced excess mobile masthead spacing and adjusted text sizes. A second critique caught redundant search label/placeholder; switched to search icon and real accessible label, added clear-filter recovery in archive search. Body summary is intentionally readable and never clipped, including on mobile. The v2 layout is retained as a separate comparison, not overwritten.
+
+**Verification:** real 22 December 2026 edition (102 stories) and archived public index (3,487 entries); responsive Chromium renders at 320, 390, 768 and 1440 px; English and Turkish category/empty-state behavior, source URLs, search filtering, archive navigation, local PWA offline and keyboard. Actual physical devices/installed prior PWA upgrades and production deployment are not certified; this is a review branch.

@@ -1,7 +1,7 @@
 // AI Haber service worker
 // Sayfalar ve veri: önce ağ (haberler her gün değişir), ağ yoksa önbellek.
 // CSS/JS/ikonlar: önce önbellek, arka planda yenile.
-const VERSION = "v7";
+const VERSION = "v14";
 const STATIC_CACHE = `ai-haber-static-${VERSION}`;
 const RUNTIME_CACHE = `ai-haber-runtime-${VERSION}`;
 
@@ -13,6 +13,12 @@ const PRECACHE = [
   "./offline.html",
   "./manifest.webmanifest",
   "./assets/css/news.css",
+  "./assets/fonts/source-sans-3-latin-wght-normal.woff2",
+  "./assets/fonts/source-sans-3-latin-ext-wght-normal.woff2",
+  "./assets/fonts/editorial-lora-regular.woff",
+  "./assets/fonts/editorial-lora-bold.woff",
+  "./assets/fonts/editorial-plex-regular.woff",
+  "./assets/fonts/editorial-plex-bold.woff",
   "./assets/js/news.js",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",

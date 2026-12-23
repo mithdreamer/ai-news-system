@@ -6,7 +6,8 @@ from services.search_page import generate_search_page
 class RedesignTests(unittest.TestCase):
     def test_preserves_edition_date(self):
         body = generate_news_html([], {"generated_at": "2026-07-10 13:16"})
-        self.assertIn('<time datetime="2026-07-10">10 Temmuz 2026</time>', body)
+        self.assertIn('datetime="2026-07-10"', body)
+        self.assertIn("Temmuz 2026",body)
         self.assertIn("Son bülten", body)
 
     def test_source_links_and_language(self):
@@ -16,7 +17,7 @@ class RedesignTests(unittest.TestCase):
              "related": [{"source": "Second", "link": "https://example.com/two"}]},
             {"title": "<Headline>", "lang": "tr", "link": "javascript:void(0)"},
         ], {})
-        self.assertIn('data-brief-lang="en" hidden', body)
+        self.assertIn('id="panel-en" data-lang="en" lang="en" aria-label="English news" hidden', body)
         self.assertIn("https://example.com/two", body)
         self.assertIn("&lt;Headline&gt;", body)
         self.assertNotIn("javascript:", body)
@@ -92,8 +93,8 @@ class LanguageSplitTests(unittest.TestCase):
             {"title": "English story", "summary": "b", "lang": "en", "link": "https://e.com/en"},
             {"title": "Second English story", "summary": "c", "lang": "en", "link": "https://e.com/en2"},
         ], {})
-        self.assertIn('class="lang-tab" data-lang="tr" aria-pressed="true"', body)
-        self.assertIn('data-lang="en" aria-pressed="false"', body)
+        self.assertIn('data-lang="tr" lang="tr" aria-label="Türkçe" aria-pressed="true">TR</button>', body)
+        self.assertIn('data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>', body)
         en_panel = body.split('id="panel-en"')[1]
         tr_panel = body.split('id="panel-tr"')[1].split('id="panel-en"')[0]
         self.assertIn("hidden", en_panel.split(">")[0])
@@ -107,17 +108,19 @@ class LineFeedTests(unittest.TestCase):
                            "link": "https://example.com/article", "source_count": 2})
         self.assertIn('<h3><a href="https://example.com/article"', row)
         self.assertNotIn('class="read-btn"', row)
-        self.assertIn("2 kaynak", row)
+        self.assertNotIn("2 kaynak", row)
+        self.assertIn("story-provenance", row)
+        self.assertNotIn("story-details", row) # no summary or alternate report; no empty disclosure
 
     def test_english_visible_even_if_edition_only_has_turkish(self):
         body = generate_news_html([{"title": "Manşet", "lang": "tr", "source": "Test"}], {})
-        self.assertIn('data-lang="en" aria-pressed="false"', body)
+        self.assertIn('data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>', body)
         self.assertIn("Bu bültende İngilizce haber yok.", body)
         self.assertIn("Bu bültende başka haber yok.", body)
 
     def test_english_only_edition_opens_on_english(self):
         body = generate_news_html([{"title": "Headline", "lang": "en", "source": "Test"}], {})
-        self.assertIn('data-lang="en" aria-pressed="true"', body)
+        self.assertIn('data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>', body)
         self.assertIn("Bu bültende Türkçe haber yok.", body)
 
     def test_english_category_copy_keeps_the_category_key(self):
@@ -127,8 +130,40 @@ class LineFeedTests(unittest.TestCase):
             {"title": "Manşet", "lang": "tr", "category": "genel"},
             {"title": "Teknoloji", "lang": "tr", "category": "teknoloji"},
         ], {})
-        self.assertIn("TOP STORY · World", body)
-        self.assertIn('data-category="teknoloji">Technology', body)
-        self.assertIn('data-category="teknoloji">Teknoloji', body)
-        self.assertIn('class="category-title">Technology', body)
-        self.assertIn('class="category-count">1 story', body)
+        self.assertIn('<option value="dünya">World</option>', body)
+        self.assertIn('<option value="teknoloji">Technology</option>', body)
+        self.assertIn('<option value="teknoloji">Teknoloji</option>', body)
+        self.assertIn('>Tech</a>', body)
+        self.assertIn('<option value="teknoloji">Technology</option>', body)
+
+class StudioRefreshTests(unittest.TestCase):
+    def setUp(self):
+        self.items = [
+            {"title": "Lead", "summary": "First summary", "lang": "en", "source_count": 3, "source": "Example", "category": "dünya", "link": "https://example.com/lead"},
+            {"title": "Other", "summary": "Second summary", "lang": "en", "source": "Other outlet", "category": "teknoloji", "link": "https://example.com/other"}
+        ]
+
+    def test_lead_is_clickable_and_included_in_filter_count(self):
+        body = generate_news_html(self.items, {})
+        self.assertEqual(body.count('>Lead</a>'), 1)
+        self.assertIn('data-search="lead first summary', body)
+        self.assertIn('<option value="all">All stories</option>', body)
+        self.assertIn('<option value="dünya">World</option>', body)
+        self.assertEqual(body.count('>Other</a>'), 1)
+
+    def test_english_source_copy_and_reset(self):
+        body = generate_news_html(self.items, {})
+        self.assertNotIn('3 sources', body)
+        self.assertIn('story-provenance',body)
+        self.assertIn('Summary and sources',body)
+        self.assertIn('Clear filters', body)
+        self.assertIn('No matching stories.', body)
+
+    def test_canonical_edition_archive_and_search(self):
+        from services.archive_generator import generate_archive
+        from pathlib import Path
+        body = generate_news_html(self.items, {}, edition_date="2026-12-22")
+        self.assertIn('href="https://mithdreamer.github.io/ai-news-system/2026-12-22-news.html"', body)
+        self.assertIn('22 Aralık 2026 tarihli', body)
+        self.assertIn('href="https://mithdreamer.github.io/ai-news-system/search.html"', generate_search_page())
+        self.assertIn('href="https://mithdreamer.github.io/ai-news-system/archive.html"', generate_archive(Path(".")))

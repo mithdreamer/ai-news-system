@@ -28,13 +28,13 @@ def generate_archive(project_root):
 
     archive_files.sort(reverse=True)
 
-    html = page_head("Haber Arşivi")
+    html = page_head("Haber Arşivi", "archive.html", "Tarihe göre geçmiş haber bültenleri.")
     html += site_nav("archive")
     html += """
 <main id="content" class="site-wrapper" tabindex="-1">
     <section class="hero hero-small">
         <h1>Haber Arşivi</h1>
-        <p>Geçmiş bültenler, yeniden eskiye.</p>
+
     </section>
 
     <ul class="archive-list">
