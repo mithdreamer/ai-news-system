@@ -55,21 +55,80 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // iPhone/iPad Safari'de kurulum düğmesi yok: bir kez ipucu göster
+  // iPhone/iPad: a brief, non-modal installation suggestion, with an always-available manual entry.
   const iosHint = document.querySelector("#ios-install-hint");
-  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent)
+    || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const isStandalone = window.navigator.standalone === true
     || window.matchMedia("(display-mode: standalone)").matches;
-  let hintDismissed = false;
-  try { hintDismissed = localStorage.getItem("iosHintDismissed") === "1"; } catch (e) {}
   const iosOpen = document.querySelector("#ios-install-open");
-  if (iosOpen && isIos && !isStandalone && iosHint) { iosOpen.hidden = false; iosOpen.addEventListener("click", () => { iosHint.hidden = false; }); }
+  let hintDismissed = false, hintSeen = false;
+  try { hintDismissed = localStorage.getItem("iosHintDismissed") === "1"; } catch (e) {}
+  try { hintSeen = sessionStorage.getItem("iosHintSeen") === "1"; } catch (e) {}
+  // Archived HTML cached before this revision can still receive fresh CSS and JS.
+  if (iosHint && !iosHint.querySelector(".ios-hint-copy")) {
+    iosHint.innerHTML = '<div class="ios-hint-copy"><strong class="ios-hint-title">Ana ekrana ekle</strong><span class="ios-hint-instruction">Paylaş → Ana Ekrana Ekle</span></div><button type="button" class="ios-hint-close" aria-label="Kapat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>';
+    iosHint.setAttribute("role", "region");
+    iosHint.setAttribute("aria-label", "Ana ekrana ekle");
+  }
   if (iosHint && isIos && !isStandalone) {
-    if (!hintDismissed) iosHint.hidden = false;
-    iosHint.querySelector(".ios-hint-close").addEventListener("click", function () {
+    const close = iosHint.querySelector(".ios-hint-close");
+    let showTimer, hideTimer, manual = false, autoAnchor = window.scrollY;
+    const closeHint = (remember) => {
+      clearTimeout(showTimer);
+      clearTimeout(hideTimer);
       iosHint.hidden = true;
-      try { localStorage.setItem("iosHintDismissed", "1"); } catch (e) {}
+      if (remember) {
+        try { localStorage.setItem("iosHintDismissed", "1"); } catch (e) {}
+      }
+    };
+    const showHint = (requested) => {
+      clearTimeout(showTimer);
+      clearTimeout(hideTimer);
+      manual = requested;
+      iosHint.hidden = false;
+      autoAnchor = window.scrollY;
+      try { sessionStorage.setItem("iosHintSeen", "1"); } catch (e) {}
+      // Manual instructions need time to be read. Never time out a focused hint.
+      if (!manual) hideTimer = setTimeout(() => {
+        if (!iosHint.contains(document.activeElement)) closeHint(false);
+      }, 5000);
+    };
+    if (iosOpen) {
+      iosOpen.hidden = false;
+      iosOpen.addEventListener("click", () => {
+        const menu = iosOpen.closest("details");
+        if (menu) {
+          menu.open = false;
+          menu.querySelector("summary")?.focus();
+        }
+        showHint(true);
+        close?.focus();
+      });
+    }
+    if (close) close.addEventListener("click", () => {
+      const returnFocus = iosHint.contains(document.activeElement);
+      closeHint(true);
+      if (returnFocus) iosOpen?.closest("details")?.querySelector("summary")?.focus();
     });
+    iosHint.addEventListener("keydown", event => {
+      if (event.key === "Escape") close?.click();
+    });
+    iosHint.addEventListener("focusin", () => clearTimeout(hideTimer));
+    if (!hintDismissed && !hintSeen) {
+      // Do not interrupt a reader who has already started scrolling or interacting.
+      const cancelPending = () => { if (iosHint.hidden) clearTimeout(showTimer); };
+      window.addEventListener("pointerdown", cancelPending, {once: true, passive: true});
+      window.addEventListener("keydown", cancelPending, {once: true});
+      window.addEventListener("scroll", () => {
+        if (Math.abs(window.scrollY - autoAnchor) < 40) return;
+        if (iosHint.hidden) clearTimeout(showTimer);
+        else if (!manual && !iosHint.contains(document.activeElement)) closeHint(false);
+      }, {passive: true});
+      showTimer = setTimeout(() => {
+        if (!document.hidden && window.scrollY < 40) showHint(false);
+      }, 1800);
+    }
   }
 
   // Readable source comparisons can collapse on narrow screens.
@@ -240,18 +299,10 @@ document.addEventListener("DOMContentLoaded", function () {
     setAttr(".ios-hint-close", "aria-label", "Kapat", "Close");
     const emptyEnglish = document.querySelector('#panel-en .edition-empty, #panel-en > .issue-cover > .empty-state');
     if (emptyEnglish) emptyEnglish.textContent = english ? "No English stories in this edition." : "Bu bültende İngilizce haber yok.";
-    const hint = document.querySelector("#ios-install-hint");
-    if (hint) {
-      const first = hint.firstChild, last = hint.querySelector("strong");
-      if (first && first.nodeType === Node.TEXT_NODE) first.textContent = english ? "To install, open Share " : "Ana ekrana eklemek için Paylaş ";
-      if (last) {
-        const separator = last.previousSibling;
-        if (separator && separator.nodeType === Node.TEXT_NODE) separator.textContent = english ? " and select " : " menüsünden ";
-        last.textContent = english ? "“Add to Home Screen”" : "“Ana Ekrana Ekle”";
-        const suffix = last.nextSibling;
-        if (suffix && suffix.nodeType === Node.TEXT_NODE) suffix.textContent = english ? "." : "yi seçin.";
-      }
-    }
+    setAttr("#ios-install-hint", "aria-label", "Ana ekrana ekle", "Add to Home Screen");
+    setText(".ios-hint-title", "Ana ekrana ekle", "Add to Home Screen");
+    setText(".ios-hint-instruction", "Paylaş → Ana Ekrana Ekle", "Share → Add to Home Screen");
+
   }
 
   function showLanguage(lang) {
