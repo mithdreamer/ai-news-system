@@ -9,6 +9,8 @@ class NewsletterParser(HTMLParser):
     def __init__(self):
         super().__init__()
         self.links = []
+        self.link_attrs = []
+        self.visible_text = []
         self.tds = 0
         self.heading_depth = 0
         self.heading_links = 0
@@ -21,10 +23,13 @@ class NewsletterParser(HTMLParser):
             self.heading_depth += is_heading
         if tag == "a":
             self.links.append(attrs.get("href"))
+            self.link_attrs.append(attrs)
             if self.heading_depth:
                 self.heading_links += 1
         if tag == "td":
             self.tds += 1
+    def handle_data(self, data):
+        self.visible_text.append(data)
     def handle_endtag(self, tag):
         if tag == "div" and self.heading_open:
             self.heading_depth -= self.heading_open.pop()
@@ -73,10 +78,38 @@ class NewsletterEditorialTests(unittest.TestCase):
         page = build_newsletter_html(self.items,{})
         self.assertIn("23.12.2026 13:02",page)
         self.assertIn('>Kaynak &lt;One&gt;</a>',page)
-        self.assertIn("Ayrıca:",page)
+        self.assertNotIn("Ayrıca:",page)
+        self.assertIn(">Diğer kaynak</a>",page)
+        self.assertIn('aria-label="Diğer kaynak: Diğer"',page)
         self.assertIn('role="heading" aria-level="2"',page)
-        self.assertIn('font:normal 22px/1.3 Georgia',page)
-        self.assertIn('font:bold 18px/1.3 Georgia',page)
+        self.assertIn('font:bold 23px/1.32 Georgia',page)
+        self.assertIn('font:bold 20px/1.32 Georgia',page)
+
+    def test_compact_numbered_related_links_remain_accessible_and_exact(self):
+        self.items[0]["related"].extend([
+            {"source": "Çok Uzun Diğer Yayıncı Adı", "link": "https://example.com/more?foo=1&bar=2"},
+            {"source": "Unsafe", "link": "javascript:alert(2)"}
+        ])
+        page=build_newsletter_html(self.items,{})
+        parser=NewsletterParser()
+        parser.feed(page)
+        visible="".join(parser.visible_text)
+        self.assertIn("Türkiye",visible)
+        self.assertNotIn("Türkçe",visible)
+        self.assertIn('aria-label="Türkiye, Türkçe kaynaklar"',page)
+        self.assertIn("English",visible)
+        self.assertIn("Diğer kaynaklar:",visible)
+        self.assertNotIn("Çok Uzun Diğer Yayıncı Adı",visible)
+        self.assertNotIn("Ayrıca:",visible)
+        self.assertEqual(parser.links.count("https://example.com/more?foo=1&bar=2"),1)
+        self.assertEqual(parser.links.count("https://example.com/related"),1)
+        self.assertNotIn("javascript:",page)
+        related = next(a for a in parser.link_attrs if a.get("href")=="https://example.com/more?foo=1&bar=2")
+        self.assertEqual(related["aria-label"],"Diğer kaynak 2: Çok Uzun Diğer Yayıncı Adı")
+        self.assertEqual(related["title"],"Çok Uzun Diğer Yayıncı Adı")
+        self.assertIn("text-decoration:underline",related["style"])
+        self.assertIn("color:inherit",related["style"])
+        self.assertEqual(parser.heading_links,0)
 
     def test_provider_body_retains_inline_layout_and_no_network(self):
         page=build_newsletter_html(self.items,{})

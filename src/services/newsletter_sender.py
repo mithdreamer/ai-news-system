@@ -36,28 +36,43 @@ def build_newsletter_html(
         source = text(item.get("source") or ("Read source" if lang == "en" else "Kaynağı oku"))
         # The source name is the one deliberate click target. A client may recolor or
         # underline it without turning the complete headline into a wall of blue text.
-        source_html = f'<a class="ed-link" href="{href}" style="color:#862f32">{source}</a>' if href else source
+        source_html = f'<a href="{href}" style="color:inherit;text-decoration:underline">{source}</a>' if href else source
         published = format_published(item.get("published", ""))
         meta = " · ".join(filter(None, [source_html, published]))
-        if large:
-            meta += " · " + text(category_label(item.get("category") or "genel", lang))
         related = []
         for entry in item.get("related") or []:
-            href = link(entry.get("link"))
-            if href:
-                label = text(entry.get("source") or ("Source" if lang == "en" else "Kaynak"))
-                related.append(f'<a class="ed-link" href="{href}" style="color:#862f32">{label}</a>')
+            related_href = link(entry.get("link"))
+            if related_href:
+                publisher = text(entry.get("source") or ("Source" if lang == "en" else "Kaynak"))
+                related.append((related_href, publisher))
         if related:
-            meta += f'<br>{"Also:" if lang == "en" else "Ayrıca:"} {" · ".join(related)}'
+            # All original destinations remain in the email itself. Keep publisher
+            # names available to assistive tech without repeating a long source list.
+            # A single additional source gets a literal label; groups get short links.
+            other = "Other source" if lang == "en" else "Diğer kaynak"
+            others = "Other sources" if lang == "en" else "Diğer kaynaklar"
+            if len(related) == 1:
+                destination, publisher = related[0]
+                extra = (f'<a href="{destination}" title="{publisher}" '
+                         f'aria-label="{other}: {publisher}" style="color:inherit;text-decoration:underline">{other}</a>')
+            else:
+                options = []
+                for number, (destination, publisher) in enumerate(related, 1):
+                    options.append(
+                        f'<a href="{destination}" title="{publisher}" '
+                        f'aria-label="{other} {number}: {publisher}" '
+                        f'style="color:inherit;text-decoration:underline;display:inline-block;padding:0 4px">{number}</a>')
+                extra = f'{others}: {" ".join(options)}'
+            meta += " · " + extra
         heading = "h2" if large else "h3"
-        font_size, weight = (22, "normal") if large else (18, "bold")
+        font_size = 23 if large else 20
         # Explicitly sized inline divs avoid provider/client default margins on h2/h3.
         # Heading roles restore the structure for clients that support ARIA.
         level = "2" if heading == "h2" else "3"
         return (
-            f'<tr><td lang="{lang}" class="ed-rule" style="color:#202124;border-bottom:1px solid #d6d6d6;padding:13px 0">'
-            f'<div role="heading" aria-level="{level}" style="color:inherit;font:{weight} {font_size}px/1.3 Georgia,serif;margin-bottom:5px">{title}</div>'
-            f'<div class="ed-meta" style="color:#55595f;font-size:13px;line-height:1.45;margin-bottom:6px">{meta}</div>'
+            f'<tr><td lang="{lang}" class="ed-rule" style="color:#202124;border-bottom:1px solid #d6d6d6;padding:15px 0">'
+            f'<div role="heading" aria-level="{level}" style="color:inherit;font:bold {font_size}px/1.32 Georgia,serif;margin-bottom:6px">{title}</div>'
+            f'<div class="ed-meta" style="color:#55595f;font-size:13px;line-height:1.5;margin-bottom:7px">{meta}</div>'
             f'{text(item.get("summary"))}'
             '</td></tr>'
         )
@@ -68,11 +83,12 @@ def build_newsletter_html(
     site_url = link(os.getenv("NEWSLETTER_SITE_URL", "https://mithdreamer.github.io/ai-news-system/")) or "https://mithdreamer.github.io/ai-news-system/"
     sections = []
     for lang, items in grouped.items():
-        label = "Türkçe" if lang == "tr" else "English"
+        label = "Türkiye" if lang == "tr" else "English"
         if not items:
             sections.append(f'<tr><td class="ed-meta" style="padding:16px 0;color:#55595f;font-size:14px">{"Bu bültende Türkçe haber yok." if lang == "tr" else "Bu bültende İngilizce haber yok."}</td></tr>')
             continue
-        sections.append(f'<tr><td lang="{lang}" class="ed-rule ed-accent" style="padding:10px 0 4px;border-top:2px solid #862f32;color:#862f32;font-size:13px;font-weight:bold">{label}</td></tr>')
+        section_name = "Türkiye, Türkçe kaynaklar" if lang == "tr" else "English news"
+        sections.append(f'<tr><td lang="{lang}" class="ed-rule ed-accent" style="padding:13px 0 5px;border-top:2px solid #862f32;color:#862f32;font-size:15px;font-weight:bold"><div role="heading" aria-level="1" aria-label="{section_name}">{label}</div></td></tr>')
         lead = max(items, key=lambda x:(x.get("source_count") or 1, x.get("importance_score") or 0))
         sections.append(story(lead, lang, True))
         categories = {}
@@ -96,7 +112,7 @@ def build_newsletter_html(
 <style>
 @media (prefers-color-scheme:dark) {{
  .ed-paper,.ed-paper td {{ color:#f2f2f2 !important; }}
- .ed-paper .ed-meta {{ color:#c3c5c8 !important; }}
+ .ed-paper .ed-meta,.ed-paper .ed-meta a {{ color:#c3c5c8 !important; }}
  .ed-paper .ed-accent,.ed-paper .ed-link {{ color:#efb2b4 !important; }}
  .ed-rule {{ border-color:#57595c !important; }}
 }}
