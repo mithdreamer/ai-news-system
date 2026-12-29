@@ -13,6 +13,7 @@ from services.search_page import generate_search_page
 from services.archive_generator import generate_archive, generate_search_index, rebuild_archive_pages
 from services.publisher import publish
 from services.newsletter_sender import send_newsletter
+from services.newsletter_schedule import istanbul_now, mark_newsletter_sent, newsletter_due
 
 from utils.file_helper import save_json, save_text
 from utils.logger import get_logger
@@ -120,11 +121,26 @@ def main():
     print("SEND_NEWSLETTER değeri:", repr(send_newsletter_enabled))
 
     if send_newsletter_enabled == "true":
-        print("Newsletter gönderme aşamasına girildi.")
+        marker = PROJECT_ROOT / "data" / "newsletter-last-sent.txt"
+        now = istanbul_now()
+        force = os.getenv("FORCE_NEWSLETTER") == "true"
 
-        email_result = send_newsletter(categorized_news, stats)
-
-        print("Bülten gönderildi:", email_result)
+        if newsletter_due(marker, now, force):
+            print("Newsletter gönderme aşamasına girildi.")
+            try:
+                email_result = send_newsletter(categorized_news, stats)
+                mark_newsletter_sent(marker, now)
+                print("Bülten gönderildi:", email_result)
+            except Exception as error:
+                # Mail hatası siteyi durdurmasın; workflow yayından sonra hata verir
+                # ve sonraki çalıştırma göndermeyi yeniden dener.
+                logger.error(f"Bülten gönderilemedi: {error}")
+                print(f"::error::Bülten gönderilemedi: {error}")
+                if os.getenv("GITHUB_OUTPUT"):
+                    with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+                        output.write("newsletter_failed=true\n")
+        else:
+            print("Bülten atlandı: saat 08:00 olmadı ya da bugünkü bülten zaten gitti.")
     else:
         print("Newsletter gönderimi kapalı.")
 
