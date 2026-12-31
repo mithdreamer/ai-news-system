@@ -9,6 +9,39 @@ if ("serviceWorker" in navigator) {
   });
 }
 
+// Ana sayfa eski bir kopyadan açıldıysa (geri yüklenen sekme, arka planda kalan
+// uygulama) ve daha yeni bülten yayınlandıysa sayfayı kendiliğinden yeniler.
+(function keepEditionFresh() {
+  const page = document.querySelector("main[data-edition]");
+  const shown = page && page.dataset.edition;
+  if (!shown) return;
+
+  async function check() {
+    try {
+      const response = await fetch("data/stats/latest-statistics.json", { cache: "no-cache" });
+      if (!response.ok) return;
+      const latest = (await response.json()).generated_at || "";
+      if (latest <= shown) return;
+      const search = document.querySelector("#home-search-input");
+      if (search && search.value) return; // arama yapan okuyucuyu bölme
+      // Aynı bülten için bir kez dene; sunucu hâlâ eskisini verirse döngüye girme.
+      if (sessionStorage.getItem("ai-haber-refreshed") === latest) return;
+      sessionStorage.setItem("ai-haber-refreshed", latest);
+      window.location.reload();
+    } catch (err) {
+      // Çevrimdışı: eldeki bülten kalsın.
+    }
+  }
+
+  check();
+  window.addEventListener("pageshow", function (event) {
+    if (event.persisted) check();
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") check();
+  });
+})();
+
 // Android / masaüstü Chrome: "Uygulamayı yükle" düğmesi
 let deferredInstallPrompt = null;
 

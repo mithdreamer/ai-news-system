@@ -260,8 +260,10 @@ def generate_news_html(news_items, stats, edition_date=None):
     options = "".join(f'<button type="button" class="lang-tab" data-lang="{code}" lang="{code}" aria-label="{("English" if code == "en" else "Türkçe")}" aria-pressed="{("true" if code == default_lang else "false")}">{code.upper()}</button>' for code, _ in languages)
     categories = "".join(category_select(code, by_lang[code], code == default_lang) for code, _ in languages)
     panels = "".join(render_language_panel(code, label, by_lang[code], code == default_lang) for code, label in languages)
+    # Yalnızca ana sayfa: news.js daha yeni bülten çıktıysa sayfayı yeniler.
+    edition_attr = "" if edition_date else f' data-edition="{attr(str(stats.get("generated_at", "")))}"'
     return page_head(title, path=f"{edition_date}-news.html" if edition_date else "", description=f"{issue_label(date)} tarihli Türkçe ve İngilizce haber bülteni. Başlıklar, özetler ve orijinal kaynaklar." if date_html else None) + site_nav("index", stamp) + f"""
-<main id="content" class="site-wrapper edition-page" tabindex="-1">
+<main id="content" class="site-wrapper edition-page" tabindex="-1"{edition_attr}>
     <noscript><style>.lang-panel[hidden]{{display:block !important}} .edition-controls{{display:none}}</style></noscript>
     <section class="feed-tools" aria-labelledby="feed-title">
         <h1 id="feed-title" class="sr-only">Haber akışı</h1>
