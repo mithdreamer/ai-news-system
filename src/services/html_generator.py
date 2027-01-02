@@ -5,6 +5,7 @@ from zoneinfo import ZoneInfo
 from html import escape, unescape
 import re
 
+from services.editorial_photos import photo_figure
 from services.page_shell import page_head, site_nav, site_footer, page_end, buttondown_username
 
 
@@ -150,9 +151,11 @@ def story_details(item, lang, lead=False, remainder=""):
 
 def render_card(item) -> str:
     lang = item.get("lang", "tr")
+    photo = photo_figure(item, lang)
     return f"""
-        <article class="news-card" data-search="{txt(item_search_text(item))}" data-category="{attr(item.get("category", "genel"))}" lang="{attr(lang)}">
+        <article class="news-card{" has-editorial-photo" if photo else ""}" data-search="{txt(item_search_text(item))}" data-category="{attr(item.get("category", "genel"))}" lang="{attr(lang)}">
             <h3><a href="{safe_link(item.get("link"))}" target="_blank" rel="noopener">{txt(item.get("title"))}</a></h3>
+            {photo}
             {source_line(item, lang)}
             {story_details(item, lang)}
         </article>
@@ -184,12 +187,13 @@ def _briefing(items, lang, active):
     summary = str(lead.get("summary") or "")
     sentences = re.split(r"(?<=[.!?])\s+(?=[A-ZÇĞİÖŞÜ])", summary, maxsplit=1) if len(summary) > 170 else [summary]
     preview, remainder = (sentences[0], sentences[1]) if len(sentences) == 2 and len(sentences[0]) >= 65 else (summary, "")
+    photo = photo_figure(lead, lang, lead=True)
     return f"""
 <section class="edition-stories" data-brief-lang="{lang}"{hidden} lang="{lang}">
     <article class="briefing-lead" data-search="{txt(item_search_text(lead))}" data-category="{attr(category)}">
         <p class="briefing-kicker">{"Lead story" if lang == "en" else "Manşet"}</p>
         <h2><a href="{safe_link(lead.get("link"))}" target="_blank" rel="noopener">{txt(lead.get("title"))}</a></h2>
-        <p class="lead-text">{txt(preview)}</p>
+        <div class="lead-story-body{" has-editorial-photo" if photo else ""}">{photo}<p class="lead-text">{txt(preview)}</p></div>
         <div class="lead-provenance-wrap">{source_line(lead, lang)}{story_details(lead, lang, lead=True, remainder=remainder)}</div>
     </article>
     {f'<aside class="briefing-side"><h2>{"Other stories" if lang == "en" else "Diğer haberler"}</h2>{"".join(map(render_card, following))}</aside>' if following else ""}

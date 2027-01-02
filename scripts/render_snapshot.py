@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from services.archive_generator import generate_archive, generate_search_index
 from services.html_generator import generate_news_html
+from services.editorial_photos import generate_photo_credits_html
 from services.news_categorizer import detect_language
 from services.search_page import generate_search_page
 
@@ -32,6 +33,7 @@ def render():
     write("daily-news.html", latest)
     write("archive.html", generate_archive(ROOT))
     write("search.html", generate_search_page())
+    write("photo-credits.html", generate_photo_credits_html())
     for file in sorted(raw.glob("*-news.json")):
         date = file.name.removesuffix("-news.json")
         if date != "latest":
