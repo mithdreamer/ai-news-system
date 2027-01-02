@@ -2,7 +2,7 @@ import os
 import unittest
 from html.parser import HTMLParser
 from unittest.mock import patch
-from services.newsletter_sender import build_newsletter_html, extract_body, send_with_buttondown
+from services.newsletter_sender import MAX_EMAIL_BYTES, build_newsletter_html, estimated_email_size, extract_body, send_with_buttondown
 
 
 class NewsletterParser(HTMLParser):
@@ -102,3 +102,27 @@ class NewsletterEditorialTests(unittest.TestCase):
         self.assertEqual(page.count("border-left:5px solid #1d4ed8"),1)
         self.assertIn("Öne çıkan · Dünya",page)
         self.assertIn("Top story · Technology",page)
+
+    def test_long_bulletin_stays_under_gmail_limit_and_keeps_small_sections(self):
+        def item(i, lang, category):
+            return {"title":f"{lang}-{category}-{i:03d} "+"başlık "*8, "summary":"özet "*45, "source":"Kaynak",
+                    "link":f"https://example.com/{lang}/{category}/{i}/"+"x"*90, "category":category, "lang":lang}
+        items=[item(i,"tr","dünya") for i in range(80)]+[item(i,"en","dünya") for i in range(60)]
+        items+=[item(i,"tr","spor") for i in range(2)]+[item(0,"en","spor")]
+        page=build_newsletter_html(items,{})
+        self.assertLessEqual(estimated_email_size(page),MAX_EMAIL_BYTES)
+        self.assertLess(page.count('class="ed-card"'),len(items))
+        for kept in ("tr-dünya-000","tr-dünya-001","en-dünya-000","en-dünya-001","tr-spor-000","tr-spor-001","en-spor-000"):
+            self.assertIn(kept,page)
+        self.assertNotIn("tr-dünya-079",page)
+        self.assertRegex(page,r"\d+ haber daha sitede")
+        self.assertRegex(page,r"\d+ more on the website")
+
+    def test_short_bulletin_is_not_trimmed(self):
+        page=build_newsletter_html(self.items,{})
+        self.assertNotIn("haber daha sitede",page)
+        self.assertNotIn("more on the website",page)
+
+    def test_dark_mode_paints_the_background_behind_light_headings(self):
+        page=build_newsletter_html(self.items,{})
+        self.assertIn(".email-container,.ed-paper { background-color:#121314 !important; }",page)
