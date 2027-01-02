@@ -75,7 +75,7 @@ class NewsletterEditorialTests(unittest.TestCase):
         self.assertIn('>Kaynak &lt;One&gt;</a>',page)
         self.assertIn("Ayrıca:",page)
         self.assertIn('role="heading" aria-level="2"',page)
-        self.assertIn('font:normal 22px/1.3 Georgia',page)
+        self.assertIn('font:bold 23px/1.3 Georgia',page)
         self.assertIn('font:bold 18px/1.3 Georgia',page)
 
     def test_provider_body_retains_inline_layout_and_no_network(self):
@@ -94,3 +94,11 @@ class NewsletterEditorialTests(unittest.TestCase):
             self.assertTrue(payload["body"].startswith("<!-- buttondown-editor-mode: fancy -->"))
             self.assertIn('Öncü haber',payload["body"])
             self.assertNotIn("X-Buttondown-Live-Dangerously",post.call_args.kwargs["headers"])
+
+    def test_each_story_has_its_own_category_colored_card(self):
+        page=build_newsletter_html(self.items,{})
+        self.assertEqual(page.count('class="ed-card"'),len(self.items))
+        self.assertEqual(page.count("border-left:5px solid #6d28d9"),2)
+        self.assertEqual(page.count("border-left:5px solid #1d4ed8"),1)
+        self.assertIn("Öne çıkan · Dünya",page)
+        self.assertIn("Top story · Technology",page)
