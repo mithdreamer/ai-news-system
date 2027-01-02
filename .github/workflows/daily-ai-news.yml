@@ -7,8 +7,15 @@ on:
         description: "Publish the site without sending the newsletter"
         type: boolean
         default: false
+      resend_newsletter:
+        description: "Send the newsletter even if today's was already sent"
+        type: boolean
+        default: false
+  # Site: 07:00, 12:00, 17:00, 00:00. Bülten: 08:00 (günde bir kez).
+  # GitHub bu saatleri saatlerce geciktirebilir; asıl tetikleyici aynı saatlerde
+  # workflow_dispatch çağıran dış zamanlayıcıdır, buradakiler yedektir.
   schedule:
-    - cron: "17 8 * * *"
+    - cron: "0 0,7,8,12,17 * * *"
       timezone: "Europe/Istanbul"
 
 permissions:
@@ -18,12 +25,17 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  # Yarıda kesilen çalıştırma, gönderilen bülteni kaydedemeden ölmesin.
+  cancel-in-progress: false
 
 jobs:
   build-news:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      TZ: Europe/Istanbul
+    outputs:
+      newsletter_failed: ${{ steps.news.outputs.newsletter_failed }}
 
     steps:
       - name: Checkout repository
@@ -50,6 +62,10 @@ jobs:
             cp -r archive-store/html/. outputs/html/
           fi
 
+          if [ -f archive-store/newsletter-last-sent.txt ]; then
+            cp archive-store/newsletter-last-sent.txt data/
+          fi
+
           rm -f data/raw/.gitkeep
           rm -f outputs/html/.gitkeep
 
@@ -64,12 +80,14 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run AI News System
+        id: news
         env:
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           NEWSLETTER_TO: ${{ secrets.NEWSLETTER_TO }}
           NEWSLETTER_FROM: "AI News <onboarding@resend.dev>"
           SEND_NEWSLETTER: ${{ github.event_name != 'workflow_dispatch' || !inputs.publish_site_only }}
+          FORCE_NEWSLETTER: ${{ github.event_name == 'workflow_dispatch' && inputs.resend_newsletter }}
         run: python src/main.py
 
       - name: Save persistent archive
@@ -90,10 +108,11 @@ jobs:
 
           cp data/raw/*-news.json archive-store/raw/ 2>/dev/null || true
           cp outputs/html/*-news.html archive-store/html/ 2>/dev/null || true
+          cp data/newsletter-last-sent.txt archive-store/ 2>/dev/null || true
 
           cd archive-store
 
-          git add raw html
+          git add -A .
 
           if git diff --cached --quiet; then
             echo "Arşivde yeni değişiklik yok."
@@ -123,3 +142,9 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+      - name: Report newsletter failure
+        if: needs.build-news.outputs.newsletter_failed == 'true'
+        run: |
+          echo "::error::Site yayınlandı ama bülten gönderilemedi."
+          exit 1
